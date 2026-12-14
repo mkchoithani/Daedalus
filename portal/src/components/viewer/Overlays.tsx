@@ -1,10 +1,12 @@
+import { useState } from 'react'
 import { AnimatePresence, motion } from 'motion/react'
-import { Eye, EyeOff, Layers3, MousePointerClick, X } from 'lucide-react'
+import { Boxes, Eye, EyeOff, Layers3, MousePointerClick, ScanSearch, X } from 'lucide-react'
 import { Slider } from '@/components/ui/slider'
 import { Separator } from '@/components/ui/separator'
 import { cn } from '@/lib/utils'
-import { ACTUATORS, margin, marginColor, PRINT_PARTS } from '@/data/project'
-import { LAYER_DEFS, layerOfPart, PART_LABELS, type LayerDef, type LayerId, type LayerStates } from './layers'
+import { MARGIN_TARGET, marginColor } from '@/data/project'
+import { actuatorById, actuatorRows, drivenJoint, humanize, parentJoint, partName, ratedTorque, rowMargin, type RobotSpec } from '@/data/robots'
+import { LAYER_COLORS, type LayerDef, type LayerId, type LayerStates } from './layers'
 
 function LayerRow({ def, state, onChange }: { def: LayerDef; state: LayerStates[LayerId]; onChange: (p: Partial<LayerStates[LayerId]>) => void }) {
   return (
@@ -26,64 +28,121 @@ function LayerRow({ def, state, onChange }: { def: LayerDef; state: LayerStates[
   )
 }
 
-export function LayersOverlay({ layers, onChange }: { layers: LayerStates; onChange: (id: LayerId, p: Partial<LayerStates[LayerId]>) => void }) {
+function PartsList({ spec, layers, selected, onSelect }: { spec: RobotSpec; layers: LayerStates; selected: string | null; onSelect: (p: string) => void }) {
+  return (
+    <div className="space-y-0.5">
+      {spec.parts.map((p, i) => {
+        const hidden = !layers[p.layer]?.visible
+        return (
+          <motion.button key={p.label} initial={{ opacity: 0, x: -6 }} animate={{ opacity: 1, x: 0 }} transition={{ delay: i * 0.015 }}
+            onClick={() => onSelect(p.label)} data-part={p.label}
+            className={cn('flex w-full items-center gap-2.5 rounded-xl px-2.5 py-1.5 text-left transition-colors hover:bg-white/[0.05]',
+              selected === p.label && 'bg-teal/12 ring-1 ring-teal/35', hidden && 'opacity-40')}>
+            <span className="size-2 shrink-0 rounded-[3px]" style={{ background: LAYER_COLORS[p.layer] }} />
+            <span className="min-w-0 flex-1 truncate text-[13px]">{partName(p)}</span>
+            {p.side && p.side !== 'center' && <span className="font-mono text-[10px] uppercase text-muted-foreground">{p.side[0]}</span>}
+            {selected === p.label && <ScanSearch className="size-3.5 text-teal" />}
+          </motion.button>
+        )
+      })}
+    </div>
+  )
+}
+
+export function LayersOverlay({ spec, defs, layers, onChange, selected, onSelect }: {
+  spec: RobotSpec | null
+  defs: LayerDef[]
+  layers: LayerStates
+  onChange: (id: LayerId, p: Partial<LayerStates[LayerId]>) => void
+  selected: string | null
+  onSelect: (p: string) => void
+}) {
+  const [tab, setTab] = useState<'layers' | 'parts'>('layers')
   const group = (kind: LayerDef['kind'], title: string) => (
     <>
       <p className="px-2.5 pb-1 pt-2 font-display text-[10px] font-semibold uppercase tracking-[0.18em] text-muted-foreground">{title}</p>
-      {LAYER_DEFS.filter(d => d.kind === kind).map(d => <LayerRow key={d.id} def={d} state={layers[d.id]} onChange={p => onChange(d.id, p)} />)}
+      {defs.filter(d => d.kind === kind).map(d => <LayerRow key={d.id} def={d} state={layers[d.id]} onChange={p => onChange(d.id, p)} />)}
     </>
   )
+  const tabBtn = (id: typeof tab, icon: typeof Layers3, label: string) => {
+    const Icon = icon
+    return (
+      <button onClick={() => setTab(id)} className={cn('relative flex flex-1 items-center justify-center gap-1.5 rounded-lg py-1.5 text-xs font-medium transition',
+        tab === id ? 'text-foreground' : 'text-muted-foreground hover:text-foreground')}>
+        {tab === id && <motion.span layoutId="layers-tab" className="absolute inset-0 rounded-lg bg-white/[0.07] ring-1 ring-white/10" transition={{ type: 'spring', bounce: 0.2, duration: 0.45 }} />}
+        <Icon className={cn('relative size-3.5', tab === id && 'text-teal')} /> <span className="relative">{label}</span>
+      </button>
+    )
+  }
   return (
     <motion.aside initial={{ opacity: 0, x: -16 }} animate={{ opacity: 1, x: 0 }} transition={{ delay: 0.25, duration: 0.6 }}
       className="glass pointer-events-auto flex max-h-full w-64 flex-col overflow-hidden rounded-2xl">
-      <div className="flex items-center gap-2 border-b border-white/5 px-4 py-3">
-        <Layers3 className="size-4 text-teal" />
-        <span className="font-display text-sm font-semibold">Layers</span>
+      <div className="flex gap-1 border-b border-white/5 p-1.5">
+        {tabBtn('layers', Layers3, 'Layers')}
+        {tabBtn('parts', Boxes, spec ? `Parts · ${spec.parts.length}` : 'Parts')}
       </div>
       <div className="overflow-y-auto p-1.5">
-        {group('model', 'Model')}
-        <Separator className="my-1.5 bg-white/5" />
-        {group('overlay', 'Overlays')}
+        {tab === 'layers' ? (
+          <>
+            {defs.some(d => d.kind === 'model') && group('model', 'Model')}
+            {defs.some(d => d.kind === 'model') && <Separator className="my-1.5 bg-white/5" />}
+            {group('overlay', 'Overlays')}
+          </>
+        ) : spec ? (
+          <PartsList spec={spec} layers={layers} selected={selected} onSelect={onSelect} />
+        ) : (
+          <p className="px-2.5 py-3 text-xs text-muted-foreground">No spec yet, so no parts to list.</p>
+        )}
       </div>
     </motion.aside>
   )
 }
 
-export function InspectorOverlay({ part, onClose }: { part: string | null; onClose: () => void }) {
+export function InspectorOverlay({ spec, part, onClose, hint = true }: { spec: RobotSpec | null; part: string | null; onClose: () => void; hint?: boolean }) {
   return (
     <AnimatePresence mode="wait">
-      {part ? (
+      {spec && part ? (
         <motion.aside key={part} initial={{ opacity: 0, x: 16, filter: 'blur(6px)' }} animate={{ opacity: 1, x: 0, filter: 'blur(0px)' }} exit={{ opacity: 0, x: 12 }}
           transition={{ duration: 0.35 }} className="glass pointer-events-auto w-72 rounded-2xl p-4">
-          <InspectorBody part={part} onClose={onClose} />
+          <InspectorBody spec={spec} label={part} onClose={onClose} />
         </motion.aside>
-      ) : (
+      ) : hint ? (
         <motion.div key="hint" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }}
           className="glass pointer-events-auto flex items-center gap-2 rounded-full px-3.5 py-2 text-xs text-muted-foreground">
-          <MousePointerClick className="size-3.5 text-teal" /> Click a part to inspect it
+          <MousePointerClick className="size-3.5 text-teal" /> Click a part to isolate it
         </motion.div>
-      )}
+      ) : null}
     </AnimatePresence>
   )
 }
 
-function InspectorBody({ part, onClose }: { part: string; onClose: () => void }) {
-  const layer = LAYER_DEFS.find(l => l.id === layerOfPart(part))!
-  const act = ACTUATORS.find(a => a.part === part)
-  const print = PRINT_PARTS.find(p => p.part === part || (part.startsWith('finger_') && p.part === 'finger_left'))
-  const rows: [string, string][] = [['Layer', layer.name]]
-  if (act) rows.push(['Joint', act.joint], ['Motor', act.motor], ['Needs', `${act.requiredNm.toFixed(2)} N·m`], ['Rated', `${act.ratedNm.toFixed(2)} N·m`])
-  if (print) rows.push(['Printed', `${print.grams} g PLA · ${print.hours} h`])
-  const m = act ? margin(act) : null
+function InspectorBody({ spec, label, onClose }: { spec: RobotSpec; label: string; onClose: () => void }) {
+  const part = spec.parts.find(p => p.label === label)
+  if (!part) return null
+  const layerName = humanize(part.layer)
+  const driven = drivenJoint(spec, part)
+  const row = driven ? actuatorRows(spec).find(r => r.joint === driven.name) : undefined
+  const cat = actuatorById(part.actuator)
+  const mount = parentJoint(spec, label)
+  const rows: [string, string][] = [['Layer', layerName]]
+  if (part.side) rows.push(['Side', humanize(part.side)])
+  if (mount) rows.push(['Attached to', partName(spec.parts.find(p => p.label === mount.parent) ?? { label: mount.parent, layer: 'structure' })])
+  if (driven) rows.push(['Drives', `${humanize(driven.name)} · ${driven.type}`])
+  if (cat) rows.push(['Motor', cat.model], ['Rated', `${ratedTorque(cat).toFixed(2)} N·m${cat.verified ? '' : ' (unverified)'}`])
+  if (row?.requiredNm) rows.push(['Needs', `${row.requiredNm.toFixed(2)} N·m`])
+  if (part.cad_fidelity && part.cad_fidelity !== 'modelled') rows.push(['CAD', part.cad_fidelity === 'proxy' ? 'Proxy body' : 'Vendor STEP'])
+  if (part.printed) rows.push(['Printed', [part.printed.grams && `${part.printed.grams} g`, part.printed.material, part.printed.hours && `${part.printed.hours} h`].filter(Boolean).join(' · ')])
+  const m = row ? rowMargin(row) : null
+  const target = spec.requirements.torque_margin_target ?? MARGIN_TARGET
   return (
     <>
       <div className="flex items-start justify-between gap-2">
         <div>
-          <p className="font-display text-[10px] font-semibold uppercase tracking-[0.18em] text-teal">Selected part</p>
-          <p className="mt-1 font-display text-xl font-semibold">{PART_LABELS[part]}</p>
-          <p className="font-mono text-[11px] text-muted-foreground">{part}</p>
+          <p className="font-display text-[10px] font-semibold uppercase tracking-[0.18em] text-teal">Isolated part</p>
+          <p className="mt-1 font-display text-xl font-semibold">{partName(part)}</p>
+          <p className="font-mono text-[11px] text-muted-foreground">{label}</p>
         </div>
-        <button onClick={onClose} aria-label="Close" className="grid size-7 place-items-center rounded-lg text-muted-foreground hover:bg-white/10 hover:text-foreground"><X className="size-4" /></button>
+        <button onClick={onClose} aria-label="Back to the full robot" className="grid size-7 place-items-center rounded-lg text-muted-foreground hover:bg-white/10 hover:text-foreground"><X className="size-4" /></button>
       </div>
       {m !== null && (
         <div className="mt-4 rounded-xl border border-white/5 bg-white/[0.03] p-3">
@@ -94,10 +153,10 @@ function InspectorBody({ part, onClose }: { part: string; onClose: () => void })
           <div className="mt-2 h-1.5 overflow-hidden rounded-full bg-white/10">
             <motion.div className="h-full rounded-full" style={{ background: marginColor(m) }} initial={{ width: 0 }} animate={{ width: `${Math.min(m / 3, 1) * 100}%` }} transition={{ duration: 0.8, ease: [0.22, 1, 0.36, 1] }} />
           </div>
-          <p className="mt-1.5 text-[11px] text-muted-foreground">Target ≥ 1.5×</p>
+          <p className="mt-1.5 text-[11px] text-muted-foreground">Target ≥ {target}×</p>
         </div>
       )}
-      <dl className="mt-4 grid grid-cols-[80px_1fr] gap-x-3 gap-y-2 text-[13px]">
+      <dl className="mt-4 grid grid-cols-[84px_1fr] gap-x-3 gap-y-2 text-[13px]">
         {rows.map(([k, v]) => (
           <div key={k} className="contents">
             <dt className="text-muted-foreground">{k}</dt>
@@ -105,6 +164,7 @@ function InspectorBody({ part, onClose }: { part: string; onClose: () => void })
           </div>
         ))}
       </dl>
+      <p className="mt-4 text-[11px] text-muted-foreground"><kbd className="rounded border border-white/10 px-1 font-mono">Esc</kbd> returns to the full robot</p>
     </>
   )
 }

@@ -6,23 +6,38 @@
 
 ## Done
 - [x] Read contracts (`docs/architecture.md`, `spec/robot-spec.schema.json`, `spec/examples/arm.robot.json`) and the current viewer
+- [x] Spec-driven viewer: `portal/src/data/robots.ts` imports every spec and `actuators/catalog.json` at build time; layers, names, printed data, actuator rows and torque margins come from the spec + catalog. `ArmStage.tsx` replaced by the generic `RobotStage.tsx`
+- [x] Missing GLB → holographic placeholder + card (HEAD check rejects 404 and the SPA's `text/html` fallback; an error boundary catches loader failures). Missing spec → "spec in progress" card
+- [x] Robot picker (Arm / Two arms / Legs / Humanoid); a robot without a spec shows "being built", humanoid is disabled "coming next" until a spec exists. Selection in `?robot=`
+- [x] Contract layers (structure, links, actuators, gripper, electronics, sensors, fasteners), only those present in the spec; arm-only overlays (reach, waypoints) only for `morphology: arm`
+- [x] Exploded view: slider + Explode/Assemble button; critically damped spring, snapped to exact CAD positions at 0; camera re-frames once it settles
+- [x] Isolate and fly-to: click a part in 3D, a Parts-tab row or an actuator-table row → camera-controls `fitToSphere`, the rest fades to 7%, inspector shows spec data; Esc, the ✕ or the "Full robot" pill return. Fit robot / fit part / zoom buttons; wheel does nothing (page scroll keeps working)
+- [x] Deep links for review: `?robot=&part=&explode=&hide=&spin=0`
+- [x] `npm run build` passes; checked at 1440×900 (headless Chrome screenshots + in-app browser DOM checks: parts-list isolate, Esc, explode toggle, wheel not captured, no console errors); missing-GLB path checked with a temporary local spec (not committed)
 
 ## Next
-- [ ] Spec-driven viewer: specs imported at build time, layers / names / actuator info from the spec, graceful placeholder for a missing GLB
-- [ ] Robot picker on the Design page (arm / two arms / legs / humanoid "coming next")
-- [ ] Contract layers (structure, links, actuators, gripper, electronics, sensors, fasteners; only those present)
-- [ ] Exploded view: slider + Assemble/Explode animation (spring), `explode_dir` → joint chain → assembly centre
-- [ ] Isolate and fly-to: click part or parts-list row, camera fits it, rest fades, inspector; Esc / button returns; "fit robot" / "fit part"
-- [ ] `npm run build`; browser check at 1440×900 (arm: explode, isolate, layers; missing GLB); screenshots
+- [ ] When A/B push `bimanual.robot.json` / `biped.robot.json` + GLBs: re-run the screenshots with `?robot=bimanual` / `?robot=biped` and tune explode step if needed
+- [ ] Optional: code-split the 3D stage (bundle is 1.8 MB, Vite warns)
 
 ## Decisions
-- Specs are loaded with `import.meta.glob('../../spec/examples/*.robot.json')` so new specs from A and B appear without portal changes once merged.
+- Specs are loaded with `import.meta.glob('../../../spec/examples/*.robot.json')` (+ the catalog the same way) so new specs from A and B appear without portal changes once merged. `vite.config.ts` allows `..` for the dev server.
+- The picker matches a spec by `morphology` (prefers `id === morphology`).
+- GLB URL = spec `assets.glb` with `portal/public/` stripped; falls back to `models/<id>.glb`.
+- Explode direction order: `explode_dir` (CAD frame = frame of the part's parent node) → actuator body: its mount joint's axis, signed away from the assembly centre → joint chain: child centre minus parent centre (or minus joint origin) → assembly centre. Offsets accumulate down the chain so children travel with parents; the chain root stays put. The model is lifted so nothing goes below the floor.
+- Actuator body → driven joint: label `actuator_<joint>` (contract convention) first, else the moving joint with the same catalog id whose parent equals the body's mount parent (works for the arm's `motor_*` labels).
+- Rated torque = catalog `rated_torque_nm`, else `peak_torque_nm`; flagged "unverified" when the catalog says so.
+- Fly-to uses `fitToSphere` (keeps the viewing angle) rather than `fitToBox` (which snaps to an axis view).
 
-## Open questions
-- (none yet)
+## Open questions (contract)
+- The spec has no explicit link from an actuator body part to the joint it drives; the portal infers it. A `drives: <joint name>` field on parts (or `body: <part label>` on joints) would remove the guess.
+- The arm's parts still use `motor_*` labels while the contract says `actuator_<joint>`; harmless for the portal, but worth aligning when the arm is re-exported.
+- `origin_mm` / `axis` are "in the parent frame"; for the arm they are in the robot's root CAD frame. The portal treats them as root CAD frame. Worth stating explicitly in the schema.
 
 ## How to verify
 ```bash
-cd portal && npm install && npm run build && npm run dev
+cd portal && npm install && npm run build && npx vite preview --port 4317
 ```
-Open http://localhost:5173/design.
+Open http://localhost:4317/design, plus `?explode=1`, `?part=motor_shoulder`, `?hide=structure,links`, `?robot=bimanual` (placeholder until A lands). Headless screenshot:
+```bash
+"/Applications/Google Chrome.app/Contents/MacOS/Google Chrome" --headless=new --use-angle=swiftshader --enable-unsafe-swiftshader --user-data-dir=/tmp/chrome-shot --window-size=1440,900 --virtual-time-budget=10000 --screenshot=out.png "http://localhost:4317/design?spin=0&explode=1"
+```

@@ -1,0 +1,497 @@
+import { Component, Suspense, useEffect, useLayoutEffect, useMemo, useRef, useState, type ReactNode } from 'react'
+import { Canvas, useFrame, useThree, type ThreeEvent } from '@react-three/fiber'
+import { CameraControls, CameraControlsImpl, ContactShadows, Environment, Grid, Lightformer, Line, MeshReflectorMaterial, useGLTF } from '@react-three/drei'
+import { Bloom, EffectComposer, Vignette } from '@react-three/postprocessing'
+import * as THREE from 'three'
+import { marginColor } from '@/data/project'
+import { actuatorRows, parentJoint, rowMargin, type RobotSpec } from '@/data/robots'
+import { palette } from '@/lib/palette'
+import type { LayerStates } from './layers'
+
+/** CAD frame (X, Y, Z-up, mm) → scene frame (X, Y-up, -Z). */
+const cad = (x: number, y: number, z: number) => new THREE.Vector3(x, z, -y)
+
+// Arm-only overlays (demo data): reach from the shoulder and motion extracted from the demo video.
+const SHOULDER_Z_MM = 90
+const REACH_MM = 400
+const WAYPOINTS = [cad(229, 0, 102), cad(240, 35, 120), cad(236, 70, 80), cad(230, 80, 38)]
+const TARGET = cad(230, 80, 15)
+
+const FADED_OPACITY = 0.07
+
+export type StageCommand = { n: number; kind: 'fitRobot' | 'fitPart' | 'zoomIn' | 'zoomOut' }
+
+export interface StageProps {
+  spec: RobotSpec
+  url: string
+  layers: LayerStates
+  selected: string | null
+  onSelect: (part: string | null) => void
+  colorByMargin: boolean
+  /** Explode target, 0 (assembled, exact CAD positions) … 1 (fully exploded). The stage springs toward it. */
+  explode: number
+  autoRotate: boolean
+  onInteract: () => void
+  command: StageCommand
+  onError: () => void
+}
+
+/* ------------------------------------------------------------------ model prep */
+
+interface PartRig {
+  label: string
+  node: THREE.Object3D
+  base: THREE.Vector3 // CAD position in the node's parent frame; restored exactly at explode 0
+  offsetLocal: THREE.Vector3 // full-explode offset in the parent frame
+  offsetWorldY: number // its scene-Y component, for keeping the model above the floor
+  baseMinY: number
+}
+
+interface Prepared {
+  root: THREE.Group
+  rigs: PartRig[]
+  byLabel: Map<string, PartRig>
+  labelOf: (o: THREE.Object3D) => string | null
+  radius: number
+  floorLift: number
+}
+
+function prepare(scene: THREE.Group, spec: RobotSpec): Prepared {
+  const root = new THREE.Group()
+  const model = scene.clone(true)
+  root.add(model)
+  root.updateMatrixWorld(true)
+
+  // Millimetres expected; a model exported in metres is scaled up.
+  const size0 = new THREE.Box3().setFromObject(model).getSize(new THREE.Vector3())
+  if (Math.max(size0.x, size0.y, size0.z) < 5) model.scale.multiplyScalar(1000)
+  root.updateMatrixWorld(true)
+
+  const labels = new Set(spec.parts.map(p => p.label))
+  const layerOf = new Map(spec.parts.map(p => [p.label, p.layer]))
+  const nodes = new Map<string, THREE.Object3D>()
+  model.traverse(o => { if (labels.has(o.name) && !nodes.has(o.name)) nodes.set(o.name, o) })
+  const labelOf = (obj: THREE.Object3D) => {
+    for (let o: THREE.Object3D | null = obj; o; o = o.parent) if (nodes.get(o.name) === o) return o.name
+    return null
+  }
+
+  // Satin finish; actuators read as machined metal.
+  model.traverse(o => {
+    const m = o as THREE.Mesh
+    if (!m.isMesh) return
+    const src = m.material as THREE.MeshStandardMaterial
+    const label = labelOf(m)
+    const metal = label ? layerOf.get(label) === 'actuators' || layerOf.get(label) === 'fasteners' : false
+    const mat = new THREE.MeshPhysicalMaterial({
+      color: src.color?.clone() ?? new THREE.Color('#8a979e'),
+      roughness: metal ? 0.28 : 0.42, metalness: metal ? 0.35 : 0.08, clearcoat: 0.6, clearcoatRoughness: 0.35,
+    })
+    m.material = mat
+    m.userData.part = label
+    m.userData.baseColor = mat.color.clone()
+    m.castShadow = true
+    m.receiveShadow = true
+  })
+
+  const box = new THREE.Box3().setFromObject(model)
+  const sphere = box.getBoundingSphere(new THREE.Sphere())
+  const radius = Math.max(sphere.radius, 50)
+
+  // Explode directions, in scene space.
+  const centre = (o: THREE.Object3D) => new THREE.Box3().setFromObject(o).getCenter(new THREE.Vector3())
+  const centres = new Map([...nodes].map(([l, n]) => [l, centre(n)]))
+  const inJoints = new Set(spec.joints.flatMap(j => [j.parent, j.child]))
+  const dirOf = new Map<string, THREE.Vector3>()
+  const step = radius * 0.42
+  for (const p of spec.parts) {
+    const node = nodes.get(p.label)
+    if (!node) continue
+    const c = centres.get(p.label)!
+    const tiny = (v: THREE.Vector3) => v.length() < radius * 0.02
+    const pj = parentJoint(spec, p.label)
+    let len = step
+    let dir: THREE.Vector3
+    if (p.explode_dir) {
+      // 1. The spec's own direction, in the CAD frame (the frame of the part's parent node).
+      const q = node.parent!.getWorldQuaternion(new THREE.Quaternion())
+      dir = new THREE.Vector3(...p.explode_dir).applyQuaternion(q)
+    } else if (pj && p.layer === 'actuators' && new THREE.Vector3(...pj.axis).lengthSq() > 0) {
+      // 2a. An actuator slides out of its mount along its joint axis, away from the assembly centre.
+      const q = node.parent!.getWorldQuaternion(new THREE.Quaternion())
+      dir = new THREE.Vector3(...pj.axis).normalize().applyQuaternion(q)
+      const away = c.clone().sub(sphere.center)
+      if (dir.dot(away) < 0 || (Math.abs(dir.dot(away)) < 1e-6 && dir.x + dir.y + dir.z < 0)) dir.negate()
+      len = step * 1.3
+    } else if (pj) {
+      // 2b. Joint chain: the child moves away from its parent part (or from the joint origin).
+      const pc = centres.get(pj.parent)
+      dir = pc ? c.clone().sub(pc) : new THREE.Vector3()
+      if (tiny(dir)) dir = c.clone().sub(node.parent!.localToWorld(new THREE.Vector3(...pj.origin_mm)))
+      if (tiny(dir)) dir = c.clone().sub(sphere.center)
+    } else if (inJoints.has(p.label)) {
+      dir = new THREE.Vector3() // the chain's root part is the anchor and stays put
+    } else {
+      // 3. Loose part: away from the assembly centre.
+      dir = c.clone().sub(sphere.center)
+      len = step * 1.6
+    }
+    if (dir.lengthSq() > 1e-9) dir.normalize().multiplyScalar(len)
+    else if (pj || !inJoints.has(p.label)) dir.set(0, len, 0)
+    dirOf.set(p.label, dir)
+  }
+
+  // Children travel with their parent: offsets accumulate down the joint chain.
+  const worldOffset = new Map<string, THREE.Vector3>()
+  const resolve = (label: string, seen = new Set<string>()): THREE.Vector3 => {
+    const done = worldOffset.get(label)
+    if (done) return done
+    const own = dirOf.get(label)?.clone() ?? new THREE.Vector3()
+    const pj = parentJoint(spec, label)
+    if (pj && !seen.has(pj.parent) && nodes.has(pj.parent)) own.add(resolve(pj.parent, new Set([...seen, label])))
+    worldOffset.set(label, own)
+    return own
+  }
+
+  const rigs: PartRig[] = []
+  for (const [label, node] of nodes) {
+    const w = resolve(label)
+    const parent = node.parent!
+    const a = parent.worldToLocal(new THREE.Vector3())
+    const b = parent.worldToLocal(w.clone())
+    rigs.push({
+      label, node, base: node.position.clone(), offsetLocal: b.sub(a), offsetWorldY: w.y,
+      baseMinY: new THREE.Box3().setFromObject(node).min.y,
+    })
+  }
+  return { root, rigs, byLabel: new Map(rigs.map(r => [r.label, r])), labelOf, radius, floorLift: -box.min.y }
+}
+
+/* ------------------------------------------------------------------ the robot */
+
+interface ModelProps extends Omit<StageProps, 'url' | 'autoRotate' | 'onInteract' | 'command' | 'onError'> {
+  url: string
+  explodeRef: React.MutableRefObject<number>
+  onReady: (p: Prepared) => void
+}
+
+function RobotModel({ spec, url, layers, selected, onSelect, colorByMargin, explode, explodeRef, onReady }: ModelProps) {
+  const { scene } = useGLTF(url)
+  const prep = useMemo(() => prepare(scene, spec), [scene, spec])
+  const [hovered, setHovered] = useState<string | null>(null)
+  const vel = useRef(0)
+  const layerOfPart = useMemo(() => new Map(spec.parts.map(p => [p.label, p.layer])), [spec])
+
+  useEffect(() => { onReady(prep) }, [prep, onReady])
+
+  // Colour, glow and torque-margin tint. Opacity is animated per frame below.
+  useLayoutEffect(() => {
+    const marginByPart = new Map<string, number>()
+    for (const r of actuatorRows(spec)) { const m = rowMargin(r); if (r.part && m !== null) marginByPart.set(r.part, m) }
+    prep.root.traverse(o => {
+      const m = o as THREE.Mesh
+      if (!m.isMesh || !m.userData.part) return
+      const part = m.userData.part as string
+      const ls = layers[layerOfPart.get(part)!]
+      const mat = m.material as THREE.MeshPhysicalMaterial
+      m.visible = ls?.visible ?? true
+      const mg = marginByPart.get(part)
+      const tint = colorByMargin && mg !== undefined ? new THREE.Color(marginColor(mg)) : null
+      const isAct = layerOfPart.get(part) === 'actuators'
+      mat.color.copy(tint ?? m.userData.baseColor)
+      mat.emissive.set(part === selected || part === hovered ? palette.teal : tint ?? (isAct ? palette.teal : '#000000'))
+      mat.emissiveIntensity = part === selected ? 1.1 : part === hovered ? 0.45 : tint ? 0.5 : isAct ? 0.12 : 0
+    })
+  }, [prep, spec, layers, selected, hovered, colorByMargin, layerOfPart])
+
+  useFrame((_, dt) => {
+    // Explode: a critically damped spring toward the target, snapped exactly at the ends.
+    const d = Math.min(dt, 1 / 20)
+    const k = 90
+    let x = explodeRef.current
+    vel.current += (-k * (x - explode) - 2 * Math.sqrt(k) * vel.current) * d
+    x += vel.current * d
+    if (Math.abs(x - explode) < 1e-4 && Math.abs(vel.current) < 1e-3) { x = explode; vel.current = 0 }
+    explodeRef.current = x
+    let minY = Infinity
+    for (const r of prep.rigs) {
+      if (x === 0) r.node.position.copy(r.base)
+      else r.node.position.copy(r.base).addScaledVector(r.offsetLocal, x)
+      minY = Math.min(minY, r.baseMinY + r.offsetWorldY * x)
+    }
+    prep.root.position.y = Number.isFinite(minY) ? -minY : prep.floorLift
+
+    // Fade: isolate dims everything but the selected part.
+    const a = 1 - Math.exp(-dt * 10)
+    prep.root.traverse(o => {
+      const m = o as THREE.Mesh
+      if (!m.isMesh || !m.userData.part) return
+      const part = m.userData.part as string
+      const ls = layers[layerOfPart.get(part)!]
+      const target = (ls?.opacity ?? 1) * (selected && part !== selected ? FADED_OPACITY : 1)
+      const mat = m.material as THREE.MeshPhysicalMaterial
+      mat.opacity += (target - mat.opacity) * a
+      if (Math.abs(target - mat.opacity) < 1e-3) mat.opacity = target
+      const transparent = mat.opacity < 0.999
+      if (transparent !== mat.transparent) { mat.transparent = transparent; mat.depthWrite = !transparent; mat.needsUpdate = true }
+      m.castShadow = mat.opacity > 0.5
+    })
+  })
+
+  return (
+    <primitive
+      object={prep.root}
+      onClick={(e: ThreeEvent<MouseEvent>) => { e.stopPropagation(); onSelect(prep.labelOf(e.object)) }}
+      onPointerOver={(e: ThreeEvent<PointerEvent>) => { e.stopPropagation(); setHovered(prep.labelOf(e.object)); document.body.style.cursor = 'pointer' }}
+      onPointerOut={() => { setHovered(null); document.body.style.cursor = '' }}
+    />
+  )
+}
+
+/* ------------------------------------------------------------------ camera */
+
+function CameraRig({ prep, selected, autoRotate, onInteract, command, explode }: {
+  prep: Prepared | null; selected: string | null; autoRotate: boolean; onInteract: () => void; command: StageCommand; explode: number
+}) {
+  const ref = useRef<CameraControlsImpl>(null)
+  const dragging = useRef(false)
+
+  const fitRobot = (smooth = true) => {
+    const c = ref.current
+    if (!c || !prep) return
+    const s = new THREE.Box3().setFromObject(prep.root).getBoundingSphere(new THREE.Sphere())
+    s.radius *= 1.05
+    c.fitToSphere(s, smooth)
+  }
+  const fitPart = (label: string) => {
+    const c = ref.current
+    const rig = prep?.byLabel.get(label)
+    if (!c || !rig) return
+    const s = new THREE.Box3().setFromObject(rig.node).getBoundingSphere(new THREE.Sphere())
+    s.radius = Math.max(s.radius * 2.2, prep!.radius * 0.38)
+    c.fitToSphere(s, true)
+  }
+
+  // First view: three-quarter angle, then fit.
+  useEffect(() => {
+    const c = ref.current
+    if (!c || !prep) return
+    c.minDistance = prep.radius * 0.15
+    c.maxDistance = prep.radius * 10
+    c.rotateTo(Math.PI * 0.27, Math.PI * 0.36, false)
+    fitRobot(false)
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [prep])
+
+  useEffect(() => {
+    if (!prep) return
+    if (selected) fitPart(selected)
+    else fitRobot()
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [selected, prep])
+
+  useEffect(() => {
+    const c = ref.current
+    if (!command.n || !c) return
+    if (command.kind === 'fitRobot') fitRobot()
+    else if (command.kind === 'fitPart' && selected) fitPart(selected)
+    else if (command.kind === 'zoomIn') c.dolly(c.distance * 0.22, true)
+    else if (command.kind === 'zoomOut') c.dolly(-c.distance * 0.28, true)
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [command])
+
+  // Re-frame once an explode/assemble settles, so the whole robot stays in view.
+  const lastExplode = useRef(explode)
+  useEffect(() => {
+    if (!prep || explode === lastExplode.current) return
+    lastExplode.current = explode
+    const t = setTimeout(() => (selected ? fitPart(selected) : fitRobot()), 650)
+    return () => clearTimeout(t)
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [explode, prep])
+
+  useFrame((_, dt) => {
+    if (autoRotate && !dragging.current && ref.current) ref.current.rotate(dt * 0.1, 0, false)
+  })
+
+  return (
+    <CameraControls ref={ref} makeDefault smoothTime={0.45} draggingSmoothTime={0.12}
+      maxPolarAngle={Math.PI / 2 - 0.04}
+      mouseButtons={{ left: CameraControlsImpl.ACTION.ROTATE, middle: CameraControlsImpl.ACTION.DOLLY, right: CameraControlsImpl.ACTION.TRUCK, wheel: CameraControlsImpl.ACTION.NONE }}
+      onControlStart={() => { dragging.current = true; onInteract() }} onControlEnd={() => { dragging.current = false }} />
+  )
+}
+
+/* ------------------------------------------------------------------ set dressing */
+
+function ReachEnvelope({ opacity }: { opacity: number }) {
+  return (
+    <group position={cad(0, 0, SHOULDER_Z_MM)}>
+      <mesh>
+        <sphereGeometry args={[REACH_MM, 40, 12, 0, Math.PI * 2, 0, Math.PI / 2]} />
+        <meshBasicMaterial color={palette.teal} wireframe transparent opacity={0.025 * opacity} depthWrite={false} toneMapped={false} />
+      </mesh>
+      <mesh rotation={[-Math.PI / 2, 0, 0]} position={[0, -SHOULDER_Z_MM + 0.6, 0]}>
+        <ringGeometry args={[REACH_MM - 3, REACH_MM, 128]} />
+        <meshBasicMaterial color={palette.teal} toneMapped={false} transparent opacity={0.9 * opacity} side={THREE.DoubleSide} />
+      </mesh>
+    </group>
+  )
+}
+
+function Waypoints({ opacity }: { opacity: number }) {
+  const curve = useMemo(() => new THREE.CatmullRomCurve3(WAYPOINTS).getPoints(64), [])
+  return (
+    <group>
+      <Line points={curve} color={palette.warn} lineWidth={2.2} dashed dashSize={8} gapSize={6} transparent opacity={opacity} />
+      {WAYPOINTS.map((p, i) => (
+        <mesh key={i} position={p}>
+          <sphereGeometry args={[5.5, 24, 24]} />
+          <meshStandardMaterial color={palette.warn} emissive={palette.warn} emissiveIntensity={1.6} toneMapped={false} transparent opacity={opacity} />
+        </mesh>
+      ))}
+      <mesh position={TARGET} castShadow>
+        <boxGeometry args={[30, 30, 30]} />
+        <meshPhysicalMaterial color={palette.warn} transparent opacity={0.4 * opacity} roughness={0.2} transmission={0.4} />
+      </mesh>
+    </group>
+  )
+}
+
+function Floor({ radius }: { radius: number }) {
+  return (
+    <mesh rotation={[-Math.PI / 2, 0, 0]} position={[0, -0.5, 0]} receiveShadow>
+      <circleGeometry args={[radius, 96]} />
+      <MeshReflectorMaterial
+        resolution={1024} blur={[400, 120]} mixBlur={1} mixStrength={18} depthScale={0.8} minDepthThreshold={0.4}
+        maxDepthThreshold={1.2} color="#05090b" metalness={0.6} roughness={0.85} mirror={0}
+      />
+    </mesh>
+  )
+}
+
+/** Shown while a robot's GLB is not exported yet: a slow holographic placeholder on the floor. */
+function Hologram({ size }: { size: number }) {
+  const g = useRef<THREE.Group>(null)
+  const ring = useRef<THREE.Mesh>(null)
+  useFrame(({ clock }) => {
+    const t = clock.getElapsedTime()
+    if (g.current) g.current.rotation.y = t * 0.25
+    if (ring.current) {
+      const s = 1 + (t * 0.35 % 1) * 0.8
+      ring.current.scale.setScalar(s)
+      ;(ring.current.material as THREE.MeshBasicMaterial).opacity = 0.6 * (1 - (t * 0.35 % 1))
+    }
+  })
+  return (
+    <group>
+      <group ref={g} position={[0, size * 0.62, 0]}>
+        <mesh>
+          <icosahedronGeometry args={[size * 0.26, 1]} />
+          <meshBasicMaterial color={palette.teal} wireframe transparent opacity={0.35} toneMapped={false} />
+        </mesh>
+        <mesh>
+          <icosahedronGeometry args={[size * 0.09, 0]} />
+          <meshStandardMaterial color={palette.tealDeep} emissive={palette.teal} emissiveIntensity={1.4} toneMapped={false} />
+        </mesh>
+      </group>
+      <mesh ref={ring} rotation={[-Math.PI / 2, 0, 0]} position={[0, 0.6, 0]}>
+        <ringGeometry args={[size * 0.3, size * 0.31, 96]} />
+        <meshBasicMaterial color={palette.teal} transparent opacity={0.5} toneMapped={false} side={THREE.DoubleSide} />
+      </mesh>
+    </group>
+  )
+}
+
+class LoadBoundary extends Component<{ onError: () => void; children: ReactNode }, { failed: boolean }> {
+  state = { failed: false }
+  static getDerivedStateFromError() { return { failed: true } }
+  componentDidCatch() { this.props.onError() }
+  render() { return this.state.failed ? null : this.props.children }
+}
+
+/** Fit the default camera to the placeholder when there is no model. */
+function PlaceholderCamera({ size }: { size: number }) {
+  const controls = useThree(s => s.controls) as unknown as CameraControlsImpl | null
+  useEffect(() => {
+    if (!controls) return
+    controls.rotateTo(Math.PI * 0.27, Math.PI * 0.4, false)
+    controls.fitToSphere(new THREE.Sphere(new THREE.Vector3(0, size * 0.18, 0), size * 1.05), false)
+  }, [controls, size])
+  return null
+}
+
+/* ------------------------------------------------------------------ stage */
+
+export default function RobotStage(props: StageProps & { status: 'checking' | 'ready' | 'missing' }) {
+  const { spec, url, layers, autoRotate, onInteract, command, status, onError } = props
+  const [prep, setPrep] = useState<Prepared | null>(null)
+  const explodeRef = useRef(0)
+  const r = prep?.radius ?? 300
+  const isArm = spec.morphology === 'arm'
+
+  return (
+    <Canvas shadows dpr={[1, 2]} camera={{ position: [620, 330, 560], fov: 34, near: 1, far: 40000 }}
+      gl={{ antialias: true, toneMapping: THREE.ACESFilmicToneMapping, toneMappingExposure: 1.05 }}
+      onPointerMissed={() => props.onSelect(null)}>
+      <color attach="background" args={[palette.ink]} />
+      <fog attach="fog" args={[palette.ink, r * 6, r * 13]} />
+
+      {/* Studio: soft overhead panel, teal rim, cool fill. Procedural, so nothing downloads. */}
+      <Environment resolution={256} frames={1}>
+        <Lightformer form="rect" intensity={3} position={[0, 800, 0]} rotation-x={Math.PI / 2} scale={[900, 600, 1]} />
+        <Lightformer form="rect" intensity={2.2} color={palette.teal} position={[-900, 300, -300]} rotation-y={Math.PI / 2} scale={[400, 900, 1]} />
+        <Lightformer form="rect" intensity={1.2} position={[900, 200, 600]} rotation-y={-Math.PI / 3} scale={[600, 400, 1]} />
+        <Lightformer form="ring" intensity={1.5} color={palette.tealPale} position={[0, 400, 900]} scale={300} />
+      </Environment>
+      <ambientLight intensity={0.15} />
+      <directionalLight position={[r * 1.2, r * 3.6, r * 1.6]} intensity={1.6} castShadow shadow-mapSize={[2048, 2048]}
+        shadow-camera-left={-r * 2.4} shadow-camera-right={r * 2.4} shadow-camera-top={r * 2.4} shadow-camera-bottom={-r * 2.4}
+        shadow-camera-far={r * 12} shadow-bias={-0.0004} />
+      <spotLight position={[-r * 2.4, r * 2, -r * 2]} angle={0.5} penumbra={1} intensity={4} color={palette.teal} distance={r * 10} decay={0} />
+
+      {status === 'ready' && (
+        <LoadBoundary key={url} onError={onError}>
+          <Suspense fallback={null}>
+            <RobotModel {...props} explodeRef={explodeRef} onReady={setPrep} />
+          </Suspense>
+        </LoadBoundary>
+      )}
+      {status === 'missing' && <><Hologram size={260} /><PlaceholderCamera size={260} /></>}
+      {isArm && status === 'ready' && layers.reach.visible && <ReachEnvelope opacity={layers.reach.opacity} />}
+      {isArm && status === 'ready' && layers.waypoints.visible && <Waypoints opacity={layers.waypoints.opacity} />}
+
+      <Floor radius={Math.max(r * 7, 1400)} />
+      {layers.grid.visible && (
+        <Grid args={[1600, 1600]} cellSize={20} sectionSize={100} cellColor="#0f1a1f" sectionColor="#1d3a42"
+          cellThickness={0.6} sectionThickness={1} fadeDistance={Math.max(r * 8, 1600)} fadeStrength={2} infiniteGrid position={[0, 0.3, 0]} />
+      )}
+      <ContactShadows position={[0, 0.4, 0]} opacity={0.6} scale={r * 4.5} blur={2.6} far={r * 1.5} />
+
+      <CameraRig prep={status === 'ready' ? prep : null} selected={props.selected} autoRotate={autoRotate} onInteract={onInteract} command={command} explode={props.explode} />
+
+      <EffectComposer multisampling={4}>
+        <Bloom intensity={0.9} luminanceThreshold={0.85} luminanceSmoothing={0.2} mipmapBlur radius={0.7} />
+        <Vignette offset={0.25} darkness={0.75} />
+      </EffectComposer>
+    </Canvas>
+  )
+}
+
+/** Whether a GLB exists. A missing file must give a placeholder, not a loader crash. */
+export function useGlbStatus(url: string | null): 'checking' | 'ready' | 'missing' {
+  const [state, setState] = useState<{ url: string | null; status: 'checking' | 'ready' | 'missing' }>({ url: null, status: 'checking' })
+  useEffect(() => {
+    if (!url) return
+    let live = true
+    fetch(url, { method: 'HEAD' })
+      .then(r => {
+        const type = r.headers.get('content-type') ?? ''
+        if (live) setState({ url, status: r.ok && !type.includes('text/html') ? 'ready' : 'missing' })
+      })
+      .catch(() => live && setState({ url, status: 'missing' }))
+    return () => { live = false }
+  }, [url])
+  if (!url) return 'missing'
+  return state.url === url ? state.status : 'checking'
+}

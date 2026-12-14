@@ -6,5 +6,6 @@ import tailwindcss from '@tailwindcss/vite'
 export default defineConfig({
   plugins: [react(), tailwindcss()],
   resolve: { alias: { '@': path.resolve(__dirname, './src') } },
-  server: { port: 5173 },
+  // Specs and the actuator catalog live outside portal/ and are imported at build time.
+  server: { port: 5173, fs: { allow: ['..'] } },
 })
