@@ -8,6 +8,7 @@ import CheckpointBar from '../components/CheckpointBar'
 import { initialLayerStates, layerOfPart, LAYER_DEFS, PART_LABELS, type LayerId, type LayerStates } from '../components/layers'
 import { ACTUATORS, HARDWARE_TOTAL, MARGIN_TARGET, margin, marginColor, PRINT_PARTS } from '../data/project'
 import { brand } from '../theme'
+import { GlowBadge, PageHeader, StatBlock } from '../components/ui'
 
 function Inspector({ part }: { part: string | null }) {
   if (!part) {
@@ -52,12 +53,18 @@ export default function DesignPage() {
   const [colorByMargin, setColorByMargin] = useState(false)
   const update = (id: LayerId, patch: Partial<LayerStates[LayerId]>) => setLayers(l => ({ ...l, [id]: { ...l[id], ...patch } }))
   const failing = ACTUATORS.filter(a => margin(a) < MARGIN_TARGET)
+  const worst = Math.min(...ACTUATORS.map(margin))
 
   return (
     <Stack spacing={2.5}>
-      <Box>
-        <Typography variant="h4">Design</Typography>
-        <Typography color="text.secondary">Arm template sized from your spec, motors matched by simulated torque. Toggle layers to inspect it.</Typography>
+      <PageHeader eyebrow="Step 2 · Design & simulate" title="Design" subtitle="Arm template sized from your spec, motors matched by simulated torque. Toggle layers to inspect it." />
+
+      <Box sx={{ display: 'grid', gridTemplateColumns: { xs: 'repeat(2, 1fr)', md: 'repeat(5, 1fr)' }, gap: 3 }}>
+        <StatBlock value="400" unit="mm" label="Reach from the shoulder" />
+        <StatBlock value="0.25" unit="kg" label="Payload" />
+        <StatBlock value="4+1" unit="DOF" label="Joints + gripper" />
+        <StatBlock value={`$${HARDWARE_TOTAL}`} label="Estimated hardware cost" />
+        <StatBlock value={worst.toFixed(2)} unit="×" label={`Lowest torque margin (target ${MARGIN_TARGET}×)`} tone={marginColor(worst)} />
       </Box>
 
       <Box sx={{ display: 'grid', gridTemplateColumns: { xs: '1fr', lg: '270px 1fr 280px' }, gap: 2, height: { lg: 560 } }}>
@@ -65,8 +72,7 @@ export default function DesignPage() {
         <Paper sx={{ overflow: 'hidden', position: 'relative', minHeight: 420 }}>
           <ArmViewer layers={layers} selected={selected} onSelect={setSelected} colorByMargin={colorByMargin} />
           <Stack direction="row" spacing={1} sx={{ position: 'absolute', left: 12, top: 12, pointerEvents: 'none' }}>
-            <Chip size="small" label="Template: 4-joint arm" sx={{ bgcolor: alpha(brand.bgDeep, 0.8) }} />
-            <Chip size="small" label="Reach 400 mm · payload 0.25 kg" sx={{ bgcolor: alpha(brand.bgDeep, 0.8) }} />
+            <GlowBadge>Template · 4-joint arm</GlowBadge>
           </Stack>
           <Typography variant="caption" color="text.secondary" sx={{ position: 'absolute', right: 12, bottom: 10, pointerEvents: 'none' }}>
             Drag to orbit · scroll to zoom · click a part

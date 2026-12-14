@@ -5,6 +5,7 @@ import ViewInAr from '@mui/icons-material/ViewInAr'
 import { HARDWARE, HARDWARE_TOTAL, PRINT_PARTS, WIRING_STEPS } from '../data/project'
 import CheckpointBar from '../components/CheckpointBar'
 import { useProject } from '../data/ProjectContext'
+import { PageHeader } from '../components/ui'
 
 export default function BuildPage() {
   const { groupStatus } = useProject()
@@ -15,10 +16,7 @@ export default function BuildPage() {
 
   return (
     <Stack spacing={2.5}>
-      <Box>
-        <Typography variant="h4">Build</Typography>
-        <Typography color="text.secondary">Print files, parts list and wiring for your arm.{locked && ' Unlocks when the design is approved.'}</Typography>
-      </Box>
+      <PageHeader eyebrow="Step 3 · Build" title="Build" subtitle={`Print files, parts list and wiring for your arm.${locked ? ' Unlocks when the design is approved.' : ''}`} />
 
       <Box sx={{ display: 'grid', gridTemplateColumns: { xs: '1fr', lg: '1.2fr 1fr' }, gap: 2, opacity: locked ? 0.55 : 1 }}>
         <Paper sx={{ p: 2 }}>

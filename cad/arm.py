@@ -23,10 +23,10 @@ PITCH_WRIST = -75.0
 
 SHOULDER_Z = 90.0    # shoulder axis height above the table
 
-C_STRUCT = "#3A414B"
-C_LINK = "#E8ECF1"
-C_MOTOR = "#FF6B1A"
-C_GRIP = "#2EC4B6"
+C_STRUCT = "#1C2429"
+C_LINK = "#DCE6EA"
+C_MOTOR = "#2BA9BF"
+C_GRIP = "#A8EDE4"
 
 
 def _tag(shape, label, color):

@@ -10,6 +10,7 @@ import { ASSISTANT_FOLLOWUPS } from '../data/project'
 import { useProject } from '../data/ProjectContext'
 import CheckpointBar from '../components/CheckpointBar'
 import { brand } from '../theme'
+import { PageHeader } from '../components/ui'
 
 function Chat() {
   const { chat, setChat } = useProject()
@@ -36,10 +37,10 @@ function Chat() {
           const mine = m.from === 'user'
           return (
             <Stack sx={{ alignItems: 'flex-start' }} key={i} direction={mine ? 'row-reverse' : 'row'} spacing={1}>
-              <Avatar sx={{ width: 28, height: 28, bgcolor: mine ? alpha(brand.mint, 0.18) : alpha(brand.orange, 0.18) }}>
-                {mine ? <Person sx={{ fontSize: 16, color: brand.mint }} /> : <SmartToy sx={{ fontSize: 16, color: brand.orange }} />}
+              <Avatar sx={{ width: 28, height: 28, bgcolor: mine ? alpha(brand.done, 0.18) : alpha(brand.accent, 0.18) }}>
+                {mine ? <Person sx={{ fontSize: 16, color: brand.done }} /> : <SmartToy sx={{ fontSize: 16, color: brand.accent }} />}
               </Avatar>
-              <Box sx={{ maxWidth: '78%', px: 1.75, py: 1.1, borderRadius: 3, bgcolor: mine ? alpha(brand.mint, 0.1) : brand.cardRaised, border: `1px solid ${mine ? alpha(brand.mint, 0.25) : brand.line}` }}>
+              <Box sx={{ maxWidth: '78%', px: 1.75, py: 1.1, borderRadius: 3, bgcolor: mine ? alpha(brand.done, 0.1) : brand.cardRaised, border: `1px solid ${mine ? alpha(brand.done, 0.25) : brand.line}` }}>
                 <Typography variant="body2">{m.text}</Typography>
               </Box>
             </Stack>
@@ -92,8 +93,8 @@ function VideoCard() {
       ) : (
         <Box onClick={() => input.current?.click()}
           onDragOver={e => e.preventDefault()} onDrop={e => { e.preventDefault(); pick(e.dataTransfer.files?.[0]) }}
-          sx={{ cursor: 'pointer', border: `1.5px dashed ${brand.line}`, borderRadius: 3, p: 3, textAlign: 'center', '&:hover': { borderColor: brand.orange, bgcolor: alpha(brand.orange, 0.04) } }}>
-          <CloudUpload sx={{ color: brand.orange, mb: 1 }} />
+          sx={{ cursor: 'pointer', border: `1.5px dashed ${brand.line}`, borderRadius: 3, p: 3, textAlign: 'center', '&:hover': { borderColor: brand.accent, bgcolor: alpha(brand.accent, 0.04) } }}>
+          <CloudUpload sx={{ color: brand.accent, mb: 1 }} />
           <Typography variant="body2" sx={{ fontWeight: 600 }}>Drop a phone video here, or click to choose</Typography>
           <Typography variant="caption" color="text.secondary">Under 30 s, one task, hands visible</Typography>
         </Box>
@@ -110,10 +111,7 @@ function VideoCard() {
 export default function DescribePage() {
   return (
     <Stack spacing={2.5}>
-      <Box>
-        <Typography variant="h4">Describe</Typography>
-        <Typography color="text.secondary">Tell Daedalus what the robot should do and show it once. No engineering terms needed.</Typography>
-      </Box>
+      <PageHeader eyebrow="Step 1 · Understand" title="Describe" subtitle="Tell Daedalus what the robot should do and show it once. No engineering terms needed." />
       <Box sx={{ display: 'grid', gridTemplateColumns: { xs: '1fr', lg: '1.3fr 1fr' }, gap: 2 }}>
         <Chat />
         <Stack spacing={2}>

@@ -74,7 +74,7 @@ export const ACTUATORS: Actuator[] = [
 
 export const MARGIN_TARGET = 1.5
 export const margin = (a: Actuator) => a.ratedNm / a.requiredNm
-export const marginColor = (m: number) => (m >= MARGIN_TARGET ? '#2EC4B6' : m >= 1.2 ? '#FFB347' : '#FF5C5C')
+export const marginColor = (m: number) => (m >= MARGIN_TARGET ? '#8FDCCF' : m >= 1.2 ? '#F5B454' : '#F06464')
 
 export interface PrintPart { part: string; label: string; qty: number; grams: number; hours: number }
 

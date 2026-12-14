@@ -65,7 +65,7 @@ function Arm({ layers, selected, onSelect, colorByMargin }: ViewerProps) {
       mat.opacity = ls.opacity
       mat.depthWrite = !mat.transparent
       mat.color.copy(colorByMargin && marginByPart[part] ? new THREE.Color(marginColor(marginByPart[part])) : m.userData.baseColor)
-      mat.emissive.set(part === selected ? brand.orange : '#000000')
+      mat.emissive.set(part === selected ? brand.accent : '#000000')
       mat.emissiveIntensity = part === selected ? 0.45 : 0
       mat.needsUpdate = true
     })
@@ -83,11 +83,11 @@ function ReachEnvelope({ opacity }: { opacity: number }) {
     <group position={cad(0, 0, SHOULDER_Z_MM)}>
       <mesh>
         <sphereGeometry args={[REACH_MM, 32, 10, 0, Math.PI * 2, 0, Math.PI / 2]} />
-        <meshBasicMaterial color={brand.mint} wireframe transparent opacity={0.09 * opacity} depthWrite={false} />
+        <meshBasicMaterial color={brand.done} wireframe transparent opacity={0.09 * opacity} depthWrite={false} />
       </mesh>
       <mesh rotation={[-Math.PI / 2, 0, 0]} position={[0, -SHOULDER_Z_MM + 0.5, 0]}>
         <ringGeometry args={[REACH_MM * 0.98, REACH_MM, 96]} />
-        <meshBasicMaterial color={brand.mint} transparent opacity={0.6 * opacity} side={THREE.DoubleSide} />
+        <meshBasicMaterial color={brand.done} transparent opacity={0.6 * opacity} side={THREE.DoubleSide} />
       </mesh>
     </group>
   )
@@ -127,14 +127,14 @@ export default function ArmViewer(props: ViewerProps) {
       <hemisphereLight args={['#ffffff', '#1b1f26', 0.9]} />
       <directionalLight position={[400, 900, 300]} intensity={2.2} castShadow shadow-mapSize={[2048, 2048]}
         shadow-camera-left={-600} shadow-camera-right={600} shadow-camera-top={600} shadow-camera-bottom={-600} />
-      <directionalLight position={[-500, 300, -400]} intensity={0.6} color={brand.orange} />
+      <directionalLight position={[-500, 300, -400]} intensity={0.6} color={brand.accent} />
       <Suspense fallback={null}>
         <Arm {...props} />
       </Suspense>
       {layers.reach.visible && <ReachEnvelope opacity={layers.reach.opacity} />}
       {layers.waypoints.visible && <Waypoints opacity={layers.waypoints.opacity} />}
       {layers.grid.visible && (
-        <Grid args={[1600, 1600]} cellSize={20} sectionSize={100} cellColor="#2E343D" sectionColor="#4A525E"
+        <Grid args={[1600, 1600]} cellSize={20} sectionSize={100} cellColor="#121A1E" sectionColor="#22323A"
           cellThickness={0.6} sectionThickness={1.1} fadeDistance={2200} fadeStrength={1.5} infiniteGrid position={[0, 0.2, 0]} />
       )}
       <ContactShadows position={[0, 0.1, 0]} opacity={0.45} scale={900} blur={2.4} far={300} />

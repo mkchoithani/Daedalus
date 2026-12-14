@@ -13,8 +13,8 @@ export default function CheckpointBar({ group, detail, blocked }: { group: Group
   const done = approved[group]
   const waiting = groupStatus(group) === 'pending'
   return (
-    <Paper sx={{ p: 2, display: 'flex', alignItems: 'center', gap: 2, borderColor: done ? alpha(brand.mint, 0.5) : alpha(brand.orange, 0.4), bgcolor: done ? alpha(brand.mint, 0.05) : alpha(brand.orange, 0.04) }}>
-      {done ? <CheckCircle sx={{ color: brand.mint }} /> : <HowToReg sx={{ color: brand.orange }} />}
+    <Paper sx={{ p: 2, display: 'flex', alignItems: 'center', gap: 2, borderColor: done ? alpha(brand.done, 0.5) : alpha(brand.accent, 0.4), bgcolor: done ? alpha(brand.done, 0.05) : alpha(brand.accent, 0.04) }}>
+      {done ? <CheckCircle sx={{ color: brand.done }} /> : <HowToReg sx={{ color: brand.accent }} />}
       <Stack sx={{ flex: 1, minWidth: 0 }}>
         <Typography variant="subtitle2">Checkpoint: {g.checkpoint}</Typography>
         <Typography variant="body2" color="text.secondary">

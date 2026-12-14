@@ -7,7 +7,7 @@ import { useProject } from '../data/ProjectContext'
 import { brand } from '../theme'
 import { StageIcon } from './StageIcon'
 
-const statusColor = { done: brand.mint, active: brand.orange, pending: brand.line }
+const statusColor = { done: brand.done, active: brand.accent, pending: brand.line }
 
 /** The 10 stages as a rail of icons, grouped, with the human checkpoint after each group. */
 export default function PipelineRail() {
@@ -21,7 +21,7 @@ export default function PipelineRail() {
         return (
           <Stack key={g.id} direction="row" spacing={1}
             onClick={() => nav(g.path)}
-            sx={{ alignItems: 'center', cursor: 'pointer', px: 1.25, py: 0.75, borderRadius: 3, border: `1px solid ${gs === 'active' ? alpha(brand.orange, 0.5) : brand.line}`, bgcolor: gs === 'active' ? alpha(brand.orange, 0.06) : 'transparent', flexShrink: 0 }}>
+            sx={{ alignItems: 'center', cursor: 'pointer', px: 1.25, py: 0.75, borderRadius: 3, border: `1px solid ${gs === 'active' ? alpha(brand.accent, 0.5) : brand.line}`, bgcolor: gs === 'active' ? alpha(brand.accent, 0.06) : 'transparent', flexShrink: 0 }}>
             <Typography variant="overline" sx={{ color: statusColor[gs] === brand.line ? 'text.secondary' : statusColor[gs], fontSize: 10, mr: 0.5 }}>
               {g.name}
             </Typography>
@@ -29,14 +29,14 @@ export default function PipelineRail() {
               const st = stageStatus(s.id)
               return (
                 <Tooltip key={s.id} title={`${s.name} · ${st}`}>
-                  <Box sx={{ width: 30, height: 30, borderRadius: '50%', display: 'grid', placeItems: 'center', border: `1.5px solid ${statusColor[st] === brand.line ? brand.line : statusColor[st]}`, bgcolor: st === 'done' ? alpha(brand.mint, 0.12) : 'transparent' }}>
+                  <Box sx={{ width: 30, height: 30, borderRadius: '50%', display: 'grid', placeItems: 'center', border: `1.5px solid ${statusColor[st] === brand.line ? brand.line : statusColor[st]}`, bgcolor: st === 'done' ? alpha(brand.done, 0.12) : 'transparent' }}>
                     <StageIcon id={s.id} sx={{ fontSize: 16, color: st === 'pending' ? 'text.secondary' : statusColor[st] }} />
                   </Box>
                 </Tooltip>
               )
             })}
             <Tooltip title={`Checkpoint: ${g.checkpoint}${approved[g.id] ? ' · approved' : ''}`}>
-              <HowToReg sx={{ fontSize: 18, color: approved[g.id] ? brand.mint : gs === 'active' ? brand.orange : 'text.disabled' }} />
+              <HowToReg sx={{ fontSize: 18, color: approved[g.id] ? brand.done : gs === 'active' ? brand.accent : 'text.disabled' }} />
             </Tooltip>
           </Stack>
         )

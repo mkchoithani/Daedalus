@@ -5,6 +5,7 @@ import { CALIBRATION_STEPS, TRAINING_CURVE } from '../data/project'
 import { useProject } from '../data/ProjectContext'
 import CheckpointBar from '../components/CheckpointBar'
 import { brand } from '../theme'
+import { PageHeader } from '../components/ui'
 
 /** Small SVG line chart: success rate in randomized simulation vs. training steps. */
 function TrainingChart() {
@@ -23,14 +24,14 @@ function TrainingChart() {
           <text x={L - 8} y={y(v) + 4} textAnchor="end" fontSize="11" fill={brand.muted}>{v}%</text>
         </g>
       ))}
-      <line x1={L} x2={W - R} y1={y(90)} y2={y(90)} stroke={brand.mint} strokeDasharray="5 5" />
-      <text x={W - R} y={y(90) - 6} textAnchor="end" fontSize="11" fill={brand.mint}>90% check</text>
+      <line x1={L} x2={W - R} y1={y(90)} y2={y(90)} stroke={brand.done} strokeDasharray="5 5" />
+      <text x={W - R} y={y(90) - 6} textAnchor="end" fontSize="11" fill={brand.done}>90% check</text>
       {TRAINING_CURVE.filter((_, i) => i % 2 === 0).map(p => (
         <text key={p.step} x={x(p.step)} y={H - 12} textAnchor="middle" fontSize="11" fill={brand.muted}>{p.step}k</text>
       ))}
-      <polyline points={`${L},${y(0)} ${pts} ${x(maxStep)},${y(0)}`} fill={alpha(brand.orange, 0.1)} stroke="none" />
-      <polyline points={pts} fill="none" stroke={brand.orange} strokeWidth="2.5" strokeLinejoin="round" />
-      <circle cx={x(last.step)} cy={y(last.success)} r="5" fill={brand.orange} />
+      <polyline points={`${L},${y(0)} ${pts} ${x(maxStep)},${y(0)}`} fill={alpha(brand.accent, 0.1)} stroke="none" />
+      <polyline points={pts} fill="none" stroke={brand.accent} strokeWidth="2.5" strokeLinejoin="round" />
+      <circle cx={x(last.step)} cy={y(last.success)} r="5" fill={brand.accent} />
     </Box>
   )
 }
@@ -41,16 +42,13 @@ export default function TrainPage() {
   const last = TRAINING_CURVE[TRAINING_CURVE.length - 1]
   return (
     <Stack spacing={2.5}>
-      <Box>
-        <Typography variant="h4">Train &amp; deploy</Typography>
-        <Typography color="text.secondary">Learn the task in simulation, calibrate on your robot, then run it for real.{locked && ' Unlocks after the build checkpoint.'}</Typography>
-      </Box>
+      <PageHeader eyebrow="Step 4 · Train & deploy" title="Train & deploy" subtitle={`Learn the task in simulation, calibrate on your robot, then run it for real.${locked ? ' Unlocks after the build checkpoint.' : ''}`} />
 
       <Box sx={{ display: 'grid', gridTemplateColumns: { xs: '1fr', lg: '1.4fr 1fr' }, gap: 2 }}>
         <Paper sx={{ p: 2 }}>
           <Stack sx={{ alignItems: 'center', justifyContent: 'space-between' }} direction="row">
             <Typography variant="subtitle2">Policy training · success in randomized simulation</Typography>
-            <Chip size="small" label={`${last.success}% · passes`} sx={{ bgcolor: alpha(brand.mint, 0.15), color: brand.mint }} />
+            <Chip size="small" label={`${last.success}% · passes`} sx={{ bgcolor: alpha(brand.done, 0.15), color: brand.done }} />
           </Stack>
           <Typography variant="caption" color="text.secondary">Imitation from your video, then reinforcement learning with randomized friction, mass and lighting (sample curve)</Typography>
           <Box sx={{ mt: 1 }}><TrainingChart /></Box>
@@ -69,7 +67,7 @@ export default function TrainPage() {
             </Stepper>
           </Paper>
           <Paper sx={{ p: 2, display: 'flex', gap: 1.5, alignItems: 'center' }}>
-            <Memory sx={{ color: brand.orange }} />
+            <Memory sx={{ color: brand.accent }} />
             <Box>
               <Typography variant="subtitle2">Deploy target</Typography>
               <Typography variant="body2" color="text.secondary">Raspberry Pi 5 · policy exported as ONNX</Typography>
