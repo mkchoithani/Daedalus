@@ -11,7 +11,11 @@
 - [x] Wave 1 sessions launched (A–E)
 
 ## Next (integration)
-- [ ] Review and merge each Wave 1 branch into `feat/portal-ui` as it finishes
+- [x] Merged all five Wave 1 branches into `feat/portal-ui` (2026-12-14, `bc04f58`): specs validate, 12 sizing tests pass, portal builds and shows arm / two arms / legs
+- [ ] Contract fixes raised by Wave 1: joint origin/axis frame (root vs parent), `drives` field linking actuator parts to joints, total-mass field, prismatic limits unit (field named `limits_deg`), explode distance rule, `height_mm` meaning for legs-only, arm labels `motor_*` → `actuator_*`
+- [ ] Legs sizing: engine reports knee, ankle pitch and ankle roll failing vs rated torque (static foot-planted sweep); check whether the worst-case poses are realistic before changing actuators
+- [ ] Portal polish: friendlier robot descriptions (specs hold technical notes), hide payload/budget when a spec has none, legs framing cut off at the top
+- [ ] Workstream E: GPU plan with live Runpod price (waiting for the user's go), README, resume test
 - [ ] Plan Wave 2: URDF/MJCF from CAD, humanoid assembly, locomotion on our own legs
 
 ## Decisions
