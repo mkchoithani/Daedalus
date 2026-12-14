@@ -16,6 +16,8 @@ Target 1.2–1.4 m standing, 24–30 DoF.
 - [x] Final report
 - [x] Rebuilt on `wave2/biped-rev` @ 7e3669e/1791f9c (biped.py checked out temporarily, not committed here): upper body
       over the set-back pelvis (x0 = −58.4), torso 300 mm, spec + GLB regenerated, interference, ranges, CoM redone
+- [x] Face display (request 2026-12-14): head redesigned round a 4.3" screen; `display_face`, `display_panel`,
+      `display_driver`, `face_bezel`; camera moved behind a brow slot; interference at neck limits; spec + GLB regenerated
 - [ ] If biped.py changes again: `cad run cad/templates/humanoid.py --spec`, re-export the GLB, re-run interference and
       `--mass` (the CAD follows the legs; the spec and GLB are generated files)
 
@@ -49,6 +51,18 @@ Target 1.2–1.4 m standing, 24–30 DoF.
   radius (measured from the part), not by narrowing the limit.
 - Snapshots (not committed): shared notes folder `humanoid-snapshots/` (robot_front, robot_side, three_quarter, squat,
   arms_raised, reach).
+
+- **Face display (on feat/portal-ui bbae0ab, biped rev 2):** 66 parts. Head widened 120 → 130 mm (130 tall, 120 deep), edge
+  radius 20 → 10 so the front is flat across a 110 × 110 mm bezel opening (10 mm rim). In it, flush with the head front, a
+  printed `face_bezel` (3 mm, structure) with a screen window and an 80 × 12 mm camera slot above it. Behind the bezel the
+  `display_panel` (4.3" 800 × 480 IPS TFT, outline 105.5 × 67.2 × 3 mm, 55 g assumed); in the window `display_face`, the visible
+  area **95.04 × 53.86 mm** (Y × Z), a 0.8 mm slab whose front face is flat at x = 4.4 mm (2.2 mm behind the bezel face),
+  normal +X, centre z ≈ 1201 in the built pose; `display_driver` board (12 × 80 × 60 mm, 30 g) behind the panel. The depth
+  camera (`camera_head`, D435-class 90 × 25 × 25) moved from the head front into the head behind the brow slot, above the
+  screen. Mass 36.2 kg, CoM (−41.4, 0, 583) mm, height unchanged at 1279.
+  Checks: interference clean at standing and neck pitch ±30 × yaw ±80 (all four corners), plus reach, arms raised, squat,
+  T-pose; neck pitch stops unchanged (head meets torso at −57/+49); `inspect display_face` gives 0.8 × 95.04 × 53.86 mm.
+  Snapshots `head_front.png`, `head_xray.png`, `three_quarter_front.png` in the shared notes folder.
 
 ## Decisions
 - **Legs imported, not copied.** `import biped as legs; legs.biped_parts()` builds pelvis + legs with their joints; the upper body
@@ -89,6 +103,10 @@ Target 1.2–1.4 m standing, 24–30 DoF.
 - Gripper mimic: the spec has no mimic field; `gripper_mimic_<side>` is a plain prismatic joint with no actuator (the description
   says it follows `gripper_<side>`). The sim export (S) should couple them.
 - No vendor STEP bodies; all actuators are proxies.
+- Display module dimensions are the common 4.3" 800 × 480 size class (active 95.04 × 53.86, outline 105.5 × 67.2 × 3 mm), not a
+  specific vendor part: confirm against the chosen panel's datasheet (and its interface: 40-pin RGB, MIPI DSI or HDMI via the
+  driver board) before printing the bezel. A round 4" panel was the alternative; landscape 15:9 fits the 130 mm head and leaves
+  room for the camera brow.
 
 ## How to verify
 ```bash

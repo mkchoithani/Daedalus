@@ -2,9 +2,9 @@
   "spec_version": "0.2",
   "id": "humanoid",
   "name": "Daedalus humanoid",
-  "summary": "A 1.28 m humanoid: the biped legs plus a turning waist, torso, two arms with grippers and a camera head.",
+  "summary": "A 1.28 m humanoid: the biped legs plus a turning waist, torso, two arms with grippers and a head whose screen face shows expressions.",
   "morphology": "humanoid",
-  "description": "Assembled in cad/templates/humanoid.py from the biped legs (imported from cad/templates/biped.py) plus a waist yaw, a torso shell with an electronics bay (battery, driver board, compute, IMU), two 5-joint arms (shoulder pitch, roll, yaw, elbow, wrist roll) with a 1-servo two-finger gripper, and a head with a depth camera on neck yaw and pitch: 27 actuated DoF. Built standing, arms hanging straight down, every joint at 0. Frame: +X forward, +Y left, +Z up, soles on z=0; joint origins and axes in that frame and pose. Signs (right-hand rule): pitch about +Y (shoulder - raises the arm forward, elbow - flexes, knee + flexes, neck + looks down); roll about +X (+ moves the hand/foot to +Y); yaw about +Z. The right side mirrors roll and yaw limits. gripper_mimic_<side> follows gripper_<side> (one servo, rack and pinion). Actuators are catalog-size proxy cylinders; electronics and camera are proxy boxes with assumed masses. Standing centre of mass (-41, -0, 581) mm; support box x -135..85, y -165..165 mm.",
+  "description": "Assembled in cad/templates/humanoid.py from the biped legs (imported from cad/templates/biped.py) plus a waist yaw, a torso shell with an electronics bay (battery, driver board, compute, IMU), two 5-joint arms (shoulder pitch, roll, yaw, elbow, wrist roll) with a 1-servo two-finger gripper, and a head on neck yaw and pitch whose face is a display: 27 actuated DoF. Face display: 4.3-inch 800 x 480 IPS TFT module (outline 105.5 x 67.2 x 3.0 mm; common size class, confirm against the chosen vendor), RGB/MIPI panel driven by display_driver (HDMI or USB-C from compute), set behind face_bezel. display_face is its visible area, 95.04 mm wide x 53.86 mm high (Y x Z), a 0.8 mm slab whose front face is flat and points +X: map the animated face texture there (800 x 480 px, 15:9). The depth camera (camera_head) sits behind a slot in the bezel above the screen, at eye-brow height. Built standing, arms hanging straight down, every joint at 0. Frame: +X forward, +Y left, +Z up, soles on z=0; joint origins and axes in that frame and pose. Signs (right-hand rule): pitch about +Y (shoulder - raises the arm forward, elbow - flexes, knee + flexes, neck + looks down); roll about +X (+ moves the hand/foot to +Y); yaw about +Z. The right side mirrors roll and yaw limits. gripper_mimic_<side> follows gripper_<side> (one servo, rack and pinion). Actuators are catalog-size proxy cylinders; electronics and camera are proxy boxes with assumed masses. Standing centre of mass (-41, -0, 583) mm; support box x -135..85, y -165..165 mm.",
   "requirements": {
     "task": "Stand, walk, squat and pick up light objects with two grippers; full-body Wave 2 robot",
     "payload_kg": 1.0,
@@ -924,8 +924,8 @@
       "side": "center",
       "printed": {
         "material": "PA12-CF",
-        "grams": 157,
-        "hours": 8.7
+        "grams": 149,
+        "hours": 8.3
       },
       "explode_dir": [
         0.0,
@@ -935,8 +935,67 @@
       "explode_mm": 300
     },
     {
+      "label": "face_bezel",
+      "name": "Face bezel",
+      "layer": "structure",
+      "side": "center",
+      "printed": {
+        "material": "PA12-CF",
+        "grams": 10,
+        "hours": 0.6
+      },
+      "explode_dir": [
+        1.0,
+        0.0,
+        0.0
+      ],
+      "explode_mm": 80
+    },
+    {
+      "label": "display_panel",
+      "name": "Face display module, 4.3 in 800 x 480 IPS TFT, 105.5 x 67.2 x 3 mm",
+      "layer": "electronics",
+      "side": "center",
+      "cad_fidelity": "proxy",
+      "mass_kg": 0.055,
+      "explode_dir": [
+        1.0,
+        0.0,
+        0.0
+      ],
+      "explode_mm": 140
+    },
+    {
+      "label": "display_face",
+      "name": "Face display visible area, 95.0 x 53.9 mm (800 x 480 px), front face +X",
+      "layer": "electronics",
+      "side": "center",
+      "cad_fidelity": "proxy",
+      "mass_kg": 0.005,
+      "explode_dir": [
+        1.0,
+        0.0,
+        0.0
+      ],
+      "explode_mm": 200
+    },
+    {
+      "label": "display_driver",
+      "name": "Display driver board (RGB/MIPI to HDMI or USB-C), in the head",
+      "layer": "electronics",
+      "side": "center",
+      "cad_fidelity": "proxy",
+      "mass_kg": 0.03,
+      "explode_dir": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "explode_mm": 380
+    },
+    {
       "label": "camera_head",
-      "name": "Head camera (depth)",
+      "name": "Head camera (depth), brow above the face display",
       "layer": "sensors",
       "side": "center",
       "cad_fidelity": "proxy",
@@ -2054,6 +2113,70 @@
       "actuator": "feetech-sts3250"
     },
     {
+      "name": "face_bezel_mount",
+      "type": "fixed",
+      "parent": "head",
+      "child": "face_bezel",
+      "axis": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "origin_mm": [
+        5.1,
+        0.0,
+        1219.1
+      ]
+    },
+    {
+      "name": "display_panel_mount",
+      "type": "fixed",
+      "parent": "head",
+      "child": "display_panel",
+      "axis": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "origin_mm": [
+        2.1,
+        0.0,
+        1200.9
+      ]
+    },
+    {
+      "name": "display_face_mount",
+      "type": "fixed",
+      "parent": "display_panel",
+      "child": "display_face",
+      "axis": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "origin_mm": [
+        4.0,
+        0.0,
+        1200.9
+      ]
+    },
+    {
+      "name": "display_driver_mount",
+      "type": "fixed",
+      "parent": "head",
+      "child": "display_driver",
+      "axis": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "origin_mm": [
+        -20.4,
+        0.0,
+        1200.9
+      ]
+    },
+    {
       "name": "camera_head_mount",
       "type": "fixed",
       "parent": "head",
@@ -2064,9 +2187,9 @@
         1.0
       ],
       "origin_mm": [
-        19.1,
+        -8.9,
         0.0,
-        1220.4
+        1253.0
       ]
     }
   ],
@@ -2075,8 +2198,8 @@
     "glb": "portal/public/models/humanoid.glb"
   },
   "estimates": {
-    "total_mass_kg": 36.1,
+    "total_mass_kg": 36.2,
     "actuator_mass_kg": 23.51,
-    "notes": "Catalog actuator masses (23.51 kg) + PA12-CF printed parts at 0.575 g/cm3 of modelled volume (7.25 kg) + electronics and sensors as assumed (2.10 kg), +10% for fasteners, bearings and wiring. Computed by `cad run cad/templates/humanoid.py --mass`."
+    "notes": "Catalog actuator masses (23.51 kg) + PA12-CF printed parts at 0.575 g/cm3 of modelled volume (7.25 kg) + electronics and sensors as assumed (2.19 kg), +10% for fasteners, bearings and wiring. Computed by `cad run cad/templates/humanoid.py --mass`."
   }
 }
