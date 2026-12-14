@@ -123,6 +123,10 @@ No outside money. Each phase has to pay for, or at least cheaply prove, the next
 3. **Users assembling and wiring the kit.** Good assembly guides are hard to generate.
 4. **Keeping the motor catalog correct.** Specs, prices and availability change.
 
+## Contributing
+
+Daedalus is at the planning stage, so feedback, motor data, robot templates and test videos are the most useful contributions right now. See [CONTRIBUTING.md](CONTRIBUTING.md).
+
 ## License
 
 [MIT](LICENSE)
