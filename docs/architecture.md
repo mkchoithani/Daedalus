@@ -34,7 +34,12 @@ Every arrow is a file. No workstream calls another's code at runtime in Wave 1.
 - **Units:** millimetres, degrees, kilograms, newton-metres, seconds. CAD is +Z up; the portal converts to +Y up.
 - **Part labels** (the build123d `label`, which becomes the GLB node name): `snake_case`, unique per robot, in the form `<role>[_<side>][_<index>]`, for example `link_upper_left`, `actuator_knee_right`, `foot_left`. Sides are `left` / `right` from the robot's own point of view.
 - **Layers:** every part declares one layer in the spec: `structure`, `links`, `actuators`, `gripper`, `electronics`, `sensors`, `fasteners`. The portal reads layers from the spec, not from label prefixes.
-- **Joints:** named `<joint>[_<side>]`, e.g. `hip_pitch_left`. Each has a parent part, a child part, an axis in the parent frame, an origin in millimetres and limits in degrees. A joint driven by a catalog actuator gives its `actuator` id.
+- **Frames (spec 0.2):** every joint origin and axis is in the **robot's root frame, in the pose the CAD module builds** (the "built pose"). Limits are relative to that pose.
+- **Joints:** named `<joint>[_<side>]`, e.g. `hip_pitch_left`. Each has a parent part, a child part, an axis, an origin in millimetres, and limits: `limits_deg` for revolute joints, `limits_mm` for prismatic ones. A joint driven by a catalog actuator gives its `actuator` id.
+- **Actuator parts:** every part on the `actuators` layer names the joint it drives (`"drives": "<joint>"`) and is labelled `actuator_<joint>`.
+- **Text:** `summary` is one plain-language sentence for people (the portal shows it); technical notes go in `description`.
+- **Height and mass:** `requirements.height_mm` is the highest point standing in the built pose (pelvis top for legs-only). Estimated masses go in `estimates` (`total_mass_kg`, `actuator_mass_kg`); known part masses in `parts[].mass_kg`.
+- **Exploded view:** a part moves along `explode_dir` by `explode_mm` at full explode when given; otherwise the portal derives both (joint chain first, then away from the assembly centre).
 - **Actuators in CAD:** use the real vendor STEP body where the catalog has one (`step.read` in build123d), labelled `actuator_<joint>`. Fall back to a simple cylinder of the catalog's diameter and length when no STEP is available, and say so in the spec (`"cad_fidelity": "proxy"`).
 - **GLB export:** one GLB per robot at `portal/public/models/<robot-id>.glb`, exported with `cad model export`. Node names must equal the part labels in the spec.
 
@@ -49,6 +54,19 @@ Each workstream works on its own branch and **only edits the paths it owns**. Sh
 | C · Actuators + sizing | `wave1/actuators` | `actuators/` (except the schema), `engine/sizing/` | spec |
 | D · Portal 3D views | `wave1/portal-views` | `portal/` (except `portal/public/models/*.glb` from A and B) | spec, examples |
 | E · Locomotion training | `wave1/locomotion` | `training/locomotion/` | spec |
+
+### Wave 2
+
+| Workstream | Branch | Owns | Reads |
+|---|---|---|---|
+| B2 · Legs revision | `wave2/biped-rev` | `cad/templates/biped.py`, `spec/examples/biped.robot.json`, `portal/public/models/biped.glb` | spec, catalog |
+| C2 · Sizing for all robots | `wave2/sizing` | `engine/sizing/`, `actuators/` (except the schema) | spec examples |
+| D2 · Portal polish + humanoid view | `wave2/portal` | `portal/` (except GLBs) | spec examples, `engine/sizing/out/` |
+| E2 · Locomotion GPU run | `wave2/locomotion` | `training/locomotion/` | `sim/` |
+| S · URDF / MJCF export | `wave2/sim-export` | `sim/` | spec examples, `cad/` |
+| H · Humanoid assembly | `wave2/humanoid` | `cad/templates/humanoid.py`, `spec/examples/humanoid.robot.json`, `portal/public/models/humanoid.glb` | `cad/templates/biped.py`, `cad/templates/bimanual.py` (import, never edit) |
+
+Each Wave 2 workstream starts by merging the latest `origin/feat/portal-ui` into its branch.
 
 Contract files owned by integration only: `docs/architecture.md`, `spec/*.schema.json`, `spec/validate.py`, `spec/examples/arm.robot.json`.
 

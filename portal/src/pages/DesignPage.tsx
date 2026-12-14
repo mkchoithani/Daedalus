@@ -134,7 +134,7 @@ export default function DesignPage() {
   return (
     <Page>
       <PageHeader eyebrow="02 · Design & simulate" title={spec ? spec.name : `${entry.label}, ${entry.pending}`}
-        subtitle={spec?.description ?? `${entry.blurb}. The 3D view appears here as soon as its spec and model land.`}
+        subtitle={spec?.summary ?? spec?.description ?? `${entry.blurb}. The 3D view appears here as soon as its spec and model land.`}
         right={<RobotPicker value={morph} onChange={pick} />} />
 
       {spec && (
