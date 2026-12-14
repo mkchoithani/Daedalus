@@ -1,6 +1,8 @@
 // Robot specs (spec/robot-spec.schema.json) and the actuator catalog, imported at build time.
 // Any spec added to spec/examples/ shows up here without a portal change.
 
+import { sizingFor } from './sizing'
+
 export type ModelLayerId = 'structure' | 'links' | 'actuators' | 'gripper' | 'electronics' | 'sensors' | 'fasteners'
 export type Vec3 = [number, number, number]
 
@@ -13,6 +15,11 @@ export interface SpecPart {
   cad_fidelity?: 'vendor_step' | 'modelled' | 'proxy'
   printed?: { material?: string; grams?: number; hours?: number }
   explode_dir?: Vec3
+  /** Exploded-view travel at full explode, mm (spec 0.2). */
+  explode_mm?: number
+  /** For actuator parts: the joint this actuator drives (spec 0.2). */
+  drives?: string
+  mass_kg?: number
 }
 
 export interface SpecJoint {
@@ -23,6 +30,7 @@ export interface SpecJoint {
   axis: Vec3
   origin_mm: Vec3
   limits_deg?: [number, number]
+  limits_mm?: [number, number]
   actuator?: string
   required_torque_nm?: number
 }
@@ -34,6 +42,7 @@ export interface RobotSpec {
   morphology: Morphology
   description?: string
   summary?: string
+  estimates?: { total_mass_kg?: number; actuator_mass_kg?: number; notes?: string }
   requirements: {
     task?: string; payload_kg?: number; reach_mm?: number; height_mm?: number; mass_budget_kg?: number
     precision_mm?: number; budget_usd?: number; torque_margin_target?: number
@@ -100,6 +109,8 @@ export const parentJoint = (spec: RobotSpec, label: string) => spec.joints.find(
  */
 export function drivenJoint(spec: RobotSpec, part: SpecPart): SpecJoint | undefined {
   const moving = spec.joints.filter(j => j.type !== 'fixed')
+  // Spec 0.2: actuator parts name their joint. The fallbacks below cover 0.1 specs.
+  if (part.drives) return spec.joints.find(j => j.name === part.drives)
   if (part.label.startsWith('actuator_')) {
     const j = moving.find(j => j.name === part.label.slice('actuator_'.length))
     if (j) return j
@@ -118,24 +129,52 @@ export interface ActuatorRow {
   requiredNm: number | null
   ratedNm: number | null
   verified: boolean
+  /** From the sizing report, when there is one. */
+  margin?: number | null
+  status?: string | null
+  /** Recommended catalog actuator (display name) when it differs from the current one, and the engine's reason. */
+  suggestion?: string | null
+  reason?: string | null
+  /** 'envelope' | 'realistic' | 'mujoco', and the pose that sets the requirement. */
+  source?: string | null
+  worstPose?: string | null
+  note?: string | null
+  sized: boolean
 }
 
 /** One row per actuated joint: the sizing table and the torque-margin colours come from here. */
 export function actuatorRows(spec: RobotSpec): ActuatorRow[] {
   const bodies = spec.parts.filter(p => p.layer === 'actuators')
-  return spec.joints.filter(j => j.actuator && j.type !== 'fixed').map(j => {
-    const cat = actuatorById(j.actuator)
-    const body = bodies.find(b => drivenJoint(spec, b)?.name === j.name)
+  const sizing = sizingFor(spec.id)
+  const bodyOf = (name: string) => bodies.find(b => drivenJoint(spec, b)?.name === name)
+  // Actuated: the joint names an actuator, an actuator part drives it, or the sizing engine sized it.
+  const actuated = spec.joints.filter(j => j.type !== 'fixed' && (j.actuator || bodyOf(j.name)?.actuator || sizing?.joints.get(j.name)?.actuator))
+  return actuated.map(j => {
+    const body = bodyOf(j.name)
+    const sz = sizing?.joints.get(j.name)
+    const actuatorId = j.actuator ?? body?.actuator ?? sz?.actuator ?? undefined
+    const cat = actuatorById(actuatorId)
+    const recommended = sz?.recommendedId && sz.recommendedId !== actuatorId ? sz.recommendedId : null
     return {
       joint: j.name,
       jointLabel: humanize(j.name),
       part: body?.label ?? null,
-      motor: cat?.model ?? j.actuator!,
-      requiredNm: j.required_torque_nm ?? null,
-      ratedNm: cat ? ratedTorque(cat) : null,
+      motor: cat?.model ?? actuatorId ?? 'No actuator',
+      requiredNm: sz?.status === 'not_sized' ? null : sz?.requiredNm ?? j.required_torque_nm ?? null,
+      ratedNm: sz?.capacityNm ?? (cat ? ratedTorque(cat) : null),
       verified: cat?.verified ?? false,
+      margin: sz ? sz.margin : undefined,
+      status: sz?.status ?? null,
+      suggestion: recommended ? (actuatorById(recommended)?.model ?? recommended) : null,
+      reason: sz?.reason ?? null,
+      source: sz?.requiredSource ?? null,
+      worstPose: sz?.worstPose ?? null,
+      note: sz?.note ?? null,
+      sized: !!sz,
     }
   })
 }
 
-export const rowMargin = (r: ActuatorRow) => (r.requiredNm && r.ratedNm ? r.ratedNm / r.requiredNm : null)
+/** Torque margin: the sizing report's when it has one, else rated ÷ required. Null when there is no load to size. */
+export const rowMargin = (r: ActuatorRow) =>
+  r.margin !== undefined ? r.margin : r.requiredNm && r.ratedNm ? r.ratedNm / r.requiredNm : null
