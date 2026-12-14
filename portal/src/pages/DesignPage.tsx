@@ -128,6 +128,7 @@ export default function DesignPage() {
   const margins = rows.map(rowMargin).filter((m): m is number => m !== null)
   const worst = margins.length ? Math.min(...margins) : null
   const failing = rows.filter(r => { const m = rowMargin(r); return m !== null && m < target })
+  const printedGrams = spec ? spec.parts.reduce((g, p) => g + (p.printed?.grams ?? 0), 0) : 0
   const dof = spec ? spec.joints.filter(j => j.type !== 'fixed').length : 0
   const selectedPart = spec?.parts.find(p => p.label === selected)
 
@@ -141,11 +142,14 @@ export default function DesignPage() {
         <Stagger key={spec.id} className="grid grid-cols-2 gap-6 md:grid-cols-5" delay={0.15}>
           {spec.requirements.height_mm ? <Stat value={spec.requirements.height_mm} unit="mm" label="Standing height" />
             : <Stat value={spec.requirements.reach_mm ?? 0} unit="mm" label="Task reach" />}
-          <Stat value={spec.requirements.payload_kg ?? 0} decimals={2} unit="kg" label="Payload" />
+          {spec.requirements.payload_kg !== undefined ? <Stat value={spec.requirements.payload_kg} decimals={2} unit="kg" label="Payload" />
+            : spec.requirements.mass_budget_kg !== undefined ? <Stat value={spec.requirements.mass_budget_kg} unit="kg" label="Mass budget" />
+            : <Stat value={printedGrams} unit="g" label="Printed parts, filament" />}
           <Stat value={dof} unit="DOF" label={`${spec.joints.filter(j => j.type === 'revolute').length} revolute · ${spec.joints.filter(j => j.type === 'prismatic').length} prismatic`} />
           <Stat value={spec.parts.length} unit="parts" label={`${spec.parts.filter(p => p.printed).length} printed · ${spec.parts.filter(p => p.layer === 'actuators').length} actuators`} />
           {worst !== null ? <Stat value={worst} decimals={2} unit="×" label={`Lowest torque margin · target ${target}×`} tone={marginColor(worst)} />
-            : <Stat value={spec.requirements.budget_usd ?? 0} prefix="$" label="Budget" />}
+            : spec.requirements.budget_usd !== undefined ? <Stat value={spec.requirements.budget_usd} prefix="$" label="Budget" />
+            : <Stat value={rows.length} unit="joints" label="Actuated · torque not sized yet" />}
         </Stagger>
       )}
 
@@ -184,7 +188,7 @@ export default function DesignPage() {
 
         <div className="glass absolute bottom-4 left-1/2 flex -translate-x-1/2 items-center gap-1 rounded-full p-1">
           <Toggle on={autoRotate && !selected} onClick={() => setAutoRotate(v => !v)} icon={RotateCw}>Turntable</Toggle>
-          {rows.length > 0 && <Toggle on={colorByMargin} onClick={() => setColorByMargin(v => !v)} icon={Gauge}>Torque margin</Toggle>}
+          {margins.length > 0 && <Toggle on={colorByMargin} onClick={() => setColorByMargin(v => !v)} icon={Gauge}>Torque margin</Toggle>}
           <span className="mx-1 h-4 w-px bg-white/10" />
           <button onClick={() => setExplode(e => (e > 0.5 ? 0 : 1))} disabled={status !== 'ready'}
             className={cn('flex w-[6.5rem] items-center gap-2 rounded-full px-3.5 py-1.5 text-xs font-medium transition disabled:opacity-30',

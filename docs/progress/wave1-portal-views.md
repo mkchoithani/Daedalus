@@ -17,7 +17,10 @@
 - [x] `npm run build` passes; checked at 1440×900 (headless Chrome screenshots + in-app browser DOM checks: parts-list isolate, Esc, explode toggle, wheel not captured, no console errors); missing-GLB path checked with a temporary local spec (not committed)
 
 ## Next
-- [ ] When A/B push `bimanual.robot.json` / `biped.robot.json` + GLBs: re-run the screenshots with `?robot=bimanual` / `?robot=biped` and tune explode step if needed
+- [x] Checked against A's and B's pushed specs + GLBs (`wave1/bimanual-cad` 3fc3f64, `wave1/biped-cad` fadf0b4), copied in locally only: both load, layers/parts/stats come from their specs
+- [x] Framing fix: camera fits the robot's box from the current angle (`fitBox`) instead of a bounding sphere, framed for the explode *target*; the explode spring is solved exactly per frame so slow devices finish on time; fog/floor scale with the framing
+- [x] Stat fallbacks: no payload → mass budget → printed grams; no torque margins/budget → "N joints · torque not sized yet"; torque-margin toggle only when margins exist
+- [ ] After integration merges A and B: re-check `?robot=bimanual` / `?robot=biped` on the merged branch
 
 ## Decisions
 - Specs are loaded with `import.meta.glob('../../../spec/examples/*.robot.json')` (+ the catalog the same way) so new specs from A and B appear without portal changes once merged. `vite.config.ts` allows `..` for the dev server.
@@ -26,7 +29,8 @@
 - Explode direction order: `explode_dir` (CAD frame = frame of the part's parent node) → actuator body: its mount joint's axis, signed away from the assembly centre → joint chain: child centre minus parent centre (or minus joint origin) → assembly centre. Offsets accumulate down the chain so children travel with parents; the chain root stays put. The model is lifted so nothing goes below the floor.
 - Actuator body → driven joint: label `actuator_<joint>` (contract convention) first, else the moving joint with the same catalog id whose parent equals the body's mount parent (works for the arm's `motor_*` labels).
 - Rated torque = catalog `rated_torque_nm`, else `peak_torque_nm`; flagged "unverified" when the catalog says so.
-- Fly-to uses `fitToSphere` (keeps the viewing angle) rather than `fitToBox` (which snaps to an axis view).
+- Fly-to uses our own `fitBox` (keeps the viewing angle, fits all 8 box corners against both FOVs) rather than camera-controls' `fitToBox` (snaps to an axis view) or `fitToSphere` (leaves long, thin robots tiny).
+- B's biped GLB is exported in metres (root scale 0.001) while the arm and A's bimanual are in mm; the viewer detects a model under 5 units and scales ×1000. Worth a line in the contract.
 
 - `useGlbStatus` lives in its own file so the Design page doesn't statically import the stage chunk. The React group has the highest priority because rolldown groups pull in their dependencies, which otherwise dragged React (and the 3D vendors) into the initial load.
 
