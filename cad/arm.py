@@ -59,7 +59,7 @@ def arm_parts():
     parts = [
         _tag(bd.Pos(0, 0, 10) * bd.Cylinder(60, 20), "base_plate", C_STRUCT),
         _tag(bd.Pos(0, 0, 35) * bd.Cylinder(45, 30), "turntable", C_STRUCT),
-        _tag(bd.Pos(0, 0, 50) * bd.Cylinder(26, 12), "motor_base", C_MOTOR),
+        _tag(bd.Pos(0, 0, 50) * bd.Cylinder(26, 12), "actuator_base_yaw", C_MOTOR),
         _tag(bd.Pos(0, 0, 75) * bd.Box(56, 70, 50), "shoulder_bracket", C_STRUCT),
     ]
     shoulder = (0.0, 0.0, SHOULDER_Z)
@@ -68,11 +68,11 @@ def arm_parts():
     palm = _along(wrist, PITCH_WRIST, L_WRIST)
 
     parts += [
-        _motor(shoulder, 22, 80, "motor_shoulder"),
+        _motor(shoulder, 22, 80, "actuator_shoulder_pitch"),
         _link(shoulder, PITCH_UPPER, L_UPPER, 40, 24, "link_upper"),
-        _motor(elbow, 18, 60, "motor_elbow"),
+        _motor(elbow, 18, 60, "actuator_elbow_pitch"),
         _link(elbow, PITCH_FOREARM, L_FOREARM, 34, 20, "link_forearm"),
-        _motor(wrist, 14, 48, "motor_wrist"),
+        _motor(wrist, 14, 48, "actuator_wrist_pitch"),
         _link(wrist, PITCH_WRIST, L_WRIST, 28, 18, "link_wrist"),
     ]
 

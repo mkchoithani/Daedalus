@@ -1,3 +1,4 @@
+import { lazy, Suspense, type ReactNode } from 'react'
 import { AnimatePresence, MotionConfig, motion } from 'motion/react'
 import { Bot } from 'lucide-react'
 import { NavLink, Navigate, Route, Routes, useLocation } from 'react-router-dom'
@@ -6,10 +7,13 @@ import { cn } from '@/lib/utils'
 import { GROUPS, STAGES } from '@/data/project'
 import { useProject } from '@/data/ProjectContext'
 import { GlowPill, GROUP_ICONS } from '@/components/kit'
-import DescribePage from '@/pages/DescribePage'
-import DesignPage from '@/pages/DesignPage'
-import BuildPage from '@/pages/BuildPage'
-import TrainPage from '@/pages/TrainPage'
+
+// Each page is its own chunk; the Design page's 3D stage is split further (see DesignPage).
+const DescribePage = lazy(() => import('@/pages/DescribePage'))
+const DesignPage = lazy(() => import('@/pages/DesignPage'))
+const BuildPage = lazy(() => import('@/pages/BuildPage'))
+const TrainPage = lazy(() => import('@/pages/TrainPage'))
+const page = (el: ReactNode) => <Suspense fallback={null}>{el}</Suspense>
 
 const dotClass = { done: 'bg-done', active: 'bg-teal shadow-[0_0_8px_var(--color-teal)]', pending: 'bg-white/15' } as const
 
@@ -90,10 +94,10 @@ export default function App() {
         <AnimatePresence mode="wait">
           <Routes location={location} key={location.pathname}>
             <Route path="/" element={<Navigate to="/design" replace />} />
-            <Route path="/describe" element={<DescribePage />} />
-            <Route path="/design" element={<DesignPage />} />
-            <Route path="/build" element={<BuildPage />} />
-            <Route path="/train" element={<TrainPage />} />
+            <Route path="/describe" element={page(<DescribePage />)} />
+            <Route path="/design" element={page(<DesignPage />)} />
+            <Route path="/build" element={page(<BuildPage />)} />
+            <Route path="/train" element={page(<TrainPage />)} />
             <Route path="*" element={<Navigate to="/design" replace />} />
           </Routes>
         </AnimatePresence>

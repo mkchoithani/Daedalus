@@ -1,14 +1,32 @@
-import { useState } from 'react'
-import { motion } from 'motion/react'
-import { AlertTriangle, Gauge, Minus, Plus, RotateCw } from 'lucide-react'
+import { lazy, Suspense, useCallback, useEffect, useMemo, useState } from 'react'
+import { useSearchParams } from 'react-router-dom'
+import { AnimatePresence, motion } from 'motion/react'
+import { AlertTriangle, Expand, Focus, Gauge, Minus, Plus, RotateCw, Scan, Shrink, Sparkles, Undo2 } from 'lucide-react'
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@/components/ui/table'
+import { Slider } from '@/components/ui/slider'
 import { cn } from '@/lib/utils'
-import { ACTUATORS, HARDWARE_TOTAL, MARGIN_TARGET, margin, marginColor } from '@/data/project'
+import { HARDWARE_TOTAL, MARGIN_TARGET, marginColor } from '@/data/project'
+import { actuatorRows, glbUrl, partName, ROBOTS, rowMargin, type Morphology, type RobotEntry, type RobotSpec } from '@/data/robots'
 import { Checkpoint, GlowPill, PageHeader, Panel, PanelTitle, Stat } from '@/components/kit'
 import { Page, Stagger } from '@/components/motion'
-import ArmStage from '@/components/viewer/ArmStage'
+import type { StageCommand } from '@/components/viewer/RobotStage'
+import { useGlbStatus } from '@/components/viewer/useGlbStatus'
+
+// three.js, R3F, drei and postprocessing load in their own chunk, only when the 3D stage mounts.
+const RobotStage = lazy(() => import('@/components/viewer/RobotStage'))
+
+function StageLoading() {
+  return (
+    <div className="absolute inset-0 grid place-items-center">
+      <div className="flex items-center gap-2.5 text-xs text-muted-foreground">
+        <span className="size-2 animate-pulse rounded-full bg-teal shadow-[0_0_12px_rgba(63,180,198,0.8)]" />
+        Loading 3D stage
+      </div>
+    </div>
+  )
+}
 import { InspectorOverlay, LayersOverlay } from '@/components/viewer/Overlays'
-import { initialLayerStates, type LayerId, type LayerStates } from '@/components/viewer/layers'
+import { initialLayerStates, layerDefsFor, type LayerId, type LayerStates } from '@/components/viewer/layers'
 
 function Toggle({ on, onClick, icon: Icon, children }: { on: boolean; onClick: () => void; icon: typeof Gauge; children: string }) {
   return (
@@ -18,92 +36,225 @@ function Toggle({ on, onClick, icon: Icon, children }: { on: boolean; onClick: (
   )
 }
 
+function IconButton({ label, onClick, disabled, children }: { label: string; onClick: () => void; disabled?: boolean; children: React.ReactNode }) {
+  return (
+    <button aria-label={label} title={label} onClick={onClick} disabled={disabled}
+      className="grid size-7 place-items-center rounded-full text-muted-foreground transition hover:bg-white/10 hover:text-foreground disabled:pointer-events-none disabled:opacity-30">
+      {children}
+    </button>
+  )
+}
+
+function RobotPicker({ value, onChange }: { value: Morphology; onChange: (m: Morphology) => void }) {
+  return (
+    <div role="radiogroup" aria-label="Robot" className="glass flex items-center gap-1 rounded-full p-1">
+      {ROBOTS.map(r => {
+        const active = r.morphology === value
+        const disabled = !r.spec && r.morphology === 'humanoid'
+        return (
+          <button key={r.morphology} role="radio" aria-checked={active} disabled={disabled} onClick={() => onChange(r.morphology)}
+            title={r.spec ? r.blurb : `${r.blurb} · ${r.pending}`}
+            className={cn('relative flex items-center gap-1.5 rounded-full px-3.5 py-1.5 text-xs font-medium transition',
+              active ? 'text-ink' : 'text-muted-foreground hover:text-foreground', disabled && 'cursor-not-allowed opacity-55 hover:text-muted-foreground')}>
+            {active && <motion.span layoutId="robot-pick" className="absolute inset-0 rounded-full bg-gradient-to-r from-teal-deep to-teal shadow-[0_0_18px_rgba(63,180,198,0.45)]" transition={{ type: 'spring', bounce: 0.18, duration: 0.5 }} />}
+            <span className="relative">{r.label}</span>
+            {!r.spec && <span className={cn('relative rounded-full px-1.5 text-[9px] uppercase tracking-wider', active ? 'bg-ink/20' : 'bg-white/[0.06] text-muted-foreground')}>{r.pending}</span>}
+          </button>
+        )
+      })}
+    </div>
+  )
+}
+
+function MissingCard({ entry, reason }: { entry: RobotEntry; reason: 'spec' | 'glb' }) {
+  const spec = entry.spec
+  const layers = spec ? [...new Set(spec.parts.map(p => p.layer))].length : 0
+  return (
+    <motion.div initial={{ opacity: 0, y: 10, filter: 'blur(6px)' }} animate={{ opacity: 1, y: 0, filter: 'blur(0px)' }} transition={{ duration: 0.5 }}
+      className="glass pointer-events-auto w-[22rem] rounded-2xl p-5 text-center">
+      <Sparkles className="mx-auto size-5 text-teal" />
+      <p className="mt-2 font-display text-lg font-semibold">{entry.label}: {reason === 'spec' ? 'spec in progress' : '3D model in progress'}</p>
+      <p className="mt-1.5 text-[13px] text-muted-foreground">
+        {reason === 'spec'
+          ? `${entry.blurb}. Its robot spec isn't written yet, so there is nothing to show; it is ${entry.pending}.`
+          : `The spec is ready (${spec!.parts.length} parts across ${layers} layers, ${spec!.joints.filter(j => j.type !== 'fixed').length} moving joints), but ${glbUrl(spec!).split('/').pop()} hasn't been exported yet.`}
+      </p>
+      {reason === 'glb' && <p className="mt-2 text-[11px] text-muted-foreground">The Parts tab already lists every part from the spec.</p>}
+    </motion.div>
+  )
+}
+
 export default function DesignPage() {
-  const [layers, setLayers] = useState<LayerStates>(initialLayerStates)
-  const [selected, setSelected] = useState<string | null>(null)
+  const [params, setParams] = useSearchParams()
+  const morph = (ROBOTS.find(r => r.morphology === params.get('robot'))?.morphology ?? 'arm') as Morphology
+  const entry = ROBOTS.find(r => r.morphology === morph)!
+  const spec = entry.spec
+  const url = spec ? glbUrl(spec) : null
+  const glb = useGlbStatus(url)
+  const [loadFailed, setLoadFailed] = useState<string | null>(null)
+  const status = !spec ? 'missing' : loadFailed === url ? 'missing' : glb
+
+  const [layers, setLayers] = useState<LayerStates>(() => {
+    const l = initialLayerStates()
+    for (const id of params.get('hide')?.split(',') ?? []) if (id in l) l[id as LayerId].visible = false
+    return l
+  })
+  // Deep links: ?robot=biped&part=link_upper&explode=0.6&hide=structure,links
+  const [selected, setSelected] = useState<string | null>(() => params.get('part'))
   const [colorByMargin, setColorByMargin] = useState(false)
-  const [autoRotate, setAutoRotate] = useState(true)
-  const [zoom, setZoom] = useState<{ n: number; dir: 1 | -1 }>({ n: 0, dir: 1 })
+  const [autoRotate, setAutoRotate] = useState(() => !params.get('part') && params.get('spin') !== '0')
+  const [explode, setExplode] = useState(() => Math.min(Math.max(Number(params.get('explode')) || 0, 0), 1))
+  const [command, setCommand] = useState<StageCommand>({ n: 0, kind: 'fitRobot' })
+  const send = (kind: StageCommand['kind']) => setCommand(c => ({ n: c.n + 1, kind }))
   const update = (id: LayerId, p: Partial<LayerStates[LayerId]>) => setLayers(l => ({ ...l, [id]: { ...l[id], ...p } }))
-  const worst = Math.min(...ACTUATORS.map(margin))
-  const failing = ACTUATORS.filter(a => margin(a) < MARGIN_TARGET)
+  const defs = useMemo(() => layerDefsFor(spec), [spec])
+
+  const pick = (m: Morphology) => {
+    setSelected(null)
+    setExplode(0)
+    setLayers(initialLayerStates())
+    setParams(m === 'arm' ? {} : { robot: m }, { replace: true })
+  }
+  const select = useCallback((p: string | null) => { setSelected(p); if (p) setAutoRotate(false) }, [])
+
+  useEffect(() => {
+    const onKey = (e: KeyboardEvent) => { if (e.key === 'Escape') setSelected(null) }
+    window.addEventListener('keydown', onKey)
+    return () => window.removeEventListener('keydown', onKey)
+  }, [])
+
+  const rows = useMemo(() => (spec ? actuatorRows(spec) : []), [spec])
+  const target = spec?.requirements.torque_margin_target ?? MARGIN_TARGET
+  const margins = rows.map(rowMargin).filter((m): m is number => m !== null)
+  const worst = margins.length ? Math.min(...margins) : null
+  const failing = rows.filter(r => { const m = rowMargin(r); return m !== null && m < target })
+  const dof = spec ? spec.joints.filter(j => j.type !== 'fixed').length : 0
+  const selectedPart = spec?.parts.find(p => p.label === selected)
 
   return (
     <Page>
-      <PageHeader eyebrow="02 · Design & simulate" title="Your arm, sized to the task"
-        subtitle="A proven 4-joint template, tuned to your spec. Every motor is checked against the torque the simulated motion needs."
-        right={<GlowPill>Template · 4-joint arm</GlowPill>} />
+      <PageHeader eyebrow="02 · Design & simulate" title={spec ? spec.name : `${entry.label}, ${entry.pending}`}
+        subtitle={spec?.summary ?? spec?.description ?? `${entry.blurb}. The 3D view appears here as soon as its spec and model land.`}
+        right={<RobotPicker value={morph} onChange={pick} />} />
 
-      <Stagger className="grid grid-cols-2 gap-6 md:grid-cols-5" delay={0.15}>
-        <Stat value={400} unit="mm" label="Reach from the shoulder" />
-        <Stat value={0.25} decimals={2} unit="kg" label="Payload" />
-        <Stat value={5} unit="DOF" label="4 joints + gripper" />
-        <Stat value={HARDWARE_TOTAL} prefix="$" label="Estimated hardware cost" />
-        <Stat value={worst} decimals={2} unit="×" label={`Lowest torque margin · target ${MARGIN_TARGET}×`} tone={marginColor(worst)} />
-      </Stagger>
+      {spec && (
+        <Stagger key={spec.id} className="grid grid-cols-2 gap-6 md:grid-cols-5" delay={0.15}>
+          {spec.requirements.height_mm ? <Stat value={spec.requirements.height_mm} unit="mm" label="Standing height" />
+            : <Stat value={spec.requirements.reach_mm ?? 0} unit="mm" label="Task reach" />}
+          <Stat value={spec.requirements.payload_kg ?? 0} decimals={2} unit="kg" label="Payload" />
+          <Stat value={dof} unit="DOF" label={`${spec.joints.filter(j => j.type === 'revolute').length} revolute · ${spec.joints.filter(j => j.type === 'prismatic').length} prismatic`} />
+          <Stat value={spec.parts.length} unit="parts" label={`${spec.parts.filter(p => p.printed).length} printed · ${spec.parts.filter(p => p.layer === 'actuators').length} actuators`} />
+          {worst !== null ? <Stat value={worst} decimals={2} unit="×" label={`Lowest torque margin · target ${target}×`} tone={marginColor(worst)} />
+            : <Stat value={spec.requirements.budget_usd ?? 0} prefix="$" label="Budget" />}
+        </Stagger>
+      )}
 
       <motion.section initial={{ opacity: 0, scale: 0.985 }} animate={{ opacity: 1, scale: 1 }} transition={{ duration: 0.8, ease: [0.22, 1, 0.36, 1], delay: 0.1 }}
         className="relative h-[min(74vh,760px)] min-h-[560px] overflow-hidden rounded-3xl border border-line bg-ink">
-        <ArmStage layers={layers} selected={selected} onSelect={setSelected} colorByMargin={colorByMargin}
-          autoRotate={autoRotate && !selected} onInteract={() => setAutoRotate(false)} zoom={zoom} />
+        <Suspense fallback={<StageLoading />}>
+        <RobotStage key={entry.morphology} spec={spec ?? PLACEHOLDER_SPEC} url={url ?? ''} status={status} onError={() => setLoadFailed(url)}
+          layers={layers} selected={selected} onSelect={select} colorByMargin={colorByMargin} explode={explode}
+          autoRotate={autoRotate && !selected} onInteract={() => setAutoRotate(false)} command={command} />
+        </Suspense>
+
         <div className="pointer-events-none absolute inset-4 flex items-start justify-between gap-4">
-          <LayersOverlay layers={layers} onChange={update} />
-          <InspectorOverlay part={selected} onClose={() => setSelected(null)} />
+          <LayersOverlay spec={spec} defs={defs} layers={layers} onChange={update} selected={selected} onSelect={p => select(p === selected ? null : p)} />
+          <InspectorOverlay spec={spec} part={selected} onClose={() => setSelected(null)} hint={status === 'ready'} />
         </div>
+
+        {status === 'missing' && (
+          <div className="pointer-events-none absolute inset-x-0 bottom-[4.5rem] flex justify-center">
+            <MissingCard entry={entry} reason={spec ? 'glb' : 'spec'} />
+          </div>
+        )}
+
+        <AnimatePresence>
+          {selectedPart && (
+            <motion.div initial={{ opacity: 0, y: -8 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -8 }}
+              className="glass absolute left-1/2 top-4 flex -translate-x-1/2 items-center gap-2 rounded-full py-1 pl-3.5 pr-1 text-xs">
+              <Focus className="size-3.5 text-teal" />
+              <span className="text-muted-foreground">Isolated</span>
+              <span className="font-medium">{partName(selectedPart)}</span>
+              <button onClick={() => setSelected(null)} className="ml-1 flex items-center gap-1.5 rounded-full bg-white/[0.07] px-3 py-1 font-medium transition hover:bg-white/[0.12]">
+                <Undo2 className="size-3.5" /> Full robot <kbd className="font-mono text-[10px] text-muted-foreground">Esc</kbd>
+              </button>
+            </motion.div>
+          )}
+        </AnimatePresence>
+
         <div className="glass absolute bottom-4 left-1/2 flex -translate-x-1/2 items-center gap-1 rounded-full p-1">
-          <Toggle on={autoRotate} onClick={() => setAutoRotate(v => !v)} icon={RotateCw}>Turntable</Toggle>
-          <Toggle on={colorByMargin} onClick={() => setColorByMargin(v => !v)} icon={Gauge}>Torque margin</Toggle>
+          <Toggle on={autoRotate && !selected} onClick={() => setAutoRotate(v => !v)} icon={RotateCw}>Turntable</Toggle>
+          {rows.length > 0 && <Toggle on={colorByMargin} onClick={() => setColorByMargin(v => !v)} icon={Gauge}>Torque margin</Toggle>}
           <span className="mx-1 h-4 w-px bg-white/10" />
-          <button aria-label="Zoom out" onClick={() => setZoom(z => ({ n: z.n + 1, dir: -1 }))} className="grid size-7 place-items-center rounded-full text-muted-foreground hover:bg-white/10 hover:text-foreground"><Minus className="size-3.5" /></button>
-          <button aria-label="Zoom in" onClick={() => setZoom(z => ({ n: z.n + 1, dir: 1 }))} className="grid size-7 place-items-center rounded-full text-muted-foreground hover:bg-white/10 hover:text-foreground"><Plus className="size-3.5" /></button>
+          <button onClick={() => setExplode(e => (e > 0.5 ? 0 : 1))} disabled={status !== 'ready'}
+            className={cn('flex w-[6.5rem] items-center gap-2 rounded-full px-3.5 py-1.5 text-xs font-medium transition disabled:opacity-30',
+              explode > 0 ? 'bg-teal/15 text-teal ring-1 ring-teal/40' : 'text-muted-foreground hover:text-foreground')}>
+            {explode > 0.5 ? <Shrink className="size-3.5" /> : <Expand className="size-3.5" />} {explode > 0.5 ? 'Assemble' : 'Explode'}
+          </button>
+          <Slider className="w-28 px-1" min={0} max={100} step={1} value={[Math.round(explode * 100)]} disabled={status !== 'ready'}
+            onValueChange={([v]) => setExplode(v / 100)} aria-label="Explode amount" />
+          <span className="mx-1 h-4 w-px bg-white/10" />
+          <IconButton label="Fit robot" onClick={() => send('fitRobot')} disabled={status !== 'ready'}><Scan className="size-3.5" /></IconButton>
+          <IconButton label="Fit part" onClick={() => send('fitPart')} disabled={!selected}><Focus className="size-3.5" /></IconButton>
+          <IconButton label="Zoom out" onClick={() => send('zoomOut')} disabled={status !== 'ready'}><Minus className="size-3.5" /></IconButton>
+          <IconButton label="Zoom in" onClick={() => send('zoomIn')} disabled={status !== 'ready'}><Plus className="size-3.5" /></IconButton>
         </div>
       </motion.section>
 
-      <Panel className="p-6">
-        <PanelTitle hint={`Check: every motor needs ≥ ${MARGIN_TARGET}× the torque the simulated motion demands`}>Actuators</PanelTitle>
-        <Table>
-          <TableHeader>
-            <TableRow className="border-line hover:bg-transparent">
-              {['Joint', 'Motor', 'Needs (N·m)', 'Rated (N·m)', 'Margin'].map((h, i) => (
-                <TableHead key={h} className={cn('font-display text-[11px] uppercase tracking-[0.12em]', i > 1 && 'text-right')}>{h}</TableHead>
-              ))}
-            </TableRow>
-          </TableHeader>
-          <TableBody>
-            {ACTUATORS.map(a => {
-              const m = margin(a)
-              return (
-                <TableRow key={a.joint} data-state={a.part === selected ? 'selected' : undefined} onClick={() => a.part && setSelected(a.part)}
-                  className={cn('border-line data-[state=selected]:bg-teal/10', a.part && 'cursor-pointer')}>
-                  <TableCell className="font-medium">{a.joint}</TableCell>
-                  <TableCell className="text-muted-foreground">{a.motor}</TableCell>
-                  <TableCell className="text-right font-mono tabular-nums">{a.requiredNm.toFixed(2)}</TableCell>
-                  <TableCell className="text-right font-mono tabular-nums">{a.ratedNm.toFixed(2)}</TableCell>
-                  <TableCell className="text-right">
-                    <div className="ml-auto flex w-36 items-center justify-end gap-3">
-                      <div className="h-1 flex-1 overflow-hidden rounded-full bg-white/10">
-                        <div className="h-full rounded-full" style={{ width: `${Math.min(m / 4, 1) * 100}%`, background: marginColor(m) }} />
-                      </div>
-                      <span className="w-12 font-mono tabular-nums" style={{ color: marginColor(m) }}>{m.toFixed(2)}×</span>
-                    </div>
-                  </TableCell>
-                </TableRow>
-              )
-            })}
-          </TableBody>
-        </Table>
-        {failing.length > 0 && (
-          <div className="mt-5 flex items-start gap-3 rounded-xl border border-warn/30 bg-warn/[0.06] p-3.5 text-sm">
-            <AlertTriangle className="mt-0.5 size-4 shrink-0 text-warn" />
-            <p>
-              <span className="font-medium text-warn">{failing.map(a => a.joint).join(', ')} below target. </span>
-              <span className="text-muted-foreground">{failing.map(a => `${a.joint}: ${margin(a).toFixed(2)}× vs ${MARGIN_TARGET}×.`).join(' ')} Suggested fix: a 35 kg·cm servo on the shoulder (+$6).</span>
-            </p>
-          </div>
-        )}
-      </Panel>
+      {spec && rows.length > 0 && (
+        <Panel className="p-6">
+          <PanelTitle hint={`Check: every motor needs ≥ ${target}× the torque the simulated motion demands`}>Actuators</PanelTitle>
+          <Table>
+            <TableHeader>
+              <TableRow className="border-line hover:bg-transparent">
+                {['Joint', 'Motor', 'Needs (N·m)', 'Rated (N·m)', 'Margin'].map((h, i) => (
+                  <TableHead key={h} className={cn('font-display text-[11px] uppercase tracking-[0.12em]', i > 1 && 'text-right')}>{h}</TableHead>
+                ))}
+              </TableRow>
+            </TableHeader>
+            <TableBody>
+              {rows.map(a => {
+                const m = rowMargin(a)
+                return (
+                  <TableRow key={a.joint} data-state={a.part && a.part === selected ? 'selected' : undefined} onClick={() => a.part && select(a.part)}
+                    className={cn('border-line data-[state=selected]:bg-teal/10', a.part && 'cursor-pointer')}>
+                    <TableCell className="font-medium">{a.jointLabel}</TableCell>
+                    <TableCell className="text-muted-foreground">{a.motor}{!a.verified && <span className="ml-1.5 text-[10px] uppercase tracking-wider text-muted-foreground/60">unverified</span>}</TableCell>
+                    <TableCell className="text-right font-mono tabular-nums">{a.requiredNm?.toFixed(2) ?? '–'}</TableCell>
+                    <TableCell className="text-right font-mono tabular-nums">{a.ratedNm?.toFixed(2) ?? '–'}</TableCell>
+                    <TableCell className="text-right">
+                      {m !== null ? (
+                        <div className="ml-auto flex w-36 items-center justify-end gap-3">
+                          <div className="h-1 flex-1 overflow-hidden rounded-full bg-white/10">
+                            <div className="h-full rounded-full" style={{ width: `${Math.min(m / 4, 1) * 100}%`, background: marginColor(m) }} />
+                          </div>
+                          <span className="w-12 font-mono tabular-nums" style={{ color: marginColor(m) }}>{m.toFixed(2)}×</span>
+                        </div>
+                      ) : <span className="text-muted-foreground">not sized</span>}
+                    </TableCell>
+                  </TableRow>
+                )
+              })}
+            </TableBody>
+          </Table>
+          {failing.length > 0 && (
+            <div className="mt-5 flex items-start gap-3 rounded-xl border border-warn/30 bg-warn/[0.06] p-3.5 text-sm">
+              <AlertTriangle className="mt-0.5 size-4 shrink-0 text-warn" />
+              <p>
+                <span className="font-medium text-warn">{failing.map(a => a.jointLabel).join(', ')} below target. </span>
+                <span className="text-muted-foreground">{failing.map(a => `${a.jointLabel}: ${rowMargin(a)!.toFixed(2)}× vs ${target}×.`).join(' ')}{spec.morphology === 'arm' && ' Suggested fix: a 35 kg·cm servo on the shoulder (+$6).'}</span>
+              </p>
+            </div>
+          )}
+        </Panel>
+      )}
 
-      <Checkpoint group="design" detail={`Review the arm, the motors and the $${HARDWARE_TOTAL} hardware estimate, then approve to generate the print kit.`} />
+      <Checkpoint group="design" detail={`Review the ${spec?.name.toLowerCase() ?? 'robot'}, the motors and the $${HARDWARE_TOTAL} hardware estimate, then approve to generate the print kit.`} />
     </Page>
   )
+}
+
+/** Stage input when a robot has no spec yet: the stage only shows the placeholder. */
+const PLACEHOLDER_SPEC: RobotSpec = {
+  spec_version: '0.1', id: 'placeholder', name: 'Placeholder', morphology: 'humanoid', requirements: {}, parts: [], joints: [], assets: { cad_module: '' },
 }

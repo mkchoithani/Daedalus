@@ -65,10 +65,10 @@ export interface Actuator {
 }
 
 export const ACTUATORS: Actuator[] = [
-  { joint: 'Base yaw', part: 'motor_base', requiredNm: 0.5, motor: 'Serial bus servo · 20 kg·cm', ratedNm: 1.96 },
-  { joint: 'Shoulder', part: 'motor_shoulder', requiredNm: 2.13, motor: 'Serial bus servo · 30 kg·cm', ratedNm: 2.94 },
-  { joint: 'Elbow', part: 'motor_elbow', requiredNm: 1.1, motor: 'Serial bus servo · 20 kg·cm', ratedNm: 1.96 },
-  { joint: 'Wrist', part: 'motor_wrist', requiredNm: 0.35, motor: 'Serial bus servo · 6 kg·cm', ratedNm: 0.59 },
+  { joint: 'Base yaw', part: 'actuator_base_yaw', requiredNm: 0.5, motor: 'Serial bus servo · 20 kg·cm', ratedNm: 1.96 },
+  { joint: 'Shoulder', part: 'actuator_shoulder_pitch', requiredNm: 2.13, motor: 'Serial bus servo · 30 kg·cm', ratedNm: 2.94 },
+  { joint: 'Elbow', part: 'actuator_elbow_pitch', requiredNm: 1.1, motor: 'Serial bus servo · 20 kg·cm', ratedNm: 1.96 },
+  { joint: 'Wrist', part: 'actuator_wrist_pitch', requiredNm: 0.35, motor: 'Serial bus servo · 6 kg·cm', ratedNm: 0.59 },
   { joint: 'Gripper', part: null, requiredNm: 0.3, motor: 'Serial bus servo · 6 kg·cm', ratedNm: 0.59 },
 ]
 
