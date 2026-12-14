@@ -1,0 +1,57 @@
+name: Motor data
+description: Add specs for a servo, stepper or small brushless motor to the future motor catalog.
+title: "[Motor] "
+labels: ["enhancement"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Please cite a datasheet for every number. Only share data you're allowed to share under the MIT license.
+  - type: input
+    id: model
+    attributes:
+      label: Manufacturer and model
+      placeholder: e.g. maker name and part number
+    validations:
+      required: true
+  - type: dropdown
+    id: type
+    attributes:
+      label: Motor type
+      options:
+        - Smart serial servo
+        - Hobby PWM servo
+        - Stepper
+        - Brushless (with integrated driver)
+        - Brushless (driver separate)
+        - Other
+    validations:
+      required: true
+  - type: textarea
+    id: specs
+    attributes:
+      label: Specs
+      description: Fill in what you know; leave the rest blank.
+      value: |
+        - Stall torque (N·m):
+        - Rated torque (N·m):
+        - No-load speed (rpm):
+        - Voltage (V):
+        - Weight (g):
+        - Gear ratio / backlash:
+        - Feedback (position encoder, current sensing):
+        - Interface (PWM, serial bus, CAN):
+        - Typical price and currency:
+    validations:
+      required: true
+  - type: input
+    id: datasheet
+    attributes:
+      label: Datasheet link
+    validations:
+      required: true
+  - type: textarea
+    id: notes
+    attributes:
+      label: Real-world notes
+      description: Anything you've measured or noticed in practice (heat, backlash, reliability).

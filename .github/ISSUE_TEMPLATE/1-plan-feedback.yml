@@ -1,0 +1,39 @@
+name: Feedback on the plan
+description: A stage that's harder or easier than the README says, a missing risk, or a better approach.
+title: "[Plan] "
+labels: ["question"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for reviewing the plan. Daedalus is at the planning stage, so honest critique is very welcome.
+  - type: dropdown
+    id: area
+    attributes:
+      label: Which part of the plan?
+      options:
+        - Talk → spec
+        - Video → task
+        - CAD design / templates
+        - Actuator selection
+        - Simulation model (URDF / MJCF)
+        - Print kit / parts and wiring
+        - Policy training
+        - Sim-to-real
+        - Deploy
+        - Roadmap or bootstrapping plan
+        - Other
+    validations:
+      required: true
+  - type: textarea
+    id: feedback
+    attributes:
+      label: Your feedback
+      description: What do you think is wrong, missing or could be done better?
+    validations:
+      required: true
+  - type: textarea
+    id: evidence
+    attributes:
+      label: Evidence or experience
+      description: Papers, projects, or your own experience that supports this. Links are great.

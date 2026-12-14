@@ -1,0 +1,8 @@
+blank_issues_enabled: true
+contact_links:
+  - name: Contributing guide
+    url: https://github.com/mkchoithani/Daedalus/blob/main/CONTRIBUTING.md
+    about: What is most useful to contribute right now, and how.
+  - name: Code of conduct
+    url: https://github.com/mkchoithani/Daedalus/blob/main/CODE_OF_CONDUCT.md
+    about: How we expect everyone to behave, and how to report problems.

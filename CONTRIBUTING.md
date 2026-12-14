@@ -16,7 +16,7 @@ Thanks for your interest. Daedalus is a bootstrapped, open-source project, and i
 ## How to contribute
 
 1. **Search the [issues](https://github.com/mkchoithani/Daedalus/issues) first** in case someone has already raised it.
-2. **Open an issue** describing the idea, data or problem. For anything larger than a typo, please discuss it in an issue before opening a pull request.
+2. **[Open an issue](https://github.com/mkchoithani/Daedalus/issues/new/choose)** describing the idea, data or problem. There are forms for plan feedback, motor data, robot templates and test task videos; a blank issue is fine for anything else. For anything larger than a typo, please discuss it in an issue before opening a pull request.
 3. **Pull requests:** fork the repo, make your change on a branch, and open a pull request that links the issue and says what changed and why. Keep each pull request to one topic.
 
 ### Data and media
@@ -38,6 +38,6 @@ Code conventions (language versions, formatting, tests, project layout) will be 
 
 By contributing, you agree that your contributions are licensed under the project's [MIT license](LICENSE).
 
-## Be kind
+## Code of conduct
 
-Be respectful and constructive. Assume good intent, critique ideas rather than people, and help newcomers.
+Everyone taking part in Daedalus is expected to follow the [code of conduct](CODE_OF_CONDUCT.md). In short: be respectful, critique ideas rather than people, and help newcomers.
