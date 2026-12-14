@@ -1,0 +1,112 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+@import "shadcn/tailwind.css";
+@import "@fontsource-variable/outfit";
+@import "@fontsource-variable/inter";
+@import "@fontsource-variable/jetbrains-mono";
+
+@custom-variant dark (&:is(.dark *));
+
+@theme inline {
+  --font-sans: 'Inter Variable', ui-sans-serif, system-ui, sans-serif;
+  --font-heading: 'Outfit Variable', 'Inter Variable', sans-serif;
+  --font-display: 'Outfit Variable', 'Inter Variable', sans-serif;
+  --font-mono: 'JetBrains Mono Variable', ui-monospace, monospace;
+
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+
+  /* Daedalus palette */
+  --color-teal-deep: #0a8aa6;
+  --color-teal: #3fb4c6;
+  --color-teal-pale: #cdf3ee;
+  --color-done: #8fdccf;
+  --color-warn: #f5b454;
+  --color-bad: #f06464;
+  --color-ink: #030405;
+  --color-panel: #0a0f12;
+  --color-line: #1a2328;
+
+  --radius-sm: calc(var(--radius) * 0.6);
+  --radius-md: calc(var(--radius) * 0.8);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) * 1.4);
+  --radius-2xl: calc(var(--radius) * 1.8);
+  --radius-3xl: calc(var(--radius) * 2.2);
+}
+
+/* One theme: dark. */
+:root {
+  --radius: 0.75rem;
+  --background: #030405;
+  --foreground: #f3f6f7;
+  --card: #0a0f12;
+  --card-foreground: #f3f6f7;
+  --popover: #0d1418;
+  --popover-foreground: #f3f6f7;
+  --primary: #3fb4c6;
+  --primary-foreground: #02181d;
+  --secondary: #111a1f;
+  --secondary-foreground: #e6eef0;
+  --muted: #10181c;
+  --muted-foreground: #8e9aa3;
+  --accent: #12232a;
+  --accent-foreground: #cdf3ee;
+  --destructive: #f06464;
+  --border: #1a2328;
+  --input: #1f2a30;
+  --ring: #3fb4c6;
+}
+
+@layer base {
+  * { @apply border-border outline-ring/50; }
+  html { color-scheme: dark; }
+  body {
+    @apply bg-background text-foreground font-sans antialiased;
+    /* Faint vertical guides marking a 4-column grid. */
+    background-image: linear-gradient(90deg, rgba(255,255,255,0.04) 1px, transparent 1px);
+    background-size: 25% 100%;
+    background-attachment: fixed;
+  }
+  ::selection { background: rgb(63 180 198 / 0.35); }
+}
+
+@utility text-gradient {
+  background-image: linear-gradient(180deg, #0a8aa6 10%, #3fb4c6 55%, #cdf3ee 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+@utility glass {
+  background: rgb(10 15 18 / 0.62);
+  backdrop-filter: blur(18px) saturate(140%);
+  -webkit-backdrop-filter: blur(18px) saturate(140%);
+  border: 1px solid rgb(255 255 255 / 0.07);
+  box-shadow: 0 20px 50px -20px rgb(0 0 0 / 0.7), inset 0 1px 0 rgb(255 255 255 / 0.04);
+}
+
+@utility panel {
+  background: linear-gradient(180deg, rgb(63 180 198 / 0.05), rgb(63 180 198 / 0) 55%), #0a0f12;
+  border: 1px solid #1a2328;
+}
+
+@utility glow-teal {
+  box-shadow: 0 0 0 1px rgb(63 180 198 / 0.45), 0 0 24px rgb(63 180 198 / 0.25);
+}

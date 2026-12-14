@@ -1,125 +1,138 @@
 import { useEffect, useRef, useState } from 'react'
-import { Avatar, Box, Button, IconButton, Paper, Stack, TextField, Typography } from '@mui/material'
-import { alpha } from '@mui/material/styles'
-import Send from '@mui/icons-material/Send'
-import SmartToy from '@mui/icons-material/SmartToy'
-import Person from '@mui/icons-material/Person'
-import CloudUpload from '@mui/icons-material/CloudUpload'
-import Videocam from '@mui/icons-material/Videocam'
-import { ASSISTANT_FOLLOWUPS } from '../data/project'
-import { useProject } from '../data/ProjectContext'
-import CheckpointBar from '../components/CheckpointBar'
-import { brand } from '../theme'
-import { PageHeader } from '../components/ui'
+import { AnimatePresence, motion } from 'motion/react'
+import { ArrowUp, Bot, FileJson, Film, Upload, User } from 'lucide-react'
+import { Input } from '@/components/ui/input'
+import { Button } from '@/components/ui/button'
+import { cn } from '@/lib/utils'
+import { ASSISTANT_FOLLOWUPS } from '@/data/project'
+import { useProject } from '@/data/ProjectContext'
+import { Checkpoint, PageHeader, Panel, PanelTitle } from '@/components/kit'
+import { Page, Stagger, StaggerItem } from '@/components/motion'
 
 function Chat() {
   const { chat, setChat } = useProject()
   const [draft, setDraft] = useState('')
+  const [typing, setTyping] = useState(false)
   const end = useRef<HTMLDivElement>(null)
-  useEffect(() => { end.current?.scrollIntoView({ behavior: 'smooth', block: 'nearest' }) }, [chat])
+  useEffect(() => { end.current?.scrollIntoView({ behavior: 'smooth', block: 'nearest' }) }, [chat, typing])
 
   const send = () => {
     const text = draft.trim()
-    if (!text) return
+    if (!text || typing) return
     const reply = ASSISTANT_FOLLOWUPS[chat.filter(m => m.from === 'user').length % ASSISTANT_FOLLOWUPS.length]
-    setChat([...chat, { from: 'user', text }, { from: 'assistant', text: reply }])
+    const next = [...chat, { from: 'user' as const, text }]
+    setChat(next)
     setDraft('')
+    setTyping(true)
+    setTimeout(() => { setTyping(false); setChat([...next, { from: 'assistant', text: reply }]) }, 900)
   }
 
   return (
-    <Paper sx={{ display: 'flex', flexDirection: 'column', height: 560 }}>
-      <Box sx={{ px: 2, py: 1.5, borderBottom: `1px solid ${brand.line}` }}>
-        <Typography variant="subtitle2">Describe your robot</Typography>
-        <Typography variant="caption" color="text.secondary">The AI interview turns your words into a spec</Typography>
-      </Box>
-      <Stack spacing={1.5} sx={{ flex: 1, overflowY: 'auto', p: 2 }}>
-        {chat.map((m, i) => {
-          const mine = m.from === 'user'
-          return (
-            <Stack sx={{ alignItems: 'flex-start' }} key={i} direction={mine ? 'row-reverse' : 'row'} spacing={1}>
-              <Avatar sx={{ width: 28, height: 28, bgcolor: mine ? alpha(brand.done, 0.18) : alpha(brand.accent, 0.18) }}>
-                {mine ? <Person sx={{ fontSize: 16, color: brand.done }} /> : <SmartToy sx={{ fontSize: 16, color: brand.accent }} />}
-              </Avatar>
-              <Box sx={{ maxWidth: '78%', px: 1.75, py: 1.1, borderRadius: 3, bgcolor: mine ? alpha(brand.done, 0.1) : brand.cardRaised, border: `1px solid ${mine ? alpha(brand.done, 0.25) : brand.line}` }}>
-                <Typography variant="body2">{m.text}</Typography>
-              </Box>
-            </Stack>
-          )
-        })}
+    <Panel className="flex h-[620px] flex-col overflow-hidden">
+      <div className="flex items-center gap-3 border-b border-line px-5 py-4">
+        <span className="grid size-8 place-items-center rounded-lg border border-teal/40 bg-teal/10"><Bot className="size-4 text-teal" /></span>
+        <div>
+          <p className="font-display text-sm font-semibold">Robot interview</p>
+          <p className="text-xs text-muted-foreground">Plain words in, a structured spec out</p>
+        </div>
+      </div>
+      <div className="flex-1 space-y-4 overflow-y-auto p-5">
+        <AnimatePresence initial={false}>
+          {chat.map((m, i) => {
+            const mine = m.from === 'user'
+            return (
+              <motion.div key={i} layout initial={{ opacity: 0, y: 10, scale: 0.98 }} animate={{ opacity: 1, y: 0, scale: 1 }} transition={{ duration: 0.35, ease: [0.22, 1, 0.36, 1] }}
+                className={cn('flex items-start gap-3', mine && 'flex-row-reverse')}>
+                <span className={cn('grid size-7 shrink-0 place-items-center rounded-full', mine ? 'bg-white/10' : 'bg-teal/15')}>
+                  {mine ? <User className="size-3.5 text-foreground/80" /> : <Bot className="size-3.5 text-teal" />}
+                </span>
+                <p className={cn('max-w-[78%] rounded-2xl px-4 py-2.5 text-[14px] leading-relaxed', mine ? 'rounded-tr-md bg-gradient-to-b from-teal/25 to-teal/10 text-foreground ring-1 ring-teal/25' : 'rounded-tl-md bg-white/[0.04] ring-1 ring-white/5')}>
+                  {m.text}
+                </p>
+              </motion.div>
+            )
+          })}
+          {typing && (
+            <motion.div key="typing" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} className="flex items-center gap-3">
+              <span className="grid size-7 place-items-center rounded-full bg-teal/15"><Bot className="size-3.5 text-teal" /></span>
+              <span className="flex gap-1 rounded-2xl bg-white/[0.04] px-4 py-3 ring-1 ring-white/5">
+                {[0, 1, 2].map(d => <motion.span key={d} className="size-1.5 rounded-full bg-teal" animate={{ opacity: [0.2, 1, 0.2] }} transition={{ repeat: Infinity, duration: 1, delay: d * 0.15 }} />)}
+              </span>
+            </motion.div>
+          )}
+        </AnimatePresence>
         <div ref={end} />
-      </Stack>
-      <Stack direction="row" spacing={1} sx={{ p: 1.5, borderTop: `1px solid ${brand.line}` }}>
-        <TextField fullWidth size="small" placeholder="Describe what the robot should do…" value={draft}
-          onChange={e => setDraft(e.target.value)} onKeyDown={e => { if (e.key === 'Enter') send() }} />
-        <IconButton color="primary" onClick={send} aria-label="send"><Send /></IconButton>
-      </Stack>
-    </Paper>
+      </div>
+      <form className="flex gap-2 border-t border-line p-3" onSubmit={e => { e.preventDefault(); send() }}>
+        <Input value={draft} onChange={e => setDraft(e.target.value)} placeholder="Describe what the robot should do…" className="h-11 rounded-xl border-line bg-white/[0.03]" />
+        <Button type="submit" size="icon" aria-label="Send" className="size-11 rounded-xl bg-teal text-primary-foreground hover:bg-teal-pale"><ArrowUp className="size-4" /></Button>
+      </form>
+    </Panel>
   )
 }
 
-function SpecCard() {
+function SpecSheet() {
   const { spec } = useProject()
   return (
-    <Paper sx={{ p: 2 }}>
-      <Stack direction="row" sx={{ alignItems: 'baseline', justifyContent: 'space-between', mb: 1 }}>
-        <Typography variant="subtitle2">Robot spec</Typography>
-        <Typography variant="caption" sx={{ fontFamily: 'monospace', color: 'text.secondary' }}>robot-spec.json</Typography>
-      </Stack>
-      <Box sx={{ display: 'grid', gridTemplateColumns: '110px 1fr', rowGap: 1, columnGap: 1.5 }}>
+    <Panel className="p-6">
+      <PanelTitle hint={<span className="inline-flex items-center gap-1.5 font-mono"><FileJson className="size-3.5" />robot-spec.json</span>}>Robot spec</PanelTitle>
+      <Stagger className="divide-y divide-line" step={0.04} delay={0.2}>
         {spec.map(f => (
-          <Box key={f.key} sx={{ display: 'contents' }}>
-            <Typography variant="body2" color="text.secondary">{f.label}</Typography>
-            <Typography variant="body2" sx={{ fontWeight: 600 }}>{f.value}</Typography>
-          </Box>
+          <StaggerItem key={f.key} className="flex items-baseline justify-between gap-4 py-2.5">
+            <span className="text-sm text-muted-foreground">{f.label}</span>
+            <span className="text-right text-sm font-medium">{f.value}</span>
+          </StaggerItem>
         ))}
-      </Box>
-    </Paper>
+      </Stagger>
+    </Panel>
   )
 }
 
-function VideoCard() {
+function VideoDrop() {
   const { video, setVideo } = useProject()
   const input = useRef<HTMLInputElement>(null)
+  const [over, setOver] = useState(false)
   const pick = (f?: File) => { if (f) setVideo({ name: f.name, url: URL.createObjectURL(f) }) }
   return (
-    <Paper sx={{ p: 2 }}>
-      <Typography variant="subtitle2" sx={{ mb: 1 }}>Demonstration video</Typography>
+    <Panel className="p-6">
+      <PanelTitle hint="Stays in your browser in this demo">Demonstration video</PanelTitle>
       <input ref={input} type="file" accept="video/*" hidden onChange={e => pick(e.target.files?.[0])} />
       {video ? (
-        <Stack spacing={1}>
-          <Box component="video" src={video.url} controls sx={{ width: '100%', borderRadius: 2, bgcolor: '#000', maxHeight: 180 }} />
-          <Typography variant="caption" color="text.secondary">{video.name} · stays in your browser in this demo</Typography>
-        </Stack>
+        <div className="space-y-3">
+          <video src={video.url} controls className="max-h-52 w-full rounded-xl bg-black" />
+          <div className="flex items-center justify-between text-xs text-muted-foreground">
+            <span className="truncate">{video.name}</span>
+            <button className="text-teal hover:underline" onClick={() => setVideo(null)}>Replace</button>
+          </div>
+        </div>
       ) : (
-        <Box onClick={() => input.current?.click()}
-          onDragOver={e => e.preventDefault()} onDrop={e => { e.preventDefault(); pick(e.dataTransfer.files?.[0]) }}
-          sx={{ cursor: 'pointer', border: `1.5px dashed ${brand.line}`, borderRadius: 3, p: 3, textAlign: 'center', '&:hover': { borderColor: brand.accent, bgcolor: alpha(brand.accent, 0.04) } }}>
-          <CloudUpload sx={{ color: brand.accent, mb: 1 }} />
-          <Typography variant="body2" sx={{ fontWeight: 600 }}>Drop a phone video here, or click to choose</Typography>
-          <Typography variant="caption" color="text.secondary">Under 30 s, one task, hands visible</Typography>
-        </Box>
+        <motion.button type="button" onClick={() => input.current?.click()} whileHover={{ scale: 1.01 }}
+          onDragOver={e => { e.preventDefault(); setOver(true) }} onDragLeave={() => setOver(false)}
+          onDrop={e => { e.preventDefault(); setOver(false); pick(e.dataTransfer.files?.[0]) }}
+          className={cn('flex w-full flex-col items-center gap-2 rounded-2xl border border-dashed p-8 text-center transition-colors', over ? 'border-teal bg-teal/10' : 'border-white/15 hover:border-teal/60 hover:bg-teal/[0.04]')}>
+          <span className="grid size-11 place-items-center rounded-xl bg-teal/10 ring-1 ring-teal/30"><Upload className="size-5 text-teal" /></span>
+          <span className="font-display text-sm font-semibold">Drop a phone video, or click to choose</span>
+          <span className="text-xs text-muted-foreground">Under 30 s · one task · hands visible</span>
+        </motion.button>
       )}
-      <Stack direction="row" spacing={1} sx={{ alignItems: 'center', mt: 1.5, color: 'text.secondary' }}>
-        <Videocam sx={{ fontSize: 18, color: brand.amber }} />
-        <Typography variant="caption">Demo motion: 4 waypoints extracted (see the Design view's waypoint layer)</Typography>
-      </Stack>
-      {video && <Button size="small" sx={{ mt: 1 }} onClick={() => setVideo(null)}>Replace video</Button>}
-    </Paper>
+      <p className="mt-4 flex items-center gap-2 text-xs text-muted-foreground"><Film className="size-3.5 text-warn" /> Demo motion: 4 waypoints extracted (see the waypoint layer on Design)</p>
+    </Panel>
   )
 }
 
 export default function DescribePage() {
   return (
-    <Stack spacing={2.5}>
-      <PageHeader eyebrow="Step 1 · Understand" title="Describe" subtitle="Tell Daedalus what the robot should do and show it once. No engineering terms needed." />
-      <Box sx={{ display: 'grid', gridTemplateColumns: { xs: '1fr', lg: '1.3fr 1fr' }, gap: 2 }}>
+    <Page>
+      <PageHeader eyebrow="01 · Understand" title="Tell it what you need"
+        subtitle="Describe the job in your own words and show it once on video. Daedalus turns that into a precise spec, with no engineering terms needed." />
+      <div className="grid gap-6 lg:grid-cols-[1.35fr_1fr]">
         <Chat />
-        <Stack spacing={2}>
-          <SpecCard />
-          <VideoCard />
-        </Stack>
-      </Box>
-      <CheckpointBar group="understand" detail="Check the spec and the video, then confirm to start the design." />
-    </Stack>
+        <div className="flex flex-col gap-6">
+          <SpecSheet />
+          <VideoDrop />
+        </div>
+      </div>
+      <Checkpoint group="understand" detail="Check the spec and the video, then confirm to start the design." />
+    </Page>
   )
 }

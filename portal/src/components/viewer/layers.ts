@@ -1,4 +1,4 @@
-import { brand } from '../theme'
+import { palette as brand } from '@/lib/palette'
 
 // Part colours, kept in step with the colours in cad/arm.py.
 export const PART_COLORS = { structure: '#1C2429', links: '#DCE6EA', motors: '#2BA9BF', gripper: '#A8EDE4' }
@@ -18,8 +18,8 @@ export const LAYER_DEFS: LayerDef[] = [
   { id: 'links', name: 'Links', kind: 'model', color: PART_COLORS.links, description: 'Upper link, forearm, wrist link' },
   { id: 'motors', name: 'Motors', kind: 'model', color: PART_COLORS.motors, description: 'One servo per joint' },
   { id: 'gripper', name: 'Gripper', kind: 'model', color: PART_COLORS.gripper, description: 'Palm and two fingers' },
-  { id: 'reach', name: 'Reach envelope', kind: 'overlay', color: brand.accentPale, description: 'Where the gripper can get to' },
-  { id: 'waypoints', name: 'Waypoints from video', kind: 'overlay', color: brand.amber, description: 'Motion extracted from your video' },
+  { id: 'reach', name: 'Reach envelope', kind: 'overlay', color: brand.tealPale, description: 'Where the gripper can get to' },
+  { id: 'waypoints', name: 'Waypoints from video', kind: 'overlay', color: brand.warn, description: 'Motion extracted from your video' },
   { id: 'grid', name: 'Workspace grid', kind: 'overlay', color: '#3A4A52', description: '20 mm cells, 100 mm sections' },
 ]
 

@@ -1,11 +1,14 @@
 import { useState } from 'react'
-import { Box, Button, Checkbox, List, ListItem, ListItemButton, ListItemIcon, ListItemText, Paper, Stack, Table, TableBody, TableCell, TableFooter, TableHead, TableRow, Typography } from '@mui/material'
-import Download from '@mui/icons-material/Download'
-import ViewInAr from '@mui/icons-material/ViewInAr'
-import { HARDWARE, HARDWARE_TOTAL, PRINT_PARTS, WIRING_STEPS } from '../data/project'
-import CheckpointBar from '../components/CheckpointBar'
-import { useProject } from '../data/ProjectContext'
-import { PageHeader } from '../components/ui'
+import { motion } from 'motion/react'
+import { Box, Download, Lock } from 'lucide-react'
+import { Checkbox } from '@/components/ui/checkbox'
+import { Button } from '@/components/ui/button'
+import { Table, TableBody, TableCell, TableFooter, TableHead, TableHeader, TableRow } from '@/components/ui/table'
+import { cn } from '@/lib/utils'
+import { HARDWARE, HARDWARE_TOTAL, PRINT_PARTS, WIRING_STEPS } from '@/data/project'
+import { useProject } from '@/data/ProjectContext'
+import { Checkpoint, GlowPill, PageHeader, Panel, PanelTitle, Stat } from '@/components/kit'
+import { Page, Stagger } from '@/components/motion'
 
 export default function BuildPage() {
   const { groupStatus } = useProject()
@@ -13,81 +16,92 @@ export default function BuildPage() {
   const grams = PRINT_PARTS.reduce((s, p) => s + p.grams * p.qty, 0)
   const hours = PRINT_PARTS.reduce((s, p) => s + p.hours * p.qty, 0)
   const locked = groupStatus('build') === 'pending'
+  const count = done.filter(Boolean).length
 
   return (
-    <Stack spacing={2.5}>
-      <PageHeader eyebrow="Step 3 · Build" title="Build" subtitle={`Print files, parts list and wiring for your arm.${locked ? ' Unlocks when the design is approved.' : ''}`} />
+    <Page>
+      <PageHeader eyebrow="03 · Build" title="Everything you need to make it"
+        subtitle="Print-ready files, a parts list with prices, and wiring steps in the order you do them."
+        right={locked ? <GlowPill tone="warn">Unlocks after design approval</GlowPill> : <GlowPill>Ready to build</GlowPill>} />
 
-      <Box sx={{ display: 'grid', gridTemplateColumns: { xs: '1fr', lg: '1.2fr 1fr' }, gap: 2, opacity: locked ? 0.55 : 1 }}>
-        <Paper sx={{ p: 2 }}>
-          <Stack direction="row" sx={{ alignItems: 'center', justifyContent: 'space-between', mb: 1 }}>
-            <Typography variant="subtitle2">Print kit</Typography>
-            <Button size="small" startIcon={<ViewInAr />} href="/models/arm.glb" download>Download arm.glb</Button>
-          </Stack>
-          <Table size="small">
-            <TableHead>
-              <TableRow><TableCell>Part</TableCell><TableCell>File</TableCell><TableCell align="right">Qty</TableCell><TableCell align="right">PLA (g)</TableCell><TableCell align="right">Time (h)</TableCell></TableRow>
-            </TableHead>
+      <Stagger className="grid grid-cols-2 gap-6 md:grid-cols-4" delay={0.1}>
+        <Stat value={PRINT_PARTS.reduce((s, p) => s + p.qty, 0)} label="Printed parts" />
+        <Stat value={grams} unit="g" label="PLA filament" />
+        <Stat value={hours} decimals={1} unit="h" label="Total print time" />
+        <Stat value={HARDWARE_TOTAL} prefix="$" label="Parts to buy" />
+      </Stagger>
+
+      <div className={cn('grid gap-6 lg:grid-cols-[1.25fr_1fr]', locked && 'opacity-60')}>
+        <Panel className="p-6">
+          <PanelTitle hint={<a href="/models/arm.glb" download className="inline-flex items-center gap-1.5 text-teal hover:underline"><Box className="size-3.5" />arm.glb</a>}>Print kit</PanelTitle>
+          <Table>
+            <TableHeader>
+              <TableRow className="border-line hover:bg-transparent">
+                {['Part', 'File', 'Qty', 'PLA (g)', 'Time (h)'].map((h, i) => <TableHead key={h} className={cn('font-display text-[11px] uppercase tracking-[0.12em]', i > 1 && 'text-right')}>{h}</TableHead>)}
+              </TableRow>
+            </TableHeader>
             <TableBody>
               {PRINT_PARTS.map(p => (
-                <TableRow key={p.part}>
-                  <TableCell>{p.label}</TableCell>
-                  <TableCell sx={{ fontFamily: 'monospace', fontSize: 12, color: 'text.secondary' }}>{p.part.replace('_left', '')}.3mf</TableCell>
-                  <TableCell align="right">{p.qty}</TableCell>
-                  <TableCell align="right">{p.grams * p.qty}</TableCell>
-                  <TableCell align="right">{(p.hours * p.qty).toFixed(1)}</TableCell>
+                <TableRow key={p.part} className="border-line">
+                  <TableCell className="font-medium">{p.label}</TableCell>
+                  <TableCell className="font-mono text-xs text-muted-foreground">{p.part.replace('_left', '')}.3mf</TableCell>
+                  <TableCell className="text-right font-mono">{p.qty}</TableCell>
+                  <TableCell className="text-right font-mono">{p.grams * p.qty}</TableCell>
+                  <TableCell className="text-right font-mono">{(p.hours * p.qty).toFixed(1)}</TableCell>
                 </TableRow>
               ))}
             </TableBody>
-            <TableFooter>
-              <TableRow>
-                <TableCell colSpan={3} sx={{ fontWeight: 700 }}>Total</TableCell>
-                <TableCell align="right" sx={{ fontWeight: 700 }}>{grams}</TableCell>
-                <TableCell align="right" sx={{ fontWeight: 700 }}>{hours.toFixed(1)}</TableCell>
+            <TableFooter className="bg-transparent">
+              <TableRow className="border-line hover:bg-transparent">
+                <TableCell colSpan={3} className="font-display font-semibold">Total</TableCell>
+                <TableCell className="text-right font-mono font-semibold">{grams}</TableCell>
+                <TableCell className="text-right font-mono font-semibold">{hours.toFixed(1)}</TableCell>
               </TableRow>
             </TableFooter>
           </Table>
-          <Button sx={{ mt: 1.5 }} variant="outlined" startIcon={<Download />} disabled>Download 3MF kit (after approval)</Button>
-        </Paper>
+          <Button variant="outline" disabled className="mt-5 rounded-xl border-line">
+            {locked ? <Lock className="size-4" /> : <Download className="size-4" />} Download 3MF kit
+          </Button>
+        </Panel>
 
-        <Stack spacing={2}>
-          <Paper sx={{ p: 2 }}>
-            <Typography variant="subtitle2" sx={{ mb: 1 }}>Parts to buy</Typography>
-            <Table size="small">
-              <TableBody>
-                {HARDWARE.map(h => (
-                  <TableRow key={h.item}>
-                    <TableCell sx={{ pl: 0 }}>{h.item}</TableCell>
-                    <TableCell align="right">× {h.qty}</TableCell>
-                    <TableCell align="right" sx={{ pr: 0 }}>${h.qty * h.unitUsd}</TableCell>
-                  </TableRow>
-                ))}
-              </TableBody>
-              <TableFooter>
-                <TableRow>
-                  <TableCell sx={{ pl: 0, fontWeight: 700 }} colSpan={2}>Estimated total</TableCell>
-                  <TableCell align="right" sx={{ pr: 0, fontWeight: 700 }}>${HARDWARE_TOTAL}</TableCell>
-                </TableRow>
-              </TableFooter>
-            </Table>
-          </Paper>
-          <Paper sx={{ p: 2 }}>
-            <Typography variant="subtitle2">Wiring</Typography>
-            <List dense disablePadding>
-              {WIRING_STEPS.map((s, i) => (
-                <ListItem key={i} disablePadding>
-                  <ListItemButton disabled={locked} onClick={() => setDone(d => d.map((v, j) => (j === i ? !v : v)))} sx={{ px: 0.5 }}>
-                    <ListItemIcon sx={{ minWidth: 34 }}><Checkbox edge="start" size="small" checked={done[i]} tabIndex={-1} disableRipple /></ListItemIcon>
-                    <ListItemText primary={s} slotProps={{ primary: { variant: 'body2', sx: { textDecoration: done[i] ? 'line-through' : 'none' } } }} />
-                  </ListItemButton>
-                </ListItem>
+        <div className="flex flex-col gap-6">
+          <Panel className="p-6">
+            <PanelTitle hint="Estimated, USD">Parts to buy</PanelTitle>
+            <ul className="divide-y divide-line text-sm">
+              {HARDWARE.map(h => (
+                <li key={h.item} className="flex items-center gap-3 py-2.5">
+                  <span className="flex-1">{h.item}</span>
+                  <span className="font-mono text-xs text-muted-foreground">×{h.qty}</span>
+                  <span className="w-12 text-right font-mono">${h.qty * h.unitUsd}</span>
+                </li>
               ))}
-            </List>
-          </Paper>
-        </Stack>
-      </Box>
+            </ul>
+            <div className="mt-3 flex items-baseline justify-between border-t border-teal/30 pt-3">
+              <span className="font-display font-semibold">Total</span>
+              <span className="text-gradient font-display text-3xl font-semibold">${HARDWARE_TOTAL}</span>
+            </div>
+          </Panel>
 
-      <CheckpointBar group="build" detail="Print, assemble and wire the arm, then run the calibration script on the Train page." />
-    </Stack>
+          <Panel className="p-6">
+            <PanelTitle hint={`${count} / ${WIRING_STEPS.length} done`}>Wiring</PanelTitle>
+            <div className="mb-4 h-1 overflow-hidden rounded-full bg-white/10">
+              <motion.div className="h-full bg-gradient-to-r from-teal-deep to-teal-pale" animate={{ width: `${(count / WIRING_STEPS.length) * 100}%` }} />
+            </div>
+            <ol className="space-y-1">
+              {WIRING_STEPS.map((s, i) => (
+                <li key={i}>
+                  <label className={cn('flex cursor-pointer items-start gap-3 rounded-xl px-2 py-2 text-sm transition hover:bg-white/[0.04]', locked && 'pointer-events-none')}>
+                    <Checkbox checked={done[i]} disabled={locked} onCheckedChange={v => setDone(d => d.map((x, j) => (j === i ? v === true : x)))} className="mt-0.5" />
+                    <span className={cn(done[i] && 'text-muted-foreground line-through')}>{s}</span>
+                  </label>
+                </li>
+              ))}
+            </ol>
+          </Panel>
+        </div>
+      </div>
+
+      <Checkpoint group="build" detail="Print, assemble and wire the arm, then run the calibration on the Train page." />
+    </Page>
   )
 }

@@ -1,38 +1,44 @@
-import { Box, Chip, Paper, Stack, Step, StepContent, StepLabel, Stepper, Typography } from '@mui/material'
-import { alpha } from '@mui/material/styles'
-import Memory from '@mui/icons-material/Memory'
-import { CALIBRATION_STEPS, TRAINING_CURVE } from '../data/project'
-import { useProject } from '../data/ProjectContext'
-import CheckpointBar from '../components/CheckpointBar'
-import { brand } from '../theme'
-import { PageHeader } from '../components/ui'
+import { motion } from 'motion/react'
+import { Cpu } from 'lucide-react'
+import { cn } from '@/lib/utils'
+import { palette } from '@/lib/palette'
+import { CALIBRATION_STEPS, TRAINING_CURVE } from '@/data/project'
+import { useProject } from '@/data/ProjectContext'
+import { Checkpoint, GlowPill, PageHeader, Panel, PanelTitle, Stat } from '@/components/kit'
+import { Page, Stagger } from '@/components/motion'
 
-/** Small SVG line chart: success rate in randomized simulation vs. training steps. */
+/** Success rate in randomized simulation vs. training steps, drawn in on load. */
 function TrainingChart() {
-  const W = 640, H = 260, L = 44, R = 16, T = 16, B = 36
+  const W = 720, H = 300, L = 44, R = 18, T = 18, B = 36
   const maxStep = TRAINING_CURVE[TRAINING_CURVE.length - 1].step
   const x = (s: number) => L + (s / maxStep) * (W - L - R)
   const y = (v: number) => T + (1 - v / 100) * (H - T - B)
-  const pts = TRAINING_CURVE.map(p => `${x(p.step)},${y(p.success)}`).join(' ')
+  const d = TRAINING_CURVE.map((p, i) => `${i ? 'L' : 'M'}${x(p.step)},${y(p.success)}`).join(' ')
+  const area = `${d} L${x(maxStep)},${y(0)} L${L},${y(0)} Z`
   const last = TRAINING_CURVE[TRAINING_CURVE.length - 1]
   return (
-    <Box component="svg" viewBox={`0 0 ${W} ${H}`} sx={{ width: '100%', height: 'auto', display: 'block' }} role="img"
-      aria-label={`Simulated success rate rises to ${last.success}% by ${last.step}k steps`}>
+    <svg viewBox={`0 0 ${W} ${H}`} className="h-auto w-full" role="img" aria-label={`Simulated success rate rises to ${last.success}% by ${last.step}k steps`}>
+      <defs>
+        <linearGradient id="area" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor={palette.teal} stopOpacity="0.35" /><stop offset="1" stopColor={palette.teal} stopOpacity="0" /></linearGradient>
+        <linearGradient id="stroke" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stopColor={palette.tealDeep} /><stop offset="1" stopColor={palette.tealPale} /></linearGradient>
+      </defs>
       {[0, 25, 50, 75, 100].map(v => (
         <g key={v}>
-          <line x1={L} x2={W - R} y1={y(v)} y2={y(v)} stroke={brand.line} />
-          <text x={L - 8} y={y(v) + 4} textAnchor="end" fontSize="11" fill={brand.muted}>{v}%</text>
+          <line x1={L} x2={W - R} y1={y(v)} y2={y(v)} stroke={palette.line} />
+          <text x={L - 10} y={y(v) + 4} textAnchor="end" fontSize="11" fill={palette.muted} fontFamily="JetBrains Mono Variable">{v}%</text>
         </g>
       ))}
-      <line x1={L} x2={W - R} y1={y(90)} y2={y(90)} stroke={brand.done} strokeDasharray="5 5" />
-      <text x={W - R} y={y(90) - 6} textAnchor="end" fontSize="11" fill={brand.done}>90% check</text>
+      <line x1={L} x2={W - R} y1={y(90)} y2={y(90)} stroke={palette.done} strokeDasharray="4 6" />
+      <text x={W - R} y={y(90) - 8} textAnchor="end" fontSize="11" fill={palette.done}>90% check</text>
       {TRAINING_CURVE.filter((_, i) => i % 2 === 0).map(p => (
-        <text key={p.step} x={x(p.step)} y={H - 12} textAnchor="middle" fontSize="11" fill={brand.muted}>{p.step}k</text>
+        <text key={p.step} x={x(p.step)} y={H - 10} textAnchor="middle" fontSize="11" fill={palette.muted} fontFamily="JetBrains Mono Variable">{p.step}k</text>
       ))}
-      <polyline points={`${L},${y(0)} ${pts} ${x(maxStep)},${y(0)}`} fill={alpha(brand.accent, 0.1)} stroke="none" />
-      <polyline points={pts} fill="none" stroke={brand.accent} strokeWidth="2.5" strokeLinejoin="round" />
-      <circle cx={x(last.step)} cy={y(last.success)} r="5" fill={brand.accent} />
-    </Box>
+      <motion.path d={area} fill="url(#area)" initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 0.9, duration: 0.8 }} />
+      <motion.path d={d} fill="none" stroke="url(#stroke)" strokeWidth="3" strokeLinejoin="round" strokeLinecap="round"
+        initial={{ pathLength: 0 }} animate={{ pathLength: 1 }} transition={{ duration: 1.6, ease: [0.22, 1, 0.36, 1], delay: 0.2 }} />
+      <motion.circle cx={x(last.step)} cy={y(last.success)} r="6" fill={palette.tealPale} initial={{ scale: 0 }} animate={{ scale: 1 }} transition={{ delay: 1.7 }}
+        style={{ filter: `drop-shadow(0 0 8px ${palette.teal})` }} />
+    </svg>
   )
 }
 
@@ -41,42 +47,51 @@ export default function TrainPage() {
   const locked = groupStatus('train') === 'pending'
   const last = TRAINING_CURVE[TRAINING_CURVE.length - 1]
   return (
-    <Stack spacing={2.5}>
-      <PageHeader eyebrow="Step 4 · Train & deploy" title="Train & deploy" subtitle={`Learn the task in simulation, calibrate on your robot, then run it for real.${locked ? ' Unlocks after the build checkpoint.' : ''}`} />
+    <Page>
+      <PageHeader eyebrow="04 · Train & deploy" title="Learn in sim, prove it for real"
+        subtitle="The policy learns from your video, then practises in thousands of randomized simulations. A short calibration on your robot closes the gap to reality."
+        right={locked ? <GlowPill tone="warn">Unlocks after the build checkpoint</GlowPill> : <GlowPill>Ready to train</GlowPill>} />
 
-      <Box sx={{ display: 'grid', gridTemplateColumns: { xs: '1fr', lg: '1.4fr 1fr' }, gap: 2 }}>
-        <Paper sx={{ p: 2 }}>
-          <Stack sx={{ alignItems: 'center', justifyContent: 'space-between' }} direction="row">
-            <Typography variant="subtitle2">Policy training · success in randomized simulation</Typography>
-            <Chip size="small" label={`${last.success}% · passes`} sx={{ bgcolor: alpha(brand.done, 0.15), color: brand.done }} />
-          </Stack>
-          <Typography variant="caption" color="text.secondary">Imitation from your video, then reinforcement learning with randomized friction, mass and lighting (sample curve)</Typography>
-          <Box sx={{ mt: 1 }}><TrainingChart /></Box>
-        </Paper>
+      <Stagger className="grid grid-cols-2 gap-6 md:grid-cols-4" delay={0.1}>
+        <Stat value={last.success} unit="%" label="Success in randomized simulation" />
+        <Stat value={last.step} unit="k" label="Training steps" />
+        <Stat value={4} label="Calibration steps on your robot" />
+        <Stat value={10} label="Real trial runs before approval" />
+      </Stagger>
 
-        <Stack spacing={2}>
-          <Paper sx={{ p: 2, opacity: locked ? 0.6 : 1 }}>
-            <Typography variant="subtitle2" sx={{ mb: 1 }}>Sim-to-real calibration</Typography>
-            <Stepper orientation="vertical" activeStep={locked ? -1 : 0} nonLinear>
-              {CALIBRATION_STEPS.map(s => (
-                <Step key={s.name} expanded>
-                  <StepLabel>{s.name}</StepLabel>
-                  <StepContent><Typography variant="caption" color="text.secondary">{s.detail}</Typography></StepContent>
-                </Step>
+      <div className="grid gap-6 lg:grid-cols-[1.5fr_1fr]">
+        <Panel className="p-6">
+          <PanelTitle hint="Sample curve">Policy training</PanelTitle>
+          <p className="-mt-2 mb-4 text-sm text-muted-foreground">Imitation from your video, then reinforcement learning with randomized friction, mass and lighting.</p>
+          <TrainingChart />
+        </Panel>
+
+        <div className="flex flex-col gap-6">
+          <Panel className={cn('p-6', locked && 'opacity-60')}>
+            <PanelTitle>Sim-to-real calibration</PanelTitle>
+            <ol className="relative space-y-5 before:absolute before:left-[11px] before:top-2 before:h-[calc(100%-16px)] before:w-px before:bg-line">
+              {CALIBRATION_STEPS.map((s, i) => (
+                <motion.li key={s.name} className="relative flex gap-4" initial={{ opacity: 0, x: -8 }} animate={{ opacity: 1, x: 0 }} transition={{ delay: 0.2 + i * 0.08 }}>
+                  <span className="relative z-10 grid size-6 shrink-0 place-items-center rounded-full border border-teal/40 bg-ink font-mono text-[11px] text-teal">{i + 1}</span>
+                  <div>
+                    <p className="text-sm font-medium">{s.name}</p>
+                    <p className="text-xs text-muted-foreground">{s.detail}</p>
+                  </div>
+                </motion.li>
               ))}
-            </Stepper>
-          </Paper>
-          <Paper sx={{ p: 2, display: 'flex', gap: 1.5, alignItems: 'center' }}>
-            <Memory sx={{ color: brand.accent }} />
-            <Box>
-              <Typography variant="subtitle2">Deploy target</Typography>
-              <Typography variant="body2" color="text.secondary">Raspberry Pi 5 · policy exported as ONNX</Typography>
-            </Box>
-          </Paper>
-        </Stack>
-      </Box>
+            </ol>
+          </Panel>
+          <Panel className="flex items-center gap-4 p-5">
+            <span className="grid size-11 place-items-center rounded-xl border border-teal/40 bg-teal/10"><Cpu className="size-5 text-teal" /></span>
+            <div>
+              <p className="font-display text-sm font-semibold">Deploy target</p>
+              <p className="text-sm text-muted-foreground">Raspberry Pi 5 · policy exported as ONNX</p>
+            </div>
+          </Panel>
+        </div>
+      </div>
 
-      <CheckpointBar group="train" detail="Watch 10 real trial runs, then approve to put the robot to work." />
-    </Stack>
+      <Checkpoint group="train" detail="Watch 10 real trial runs, then approve to put the robot to work." />
+    </Page>
   )
 }
