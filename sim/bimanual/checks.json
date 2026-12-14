@@ -1,0 +1,252 @@
+{
+  "load": {
+    "ok": true,
+    "nbody": 16,
+    "njnt": 14,
+    "nu": 12,
+    "nq": 14,
+    "floating_base": false,
+    "contacts_at_home": 0
+  },
+  "sweep": {
+    "kinematic_ok": true,
+    "dynamic_ok": true,
+    "max_tracking_error": {
+      "shoulder_yaw_left": 37.49,
+      "shoulder_yaw_left_unit": "deg",
+      "shoulder_pitch_left": 26.77,
+      "shoulder_pitch_left_unit": "deg",
+      "elbow_pitch_left": 17.16,
+      "elbow_pitch_left_unit": "deg",
+      "wrist_pitch_left": 9.39,
+      "wrist_pitch_left_unit": "deg",
+      "wrist_roll_left": 13.84,
+      "wrist_roll_left_unit": "deg",
+      "finger_left_slide_left": 2.85,
+      "finger_left_slide_left_unit": "mm",
+      "shoulder_yaw_right": 37.49,
+      "shoulder_yaw_right_unit": "deg",
+      "shoulder_pitch_right": 26.77,
+      "shoulder_pitch_right_unit": "deg",
+      "elbow_pitch_right": 17.16,
+      "elbow_pitch_right_unit": "deg",
+      "wrist_pitch_right": 9.39,
+      "wrist_pitch_right_unit": "deg",
+      "wrist_roll_right": 13.84,
+      "wrist_roll_right_unit": "deg",
+      "finger_left_slide_right": 2.85,
+      "finger_left_slide_right_unit": "mm"
+    },
+    "warnings": {},
+    "reached": {
+      "shoulder_yaw_left": {
+        "range": [
+          -90.0,
+          90.0
+        ],
+        "reached": [
+          -52.6,
+          90.0
+        ]
+      },
+      "shoulder_pitch_left": {
+        "range": [
+          -50.0,
+          120.0
+        ],
+        "reached": [
+          -23.4,
+          120.0
+        ]
+      },
+      "elbow_pitch_left": {
+        "range": [
+          -135.0,
+          135.0
+        ],
+        "reached": [
+          -135.0,
+          135.0
+        ]
+      },
+      "wrist_pitch_left": {
+        "range": [
+          -120.0,
+          120.0
+        ],
+        "reached": [
+          -112.6,
+          120.0
+        ]
+      },
+      "wrist_roll_left": {
+        "range": [
+          -180.0,
+          180.0
+        ],
+        "reached": [
+          -180.0,
+          180.0
+        ]
+      },
+      "finger_left_slide_left": {
+        "range": [
+          0.0,
+          15.0
+        ],
+        "reached": [
+          0.0,
+          15.0
+        ]
+      },
+      "shoulder_yaw_right": {
+        "range": [
+          -90.0,
+          90.0
+        ],
+        "reached": [
+          -90.0,
+          52.6
+        ]
+      },
+      "shoulder_pitch_right": {
+        "range": [
+          -50.0,
+          120.0
+        ],
+        "reached": [
+          -23.4,
+          120.0
+        ]
+      },
+      "elbow_pitch_right": {
+        "range": [
+          -135.0,
+          135.0
+        ],
+        "reached": [
+          -135.0,
+          135.0
+        ]
+      },
+      "wrist_pitch_right": {
+        "range": [
+          -120.0,
+          120.0
+        ],
+        "reached": [
+          -112.6,
+          120.0
+        ]
+      },
+      "wrist_roll_right": {
+        "range": [
+          -180.0,
+          180.0
+        ],
+        "reached": [
+          -180.0,
+          180.0
+        ]
+      },
+      "finger_left_slide_right": {
+        "range": [
+          0.0,
+          15.0
+        ],
+        "reached": [
+          0.0,
+          15.0
+        ]
+      }
+    },
+    "blocked": {
+      "shoulder_yaw_left": {
+        "range": [
+          -90.0,
+          90.0
+        ],
+        "reached": [
+          -52.6,
+          90.0
+        ]
+      },
+      "shoulder_pitch_left": {
+        "range": [
+          -50.0,
+          120.0
+        ],
+        "reached": [
+          -23.4,
+          120.0
+        ]
+      },
+      "shoulder_yaw_right": {
+        "range": [
+          -90.0,
+          90.0
+        ],
+        "reached": [
+          -90.0,
+          52.6
+        ]
+      },
+      "shoulder_pitch_right": {
+        "range": [
+          -50.0,
+          120.0
+        ],
+        "reached": [
+          -23.4,
+          120.0
+        ]
+      }
+    },
+    "ok": true
+  },
+  "mass": {
+    "ok": true,
+    "model_total_kg": 1.243,
+    "actuator_kg": 0.402,
+    "spec_estimate_total_kg": null,
+    "spec_estimate_actuator_kg": null,
+    "vs_estimate": "no estimate in spec"
+  },
+  "hold": {
+    "ok": true,
+    "seconds": 5.0,
+    "max_drift_deg": 0.6,
+    "drift": {
+      "shoulder_yaw_left": 0.0,
+      "shoulder_pitch_left": -0.6,
+      "elbow_pitch_left": -0.31,
+      "wrist_pitch_left": -0.12,
+      "wrist_roll_left": 0.0,
+      "finger_left_slide_left": 0.0,
+      "finger_right_slide_left": -0.0,
+      "shoulder_yaw_right": 0.0,
+      "shoulder_pitch_right": -0.6,
+      "elbow_pitch_right": -0.31,
+      "wrist_pitch_right": -0.12,
+      "wrist_roll_right": -0.0,
+      "finger_left_slide_right": -0.0,
+      "finger_right_slide_right": 0.0
+    },
+    "peak_force_fraction_of_limit": {
+      "shoulder_yaw_left": 0.0,
+      "shoulder_pitch_left": 0.121,
+      "elbow_pitch_left": 0.064,
+      "wrist_pitch_left": 0.027,
+      "wrist_roll_left": 0.0,
+      "finger_left_slide_left": 0.0,
+      "shoulder_yaw_right": 0.0,
+      "shoulder_pitch_right": 0.121,
+      "elbow_pitch_right": 0.064,
+      "wrist_pitch_right": 0.027,
+      "wrist_roll_right": 0.0,
+      "finger_left_slide_right": 0.0
+    },
+    "threshold_deg": 5.0
+  },
+  "ok": true
+}

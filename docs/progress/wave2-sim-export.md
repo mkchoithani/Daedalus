@@ -12,7 +12,7 @@ plus checks (load, sweep, hold pose, stand) as scripts and pytest.
 
 - [x] Generator `sim/build.py` (meshes, kinematic tree, inertia, actuators) — arm
 - [x] Checks `sim/checks.py` + `sim/tests/test_sim.py` — arm loads, sweeps, holds pose
-- [ ] Bimanual export + checks
+- [x] Bimanual export + checks
 - [ ] Biped export + 5 s standing check with floating base (report gains)
 - [ ] Mass report vs spec `estimates`; README in `sim/`; final report
 
@@ -20,7 +20,11 @@ plus checks (load, sweep, hold pose, stand) as scripts and pytest.
 
 - Arm: `sim/arm/{arm.urdf,arm.xml,scene.xml,meshes/}`; `cad urdf validate` OK, `cad mujoco check` OK,
   checks PASS (hold drift 0.42 deg / 5 s). Sweep: shoulder stops at +101.5 of 120, elbow at +57 of 135,
-  wrist at +104 of 120 (self-collision in the built geometry).
+  wrist at +104 of 120 (self-collision in the built geometry: upper link meets the base plate, gripper
+  meets the turntable/bracket).
+- Bimanual: `sim/bimanual/...`; validators OK, checks PASS (hold drift 0.6 deg / 5 s). Sweep:
+  shoulder_pitch stops at -23.4 of -50 (upper link meets the shoulder-yaw servo body under the bracket),
+  shoulder_yaw inward stops at 52.6 of 90 (the two arms meet: wrist servo vs other elbow servo).
 
 ## Decisions
 
@@ -37,7 +41,9 @@ plus checks (load, sweep, hold pose, stand) as scripts and pytest.
 
 ## Open questions
 
-(none yet)
+- Bimanual `shoulder_pitch_*` limit -50 is not reachable in the CAD: the upper link meets the shoulder-yaw
+  servo at about -23 deg (bimanual CAD / spec owners).
+- Arm and bimanual specs have no `estimates`; mass is reported from parts only.
 
 ## How to verify
 
