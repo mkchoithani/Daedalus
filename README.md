@@ -122,3 +122,7 @@ No outside money. Each phase has to pay for, or at least cheaply prove, the next
 2. **Mapping a human video onto a robot.** A human hand moves very differently from a 2-finger gripper.
 3. **Users assembling and wiring the kit.** Good assembly guides are hard to generate.
 4. **Keeping the motor catalog correct.** Specs, prices and availability change.
+
+## License
+
+[MIT](LICENSE)
