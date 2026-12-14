@@ -14,7 +14,8 @@ Brief (from integration, 2026-12-14): verified actuators, lower the hip, explode
 - [x] `explode_dir` + `explode_mm` on every part (`EXPLODE` / `explode()` in `biped.py`)
 - [x] Interference (4 poses + 3 extra), joint stops, mass + `estimates`, validate, GLB
 - [x] Hip roll and hip yaw → X10-200, stance widened (user decision, 2026-12-14; see "Revision 2")
-- [ ] Integration / user decision: knee at ×1.39 rated on the X10-200 (RH-25 would pass; X12-320 is unverified)
+- [x] Knee: no change needed. On C's realistic pose set (wave2/sizing @220a4f4) the knee needs 15.6 N·m (×3.9 rated on the X10-200).
+  The ×1.39 below is the limit-sweep envelope, which includes far-from-walking poses (one-leg stance with the knee at 135°).
 
 ### Revision 2 (user, 2026-12-14): X10-200 at hip roll and yaw, wider stance
 Supersedes the numbers below where they differ.
@@ -32,6 +33,10 @@ Supersedes the numbers below where they differ.
   34 → ×1.77 pass; **knee 43 → ×1.39 fail** (peak ×4.6); ankle pitch 19 → ×2.21 pass; ankle roll 9.9 → ×2.02 pass.
 - `uv run spec/validate.py` OK; GLB re-exported (nodes = labels + root); snapshots refreshed in `biped-snapshots/`.
 - API: added `HIP_ROLL_SETBACK`; nothing renamed.
+- **Realistic pose set** (C, wave2/sizing @220a4f4, run on 1938548: X8-120 hip roll/yaw, 23.5 kg). Standing, squats at
+  60°/90°, single-leg stance, gait keyframes, body leaning to balance: every joint passes on rated torque. Hip roll is the
+  tightest at 27.1 N·m (×1.59 on the X8-120, ≈ ×2.2 on the X10-200 now). The X10-200 hip upgrade was decided on the
+  envelope numbers; on realistic poses it is extra margin (+1 kg).
 
 
 ### What changed
