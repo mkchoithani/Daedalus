@@ -13,6 +13,8 @@
 - [x] `engine/sizing/` (pure Python): static gravity + payload, limit sweep, pose files, trajectory inertia term, stance re-rooting for legs, pose-free bound, `--mjcf` MuJoCo inverse dynamics; writes a sized copy, never the spec
 - [x] 12 pytest cases (hand-computed), all passing, MuJoCo included
 - [x] Arm example sized: `engine/sizing/out/arm.*` (results below)
+- [x] Leg-stance fix: the stance foot stays flat and only poses with the CoM over the sole count (footprint from `engine/sizing/examples/biped.overrides.json`). 16 tests pass.
+- [x] Sized `bimanual` (wave1/bimanual-cad @3fc3f64) and `biped` (wave1/biped-cad @fadf0b4): `engine/sizing/out/` (results below)
 
 ## Arm results (rated basis, margin 1.5, 2745 poses)
 
@@ -24,10 +26,34 @@
 | wrist_pitch | 0.35 | 0.137 | 0.035 | 0.52 stall | 3.79 | pass |
 | finger slides | 0.3 | not sized | | | | |
 
+## Two-arm results (wave1/bimanual-cad @3fc3f64; same on both sides; 0.2 kg payload per hand)
+
+| joint | required | actuator | margin rated / stall | status |
+|---|---|---|---|---|
+| shoulder_yaw | 0 (vertical axis) | servo-30kgcm | | needs a trajectory |
+| shoulder_pitch | 1.111 | servo-30kgcm (0.98 / 2.94) | 0.88 / 2.65 | fail on rated |
+| elbow_pitch | 0.564 | servo-20kgcm (0.64 / 1.91) | 1.14 / 3.39 | fail on rated |
+| wrist_pitch | 0.199 | servo-6kgcm (0.52 stall) | 2.61 | pass |
+| wrist_roll | ~0 | servo-6kgcm | | pass |
+
+## Biped results (wave1/biped-cad @fadf0b4; 23.3 kg; single support on each foot, balanced, 100k poses per stance)
+
+Command: `uv run engine/sizing/size.py <biped.robot.json> --overrides engine/sizing/examples/biped.overrides.json --max-poses 100000`
+
+| joint (left; right within 4%) | required | actuator (rated) | margin rated / peak | status |
+|---|---|---|---|---|
+| hip_yaw | 39.7 | X8-120 (43) | 1.08 / 2.65 | fail on rated |
+| hip_roll | 43.4 (right 44.7) | X8-120 (43) | 0.99 / 2.42 | fail on rated |
+| hip_pitch | 40.2 | X12-320 (85, unverified) | 2.12 / 7.97 | pass |
+| knee | 46.1 | X12-320 (85, unverified) | 1.85 / 6.95 | pass |
+| ankle_pitch | 32.0 = 228.7 N x 140 mm to the toe edge | X8-120 (43) | 1.34 / 3.28 | fail on rated |
+| ankle_roll | 12.6 = 228.7 N x 55 mm (half the sole width) | X4-36-L (10.5) | 0.84 / 2.70 | fail on rated |
+
+These are static envelopes over any balanced single-support pose within the joint limits. The hip and knee worst cases are extreme poses (hip roll 45° with hip pitch -110°). Walking loads need a trajectory (from workstream E) or MuJoCo. The X12-320 used for hip pitch and knee is not on myactuator.com. Among verified actuators, only the RH-25 (108 N·m rated, 2.42 kg) passes the knee at 1.5.
+
 The demo values are 1.7-2.6x higher than the static worst case. They pass easily against stall torque, but shoulder and elbow fail against Feetech's rated (continuous) torque.
 
 ## Next
-- [ ] Run sizing on `bimanual` / `biped` specs once workstreams A and B push them
 - [ ] Wave 2: run the `--mjcf` path on real MJCFs; add RH-17 / RH-20 if the humanoid needs harmonic joints
 
 ## Decisions
@@ -50,3 +76,58 @@ The demo values are 1.7-2.6x higher than the static worst case. They pass easily
 - `uv run spec/validate.py` passes
 - `uv run --with pytest --with mujoco pytest engine/sizing/tests` (12 pass)
 - `uv run engine/sizing/size.py spec/examples/arm.robot.json` reproduces the table above
+
+---
+
+# Wave 2 · C2 · Sizing for all robots
+
+**Branch:** `wave2/sizing` (push with `GIT_TERMINAL_PROMPT=0 git push origin HEAD:wave2/sizing`). Merged `origin/feat/portal-ui` at spec 0.2 (355784e).
+
+## Done
+- [x] Engine on spec 0.2:
+  - actuator from `drives` when `joint.actuator` is absent (a mismatch warns)
+  - `limits_mm` for prismatic joints
+  - part `mass_kg`
+  - printed parts scaled up to `estimates.total_mass_kg` when that is larger (`--mass parts` to turn off)
+- [x] Realistic contact poses (`--pose-set`):
+  - pelvis upright, feet flat and level
+  - double support split by moment balance
+  - automatic lean in single support
+  - CoP excursion (80% of the half-sole) with the inverted-pendulum horizontal force
+- [x] `engine/sizing/poses/biped.realistic.json`: stand, squats at 60° and 90°, single leg with the knee straight and at 30°, gait keyframes (heel strike, mid-stance, terminal stance) for each side. All 45 evaluated poses are valid.
+- [x] Envelope and realistic results both reported; recommendations with reasons (`recommended`, `covers_envelope`, `envelope_option`)
+- [x] Stable report format `daedalus-sizing` 1.0: `engine/sizing/sizing-report.schema.json`, documented in the README, deterministic
+- [x] Outputs committed for arm, bimanual and biped (`engine/sizing/out/`); write-up in `engine/sizing/REPORT.md`
+- [x] 22 tests pass (6 new: double support, squat knee, single support versus stance formula, invalid poses, CoP excursion, schema)
+- [x] STEP and zip sizes added to `actuators/README.md`. The pages don't show sizes, so they come from the server's `Content-Length` header; nothing downloaded.
+
+## Results (static, rated basis, 1.5× target)
+
+Biped, realistic set: hip roll 31.3 N·m (X8-120 at 1.38×, fails) and ankle roll 9.9 N·m (X4-36-L at 1.06×, fails); every other joint is at least 1.9×.
+
+Recommended for the biped:
+
+| Joint | Actuator | Change |
+|---|---|---|
+| hip yaw | X6-60 | lighter than X8-120 |
+| hip roll | X10-200 | replaces X8-120 |
+| hip pitch | X10-200 | replaces X12-320 |
+| knee | X10-200 | replaces X12-320 |
+| ankle pitch | X8-120 | keep |
+| ankle roll | X6-60 | replaces X4-36-L |
+
+That set is all verified and 2.7 kg lighter.
+
+Arms (envelope = realistic for a fixed base): STS3250 for shoulder pitch (1.41× two arms, 1.29× arm) and STS3215 12 V for the elbow (1.74×).
+
+## Next
+- [ ] Size from a motion: E2 gait trajectory (`--trajectory`) or S's MJCF (`--mjcf`). This covers yaw axes and dynamics.
+- [ ] Humanoid spec (H) with a humanoid pose set; torso loads on hips and knees
+- [x] Checked B2's revised legs (wave2/biped-rev @1938548): every joint passes the realistic set; hip roll is tightest at 1.59×. Summary in REPORT.md; `examples/biped-rev.overrides.json` added.
+- [ ] Regenerate `out/biped.*` with `biped-rev.overrides.json` once the revised legs reach feat/portal-ui
+
+## Open questions
+1. Should the realistic set (not the envelope) be the contract for `required_torque_nm` on legged robots? It is the engine's default when a pose set is given.
+2. A sole size (`foot` footprint) in the spec would replace `engine/sizing/examples/biped.overrides.json`.
+3. Grip force (`requirements.grip_force_n`) is needed to size the gripper slides.
+4. The X12-320 and RH-32 are still unverified: drop them from the catalog?
