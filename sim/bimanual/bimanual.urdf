@@ -8,97 +8,107 @@
     <visual name="shoulder_beam"><geometry><mesh filename="meshes/shoulder_beam.stl"/></geometry></visual>
     <visual name="actuator_shoulder_yaw_left"><geometry><mesh filename="meshes/actuator_shoulder_yaw_left.stl"/></geometry></visual>
     <visual name="actuator_shoulder_yaw_right"><geometry><mesh filename="meshes/actuator_shoulder_yaw_right.stl"/></geometry></visual>
-    <collision name="torso_base"><geometry><mesh filename="meshes/torso_base_hull.stl"/></geometry></collision>
-    <collision name="torso_block"><geometry><mesh filename="meshes/torso_block_hull.stl"/></geometry></collision>
-    <collision name="shoulder_beam"><geometry><mesh filename="meshes/shoulder_beam_hull.stl"/></geometry></collision>
-    <collision name="actuator_shoulder_yaw_left"><geometry><mesh filename="meshes/actuator_shoulder_yaw_left_hull.stl"/></geometry></collision>
-    <collision name="actuator_shoulder_yaw_right"><geometry><mesh filename="meshes/actuator_shoulder_yaw_right_hull.stl"/></geometry></collision>
+    <collision name="torso_base_hull"><geometry><mesh filename="meshes/torso_base_hull.stl"/></geometry></collision>
+    <collision name="torso_block_c0"><geometry><mesh filename="meshes/torso_block_c0.stl"/></geometry></collision>
+    <collision name="torso_block_c1"><geometry><mesh filename="meshes/torso_block_c1.stl"/></geometry></collision>
+    <collision name="torso_block_c2"><geometry><mesh filename="meshes/torso_block_c2.stl"/></geometry></collision>
+    <collision name="torso_block_c3"><geometry><mesh filename="meshes/torso_block_c3.stl"/></geometry></collision>
+    <collision name="torso_block_c4"><geometry><mesh filename="meshes/torso_block_c4.stl"/></geometry></collision>
+    <collision name="torso_block_c5"><geometry><mesh filename="meshes/torso_block_c5.stl"/></geometry></collision>
+    <collision name="torso_block_c6"><geometry><mesh filename="meshes/torso_block_c6.stl"/></geometry></collision>
+    <collision name="shoulder_beam_hull"><geometry><mesh filename="meshes/shoulder_beam_hull.stl"/></geometry></collision>
+    <collision name="actuator_shoulder_yaw_left_hull"><geometry><mesh filename="meshes/actuator_shoulder_yaw_left_hull.stl"/></geometry></collision>
+    <collision name="actuator_shoulder_yaw_right_hull"><geometry><mesh filename="meshes/actuator_shoulder_yaw_right_hull.stl"/></geometry></collision>
   </link>
   <link name="shoulder_bracket_left">
     <inertial><origin xyz="4.51037e-19 0 0.0459385" rpy="0 0 0"/><mass value="0.079"/><inertia ixx="6.23255e-05" ixy="-3.56762e-06" ixz="6.79053e-21" iyy="4.27216e-05" iyz="-4.83533e-20" izz="3.8262e-05"/></inertial>
     <visual name="shoulder_bracket_left"><geometry><mesh filename="meshes/shoulder_bracket_left.stl"/></geometry></visual>
     <visual name="actuator_shoulder_pitch_left"><geometry><mesh filename="meshes/actuator_shoulder_pitch_left.stl"/></geometry></visual>
-    <collision name="shoulder_bracket_left"><geometry><mesh filename="meshes/shoulder_bracket_left_hull.stl"/></geometry></collision>
-    <collision name="actuator_shoulder_pitch_left"><geometry><mesh filename="meshes/actuator_shoulder_pitch_left_hull.stl"/></geometry></collision>
+    <collision name="shoulder_bracket_left_c0"><geometry><mesh filename="meshes/shoulder_bracket_left_c0.stl"/></geometry></collision>
+    <collision name="shoulder_bracket_left_c1"><geometry><mesh filename="meshes/shoulder_bracket_left_c1.stl"/></geometry></collision>
+    <collision name="shoulder_bracket_left_c2"><geometry><mesh filename="meshes/shoulder_bracket_left_c2.stl"/></geometry></collision>
+    <collision name="actuator_shoulder_pitch_left_hull"><geometry><mesh filename="meshes/actuator_shoulder_pitch_left_hull.stl"/></geometry></collision>
   </link>
   <link name="link_upper_left">
     <inertial><origin xyz="0.0989979 -0.017456 -0.0703884" rpy="0 0 0"/><mass value="0.103"/><inertia ixx="0.000103471" ixy="2.30134e-05" ixz="0.000101046" iyy="0.000229929" iyz="-1.78171e-05" izz="0.000174103"/></inertial>
     <visual name="link_upper_left"><geometry><mesh filename="meshes/link_upper_left.stl"/></geometry></visual>
     <visual name="actuator_elbow_pitch_left"><geometry><mesh filename="meshes/actuator_elbow_pitch_left.stl"/></geometry></visual>
-    <collision name="link_upper_left"><geometry><mesh filename="meshes/link_upper_left_hull.stl"/></geometry></collision>
-    <collision name="actuator_elbow_pitch_left"><geometry><mesh filename="meshes/actuator_elbow_pitch_left_hull.stl"/></geometry></collision>
+    <collision name="link_upper_left_hull"><geometry><mesh filename="meshes/link_upper_left_hull.stl"/></geometry></collision>
+    <collision name="actuator_elbow_pitch_left_hull"><geometry><mesh filename="meshes/actuator_elbow_pitch_left_hull.stl"/></geometry></collision>
   </link>
   <link name="link_forearm_left">
     <inertial><origin xyz="0.0948363 -0.016686 -0.0169572" rpy="0 0 0"/><mass value="0.048"/><inertia ixx="1.1795e-05" ixy="1.22596e-05" ixz="1.30179e-05" iyy="7.91611e-05" iyz="-2.2954e-06" izz="8.22695e-05"/></inertial>
     <visual name="link_forearm_left"><geometry><mesh filename="meshes/link_forearm_left.stl"/></geometry></visual>
     <visual name="actuator_wrist_pitch_left"><geometry><mesh filename="meshes/actuator_wrist_pitch_left.stl"/></geometry></visual>
-    <collision name="link_forearm_left"><geometry><mesh filename="meshes/link_forearm_left_hull.stl"/></geometry></collision>
-    <collision name="actuator_wrist_pitch_left"><geometry><mesh filename="meshes/actuator_wrist_pitch_left_hull.stl"/></geometry></collision>
+    <collision name="link_forearm_left_hull"><geometry><mesh filename="meshes/link_forearm_left_hull.stl"/></geometry></collision>
+    <collision name="actuator_wrist_pitch_left_hull"><geometry><mesh filename="meshes/actuator_wrist_pitch_left_hull.stl"/></geometry></collision>
   </link>
   <link name="link_wrist_left">
     <inertial><origin xyz="0.0260437 -0.00460122 -0.0458729" rpy="0 0 0"/><mass value="0.023"/><inertia ixx="6.7022e-06" ixy="2.05458e-07" ixz="2.37627e-06" iyy="7.83119e-06" iyz="-4.19e-07" izz="3.87977e-06"/></inertial>
     <visual name="link_wrist_left"><geometry><mesh filename="meshes/link_wrist_left.stl"/></geometry></visual>
     <visual name="actuator_wrist_roll_left"><geometry><mesh filename="meshes/actuator_wrist_roll_left.stl"/></geometry></visual>
-    <collision name="link_wrist_left"><geometry><mesh filename="meshes/link_wrist_left_hull.stl"/></geometry></collision>
-    <collision name="actuator_wrist_roll_left"><geometry><mesh filename="meshes/actuator_wrist_roll_left_hull.stl"/></geometry></collision>
+    <collision name="link_wrist_left_hull"><geometry><mesh filename="meshes/link_wrist_left_hull.stl"/></geometry></collision>
+    <collision name="actuator_wrist_roll_left_hull"><geometry><mesh filename="meshes/actuator_wrist_roll_left_hull.stl"/></geometry></collision>
   </link>
   <link name="gripper_palm_left">
     <inertial><origin xyz="0.00299838 -0.000567363 -0.00516116" rpy="0 0 0"/><mass value="0.008"/><inertia ixx="1.9846e-06" ixy="-2.27215e-07" ixz="-2.14923e-07" iyy="7.36064e-07" iyz="3.78967e-08" izz="2.27667e-06"/></inertial>
     <visual name="gripper_palm_left"><geometry><mesh filename="meshes/gripper_palm_left.stl"/></geometry></visual>
-    <collision name="gripper_palm_left"><geometry><mesh filename="meshes/gripper_palm_left_hull.stl"/></geometry></collision>
+    <collision name="gripper_palm_left_hull"><geometry><mesh filename="meshes/gripper_palm_left_hull.stl"/></geometry></collision>
   </link>
   <link name="finger_left_left">
     <inertial><origin xyz="0.00982655 -0.00169825 -0.0172778" rpy="0 0 0"/><mass value="0.002"/><inertia ixx="2.21261e-07" ixy="1.37663e-08" ixz="9.97856e-08" iyy="2.96906e-07" iyz="-1.75949e-08" izz="1.01833e-07"/></inertial>
     <visual name="finger_left_left"><geometry><mesh filename="meshes/finger_left_left.stl"/></geometry></visual>
-    <collision name="finger_left_left"><geometry><mesh filename="meshes/finger_left_left_hull.stl"/></geometry></collision>
+    <collision name="finger_left_left_hull"><geometry><mesh filename="meshes/finger_left_left_hull.stl"/></geometry></collision>
   </link>
   <link name="finger_right_left">
     <inertial><origin xyz="0.00987522 -0.00175133 -0.0172778" rpy="0 0 0"/><mass value="0.002"/><inertia ixx="2.21261e-07" ixy="1.37663e-08" ixz="9.97856e-08" iyy="2.96906e-07" iyz="-1.75949e-08" izz="1.01833e-07"/></inertial>
     <visual name="finger_right_left"><geometry><mesh filename="meshes/finger_right_left.stl"/></geometry></visual>
-    <collision name="finger_right_left"><geometry><mesh filename="meshes/finger_right_left_hull.stl"/></geometry></collision>
+    <collision name="finger_right_left_hull"><geometry><mesh filename="meshes/finger_right_left_hull.stl"/></geometry></collision>
   </link>
   <link name="shoulder_bracket_right">
     <inertial><origin xyz="-2.33277e-18 0 0.0459385" rpy="0 0 0"/><mass value="0.079"/><inertia ixx="6.23255e-05" ixy="3.56762e-06" ixz="1.27993e-21" iyy="4.27216e-05" iyz="-7.13123e-20" izz="3.8262e-05"/></inertial>
     <visual name="shoulder_bracket_right"><geometry><mesh filename="meshes/shoulder_bracket_right.stl"/></geometry></visual>
     <visual name="actuator_shoulder_pitch_right"><geometry><mesh filename="meshes/actuator_shoulder_pitch_right.stl"/></geometry></visual>
-    <collision name="shoulder_bracket_right"><geometry><mesh filename="meshes/shoulder_bracket_right_hull.stl"/></geometry></collision>
-    <collision name="actuator_shoulder_pitch_right"><geometry><mesh filename="meshes/actuator_shoulder_pitch_right_hull.stl"/></geometry></collision>
+    <collision name="shoulder_bracket_right_c0"><geometry><mesh filename="meshes/shoulder_bracket_right_c0.stl"/></geometry></collision>
+    <collision name="shoulder_bracket_right_c1"><geometry><mesh filename="meshes/shoulder_bracket_right_c1.stl"/></geometry></collision>
+    <collision name="shoulder_bracket_right_c2"><geometry><mesh filename="meshes/shoulder_bracket_right_c2.stl"/></geometry></collision>
+    <collision name="actuator_shoulder_pitch_right_hull"><geometry><mesh filename="meshes/actuator_shoulder_pitch_right_hull.stl"/></geometry></collision>
   </link>
   <link name="link_upper_right">
     <inertial><origin xyz="0.0989979 0.017456 -0.0703884" rpy="0 0 0"/><mass value="0.103"/><inertia ixx="0.000103471" ixy="-2.30134e-05" ixz="0.000101046" iyy="0.000229929" iyz="1.78171e-05" izz="0.000174103"/></inertial>
     <visual name="link_upper_right"><geometry><mesh filename="meshes/link_upper_right.stl"/></geometry></visual>
     <visual name="actuator_elbow_pitch_right"><geometry><mesh filename="meshes/actuator_elbow_pitch_right.stl"/></geometry></visual>
-    <collision name="link_upper_right"><geometry><mesh filename="meshes/link_upper_right_hull.stl"/></geometry></collision>
-    <collision name="actuator_elbow_pitch_right"><geometry><mesh filename="meshes/actuator_elbow_pitch_right_hull.stl"/></geometry></collision>
+    <collision name="link_upper_right_hull"><geometry><mesh filename="meshes/link_upper_right_hull.stl"/></geometry></collision>
+    <collision name="actuator_elbow_pitch_right_hull"><geometry><mesh filename="meshes/actuator_elbow_pitch_right_hull.stl"/></geometry></collision>
   </link>
   <link name="link_forearm_right">
     <inertial><origin xyz="0.0948363 0.016686 -0.0169572" rpy="0 0 0"/><mass value="0.048"/><inertia ixx="1.1795e-05" ixy="-1.22596e-05" ixz="1.30179e-05" iyy="7.91611e-05" iyz="2.2954e-06" izz="8.22695e-05"/></inertial>
     <visual name="link_forearm_right"><geometry><mesh filename="meshes/link_forearm_right.stl"/></geometry></visual>
     <visual name="actuator_wrist_pitch_right"><geometry><mesh filename="meshes/actuator_wrist_pitch_right.stl"/></geometry></visual>
-    <collision name="link_forearm_right"><geometry><mesh filename="meshes/link_forearm_right_hull.stl"/></geometry></collision>
-    <collision name="actuator_wrist_pitch_right"><geometry><mesh filename="meshes/actuator_wrist_pitch_right_hull.stl"/></geometry></collision>
+    <collision name="link_forearm_right_hull"><geometry><mesh filename="meshes/link_forearm_right_hull.stl"/></geometry></collision>
+    <collision name="actuator_wrist_pitch_right_hull"><geometry><mesh filename="meshes/actuator_wrist_pitch_right_hull.stl"/></geometry></collision>
   </link>
   <link name="link_wrist_right">
     <inertial><origin xyz="0.0260437 0.00460122 -0.0458729" rpy="0 0 0"/><mass value="0.023"/><inertia ixx="6.7022e-06" ixy="-2.05458e-07" ixz="2.37627e-06" iyy="7.83119e-06" iyz="4.19e-07" izz="3.87977e-06"/></inertial>
     <visual name="link_wrist_right"><geometry><mesh filename="meshes/link_wrist_right.stl"/></geometry></visual>
     <visual name="actuator_wrist_roll_right"><geometry><mesh filename="meshes/actuator_wrist_roll_right.stl"/></geometry></visual>
-    <collision name="link_wrist_right"><geometry><mesh filename="meshes/link_wrist_right_hull.stl"/></geometry></collision>
-    <collision name="actuator_wrist_roll_right"><geometry><mesh filename="meshes/actuator_wrist_roll_right_hull.stl"/></geometry></collision>
+    <collision name="link_wrist_right_hull"><geometry><mesh filename="meshes/link_wrist_right_hull.stl"/></geometry></collision>
+    <collision name="actuator_wrist_roll_right_hull"><geometry><mesh filename="meshes/actuator_wrist_roll_right_hull.stl"/></geometry></collision>
   </link>
   <link name="gripper_palm_right">
     <inertial><origin xyz="0.00299838 0.000567363 -0.00516116" rpy="0 0 0"/><mass value="0.008"/><inertia ixx="1.9846e-06" ixy="2.27215e-07" ixz="-2.14923e-07" iyy="7.36064e-07" iyz="-3.78967e-08" izz="2.27667e-06"/></inertial>
     <visual name="gripper_palm_right"><geometry><mesh filename="meshes/gripper_palm_right.stl"/></geometry></visual>
-    <collision name="gripper_palm_right"><geometry><mesh filename="meshes/gripper_palm_right_hull.stl"/></geometry></collision>
+    <collision name="gripper_palm_right_hull"><geometry><mesh filename="meshes/gripper_palm_right_hull.stl"/></geometry></collision>
   </link>
   <link name="finger_left_right">
     <inertial><origin xyz="0.00987522 0.00175133 -0.0172778" rpy="0 0 0"/><mass value="0.002"/><inertia ixx="2.21261e-07" ixy="-1.37663e-08" ixz="9.97856e-08" iyy="2.96906e-07" iyz="1.75949e-08" izz="1.01833e-07"/></inertial>
     <visual name="finger_left_right"><geometry><mesh filename="meshes/finger_left_right.stl"/></geometry></visual>
-    <collision name="finger_left_right"><geometry><mesh filename="meshes/finger_left_right_hull.stl"/></geometry></collision>
+    <collision name="finger_left_right_hull"><geometry><mesh filename="meshes/finger_left_right_hull.stl"/></geometry></collision>
   </link>
   <link name="finger_right_right">
     <inertial><origin xyz="0.00982655 0.00169825 -0.0172778" rpy="0 0 0"/><mass value="0.002"/><inertia ixx="2.21261e-07" ixy="-1.37663e-08" ixz="9.97856e-08" iyy="2.96906e-07" iyz="1.75949e-08" izz="1.01833e-07"/></inertial>
     <visual name="finger_right_right"><geometry><mesh filename="meshes/finger_right_right.stl"/></geometry></visual>
-    <collision name="finger_right_right"><geometry><mesh filename="meshes/finger_right_right_hull.stl"/></geometry></collision>
+    <collision name="finger_right_right_hull"><geometry><mesh filename="meshes/finger_right_right_hull.stl"/></geometry></collision>
   </link>
   <joint name="shoulder_yaw_left" type="revolute">
     <parent link="torso_base"/><child link="shoulder_bracket_left"/>

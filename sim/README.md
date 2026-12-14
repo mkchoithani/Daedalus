@@ -23,6 +23,7 @@ cad run mujoco-studio --model sim/biped/scene.xml   # look at it
 | `sim/<id>/scene.xml` | Includes `<id>.xml` and adds a floor and a light: **load this one to simulate** |
 | `sim/<id>/meshes/<part>.stl` | Visual mesh of each spec part, in its link's frame, metres |
 | `sim/<id>/meshes/<part>_hull.stl` | Its convex hull (collision) |
+| `sim/<id>/meshes/<part>_c<k>.stl` | Instead of the hull, for a concave part (hull > 1.5 × its volume): a CoACD convex decomposition, seeded so rebuilds are identical |
 | `sim/<id>/build_report.json` | Links and parts, every mass and its source, gains and limits, contact excludes |
 | `sim/<id>/checks.json` | Results of `sim/checks.py` |
 
@@ -46,7 +47,8 @@ cad run mujoco-studio --model sim/biped/scene.xml   # look at it
   These are estimates, not measurements: tune them against hardware.
 - **Grippers:** the driven finger slide converts servo torque through an assumed 10 mm pinion; the other
   finger follows it 1:1 (MJCF `<equality><joint>`, URDF `<mimic>`).
-- **Collision:** each part's convex hull. Body pairs already touching in the built pose get a
+- **Collision:** each part's convex hull, or its CoACD decomposition when the part is concave (one hull of a
+  U-bracket would fill the U and stop joints that the real part clears). Body pairs already touching in the built pose get a
   `<contact><exclude>` (written into the MJCF and listed in `build_report.json`).
 
 ## Checks

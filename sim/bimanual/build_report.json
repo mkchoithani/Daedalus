@@ -499,6 +499,35 @@
       "mimic_of": "finger_left_slide_right"
     }
   },
+  "collision_meshes": {
+    "torso_base": 1,
+    "torso_block": 7,
+    "shoulder_beam": 1,
+    "actuator_shoulder_yaw_left": 1,
+    "shoulder_bracket_left": 3,
+    "actuator_shoulder_pitch_left": 1,
+    "link_upper_left": 1,
+    "actuator_elbow_pitch_left": 1,
+    "link_forearm_left": 1,
+    "actuator_wrist_pitch_left": 1,
+    "link_wrist_left": 1,
+    "actuator_wrist_roll_left": 1,
+    "gripper_palm_left": 1,
+    "finger_left_left": 1,
+    "finger_right_left": 1,
+    "actuator_shoulder_yaw_right": 1,
+    "shoulder_bracket_right": 3,
+    "actuator_shoulder_pitch_right": 1,
+    "link_upper_right": 1,
+    "actuator_elbow_pitch_right": 1,
+    "link_forearm_right": 1,
+    "actuator_wrist_pitch_right": 1,
+    "link_wrist_right": 1,
+    "actuator_wrist_roll_right": 1,
+    "gripper_palm_right": 1,
+    "finger_left_right": 1,
+    "finger_right_right": 1
+  },
   "contact_excludes": [
     [
       "shoulder_bracket_left",

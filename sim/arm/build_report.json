@@ -237,6 +237,21 @@
       "mimic_of": "finger_left_slide"
     }
   },
+  "collision_meshes": {
+    "base_plate": 1,
+    "turntable": 1,
+    "actuator_base_yaw": 1,
+    "shoulder_bracket": 1,
+    "actuator_shoulder_pitch": 1,
+    "link_upper": 1,
+    "actuator_elbow_pitch": 1,
+    "link_forearm": 1,
+    "actuator_wrist_pitch": 1,
+    "link_wrist": 1,
+    "gripper_palm": 1,
+    "finger_left": 1,
+    "finger_right": 1
+  },
   "contact_excludes": [
     [
       "base_plate",

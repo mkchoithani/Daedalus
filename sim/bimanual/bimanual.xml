@@ -14,7 +14,13 @@
     <mesh name="torso_base" file="torso_base.stl"/>
     <mesh name="torso_base_hull" file="torso_base_hull.stl"/>
     <mesh name="torso_block" file="torso_block.stl"/>
-    <mesh name="torso_block_hull" file="torso_block_hull.stl"/>
+    <mesh name="torso_block_c0" file="torso_block_c0.stl"/>
+    <mesh name="torso_block_c1" file="torso_block_c1.stl"/>
+    <mesh name="torso_block_c2" file="torso_block_c2.stl"/>
+    <mesh name="torso_block_c3" file="torso_block_c3.stl"/>
+    <mesh name="torso_block_c4" file="torso_block_c4.stl"/>
+    <mesh name="torso_block_c5" file="torso_block_c5.stl"/>
+    <mesh name="torso_block_c6" file="torso_block_c6.stl"/>
     <mesh name="shoulder_beam" file="shoulder_beam.stl"/>
     <mesh name="shoulder_beam_hull" file="shoulder_beam_hull.stl"/>
     <mesh name="actuator_shoulder_yaw_left" file="actuator_shoulder_yaw_left.stl"/>
@@ -22,7 +28,9 @@
     <mesh name="actuator_shoulder_yaw_right" file="actuator_shoulder_yaw_right.stl"/>
     <mesh name="actuator_shoulder_yaw_right_hull" file="actuator_shoulder_yaw_right_hull.stl"/>
     <mesh name="shoulder_bracket_left" file="shoulder_bracket_left.stl"/>
-    <mesh name="shoulder_bracket_left_hull" file="shoulder_bracket_left_hull.stl"/>
+    <mesh name="shoulder_bracket_left_c0" file="shoulder_bracket_left_c0.stl"/>
+    <mesh name="shoulder_bracket_left_c1" file="shoulder_bracket_left_c1.stl"/>
+    <mesh name="shoulder_bracket_left_c2" file="shoulder_bracket_left_c2.stl"/>
     <mesh name="actuator_shoulder_pitch_left" file="actuator_shoulder_pitch_left.stl"/>
     <mesh name="actuator_shoulder_pitch_left_hull" file="actuator_shoulder_pitch_left_hull.stl"/>
     <mesh name="link_upper_left" file="link_upper_left.stl"/>
@@ -44,7 +52,9 @@
     <mesh name="finger_right_left" file="finger_right_left.stl"/>
     <mesh name="finger_right_left_hull" file="finger_right_left_hull.stl"/>
     <mesh name="shoulder_bracket_right" file="shoulder_bracket_right.stl"/>
-    <mesh name="shoulder_bracket_right_hull" file="shoulder_bracket_right_hull.stl"/>
+    <mesh name="shoulder_bracket_right_c0" file="shoulder_bracket_right_c0.stl"/>
+    <mesh name="shoulder_bracket_right_c1" file="shoulder_bracket_right_c1.stl"/>
+    <mesh name="shoulder_bracket_right_c2" file="shoulder_bracket_right_c2.stl"/>
     <mesh name="actuator_shoulder_pitch_right" file="actuator_shoulder_pitch_right.stl"/>
     <mesh name="actuator_shoulder_pitch_right_hull" file="actuator_shoulder_pitch_right_hull.stl"/>
     <mesh name="link_upper_right" file="link_upper_right.stl"/>
@@ -75,7 +85,13 @@
       <geom name="actuator_shoulder_yaw_left_visual" class="visual" mesh="actuator_shoulder_yaw_left"/>
       <geom name="actuator_shoulder_yaw_right_visual" class="visual" mesh="actuator_shoulder_yaw_right"/>
       <geom name="torso_base" class="collision" mesh="torso_base_hull"/>
-      <geom name="torso_block" class="collision" mesh="torso_block_hull"/>
+      <geom name="torso_block_c0" class="collision" mesh="torso_block_c0"/>
+      <geom name="torso_block_c1" class="collision" mesh="torso_block_c1"/>
+      <geom name="torso_block_c2" class="collision" mesh="torso_block_c2"/>
+      <geom name="torso_block_c3" class="collision" mesh="torso_block_c3"/>
+      <geom name="torso_block_c4" class="collision" mesh="torso_block_c4"/>
+      <geom name="torso_block_c5" class="collision" mesh="torso_block_c5"/>
+      <geom name="torso_block_c6" class="collision" mesh="torso_block_c6"/>
       <geom name="shoulder_beam" class="collision" mesh="shoulder_beam_hull"/>
       <geom name="actuator_shoulder_yaw_left" class="collision" mesh="actuator_shoulder_yaw_left_hull"/>
       <geom name="actuator_shoulder_yaw_right" class="collision" mesh="actuator_shoulder_yaw_right_hull"/>
@@ -84,7 +100,9 @@
         <inertial pos="4.51037e-19 0 0.0459385" mass="0.079" fullinertia="6.23255e-05 4.27216e-05 3.8262e-05 -3.56762e-06 6.79053e-21 -4.83533e-20"/>
         <geom name="shoulder_bracket_left_visual" class="visual" mesh="shoulder_bracket_left"/>
         <geom name="actuator_shoulder_pitch_left_visual" class="visual" mesh="actuator_shoulder_pitch_left"/>
-        <geom name="shoulder_bracket_left" class="collision" mesh="shoulder_bracket_left_hull"/>
+        <geom name="shoulder_bracket_left_c0" class="collision" mesh="shoulder_bracket_left_c0"/>
+        <geom name="shoulder_bracket_left_c1" class="collision" mesh="shoulder_bracket_left_c1"/>
+        <geom name="shoulder_bracket_left_c2" class="collision" mesh="shoulder_bracket_left_c2"/>
         <geom name="actuator_shoulder_pitch_left" class="collision" mesh="actuator_shoulder_pitch_left_hull"/>
         <body name="link_upper_left" pos="0 0 0.055">
           <joint name="shoulder_pitch_left" type="hinge" axis="-0.1736 -0.9848 0" range="-0.872665 2.0944" armature="0.0189492" damping="0.0311944" actuatorfrcrange="-2.94 2.94"/>
@@ -134,7 +152,9 @@
         <inertial pos="-2.33277e-18 0 0.0459385" mass="0.079" fullinertia="6.23255e-05 4.27216e-05 3.8262e-05 3.56762e-06 1.27993e-21 -7.13123e-20"/>
         <geom name="shoulder_bracket_right_visual" class="visual" mesh="shoulder_bracket_right"/>
         <geom name="actuator_shoulder_pitch_right_visual" class="visual" mesh="actuator_shoulder_pitch_right"/>
-        <geom name="shoulder_bracket_right" class="collision" mesh="shoulder_bracket_right_hull"/>
+        <geom name="shoulder_bracket_right_c0" class="collision" mesh="shoulder_bracket_right_c0"/>
+        <geom name="shoulder_bracket_right_c1" class="collision" mesh="shoulder_bracket_right_c1"/>
+        <geom name="shoulder_bracket_right_c2" class="collision" mesh="shoulder_bracket_right_c2"/>
         <geom name="actuator_shoulder_pitch_right" class="collision" mesh="actuator_shoulder_pitch_right_hull"/>
         <body name="link_upper_right" pos="0 0 0.055">
           <joint name="shoulder_pitch_right" type="hinge" axis="0.1736 -0.9848 0" range="-0.872665 2.0944" armature="0.0189492" damping="0.0311944" actuatorfrcrange="-2.94 2.94"/>
