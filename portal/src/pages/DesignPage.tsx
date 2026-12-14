@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useMemo, useState } from 'react'
+import { lazy, Suspense, useCallback, useEffect, useMemo, useState } from 'react'
 import { useSearchParams } from 'react-router-dom'
 import { AnimatePresence, motion } from 'motion/react'
 import { AlertTriangle, Expand, Focus, Gauge, Minus, Plus, RotateCw, Scan, Shrink, Sparkles, Undo2 } from 'lucide-react'
@@ -9,7 +9,22 @@ import { HARDWARE_TOTAL, MARGIN_TARGET, marginColor } from '@/data/project'
 import { actuatorRows, glbUrl, partName, ROBOTS, rowMargin, type Morphology, type RobotEntry, type RobotSpec } from '@/data/robots'
 import { Checkpoint, GlowPill, PageHeader, Panel, PanelTitle, Stat } from '@/components/kit'
 import { Page, Stagger } from '@/components/motion'
-import RobotStage, { useGlbStatus, type StageCommand } from '@/components/viewer/RobotStage'
+import type { StageCommand } from '@/components/viewer/RobotStage'
+import { useGlbStatus } from '@/components/viewer/useGlbStatus'
+
+// three.js, R3F, drei and postprocessing load in their own chunk, only when the 3D stage mounts.
+const RobotStage = lazy(() => import('@/components/viewer/RobotStage'))
+
+function StageLoading() {
+  return (
+    <div className="absolute inset-0 grid place-items-center">
+      <div className="flex items-center gap-2.5 text-xs text-muted-foreground">
+        <span className="size-2 animate-pulse rounded-full bg-teal shadow-[0_0_12px_rgba(63,180,198,0.8)]" />
+        Loading 3D stage
+      </div>
+    </div>
+  )
+}
 import { InspectorOverlay, LayersOverlay } from '@/components/viewer/Overlays'
 import { initialLayerStates, layerDefsFor, type LayerId, type LayerStates } from '@/components/viewer/layers'
 
@@ -136,9 +151,11 @@ export default function DesignPage() {
 
       <motion.section initial={{ opacity: 0, scale: 0.985 }} animate={{ opacity: 1, scale: 1 }} transition={{ duration: 0.8, ease: [0.22, 1, 0.36, 1], delay: 0.1 }}
         className="relative h-[min(74vh,760px)] min-h-[560px] overflow-hidden rounded-3xl border border-line bg-ink">
+        <Suspense fallback={<StageLoading />}>
         <RobotStage key={entry.morphology} spec={spec ?? PLACEHOLDER_SPEC} url={url ?? ''} status={status} onError={() => setLoadFailed(url)}
           layers={layers} selected={selected} onSelect={select} colorByMargin={colorByMargin} explode={explode}
           autoRotate={autoRotate && !selected} onInteract={() => setAutoRotate(false)} command={command} />
+        </Suspense>
 
         <div className="pointer-events-none absolute inset-4 flex items-start justify-between gap-4">
           <LayersOverlay spec={spec} defs={defs} layers={layers} onChange={update} selected={selected} onSelect={p => select(p === selected ? null : p)} />

@@ -301,7 +301,7 @@ function CameraRig({ prep, selected, autoRotate, onInteract, command, explode }:
   }, [command])
 
   // Re-frame once an explode/assemble settles, so the whole robot stays in view.
-  const lastExplode = useRef(explode)
+  const lastExplode = useRef(0) // starts assembled, so an initial ?explode= also re-frames
   useEffect(() => {
     if (!prep || explode === lastExplode.current) return
     lastExplode.current = explode
@@ -476,22 +476,4 @@ export default function RobotStage(props: StageProps & { status: 'checking' | 'r
       </EffectComposer>
     </Canvas>
   )
-}
-
-/** Whether a GLB exists. A missing file must give a placeholder, not a loader crash. */
-export function useGlbStatus(url: string | null): 'checking' | 'ready' | 'missing' {
-  const [state, setState] = useState<{ url: string | null; status: 'checking' | 'ready' | 'missing' }>({ url: null, status: 'checking' })
-  useEffect(() => {
-    if (!url) return
-    let live = true
-    fetch(url, { method: 'HEAD' })
-      .then(r => {
-        const type = r.headers.get('content-type') ?? ''
-        if (live) setState({ url, status: r.ok && !type.includes('text/html') ? 'ready' : 'missing' })
-      })
-      .catch(() => live && setState({ url, status: 'missing' }))
-    return () => { live = false }
-  }, [url])
-  if (!url) return 'missing'
-  return state.url === url ? state.status : 'checking'
 }

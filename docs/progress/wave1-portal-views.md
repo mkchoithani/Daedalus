@@ -13,11 +13,11 @@
 - [x] Exploded view: slider + Explode/Assemble button; critically damped spring, snapped to exact CAD positions at 0; camera re-frames once it settles
 - [x] Isolate and fly-to: click a part in 3D, a Parts-tab row or an actuator-table row → camera-controls `fitToSphere`, the rest fades to 7%, inspector shows spec data; Esc, the ✕ or the "Full robot" pill return. Fit robot / fit part / zoom buttons; wheel does nothing (page scroll keeps working)
 - [x] Deep links for review: `?robot=&part=&explode=&hide=&spin=0`
+- [x] Code splitting: pages are `lazy()` routes, the 3D stage is `lazy()` in the Design page, vendor groups `react` / `three` / `r3f` / `postprocessing` in `vite.config.ts`. Initial load ≈ 105 kB entry + 218 kB React + shared app chunks; three.js (743 kB, one library) loads only with the stage, so `chunkSizeWarningLimit` is 800. No build warnings
 - [x] `npm run build` passes; checked at 1440×900 (headless Chrome screenshots + in-app browser DOM checks: parts-list isolate, Esc, explode toggle, wheel not captured, no console errors); missing-GLB path checked with a temporary local spec (not committed)
 
 ## Next
 - [ ] When A/B push `bimanual.robot.json` / `biped.robot.json` + GLBs: re-run the screenshots with `?robot=bimanual` / `?robot=biped` and tune explode step if needed
-- [ ] Optional: code-split the 3D stage (bundle is 1.8 MB, Vite warns)
 
 ## Decisions
 - Specs are loaded with `import.meta.glob('../../../spec/examples/*.robot.json')` (+ the catalog the same way) so new specs from A and B appear without portal changes once merged. `vite.config.ts` allows `..` for the dev server.
@@ -27,6 +27,8 @@
 - Actuator body → driven joint: label `actuator_<joint>` (contract convention) first, else the moving joint with the same catalog id whose parent equals the body's mount parent (works for the arm's `motor_*` labels).
 - Rated torque = catalog `rated_torque_nm`, else `peak_torque_nm`; flagged "unverified" when the catalog says so.
 - Fly-to uses `fitToSphere` (keeps the viewing angle) rather than `fitToBox` (which snaps to an axis view).
+
+- `useGlbStatus` lives in its own file so the Design page doesn't statically import the stage chunk. The React group has the highest priority because rolldown groups pull in their dependencies, which otherwise dragged React (and the 3D vendors) into the initial load.
 
 ## Open questions (contract)
 - The spec has no explicit link from an actuator body part to the joint it drives; the portal infers it. A `drives: <joint name>` field on parts (or `body: <part label>` on joints) would remove the guess.
