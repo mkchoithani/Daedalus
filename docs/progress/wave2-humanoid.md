@@ -14,26 +14,34 @@ Target 1.2–1.4 m standing, 24–30 DoF.
 - [x] Snapshots front / side / three-quarter (+ squat, reach, arms raised) reviewed
 - [x] `cad model ranges` on waist, elbow, shoulder roll, neck pitch, shoulder pitch; limits inside the stops
 - [x] Final report
-- [ ] When `wave2/biped-rev` merges: rerun `cad run cad/templates/humanoid.py --spec`, re-export the GLB, re-run
-      interference and `--mass` (the CAD follows the legs automatically; the spec and GLB are generated files)
+- [x] Rebuilt on `wave2/biped-rev` @ 7e3669e/1791f9c (biped.py checked out temporarily, not committed here): upper body
+      over the set-back pelvis (x0 = −58.4), torso 300 mm, spec + GLB regenerated, interference, ranges, CoM redone
+- [ ] If biped.py changes again: `cad run cad/templates/humanoid.py --spec`, re-export the GLB, re-run interference and
+      `--mass` (the CAD follows the legs; the spec and GLB are generated files)
 
 ## Done
 - **Model:** 62 parts, 29 joints in build123d (27 actuated DoF + 2 mimic finger slides): legs 12 (from `biped.biped_parts()`),
   waist yaw 1, per arm shoulder pitch / roll / yaw, elbow, wrist roll, gripper (one servo; front finger driven, back finger
   `gripper_mimic_<side>`), neck yaw + pitch. `free()` floating base. States `standing`, `squat`, `arms_raised`, `t_pose`, `reach`;
   sequences `squat_cycle`, `reach_cycle` (both in the GLB as animations).
-- **Size:** 1352 mm tall (head top), 569 mm across the shoulders, 220 mm deep (feet). Pelvis top 837 (biped), waist actuator,
-  torso 905–1166 mm, shoulder pitch axis 1120, elbow 860, wrist 680, fingertips 558, neck pitch 1200, head 1221–1352.
-- **Mass (estimate):** 36.8 kg = actuators 24.55 kg (catalog; legs 18.6, upper body 5.95) + printed PA12-CF 6.82 kg
+- **Size (on biped rev 2):** 1279 mm tall (head top), 613 mm across the shoulders. Pelvis top 724 (biped), waist actuator,
+  torso 793–1093 mm (300 tall, 391 wide, 160 deep), shoulder pitch axis 1048, elbow 758, wrist 578, fingertips ≈ 456,
+  neck pitch 1127, head 1149–1279. The whole upper body stands on the waist axis at x = −58.4 (the pelvis centre).
+- **Mass (estimate):** 36.1 kg = actuators 23.51 kg (catalog; legs 17.56, upper body 5.95) + printed PA12-CF 7.25 kg
   (0.575 g/cm³ of modelled volume, as the biped) + electronics/sensors 2.10 kg (assumed) + 10 % fasteners/bearings/wiring.
-- **Centre of mass (standing, built pose):** (0.7, 0.0, 628) mm. Support polygon (both feet) x −80…140, y −155…155 mm:
-  CoM is 81 mm ahead of the heels and 139 mm behind the toes, centred laterally.
+- **Centre of mass (standing, built pose):** (−41.4, 0.0, 581) mm. Support polygon (both feet) x −135…85, y −165…165 mm:
+  CoM is 94 mm ahead of the heels and 126 mm behind the toes, centred laterally.
+- (Wave 1 legs, superseded: 1352 mm, 36.8 kg, CoM (0.7, 0, 628) in x −80…140.)
 - **Interference:** none at standing, squat, arms_raised, t_pose, reach, and at limit extremes (waist ±90 with an arm forward, elbows −120,
   shoulder roll 90 + elbow −120, neck pitch ±30 with yaw ±80, shoulder pitch +60/−180, wrist roll 150 + gripper open, legs squat).
-  The check was seen to fail on real overlaps: legs adducted (hip roll −25/+25: 12 pairs) and hip roll +45 with the arm hanging
-  (thigh vs fingers / wrist): that is a pose clash, not a stop.
-- **Joint stops (`cad model ranges`):** waist yaw clear over a full turn with the arms hanging; shoulder pitch clear;
-  shoulder roll −111/+91 (pose clash with the pelvis below −4 when hanging); elbow clash with the shoulder yaw actuator at ±131;
+  Pose clashes with the arms hanging (simulator contacts, not stops): hip roll 44, or hip roll 30 with yaw 30 (toes out),
+  touches the front finger to the thigh/shank/knee (≤ 1.2 cm³); hip roll 30 alone, squat and swing are clean. The check was seen to fail on real overlaps:
+  legs adducted (hip roll −25/+25: 12 pairs), and on Wave 1 legs hip roll +45 hit the hanging hand (no longer, arms are wider).
+  On rev 2 it also caught a bug: the electronics were fastened to an unplaced copy and did not turn with the torso (battery
+  vs torso at waist 45); fixed in `build()`.
+- **Joint stops (`cad model ranges`, re-swept on rev 2 after the electronics fix):** waist yaw clear over a full turn with the arms hanging; shoulder pitch clear;
+  shoulder roll −111/+91 (pose clash with the pelvis below −4 when hanging); shoulder yaw clear (with `L_UPPER` 260 the
+  hanging forearm's elbow yoke met the torso bottom at ±14, so the upper arm went to 290 mm and the elbow below the torso); elbow clash with the shoulder yaw actuator at ±131;
   neck pitch −82/+82 (head meets torso at −57/+49). All limits sit inside these.
 - **Caveat learned:** `cad model interference --pose` on a pose outside a joint's limits, or repeated on an unchanged build, can
   return a cached OK without measuring (`0.01 s`, `0 measured`). An early "waist clear to 90" was such a result; `ranges`
@@ -54,8 +62,11 @@ Target 1.2–1.4 m standing, 24–30 DoF.
   wrist roll **Feetech STS3250**; gripper **servo-30kgcm**.
 - **Waist yaw X6-60** (60 N·m peak; yaw carries inertia only, the bending load goes through its cross-roller bearing).
   **Neck yaw/pitch STS3250** (head + camera 0.23 kg, ≈ 0.1 N·m). Neck yaw servo hangs inside the torso top to save 45 mm height.
-- **Arm line from the pelvis:** shoulder roll axis at y = ±219 mm, chosen so the hanging forearm stays 6 mm outside the pelvis's largest
-  plan radius (171 mm, sampled from its edges), so the waist turns a full circle with the arms down; torso width follows (347 mm).
+- **Arm line from the pelvis:** shoulder roll axis at y = ±241 mm, chosen so the hanging forearm stays 6 mm outside the pelvis's largest
+  plan radius about the waist axis (193 mm on rev 2, sampled from its edges), so the waist turns a full circle with the arms
+  down; torso width follows (391 mm). `TORSO_H` 260 → 300 when the pelvis top dropped 837 → 724, to stay near 1.3 m;
+  `L_UPPER` 260 → 290 so the elbow sits below the torso (shoulder yaw free with the arm hanging). Reach 592 mm: shoulder
+  pitch ≈ 10.7 N·m static with 1 kg at full reach, ×1.5 = 16 < X6-60 rated 20.
 - **Signs:** right-hand rule about +X/+Y/+Z for every joint (consistent with the biped): shoulder pitch − raises the arm forward,
   elbow − flexes, neck pitch + looks down; roll + moves the hand to +Y; right side mirrors roll/yaw limits (shoulder roll, shoulder
   yaw, wrist roll).
@@ -68,18 +79,20 @@ Target 1.2–1.4 m standing, 24–30 DoF.
   dirs, CoM in the description). Each actuator has a `<joint>_mount` fixed joint to its parent, as the biped spec does.
 
 ## Open questions
-- `wave2/biped-rev` was not on origin when this was built; the legs are the Wave 1 ones (X12-320 at hip pitch/knee, unverified
-  in the catalog). Regenerate spec + GLB after it merges (checklist above).
+- The committed spec and GLB are built from `wave2/biped-rev`'s biped.py, which this branch does not contain (H must not edit
+  biped.py). Merge biped-rev before or with this branch; with Wave 1's biped.py the CAD still builds (1.35 m, verified earlier)
+  but the spec/GLB would need regenerating.
 - Adduction of a hanging arm, and full hip abduction with the arm hanging, are pose clashes left to the simulator's contacts.
-- Torso is 347 mm wide (shoulders 569 mm) because the arms are placed outside the 320 mm biped pelvis; a narrower pelvis in the biped (or arms in
-  front of the hip line) would give a more human shoulder width.
+- Torso is 391 mm wide (shoulders 613 mm) on a 1.28 m robot because the hanging arms clear the 368 mm rev-2 pelvis at any
+  waist angle. Alternatives: a narrower/rounder pelvis in biped.py, or arms closer with a waist limit of about ±15° when
+  the arms hang (integration's call).
 - Gripper mimic: the spec has no mimic field; `gripper_mimic_<side>` is a plain prismatic joint with no actuator (the description
   says it follows `gripper_<side>`). The sim export (S) should couple them.
 - No vendor STEP bodies; all actuators are proxies.
 
 ## How to verify
 ```bash
-cad run cad/templates/humanoid.py                    # 62 parts, 29 joints, 2 sequences, 1352 mm tall
+cad run cad/templates/humanoid.py                    # 62 parts, 29 joints, 2 sequences, 1279 mm tall (biped rev 2)
 cad model interference <id> --pose standing --pose squat --pose arms_raised --pose t_pose --pose reach   # OK
 cad run cad/templates/humanoid.py --mass             # mass table, CoM, support box
 cad run cad/templates/humanoid.py --spec             # regenerates spec/examples/humanoid.robot.json

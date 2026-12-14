@@ -2,14 +2,14 @@
   "spec_version": "0.2",
   "id": "humanoid",
   "name": "Daedalus humanoid",
-  "summary": "A 1.35 m humanoid: the biped legs plus a turning waist, torso, two arms with grippers and a camera head.",
+  "summary": "A 1.28 m humanoid: the biped legs plus a turning waist, torso, two arms with grippers and a camera head.",
   "morphology": "humanoid",
-  "description": "Assembled in cad/templates/humanoid.py from the biped legs (imported from cad/templates/biped.py) plus a waist yaw, a torso shell with an electronics bay (battery, driver board, compute, IMU), two 5-joint arms (shoulder pitch, roll, yaw, elbow, wrist roll) with a 1-servo two-finger gripper, and a head with a depth camera on neck yaw and pitch: 27 actuated DoF. Built standing, arms hanging straight down, every joint at 0. Frame: +X forward, +Y left, +Z up, soles on z=0; joint origins and axes in that frame and pose. Signs (right-hand rule): pitch about +Y (shoulder - raises the arm forward, elbow - flexes, knee + flexes, neck + looks down); roll about +X (+ moves the hand/foot to +Y); yaw about +Z. The right side mirrors roll and yaw limits. gripper_mimic_<side> follows gripper_<side> (one servo, rack and pinion). Actuators are catalog-size proxy cylinders; electronics and camera are proxy boxes with assumed masses. Standing centre of mass (1, 0, 628) mm; support box x -80..140, y -155..155 mm.",
+  "description": "Assembled in cad/templates/humanoid.py from the biped legs (imported from cad/templates/biped.py) plus a waist yaw, a torso shell with an electronics bay (battery, driver board, compute, IMU), two 5-joint arms (shoulder pitch, roll, yaw, elbow, wrist roll) with a 1-servo two-finger gripper, and a head with a depth camera on neck yaw and pitch: 27 actuated DoF. Built standing, arms hanging straight down, every joint at 0. Frame: +X forward, +Y left, +Z up, soles on z=0; joint origins and axes in that frame and pose. Signs (right-hand rule): pitch about +Y (shoulder - raises the arm forward, elbow - flexes, knee + flexes, neck + looks down); roll about +X (+ moves the hand/foot to +Y); yaw about +Z. The right side mirrors roll and yaw limits. gripper_mimic_<side> follows gripper_<side> (one servo, rack and pinion). Actuators are catalog-size proxy cylinders; electronics and camera are proxy boxes with assumed masses. Standing centre of mass (-41, -0, 581) mm; support box x -135..85, y -165..165 mm.",
   "requirements": {
     "task": "Stand, walk, squat and pick up light objects with two grippers; full-body Wave 2 robot",
     "payload_kg": 1.0,
-    "reach_mm": 562,
-    "height_mm": 1352,
+    "reach_mm": 592,
+    "height_mm": 1279,
     "mass_budget_kg": 45,
     "torque_margin_target": 1.5
   },
@@ -21,8 +21,8 @@
       "side": "center",
       "printed": {
         "material": "PA12-CF",
-        "grams": 1725,
-        "hours": 95.8
+        "grams": 1542,
+        "hours": 85.7
       },
       "explode_dir": [
         0.0,
@@ -37,13 +37,13 @@
       "side": "left",
       "printed": {
         "material": "PA12-CF",
-        "grams": 95,
-        "hours": 5.3
+        "grams": 203,
+        "hours": 11.3
       },
       "explode_dir": [
-        0.0,
-        0.2649,
-        -0.9643
+        -0.6957,
+        0.2051,
+        -0.6885
       ]
     },
     {
@@ -53,13 +53,13 @@
       "side": "left",
       "printed": {
         "material": "PA12-CF",
-        "grams": 152,
-        "hours": 8.4
+        "grams": 267,
+        "hours": 14.8
       },
       "explode_dir": [
-        0.0,
-        0.1526,
-        -0.9883
+        -0.4519,
+        0.168,
+        -0.8761
       ]
     },
     {
@@ -69,13 +69,13 @@
       "side": "left",
       "printed": {
         "material": "PA12-CF",
-        "grams": 439,
-        "hours": 24.4
+        "grams": 346,
+        "hours": 19.2
       },
       "explode_dir": [
-        0.0208,
-        0.0802,
-        -0.9966
+        0.0301,
+        0.1226,
+        -0.992
       ]
     },
     {
@@ -85,13 +85,13 @@
       "side": "left",
       "printed": {
         "material": "PA12-CF",
-        "grams": 486,
-        "hours": 27.0
+        "grams": 407,
+        "hours": 22.6
       },
       "explode_dir": [
         0.0,
-        0.0506,
-        -0.9987
+        0.0656,
+        -0.9978
       ]
     },
     {
@@ -101,13 +101,13 @@
       "side": "left",
       "printed": {
         "material": "PA12-CF",
-        "grams": 124,
-        "hours": 6.9
+        "grams": 156,
+        "hours": 8.7
       },
       "explode_dir": [
         0.0,
-        0.041,
-        -0.9992
+        0.0496,
+        -0.9988
       ]
     },
     {
@@ -117,13 +117,13 @@
       "side": "left",
       "printed": {
         "material": "PA12-CF",
-        "grams": 197,
-        "hours": 10.9
+        "grams": 226,
+        "hours": 12.6
       },
       "explode_dir": [
-        0.0303,
-        0.0363,
-        -0.9989
+        -0.0258,
+        0.0425,
+        -0.9988
       ]
     },
     {
@@ -131,13 +131,13 @@
       "name": "Hip yaw actuator (left)",
       "layer": "actuators",
       "side": "left",
-      "actuator": "myactuator-x8-120",
+      "actuator": "myactuator-x10-200",
       "cad_fidelity": "proxy",
       "drives": "hip_yaw_left",
       "explode_dir": [
-        0.0,
-        0.4594,
-        -0.8882
+        -0.6984,
+        0.3589,
+        -0.6192
       ]
     },
     {
@@ -145,13 +145,13 @@
       "name": "Hip roll actuator (left)",
       "layer": "actuators",
       "side": "left",
-      "actuator": "myactuator-x8-120",
+      "actuator": "myactuator-x10-200",
       "cad_fidelity": "proxy",
       "drives": "hip_roll_left",
       "explode_dir": [
-        0.0,
-        0.1799,
-        -0.9837
+        -0.5572,
+        0.1432,
+        -0.8179
       ]
     },
     {
@@ -159,13 +159,13 @@
       "name": "Hip pitch actuator (left)",
       "layer": "actuators",
       "side": "left",
-      "actuator": "myactuator-x12-320",
+      "actuator": "myactuator-x10-200",
       "cad_fidelity": "proxy",
       "drives": "hip_pitch_left",
       "explode_dir": [
         0.0,
-        0.1033,
-        -0.9947
+        0.1724,
+        -0.985
       ]
     },
     {
@@ -173,13 +173,13 @@
       "name": "Knee actuator (left)",
       "layer": "actuators",
       "side": "left",
-      "actuator": "myactuator-x12-320",
+      "actuator": "myactuator-x10-200",
       "cad_fidelity": "proxy",
       "drives": "knee_left",
       "explode_dir": [
         0.0,
-        0.06,
-        -0.9982
+        0.0805,
+        -0.9968
       ]
     },
     {
@@ -192,8 +192,8 @@
       "drives": "ankle_pitch_left",
       "explode_dir": [
         0.0,
-        0.0423,
-        -0.9991
+        0.0524,
+        -0.9986
       ]
     },
     {
@@ -201,13 +201,13 @@
       "name": "Ankle roll actuator (left)",
       "layer": "actuators",
       "side": "left",
-      "actuator": "myactuator-x4-36-l",
+      "actuator": "myactuator-x6-60",
       "cad_fidelity": "proxy",
       "drives": "ankle_roll_left",
       "explode_dir": [
         0.0,
-        0.0377,
-        -0.9993
+        0.0448,
+        -0.999
       ]
     },
     {
@@ -217,13 +217,13 @@
       "side": "right",
       "printed": {
         "material": "PA12-CF",
-        "grams": 95,
-        "hours": 5.3
+        "grams": 203,
+        "hours": 11.3
       },
       "explode_dir": [
-        0.0,
-        -0.2649,
-        -0.9643
+        -0.6957,
+        -0.2051,
+        -0.6885
       ]
     },
     {
@@ -233,13 +233,13 @@
       "side": "right",
       "printed": {
         "material": "PA12-CF",
-        "grams": 152,
-        "hours": 8.4
+        "grams": 267,
+        "hours": 14.8
       },
       "explode_dir": [
-        0.0,
-        -0.1526,
-        -0.9883
+        -0.4519,
+        -0.168,
+        -0.8761
       ]
     },
     {
@@ -249,13 +249,13 @@
       "side": "right",
       "printed": {
         "material": "PA12-CF",
-        "grams": 439,
-        "hours": 24.4
+        "grams": 346,
+        "hours": 19.2
       },
       "explode_dir": [
-        0.0208,
-        -0.0802,
-        -0.9966
+        0.0301,
+        -0.1226,
+        -0.992
       ]
     },
     {
@@ -265,13 +265,13 @@
       "side": "right",
       "printed": {
         "material": "PA12-CF",
-        "grams": 486,
-        "hours": 27.0
+        "grams": 407,
+        "hours": 22.6
       },
       "explode_dir": [
         0.0,
-        -0.0506,
-        -0.9987
+        -0.0656,
+        -0.9978
       ]
     },
     {
@@ -281,13 +281,13 @@
       "side": "right",
       "printed": {
         "material": "PA12-CF",
-        "grams": 124,
-        "hours": 6.9
+        "grams": 156,
+        "hours": 8.7
       },
       "explode_dir": [
         0.0,
-        -0.041,
-        -0.9992
+        -0.0496,
+        -0.9988
       ]
     },
     {
@@ -297,13 +297,13 @@
       "side": "right",
       "printed": {
         "material": "PA12-CF",
-        "grams": 197,
-        "hours": 10.9
+        "grams": 226,
+        "hours": 12.6
       },
       "explode_dir": [
-        0.0303,
-        -0.0363,
-        -0.9989
+        -0.0258,
+        -0.0425,
+        -0.9988
       ]
     },
     {
@@ -311,13 +311,13 @@
       "name": "Hip yaw actuator (right)",
       "layer": "actuators",
       "side": "right",
-      "actuator": "myactuator-x8-120",
+      "actuator": "myactuator-x10-200",
       "cad_fidelity": "proxy",
       "drives": "hip_yaw_right",
       "explode_dir": [
-        0.0,
-        -0.4594,
-        -0.8882
+        -0.6984,
+        -0.3589,
+        -0.6192
       ]
     },
     {
@@ -325,13 +325,13 @@
       "name": "Hip roll actuator (right)",
       "layer": "actuators",
       "side": "right",
-      "actuator": "myactuator-x8-120",
+      "actuator": "myactuator-x10-200",
       "cad_fidelity": "proxy",
       "drives": "hip_roll_right",
       "explode_dir": [
-        0.0,
-        -0.1799,
-        -0.9837
+        -0.5572,
+        -0.1432,
+        -0.8179
       ]
     },
     {
@@ -339,13 +339,13 @@
       "name": "Hip pitch actuator (right)",
       "layer": "actuators",
       "side": "right",
-      "actuator": "myactuator-x12-320",
+      "actuator": "myactuator-x10-200",
       "cad_fidelity": "proxy",
       "drives": "hip_pitch_right",
       "explode_dir": [
         0.0,
-        -0.1033,
-        -0.9947
+        -0.1724,
+        -0.985
       ]
     },
     {
@@ -353,13 +353,13 @@
       "name": "Knee actuator (right)",
       "layer": "actuators",
       "side": "right",
-      "actuator": "myactuator-x12-320",
+      "actuator": "myactuator-x10-200",
       "cad_fidelity": "proxy",
       "drives": "knee_right",
       "explode_dir": [
         0.0,
-        -0.06,
-        -0.9982
+        -0.0805,
+        -0.9968
       ]
     },
     {
@@ -372,8 +372,8 @@
       "drives": "ankle_pitch_right",
       "explode_dir": [
         0.0,
-        -0.0423,
-        -0.9991
+        -0.0524,
+        -0.9986
       ]
     },
     {
@@ -381,13 +381,13 @@
       "name": "Ankle roll actuator (right)",
       "layer": "actuators",
       "side": "right",
-      "actuator": "myactuator-x4-36-l",
+      "actuator": "myactuator-x6-60",
       "cad_fidelity": "proxy",
       "drives": "ankle_roll_right",
       "explode_dir": [
         0.0,
-        -0.0377,
-        -0.9993
+        -0.0448,
+        -0.999
       ]
     },
     {
@@ -412,8 +412,8 @@
       "side": "center",
       "printed": {
         "material": "PA12-CF",
-        "grams": 867,
-        "hours": 48.2
+        "grams": 1048,
+        "hours": 58.2
       },
       "explode_dir": [
         0.0,
@@ -529,13 +529,13 @@
       "side": "left",
       "printed": {
         "material": "PA12-CF",
-        "grams": 121,
-        "hours": 6.7
+        "grams": 209,
+        "hours": 11.6
       },
       "explode_dir": [
         0.0,
-        0.3206,
-        -0.9472
+        0.2751,
+        -0.9614
       ]
     },
     {
@@ -548,8 +548,8 @@
       "drives": "shoulder_yaw_left",
       "explode_dir": [
         0.0,
-        0.2113,
-        -0.9774
+        0.1829,
+        -0.9831
       ]
     },
     {
@@ -564,8 +564,8 @@
       },
       "explode_dir": [
         0.0,
-        0.1704,
-        -0.9854
+        0.1513,
+        -0.9885
       ]
     },
     {
@@ -578,8 +578,8 @@
       "drives": "elbow_left",
       "explode_dir": [
         0.0,
-        0.1521,
-        -0.9884
+        0.1366,
+        -0.9906
       ]
     },
     {
@@ -594,8 +594,8 @@
       },
       "explode_dir": [
         0.0,
-        0.1099,
-        -0.9939
+        0.1016,
+        -0.9948
       ]
     },
     {
@@ -608,8 +608,8 @@
       "drives": "wrist_roll_left",
       "explode_dir": [
         0.0,
-        0.0861,
-        -0.9963
+        0.0809,
+        -0.9967
       ]
     },
     {
@@ -624,8 +624,8 @@
       },
       "explode_dir": [
         0.0,
-        0.0807,
-        -0.9967
+        0.0761,
+        -0.9971
       ]
     },
     {
@@ -638,8 +638,8 @@
       "drives": "gripper_left",
       "explode_dir": [
         0.0,
-        0.1618,
-        -0.9868
+        0.1529,
+        -0.9882
       ]
     },
     {
@@ -653,9 +653,9 @@
         "hours": 0.6
       },
       "explode_dir": [
-        0.0206,
-        0.0749,
-        -0.997
+        0.0195,
+        0.071,
+        -0.9973
       ]
     },
     {
@@ -669,9 +669,9 @@
         "hours": 0.6
       },
       "explode_dir": [
-        -0.0206,
-        0.0749,
-        -0.997
+        -0.0195,
+        0.071,
+        -0.9973
       ]
     },
     {
@@ -725,13 +725,13 @@
       "side": "right",
       "printed": {
         "material": "PA12-CF",
-        "grams": 121,
-        "hours": 6.7
+        "grams": 209,
+        "hours": 11.6
       },
       "explode_dir": [
         0.0,
-        -0.3206,
-        -0.9472
+        -0.2751,
+        -0.9614
       ]
     },
     {
@@ -744,8 +744,8 @@
       "drives": "shoulder_yaw_right",
       "explode_dir": [
         0.0,
-        -0.2113,
-        -0.9774
+        -0.1829,
+        -0.9831
       ]
     },
     {
@@ -760,8 +760,8 @@
       },
       "explode_dir": [
         0.0,
-        -0.1704,
-        -0.9854
+        -0.1513,
+        -0.9885
       ]
     },
     {
@@ -774,8 +774,8 @@
       "drives": "elbow_right",
       "explode_dir": [
         0.0,
-        -0.1521,
-        -0.9884
+        -0.1366,
+        -0.9906
       ]
     },
     {
@@ -790,8 +790,8 @@
       },
       "explode_dir": [
         0.0,
-        -0.1099,
-        -0.9939
+        -0.1016,
+        -0.9948
       ]
     },
     {
@@ -804,8 +804,8 @@
       "drives": "wrist_roll_right",
       "explode_dir": [
         0.0,
-        -0.0861,
-        -0.9963
+        -0.0809,
+        -0.9967
       ]
     },
     {
@@ -820,8 +820,8 @@
       },
       "explode_dir": [
         0.0,
-        -0.0807,
-        -0.9967
+        -0.0761,
+        -0.9971
       ]
     },
     {
@@ -834,8 +834,8 @@
       "drives": "gripper_right",
       "explode_dir": [
         0.0,
-        -0.1618,
-        -0.9868
+        -0.1529,
+        -0.9882
       ]
     },
     {
@@ -849,9 +849,9 @@
         "hours": 0.6
       },
       "explode_dir": [
-        0.0206,
-        -0.0749,
-        -0.997
+        0.0195,
+        -0.071,
+        -0.9973
       ]
     },
     {
@@ -865,9 +865,9 @@
         "hours": 0.6
       },
       "explode_dir": [
-        -0.0206,
-        -0.0749,
-        -0.997
+        -0.0195,
+        -0.071,
+        -0.9973
       ]
     },
     {
@@ -961,9 +961,9 @@
         1.0
       ],
       "origin_mm": [
-        0.0,
-        100.0,
-        779.0
+        -58.4,
+        110.0,
+        672.6
       ]
     },
     {
@@ -977,15 +977,15 @@
         1.0
       ],
       "origin_mm": [
-        0.0,
-        100.0,
-        779.0
+        -58.4,
+        110.0,
+        672.6
       ],
       "limits_deg": [
-        -40.0,
-        40.0
+        -30.0,
+        30.0
       ],
-      "actuator": "myactuator-x8-120"
+      "actuator": "myactuator-x10-200"
     },
     {
       "name": "hip_yaw_right_mount",
@@ -998,9 +998,9 @@
         1.0
       ],
       "origin_mm": [
-        0.0,
-        -100.0,
-        779.0
+        -58.4,
+        -110.0,
+        672.6
       ]
     },
     {
@@ -1014,15 +1014,15 @@
         1.0
       ],
       "origin_mm": [
-        0.0,
-        -100.0,
-        779.0
+        -58.4,
+        -110.0,
+        672.6
       ],
       "limits_deg": [
-        -40.0,
-        40.0
+        -30.0,
+        30.0
       ],
-      "actuator": "myactuator-x8-120"
+      "actuator": "myactuator-x10-200"
     },
     {
       "name": "hip_roll_left_mount",
@@ -1035,9 +1035,9 @@
         0.0
       ],
       "origin_mm": [
-        0.0,
-        100.0,
-        673.0
+        -116.8,
+        110.0,
+        553.0
       ]
     },
     {
@@ -1051,15 +1051,15 @@
         0.0
       ],
       "origin_mm": [
-        0.0,
-        100.0,
-        673.0
+        -116.8,
+        110.0,
+        553.0
       ],
       "limits_deg": [
         -25.0,
         45.0
       ],
-      "actuator": "myactuator-x8-120"
+      "actuator": "myactuator-x10-200"
     },
     {
       "name": "hip_pitch_left_mount",
@@ -1073,8 +1073,8 @@
       ],
       "origin_mm": [
         0.0,
-        100.0,
-        548.0
+        110.0,
+        553.0
       ]
     },
     {
@@ -1089,14 +1089,14 @@
       ],
       "origin_mm": [
         0.0,
-        100.0,
-        548.0
+        110.0,
+        553.0
       ],
       "limits_deg": [
         -110.0,
         30.0
       ],
-      "actuator": "myactuator-x12-320"
+      "actuator": "myactuator-x10-200"
     },
     {
       "name": "knee_left_mount",
@@ -1110,8 +1110,8 @@
       ],
       "origin_mm": [
         0.0,
-        100.0,
-        338.0
+        110.0,
+        353.0
       ]
     },
     {
@@ -1126,14 +1126,14 @@
       ],
       "origin_mm": [
         0.0,
-        100.0,
-        338.0
+        110.0,
+        353.0
       ],
       "limits_deg": [
         0.0,
         135.0
       ],
-      "actuator": "myactuator-x12-320"
+      "actuator": "myactuator-x10-200"
     },
     {
       "name": "ankle_pitch_left_mount",
@@ -1147,8 +1147,8 @@
       ],
       "origin_mm": [
         0.0,
-        100.0,
-        128.0
+        110.0,
+        153.0
       ]
     },
     {
@@ -1163,8 +1163,8 @@
       ],
       "origin_mm": [
         0.0,
-        100.0,
-        128.0
+        110.0,
+        153.0
       ],
       "limits_deg": [
         -40.0,
@@ -1184,8 +1184,8 @@
       ],
       "origin_mm": [
         0.0,
-        100.0,
-        42.5
+        110.0,
+        55.0
       ]
     },
     {
@@ -1200,14 +1200,14 @@
       ],
       "origin_mm": [
         0.0,
-        100.0,
-        42.5
+        110.0,
+        55.0
       ],
       "limits_deg": [
         -25.0,
         25.0
       ],
-      "actuator": "myactuator-x4-36-l"
+      "actuator": "myactuator-x6-60"
     },
     {
       "name": "hip_roll_right_mount",
@@ -1220,9 +1220,9 @@
         0.0
       ],
       "origin_mm": [
-        0.0,
-        -100.0,
-        673.0
+        -116.8,
+        -110.0,
+        553.0
       ]
     },
     {
@@ -1236,15 +1236,15 @@
         0.0
       ],
       "origin_mm": [
-        0.0,
-        -100.0,
-        673.0
+        -116.8,
+        -110.0,
+        553.0
       ],
       "limits_deg": [
         -45.0,
         25.0
       ],
-      "actuator": "myactuator-x8-120"
+      "actuator": "myactuator-x10-200"
     },
     {
       "name": "hip_pitch_right_mount",
@@ -1258,8 +1258,8 @@
       ],
       "origin_mm": [
         0.0,
-        -100.0,
-        548.0
+        -110.0,
+        553.0
       ]
     },
     {
@@ -1274,14 +1274,14 @@
       ],
       "origin_mm": [
         0.0,
-        -100.0,
-        548.0
+        -110.0,
+        553.0
       ],
       "limits_deg": [
         -110.0,
         30.0
       ],
-      "actuator": "myactuator-x12-320"
+      "actuator": "myactuator-x10-200"
     },
     {
       "name": "knee_right_mount",
@@ -1295,8 +1295,8 @@
       ],
       "origin_mm": [
         0.0,
-        -100.0,
-        338.0
+        -110.0,
+        353.0
       ]
     },
     {
@@ -1311,14 +1311,14 @@
       ],
       "origin_mm": [
         0.0,
-        -100.0,
-        338.0
+        -110.0,
+        353.0
       ],
       "limits_deg": [
         0.0,
         135.0
       ],
-      "actuator": "myactuator-x12-320"
+      "actuator": "myactuator-x10-200"
     },
     {
       "name": "ankle_pitch_right_mount",
@@ -1332,8 +1332,8 @@
       ],
       "origin_mm": [
         0.0,
-        -100.0,
-        128.0
+        -110.0,
+        153.0
       ]
     },
     {
@@ -1348,8 +1348,8 @@
       ],
       "origin_mm": [
         0.0,
-        -100.0,
-        128.0
+        -110.0,
+        153.0
       ],
       "limits_deg": [
         -40.0,
@@ -1369,8 +1369,8 @@
       ],
       "origin_mm": [
         0.0,
-        -100.0,
-        42.5
+        -110.0,
+        55.0
       ]
     },
     {
@@ -1385,14 +1385,14 @@
       ],
       "origin_mm": [
         0.0,
-        -100.0,
-        42.5
+        -110.0,
+        55.0
       ],
       "limits_deg": [
         -25.0,
         25.0
       ],
-      "actuator": "myactuator-x4-36-l"
+      "actuator": "myactuator-x6-60"
     },
     {
       "name": "waist_yaw_mount",
@@ -1405,9 +1405,9 @@
         1.0
       ],
       "origin_mm": [
+        -58.4,
         0.0,
-        0.0,
-        870.8
+        758.1
       ]
     },
     {
@@ -1421,9 +1421,9 @@
         1.0
       ],
       "origin_mm": [
+        -58.4,
         0.0,
-        0.0,
-        904.5
+        791.9
       ],
       "limits_deg": [
         -90.0,
@@ -1442,9 +1442,9 @@
         1.0
       ],
       "origin_mm": [
+        -58.4,
         0.0,
-        0.0,
-        940.5
+        827.9
       ]
     },
     {
@@ -1458,9 +1458,9 @@
         1.0
       ],
       "origin_mm": [
+        -58.4,
         0.0,
-        0.0,
-        993.0
+        880.4
       ]
     },
     {
@@ -1474,9 +1474,9 @@
         1.0
       ],
       "origin_mm": [
+        -58.4,
         0.0,
-        0.0,
-        1033.0
+        920.4
       ]
     },
     {
@@ -1490,9 +1490,9 @@
         1.0
       ],
       "origin_mm": [
+        -58.4,
         0.0,
-        0.0,
-        1065.5
+        952.9
       ]
     },
     {
@@ -1506,9 +1506,9 @@
         0.0
       ],
       "origin_mm": [
-        0.0,
-        219.4,
-        1120.5
+        -58.4,
+        241.5,
+        1047.9
       ]
     },
     {
@@ -1522,9 +1522,9 @@
         0.0
       ],
       "origin_mm": [
-        0.0,
-        219.4,
-        1120.5
+        -58.4,
+        241.5,
+        1047.9
       ],
       "limits_deg": [
         -180.0,
@@ -1543,9 +1543,9 @@
         0.0
       ],
       "origin_mm": [
-        0.0,
-        219.4,
-        1031.5
+        -58.4,
+        241.5,
+        958.9
       ]
     },
     {
@@ -1559,9 +1559,9 @@
         0.0
       ],
       "origin_mm": [
-        0.0,
-        219.4,
-        1031.5
+        -58.4,
+        241.5,
+        958.9
       ],
       "limits_deg": [
         0.0,
@@ -1580,9 +1580,9 @@
         1.0
       ],
       "origin_mm": [
-        0.0,
-        219.4,
-        935.5
+        -58.4,
+        241.5,
+        832.9
       ]
     },
     {
@@ -1596,9 +1596,9 @@
         1.0
       ],
       "origin_mm": [
-        0.0,
-        219.4,
-        905.0
+        -58.4,
+        241.5,
+        802.4
       ],
       "limits_deg": [
         -90.0,
@@ -1617,9 +1617,9 @@
         0.0
       ],
       "origin_mm": [
-        0.0,
-        219.4,
-        860.5
+        -58.4,
+        241.5,
+        757.9
       ]
     },
     {
@@ -1633,9 +1633,9 @@
         0.0
       ],
       "origin_mm": [
-        0.0,
-        219.4,
-        860.5
+        -58.4,
+        241.5,
+        757.9
       ],
       "limits_deg": [
         -120.0,
@@ -1654,9 +1654,9 @@
         1.0
       ],
       "origin_mm": [
-        0.0,
-        219.4,
-        657.9
+        -58.4,
+        241.5,
+        555.3
       ]
     },
     {
@@ -1670,9 +1670,9 @@
         1.0
       ],
       "origin_mm": [
-        0.0,
-        219.4,
-        635.3
+        -58.4,
+        241.5,
+        532.7
       ],
       "limits_deg": [
         -150.0,
@@ -1691,9 +1691,9 @@
         0.0
       ],
       "origin_mm": [
-        0.0,
-        262.0,
-        616.8
+        -58.4,
+        284.1,
+        514.2
       ]
     },
     {
@@ -1707,9 +1707,9 @@
         0.0
       ],
       "origin_mm": [
-        11.0,
-        219.4,
-        618.3
+        -47.4,
+        241.5,
+        515.7
       ],
       "limits_mm": [
         0.0,
@@ -1728,9 +1728,9 @@
         0.0
       ],
       "origin_mm": [
-        -11.0,
-        219.4,
-        618.3
+        -69.4,
+        241.5,
+        515.7
       ],
       "limits_mm": [
         0.0,
@@ -1748,9 +1748,9 @@
         0.0
       ],
       "origin_mm": [
-        0.0,
-        -219.4,
-        1120.5
+        -58.4,
+        -241.5,
+        1047.9
       ]
     },
     {
@@ -1764,9 +1764,9 @@
         0.0
       ],
       "origin_mm": [
-        0.0,
-        -219.4,
-        1120.5
+        -58.4,
+        -241.5,
+        1047.9
       ],
       "limits_deg": [
         -180.0,
@@ -1785,9 +1785,9 @@
         0.0
       ],
       "origin_mm": [
-        0.0,
-        -219.4,
-        1031.5
+        -58.4,
+        -241.5,
+        958.9
       ]
     },
     {
@@ -1801,9 +1801,9 @@
         0.0
       ],
       "origin_mm": [
-        0.0,
-        -219.4,
-        1031.5
+        -58.4,
+        -241.5,
+        958.9
       ],
       "limits_deg": [
         -90.0,
@@ -1822,9 +1822,9 @@
         1.0
       ],
       "origin_mm": [
-        0.0,
-        -219.4,
-        935.5
+        -58.4,
+        -241.5,
+        832.9
       ]
     },
     {
@@ -1838,9 +1838,9 @@
         1.0
       ],
       "origin_mm": [
-        0.0,
-        -219.4,
-        905.0
+        -58.4,
+        -241.5,
+        802.4
       ],
       "limits_deg": [
         -90.0,
@@ -1859,9 +1859,9 @@
         0.0
       ],
       "origin_mm": [
-        0.0,
-        -219.4,
-        860.5
+        -58.4,
+        -241.5,
+        757.9
       ]
     },
     {
@@ -1875,9 +1875,9 @@
         0.0
       ],
       "origin_mm": [
-        0.0,
-        -219.4,
-        860.5
+        -58.4,
+        -241.5,
+        757.9
       ],
       "limits_deg": [
         -120.0,
@@ -1896,9 +1896,9 @@
         1.0
       ],
       "origin_mm": [
-        0.0,
-        -219.4,
-        657.9
+        -58.4,
+        -241.5,
+        555.3
       ]
     },
     {
@@ -1912,9 +1912,9 @@
         1.0
       ],
       "origin_mm": [
-        0.0,
-        -219.4,
-        635.3
+        -58.4,
+        -241.5,
+        532.7
       ],
       "limits_deg": [
         -150.0,
@@ -1933,9 +1933,9 @@
         0.0
       ],
       "origin_mm": [
-        0.0,
-        -262.0,
-        616.8
+        -58.4,
+        -284.1,
+        514.2
       ]
     },
     {
@@ -1949,9 +1949,9 @@
         0.0
       ],
       "origin_mm": [
-        11.0,
-        -219.4,
-        618.3
+        -47.4,
+        -241.5,
+        515.7
       ],
       "limits_mm": [
         0.0,
@@ -1970,9 +1970,9 @@
         0.0
       ],
       "origin_mm": [
-        -11.0,
-        -219.4,
-        618.3
+        -69.4,
+        -241.5,
+        515.7
       ],
       "limits_mm": [
         0.0,
@@ -1990,9 +1990,9 @@
         1.0
       ],
       "origin_mm": [
+        -58.4,
         0.0,
-        0.0,
-        1138.9
+        1066.3
       ]
     },
     {
@@ -2006,9 +2006,9 @@
         1.0
       ],
       "origin_mm": [
+        -58.4,
         0.0,
-        0.0,
-        1162.5
+        1089.9
       ],
       "limits_deg": [
         -80.0,
@@ -2027,9 +2027,9 @@
         0.0
       ],
       "origin_mm": [
+        -58.4,
         0.0,
-        0.0,
-        1200.0
+        1127.4
       ]
     },
     {
@@ -2043,9 +2043,9 @@
         0.0
       ],
       "origin_mm": [
+        -58.4,
         0.0,
-        0.0,
-        1200.0
+        1127.4
       ],
       "limits_deg": [
         -30.0,
@@ -2064,9 +2064,9 @@
         1.0
       ],
       "origin_mm": [
-        77.5,
+        19.1,
         0.0,
-        1293.0
+        1220.4
       ]
     }
   ],
@@ -2075,8 +2075,8 @@
     "glb": "portal/public/models/humanoid.glb"
   },
   "estimates": {
-    "total_mass_kg": 36.8,
-    "actuator_mass_kg": 24.55,
-    "notes": "Catalog actuator masses (24.55 kg) + PA12-CF printed parts at 0.575 g/cm3 of modelled volume (6.86 kg) + electronics and sensors as assumed (2.10 kg), +10% for fasteners, bearings and wiring. Computed by `cad run cad/templates/humanoid.py --mass`."
+    "total_mass_kg": 36.1,
+    "actuator_mass_kg": 23.51,
+    "notes": "Catalog actuator masses (23.51 kg) + PA12-CF printed parts at 0.575 g/cm3 of modelled volume (7.25 kg) + electronics and sensors as assumed (2.10 kg), +10% for fasteners, bearings and wiring. Computed by `cad run cad/templates/humanoid.py --mass`."
   }
 }
