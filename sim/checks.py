@@ -193,7 +193,7 @@ def _stand(m, gain_scale):
     w, x, y, z = d.qpos[3:7]
     up_z = 1 - 2 * (x * x + y * y)                 # body z-axis . world z
     tilt = math.degrees(math.acos(max(-1.0, min(1.0, up_z))))
-    stands = ok and h >= STAND_MIN_HEIGHT_FRACTION * h0 and tilt <= STAND_MAX_TILT_DEG
+    stands = bool(ok and h >= STAND_MIN_HEIGHT_FRACTION * h0 and tilt <= STAND_MAX_TILT_DEG)
     return stands, {"gain_scale": gain_scale, "ok": stands, "height_start_m": round(float(h0), 4),
                     "height_end_m": round(float(h), 4), "tilt_deg": round(tilt, 2),
                     "drift_xy_m": round(float(np.hypot(*(d.qpos[:2] - q0[:2]))), 4),
