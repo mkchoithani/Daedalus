@@ -33,6 +33,7 @@ export interface RobotSpec {
   name: string
   morphology: Morphology
   description?: string
+  summary?: string
   requirements: {
     task?: string; payload_kg?: number; reach_mm?: number; height_mm?: number; mass_budget_kg?: number
     precision_mm?: number; budget_usd?: number; torque_margin_target?: number
