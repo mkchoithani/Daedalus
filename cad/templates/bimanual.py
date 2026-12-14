@@ -230,6 +230,29 @@ def _r(v, nd=1):
     return [round(x, nd) + 0.0 for x in v]
 
 
+TORSO_EXPLODE = {"torso_base": (0, 0, -1), "torso_block": (0, 0, -1), "shoulder_beam": (0, 0, 1)}
+
+
+def explode_dir(part, side):
+    """Unit vector for the portal's exploded view.
+
+    Torso parts move straight down or up, and so does each shoulder stack (yaw servo, bracket,
+    pitch servo). Every other arm part moves from its shoulder pitch axis out through its own
+    centre, so the parts of an arm follow the arm's curve: further along the chain, further along
+    the arm's direction there.
+    """
+    if side == "center":
+        return list(TORSO_EXPLODE[part.label])
+    role = part.label[: -len(side) - 1]
+    if role in ("actuator_shoulder_yaw", "shoulder_bracket", "actuator_shoulder_pitch"):
+        return [0, 0, 1]
+    root = to_world(arm_frames()["shoulder"], dict(SIDES)[side])
+    c = part.center()
+    v = (c.X - root[0], c.Y - root[1], c.Z - root[2])
+    n = math.sqrt(sum(x * x for x in v))
+    return [round(x / n, 4) + 0.0 for x in v]
+
+
 def spec_fragment():
     """Parts (with printed mass estimates) and joints, in the demo pose, for the robot spec."""
     names = {
@@ -256,7 +279,9 @@ def spec_fragment():
             cm3 = p.volume / 1000.0
             grams = round(cm3 * 0.42, 0)          # PLA, ~30 % effective fill, as cad/arm.py's estimates
             entry["printed"] = {"material": "PLA", "grams": grams, "hours": round(grams / 23.0, 1)}
-        parts.append({k: entry[k] for k in ("label", "name", "layer", "side", "actuator", "cad_fidelity", "printed")
+        entry["explode_dir"] = explode_dir(p, side)
+        parts.append({k: entry[k] for k in ("label", "name", "layer", "side", "actuator", "cad_fidelity", "printed",
+                                            "explode_dir")
                       if k in entry})
 
     f = arm_frames()

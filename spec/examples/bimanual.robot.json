@@ -22,7 +22,12 @@
         "material": "PLA",
         "grams": 262.0,
         "hours": 11.4
-      }
+      },
+      "explode_dir": [
+        0,
+        0,
+        -1
+      ]
     },
     {
       "label": "torso_block",
@@ -33,7 +38,12 @@
         "material": "PLA",
         "grams": 160.0,
         "hours": 7.0
-      }
+      },
+      "explode_dir": [
+        0,
+        0,
+        -1
+      ]
     },
     {
       "label": "shoulder_beam",
@@ -44,7 +54,12 @@
         "material": "PLA",
         "grams": 181.0,
         "hours": 7.9
-      }
+      },
+      "explode_dir": [
+        0,
+        0,
+        1
+      ]
     },
     {
       "label": "actuator_shoulder_yaw_left",
@@ -52,7 +67,12 @@
       "layer": "actuators",
       "side": "left",
       "actuator": "servo-30kgcm",
-      "cad_fidelity": "proxy"
+      "cad_fidelity": "proxy",
+      "explode_dir": [
+        0,
+        0,
+        1
+      ]
     },
     {
       "label": "shoulder_bracket_left",
@@ -63,7 +83,12 @@
         "material": "PLA",
         "grams": 24.0,
         "hours": 1.0
-      }
+      },
+      "explode_dir": [
+        0,
+        0,
+        1
+      ]
     },
     {
       "label": "actuator_shoulder_pitch_left",
@@ -71,7 +96,12 @@
       "layer": "actuators",
       "side": "left",
       "actuator": "servo-30kgcm",
-      "cad_fidelity": "proxy"
+      "cad_fidelity": "proxy",
+      "explode_dir": [
+        0,
+        0,
+        1
+      ]
     },
     {
       "label": "link_upper_left",
@@ -82,7 +112,12 @@
         "material": "PLA",
         "grams": 48.0,
         "hours": 2.1
-      }
+      },
+      "explode_dir": [
+        0.8067,
+        -0.1422,
+        -0.5736
+      ]
     },
     {
       "label": "actuator_elbow_pitch_left",
@@ -90,7 +125,12 @@
       "layer": "actuators",
       "side": "left",
       "actuator": "servo-20kgcm",
-      "cad_fidelity": "proxy"
+      "cad_fidelity": "proxy",
+      "explode_dir": [
+        0.8067,
+        -0.1422,
+        -0.5736
+      ]
     },
     {
       "label": "link_forearm_left",
@@ -101,7 +141,12 @@
         "material": "PLA",
         "grams": 30.0,
         "hours": 1.3
-      }
+      },
+      "explode_dir": [
+        0.8754,
+        -0.1543,
+        -0.4582
+      ]
     },
     {
       "label": "actuator_wrist_pitch_left",
@@ -109,7 +154,12 @@
       "layer": "actuators",
       "side": "left",
       "actuator": "servo-6kgcm",
-      "cad_fidelity": "proxy"
+      "cad_fidelity": "proxy",
+      "explode_dir": [
+        0.9042,
+        -0.1594,
+        -0.3963
+      ]
     },
     {
       "label": "link_wrist_left",
@@ -120,7 +170,12 @@
         "material": "PLA",
         "grams": 5.0,
         "hours": 0.2
-      }
+      },
+      "explode_dir": [
+        0.8824,
+        -0.1556,
+        -0.4439
+      ]
     },
     {
       "label": "actuator_wrist_roll_left",
@@ -128,7 +183,12 @@
       "layer": "actuators",
       "side": "left",
       "actuator": "servo-6kgcm",
-      "cad_fidelity": "proxy"
+      "cad_fidelity": "proxy",
+      "explode_dir": [
+        0.8585,
+        -0.1514,
+        -0.49
+      ]
     },
     {
       "label": "gripper_palm_left",
@@ -139,7 +199,12 @@
         "material": "PLA",
         "grams": 8.0,
         "hours": 0.3
-      }
+      },
+      "explode_dir": [
+        0.8404,
+        -0.1482,
+        -0.5213
+      ]
     },
     {
       "label": "finger_left_left",
@@ -150,7 +215,12 @@
         "material": "PLA",
         "grams": 2.0,
         "hours": 0.1
-      }
+      },
+      "explode_dir": [
+        0.8307,
+        -0.0995,
+        -0.5478
+      ]
     },
     {
       "label": "finger_right_left",
@@ -161,7 +231,12 @@
         "material": "PLA",
         "grams": 2.0,
         "hours": 0.1
-      }
+      },
+      "explode_dir": [
+        0.8146,
+        -0.1906,
+        -0.5478
+      ]
     },
     {
       "label": "actuator_shoulder_yaw_right",
@@ -169,7 +244,12 @@
       "layer": "actuators",
       "side": "right",
       "actuator": "servo-30kgcm",
-      "cad_fidelity": "proxy"
+      "cad_fidelity": "proxy",
+      "explode_dir": [
+        0,
+        0,
+        1
+      ]
     },
     {
       "label": "shoulder_bracket_right",
@@ -180,7 +260,12 @@
         "material": "PLA",
         "grams": 24.0,
         "hours": 1.0
-      }
+      },
+      "explode_dir": [
+        0,
+        0,
+        1
+      ]
     },
     {
       "label": "actuator_shoulder_pitch_right",
@@ -188,7 +273,12 @@
       "layer": "actuators",
       "side": "right",
       "actuator": "servo-30kgcm",
-      "cad_fidelity": "proxy"
+      "cad_fidelity": "proxy",
+      "explode_dir": [
+        0,
+        0,
+        1
+      ]
     },
     {
       "label": "link_upper_right",
@@ -199,7 +289,12 @@
         "material": "PLA",
         "grams": 48.0,
         "hours": 2.1
-      }
+      },
+      "explode_dir": [
+        0.8067,
+        0.1422,
+        -0.5736
+      ]
     },
     {
       "label": "actuator_elbow_pitch_right",
@@ -207,7 +302,12 @@
       "layer": "actuators",
       "side": "right",
       "actuator": "servo-20kgcm",
-      "cad_fidelity": "proxy"
+      "cad_fidelity": "proxy",
+      "explode_dir": [
+        0.8067,
+        0.1422,
+        -0.5736
+      ]
     },
     {
       "label": "link_forearm_right",
@@ -218,7 +318,12 @@
         "material": "PLA",
         "grams": 30.0,
         "hours": 1.3
-      }
+      },
+      "explode_dir": [
+        0.8754,
+        0.1543,
+        -0.4582
+      ]
     },
     {
       "label": "actuator_wrist_pitch_right",
@@ -226,7 +331,12 @@
       "layer": "actuators",
       "side": "right",
       "actuator": "servo-6kgcm",
-      "cad_fidelity": "proxy"
+      "cad_fidelity": "proxy",
+      "explode_dir": [
+        0.9042,
+        0.1594,
+        -0.3963
+      ]
     },
     {
       "label": "link_wrist_right",
@@ -237,7 +347,12 @@
         "material": "PLA",
         "grams": 5.0,
         "hours": 0.2
-      }
+      },
+      "explode_dir": [
+        0.8824,
+        0.1556,
+        -0.4439
+      ]
     },
     {
       "label": "actuator_wrist_roll_right",
@@ -245,7 +360,12 @@
       "layer": "actuators",
       "side": "right",
       "actuator": "servo-6kgcm",
-      "cad_fidelity": "proxy"
+      "cad_fidelity": "proxy",
+      "explode_dir": [
+        0.8585,
+        0.1514,
+        -0.49
+      ]
     },
     {
       "label": "gripper_palm_right",
@@ -256,7 +376,12 @@
         "material": "PLA",
         "grams": 8.0,
         "hours": 0.3
-      }
+      },
+      "explode_dir": [
+        0.8404,
+        0.1482,
+        -0.5213
+      ]
     },
     {
       "label": "finger_left_right",
@@ -267,7 +392,12 @@
         "material": "PLA",
         "grams": 2.0,
         "hours": 0.1
-      }
+      },
+      "explode_dir": [
+        0.8146,
+        0.1906,
+        -0.5478
+      ]
     },
     {
       "label": "finger_right_right",
@@ -278,7 +408,12 @@
         "material": "PLA",
         "grams": 2.0,
         "hours": 0.1
-      }
+      },
+      "explode_dir": [
+        0.8307,
+        0.0995,
+        -0.5478
+      ]
     }
   ],
   "joints": [

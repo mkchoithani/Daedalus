@@ -13,6 +13,7 @@ A parametric build123d model of two mirrored 5-joint arms (shoulder yaw, shoulde
 - [x] `cad model interference` clean in the demo pose
 - [x] Snapshots (iso three-quarter, robot front from +X, side hidden-line) reviewed
 - [x] Final report
+- [x] `explode_dir` on every part (each arm explodes along its length); spec revalidated
 
 Possible follow-ups (not in scope): a gripper servo body, real vendor STEP actuators, URDF/MJCF (Wave 2), poses/joints in the CAD document so `cad model interference --pose` and `cad model ranges` can sweep limits.
 
@@ -29,12 +30,14 @@ Possible follow-ups (not in scope): a gripper servo body, real vendor STEP actua
 - **Spec joints** give origins and axes in world coordinates at the demo pose (as `arm.robot.json` does). Pitch axes point so a positive angle raises the link; pitch limits are relative to the link held horizontal; yaw 0 = arm pointing +X. Demo pose: yaw 10° inward, upper arm −35°, forearm −10°, wrist −60° (absolute pitch), roll 0°.
 - **Shoulder pitch lower limit −50°**: swept in a check script; the upper link first meets the bracket base at about −55° (with `PITCH_CLEAR` = 45 mm). Other limits are nominal servo ranges, not swept.
 - **Printed mass** estimates use `cad/arm.py`'s ratio (≈0.42 g per cm³ of solid, hours ≈ grams / 23). The torso block is a 4 mm shell, open at the bottom, so it is not counted solid.
+- **Exploded view (`explode_dir`):** torso plate and block point down, the shoulder beam and each shoulder stack (yaw servo, bracket, pitch servo) point up; every other arm part points from its shoulder pitch axis through its own centre, so each arm comes apart along its curve. Computed by `explode_dir()` in the template. Previewed with offset = dir × amount × distance from the robot's centre (the cad viewer's scaling): the wrist and gripper separate well, but the upper link and elbow servo barely separate, because they point the same way at a similar distance.
 - `cad run cad/templates/bimanual.py --spec` prints the parts and joints fragment; the spec file was generated from it (plus id, requirements and assets) and then committed as plain JSON.
 
 ## Open questions
 
 - Joint frame convention: the schema says "axis in the parent frame", but `arm.robot.json` (and this spec) give world axes at the demo pose. Integration should pick one before URDF/MJCF generation.
 - `limits_deg` on prismatic joints holds millimetres (per the schema description); a `limits` or `limits_mm` key would be clearer.
+- `explode_dir` gives only a direction. How far the portal moves each part is not specified. Scaling the offset by the part's distance from its arm's root (or by its depth in the joint chain), rather than from the robot's centre, would separate the parts near the shoulder too.
 - No schema field for a part's demo-pose joint value or for the robot's zero pose; the demo pose lives only in the description string.
 
 ## How to verify
