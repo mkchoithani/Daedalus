@@ -38,6 +38,8 @@ Supersedes the numbers below where they differ.
   tightest at 27.1 N·m (×1.59 on the X8-120, ≈ ×2.2 on the X10-200 now). The X10-200 hip upgrade was decided on the
   envelope numbers; on realistic poses it is extra margin (+1 kg).
 - **Decision (user, 2026-12-14):** keep the X10-200 at hip roll and yaw for the extra margin.
+- **Downstream importers:** `wave2/humanoid` (H) and the planned `wave3/biped-arms` import `biped_parts()` and rely on the pelvis
+  geometry (top z = 724, centre x = `X_HIP_YAW`, 160 × 368 mm). Keep both stable; note any change here and tell integration.
 
 
 ### What changed
