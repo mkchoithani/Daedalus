@@ -27,7 +27,7 @@ BEAM_X, BEAM_T = 60.0, 20.0                      # shoulder beam across the top 
 ARM_SPACING = 300.0                              # distance between the two shoulder yaw axes
 
 # --- Arm links (mm) ----------------------------------------------------------------------------
-L_UPPER = 160.0      # shoulder pitch -> elbow
+L_UPPER = 140.0      # shoulder pitch -> elbow (160 failed shoulder sizing)
 L_FOREARM = 140.0    # elbow -> wrist pitch
 L_WRIST = 40.0       # wrist pitch -> wrist roll actuator
 UPPER_W, UPPER_T = 40.0, 24.0
@@ -44,13 +44,16 @@ ROLL = 0.0             # wrist roll
 FINGER_OPEN = 0.0      # extra finger opening, mm per finger
 
 # --- Actuators: catalog ids and proxy sizes (diameter, length) from actuators/catalog.json -----
+# Sizes and the STS3250 entry are from the catalog on wave1/actuators (workstream C, 2026-12-14).
+# Servo choice follows C's sizing (rated torque, margin target 1.5): the shoulder pitch needs the
+# STS3250 and the elbow the 12 V STS3215, together with the 140 mm upper arm.
 ACT = {
-    "shoulder_yaw": ("servo-30kgcm", 40.0, 54.0),
-    "shoulder_pitch": ("servo-30kgcm", 40.0, 54.0),
-    "elbow_pitch": ("servo-20kgcm", 40.0, 54.0),
-    "wrist_pitch": ("servo-6kgcm", 30.0, 40.0),
-    "wrist_roll": ("servo-6kgcm", 30.0, 40.0),
-    "gripper": ("servo-6kgcm", 30.0, 40.0),
+    "shoulder_yaw": ("servo-30kgcm", 35.0, 45.2),       # STS3215 12 V; no gravity load
+    "shoulder_pitch": ("feetech-sts3250", 35.0, 45.2),  # STS3250, 1.57 N·m rated
+    "elbow_pitch": ("servo-30kgcm", 35.0, 45.2),        # STS3215 12 V, 0.98 N·m rated
+    "wrist_pitch": ("servo-6kgcm", 26.0, 34.0),         # XL330-M288
+    "wrist_roll": ("servo-6kgcm", 26.0, 34.0),
+    "gripper": ("servo-6kgcm", 26.0, 34.0),
 }
 LIMITS = {
     "shoulder_yaw": (-90, 90),
