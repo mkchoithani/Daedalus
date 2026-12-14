@@ -37,6 +37,7 @@ Supersedes the numbers below where they differ.
   60°/90°, single-leg stance, gait keyframes, body leaning to balance: every joint passes on rated torque. Hip roll is the
   tightest at 27.1 N·m (×1.59 on the X8-120, ≈ ×2.2 on the X10-200 now). The X10-200 hip upgrade was decided on the
   envelope numbers; on realistic poses it is extra margin (+1 kg).
+- **Decision (user, 2026-12-14):** keep the X10-200 at hip roll and yaw for the extra margin.
 
 
 ### What changed
