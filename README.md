@@ -18,9 +18,27 @@ People should spend their time on *what* they need the robot to do, not on the C
 
 > Named after Daedalus, the inventor of Greek myth who built moving statues. The goal is to make anyone that kind of inventor.
 
-**Status:** planning. Nothing is implemented yet. This README is the plan.
+**Status:** early build. The web portal and a parametric CAD arm exist and run on demo data; the rest of the pipeline is still a plan.
 
 ---
+
+## The portal
+
+A first version of the web portal is in [`portal/`](portal/README.md): React, Tailwind, shadcn/ui and Motion, with a React Three Fiber 3D stage. It runs on demo data for now.
+
+**Design** — the arm from [`cad/arm.py`](cad/arm.py) on a 3D stage, with a layers panel (structure, links, motors, gripper, reach envelope, waypoints from video), a part inspector and the torque check.
+
+<p align="center"><img src="docs/images/screens/design.jpg" alt="Design page: the robot arm on a 3D stage with a layers panel" width="100%"></p>
+
+<table>
+  <tr>
+    <td width="33%"><b>Describe</b><br>Chat interview that fills the robot spec, plus the demo video.<br><img src="docs/images/screens/describe.jpg" alt="Describe page: chat interview and robot spec"></td>
+    <td width="33%"><b>Build</b><br>Print kit, parts to buy with total cost, wiring steps.<br><img src="docs/images/screens/build.jpg" alt="Build page: print kit and parts list"></td>
+    <td width="33%"><b>Train &amp; deploy</b><br>Training curve against the 90% check, calibration steps.<br><img src="docs/images/screens/train.jpg" alt="Train page: training curve and calibration steps"></td>
+  </tr>
+</table>
+
+Run it with `cd portal && npm install && npm run dev`.
 
 ## How it works
 
