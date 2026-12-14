@@ -17,9 +17,9 @@ Brief (from integration, 2026-12-14): verified actuators, lower the hip, explode
 
 ### What changed
 - **Spherical hip.** The hip roll actuator (axis X) now sits *behind* the hip pitch actuator at the pitch axis's height
-  (`X_HIP_ROLL` = −116.75 mm), so the roll and pitch axes cross at (0, ±100, 553). The roll bracket is a yoke fore and aft of
+  (`X_HIP_ROLL` = −115 mm), so the roll and pitch axes cross at (0, ±100, 553). The roll bracket is a yoke fore and aft of
   the roll actuator with a bridge underneath and a saddle forward over the pitch actuator. The yaw actuator is tucked into
-  the pelvis right above, its axis at `X_HIP_YAW` = −58.4 mm (over the middle of the hip, not through the crossing: with it at
+  the pelvis right above, its axis at `X_HIP_YAW` = −57.5 mm (over the middle of the hip, not through the crossing: with it at
   x = 0, toes-out 30° swung the two rear roll actuators into each other). The yaw bracket is a disc on the yaw output with
   an arm back to a cradle over the roll actuator; its underside clears the pitch saddle's roll sweep (`ROLL_SWEEP`).
   Hip pitch → pelvis top: 289 → 184 mm. Heights: hip pitch/roll 553, hip yaw 679, pelvis top 737 mm.
