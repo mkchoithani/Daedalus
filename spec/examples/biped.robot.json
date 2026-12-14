@@ -1,12 +1,13 @@
 {
-  "spec_version": "0.1",
+  "spec_version": "0.2",
   "id": "biped",
   "name": "Daedalus biped legs",
+  "summary": "A pelvis and two 6-joint legs, about 0.74 m tall: the lower half of the humanoid.",
   "morphology": "biped",
-  "description": "Pelvis and two 6-joint legs (hip yaw, hip roll, hip pitch, knee, ankle pitch, ankle roll) from cad/templates/biped.py, built standing straight (all joints 0). Frame: +X forward, +Y left, +Z up, soles on z=0; joint origins are world positions in that pose. Actuators are proxy cylinders of the catalog size, cases fixed to the parent link. Pitch joints about +Y (knee + flexes, hip - swings forward, ankle - lifts the toe); roll about +X (+ moves the foot to +Y); yaw about +Z.",
+  "description": "Pelvis and two 6-joint legs (hip yaw, hip roll, hip pitch, knee, ankle pitch, ankle roll) from cad/templates/biped.py, built standing straight (all joints 0). Frame: +X forward, +Y left, +Z up, soles on z=0; joint origins and axes are in this root frame in the built pose. Spherical hip: the roll actuator sits behind the pitch actuator so the roll and pitch axes cross; the yaw axis is 57 mm behind them. Actuators are proxy cylinders of the catalog size, cases fixed to the parent link. Pitch joints about +Y (knee + flexes, hip - swings forward, ankle - lifts the toe); roll about +X (+ moves the foot to +Y); yaw about +Z.",
   "requirements": {
     "task": "Stand, squat and walk on flat ground; lower body for the Wave 2 humanoid",
-    "height_mm": 842,
+    "height_mm": 737,
     "mass_budget_kg": 30,
     "torque_margin_target": 1.5
   },
@@ -20,7 +21,13 @@
         "material": "PA12-CF",
         "grams": 1725,
         "hours": 95.8
-      }
+      },
+      "explode_dir": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "explode_mm": 60
     },
     {
       "label": "hip_yaw_bracket_left",
@@ -29,9 +36,15 @@
       "side": "left",
       "printed": {
         "material": "PA12-CF",
-        "grams": 95,
-        "hours": 5.3
-      }
+        "grams": 182,
+        "hours": 10.1
+      },
+      "explode_dir": [
+        0.0,
+        0.0,
+        -1.0
+      ],
+      "explode_mm": 60
     },
     {
       "label": "hip_roll_bracket_left",
@@ -40,9 +53,15 @@
       "side": "left",
       "printed": {
         "material": "PA12-CF",
-        "grams": 132,
-        "hours": 7.3
-      }
+        "grams": 208,
+        "hours": 11.6
+      },
+      "explode_dir": [
+        0.0,
+        0.287,
+        -0.958
+      ],
+      "explode_mm": 60
     },
     {
       "label": "link_thigh_left",
@@ -53,7 +72,13 @@
         "material": "PA12-CF",
         "grams": 346,
         "hours": 19.2
-      }
+      },
+      "explode_dir": [
+        0.0,
+        0.196,
+        -0.981
+      ],
+      "explode_mm": 70
     },
     {
       "label": "link_shank_left",
@@ -64,7 +89,13 @@
         "material": "PA12-CF",
         "grams": 407,
         "hours": 22.6
-      }
+      },
+      "explode_dir": [
+        0.0,
+        0.196,
+        -0.981
+      ],
+      "explode_mm": 70
     },
     {
       "label": "ankle_bracket_left",
@@ -75,7 +106,13 @@
         "material": "PA12-CF",
         "grams": 156,
         "hours": 8.7
-      }
+      },
+      "explode_dir": [
+        0.0,
+        0.0,
+        -1.0
+      ],
+      "explode_mm": 60
     },
     {
       "label": "foot_left",
@@ -86,7 +123,13 @@
         "material": "PA12-CF",
         "grams": 226,
         "hours": 12.6
-      }
+      },
+      "explode_dir": [
+        0.0,
+        0.0,
+        -1.0
+      ],
+      "explode_mm": 60
     },
     {
       "label": "actuator_hip_yaw_left",
@@ -94,7 +137,14 @@
       "layer": "actuators",
       "side": "left",
       "actuator": "myactuator-x8-120",
-      "cad_fidelity": "proxy"
+      "cad_fidelity": "proxy",
+      "drives": "hip_yaw_left",
+      "explode_dir": [
+        0.0,
+        0.0,
+        -1.0
+      ],
+      "explode_mm": 30
     },
     {
       "label": "actuator_hip_roll_left",
@@ -102,7 +152,14 @@
       "layer": "actuators",
       "side": "left",
       "actuator": "myactuator-x8-120",
-      "cad_fidelity": "proxy"
+      "cad_fidelity": "proxy",
+      "drives": "hip_roll_left",
+      "explode_dir": [
+        -1.0,
+        0.0,
+        0.0
+      ],
+      "explode_mm": 70
     },
     {
       "label": "actuator_hip_pitch_left",
@@ -110,7 +167,14 @@
       "layer": "actuators",
       "side": "left",
       "actuator": "myactuator-x10-200",
-      "cad_fidelity": "proxy"
+      "cad_fidelity": "proxy",
+      "drives": "hip_pitch_left",
+      "explode_dir": [
+        0.0,
+        1.0,
+        0.0
+      ],
+      "explode_mm": 80
     },
     {
       "label": "actuator_knee_left",
@@ -118,7 +182,14 @@
       "layer": "actuators",
       "side": "left",
       "actuator": "myactuator-x10-200",
-      "cad_fidelity": "proxy"
+      "cad_fidelity": "proxy",
+      "drives": "knee_left",
+      "explode_dir": [
+        0.0,
+        1.0,
+        0.0
+      ],
+      "explode_mm": 80
     },
     {
       "label": "actuator_ankle_pitch_left",
@@ -126,7 +197,14 @@
       "layer": "actuators",
       "side": "left",
       "actuator": "myactuator-x8-120",
-      "cad_fidelity": "proxy"
+      "cad_fidelity": "proxy",
+      "drives": "ankle_pitch_left",
+      "explode_dir": [
+        0.0,
+        1.0,
+        0.0
+      ],
+      "explode_mm": 70
     },
     {
       "label": "actuator_ankle_roll_left",
@@ -134,7 +212,14 @@
       "layer": "actuators",
       "side": "left",
       "actuator": "myactuator-x6-60",
-      "cad_fidelity": "proxy"
+      "cad_fidelity": "proxy",
+      "drives": "ankle_roll_left",
+      "explode_dir": [
+        1.0,
+        0.0,
+        0.0
+      ],
+      "explode_mm": 70
     },
     {
       "label": "hip_yaw_bracket_right",
@@ -143,9 +228,15 @@
       "side": "right",
       "printed": {
         "material": "PA12-CF",
-        "grams": 95,
-        "hours": 5.3
-      }
+        "grams": 182,
+        "hours": 10.1
+      },
+      "explode_dir": [
+        0.0,
+        0.0,
+        -1.0
+      ],
+      "explode_mm": 60
     },
     {
       "label": "hip_roll_bracket_right",
@@ -154,9 +245,15 @@
       "side": "right",
       "printed": {
         "material": "PA12-CF",
-        "grams": 132,
-        "hours": 7.3
-      }
+        "grams": 208,
+        "hours": 11.6
+      },
+      "explode_dir": [
+        0.0,
+        -0.287,
+        -0.958
+      ],
+      "explode_mm": 60
     },
     {
       "label": "link_thigh_right",
@@ -167,7 +264,13 @@
         "material": "PA12-CF",
         "grams": 346,
         "hours": 19.2
-      }
+      },
+      "explode_dir": [
+        0.0,
+        -0.196,
+        -0.981
+      ],
+      "explode_mm": 70
     },
     {
       "label": "link_shank_right",
@@ -178,7 +281,13 @@
         "material": "PA12-CF",
         "grams": 407,
         "hours": 22.6
-      }
+      },
+      "explode_dir": [
+        0.0,
+        -0.196,
+        -0.981
+      ],
+      "explode_mm": 70
     },
     {
       "label": "ankle_bracket_right",
@@ -189,7 +298,13 @@
         "material": "PA12-CF",
         "grams": 156,
         "hours": 8.7
-      }
+      },
+      "explode_dir": [
+        0.0,
+        0.0,
+        -1.0
+      ],
+      "explode_mm": 60
     },
     {
       "label": "foot_right",
@@ -200,7 +315,13 @@
         "material": "PA12-CF",
         "grams": 226,
         "hours": 12.6
-      }
+      },
+      "explode_dir": [
+        0.0,
+        0.0,
+        -1.0
+      ],
+      "explode_mm": 60
     },
     {
       "label": "actuator_hip_yaw_right",
@@ -208,7 +329,14 @@
       "layer": "actuators",
       "side": "right",
       "actuator": "myactuator-x8-120",
-      "cad_fidelity": "proxy"
+      "cad_fidelity": "proxy",
+      "drives": "hip_yaw_right",
+      "explode_dir": [
+        0.0,
+        0.0,
+        -1.0
+      ],
+      "explode_mm": 30
     },
     {
       "label": "actuator_hip_roll_right",
@@ -216,7 +344,14 @@
       "layer": "actuators",
       "side": "right",
       "actuator": "myactuator-x8-120",
-      "cad_fidelity": "proxy"
+      "cad_fidelity": "proxy",
+      "drives": "hip_roll_right",
+      "explode_dir": [
+        -1.0,
+        0.0,
+        0.0
+      ],
+      "explode_mm": 70
     },
     {
       "label": "actuator_hip_pitch_right",
@@ -224,7 +359,14 @@
       "layer": "actuators",
       "side": "right",
       "actuator": "myactuator-x10-200",
-      "cad_fidelity": "proxy"
+      "cad_fidelity": "proxy",
+      "drives": "hip_pitch_right",
+      "explode_dir": [
+        0.0,
+        -1.0,
+        0.0
+      ],
+      "explode_mm": 80
     },
     {
       "label": "actuator_knee_right",
@@ -232,7 +374,14 @@
       "layer": "actuators",
       "side": "right",
       "actuator": "myactuator-x10-200",
-      "cad_fidelity": "proxy"
+      "cad_fidelity": "proxy",
+      "drives": "knee_right",
+      "explode_dir": [
+        0.0,
+        -1.0,
+        0.0
+      ],
+      "explode_mm": 80
     },
     {
       "label": "actuator_ankle_pitch_right",
@@ -240,7 +389,14 @@
       "layer": "actuators",
       "side": "right",
       "actuator": "myactuator-x8-120",
-      "cad_fidelity": "proxy"
+      "cad_fidelity": "proxy",
+      "drives": "ankle_pitch_right",
+      "explode_dir": [
+        0.0,
+        -1.0,
+        0.0
+      ],
+      "explode_mm": 70
     },
     {
       "label": "actuator_ankle_roll_right",
@@ -248,7 +404,14 @@
       "layer": "actuators",
       "side": "right",
       "actuator": "myactuator-x6-60",
-      "cad_fidelity": "proxy"
+      "cad_fidelity": "proxy",
+      "drives": "ankle_roll_right",
+      "explode_dir": [
+        1.0,
+        0.0,
+        0.0
+      ],
+      "explode_mm": 70
     }
   ],
   "joints": [
@@ -263,9 +426,9 @@
         1
       ],
       "origin_mm": [
-        0.0,
+        -57.5,
         100.0,
-        784.0
+        678.9
       ]
     },
     {
@@ -279,13 +442,13 @@
         1
       ],
       "origin_mm": [
-        0.0,
+        -57.5,
         100.0,
-        784.0
+        678.9
       ],
       "limits_deg": [
-        -40,
-        40
+        -30,
+        30
       ],
       "actuator": "myactuator-x8-120"
     },
@@ -300,9 +463,9 @@
         0
       ],
       "origin_mm": [
-        0.0,
+        -115.0,
         100.0,
-        678.0
+        553.0
       ]
     },
     {
@@ -316,9 +479,9 @@
         0
       ],
       "origin_mm": [
-        0.0,
+        -115.0,
         100.0,
-        678.0
+        553.0
       ],
       "limits_deg": [
         -25,
@@ -485,9 +648,9 @@
         1
       ],
       "origin_mm": [
-        0.0,
+        -57.5,
         -100.0,
-        784.0
+        678.9
       ]
     },
     {
@@ -501,13 +664,13 @@
         1
       ],
       "origin_mm": [
-        0.0,
+        -57.5,
         -100.0,
-        784.0
+        678.9
       ],
       "limits_deg": [
-        -40,
-        40
+        -30,
+        30
       ],
       "actuator": "myactuator-x8-120"
     },
@@ -522,9 +685,9 @@
         0
       ],
       "origin_mm": [
-        0.0,
+        -115.0,
         -100.0,
-        678.0
+        553.0
       ]
     },
     {
@@ -538,9 +701,9 @@
         0
       ],
       "origin_mm": [
-        0.0,
+        -115.0,
         -100.0,
-        678.0
+        553.0
       ],
       "limits_deg": [
         -45,
@@ -700,5 +863,10 @@
   "assets": {
     "cad_module": "cad/templates/biped.py",
     "glb": "portal/public/models/biped.glb"
+  },
+  "estimates": {
+    "total_mass_kg": 23.5,
+    "actuator_mass_kg": 16.6,
+    "notes": "Workstream B2 estimate: catalog actuator masses (16.6 kg) + PA12-CF printed parts at ~50% solid (4.8 kg) + 10% for fasteners, bearings and wiring (2.1 kg). Standing centre of mass x = -31 mm, z = 430 mm."
   }
 }
