@@ -1,0 +1,2082 @@
+{
+  "spec_version": "0.2",
+  "id": "humanoid",
+  "name": "Daedalus humanoid",
+  "summary": "A 1.35 m humanoid: the biped legs plus a turning waist, torso, two arms with grippers and a camera head.",
+  "morphology": "humanoid",
+  "description": "Assembled in cad/templates/humanoid.py from the biped legs (imported from cad/templates/biped.py) plus a waist yaw, a torso shell with an electronics bay (battery, driver board, compute, IMU), two 5-joint arms (shoulder pitch, roll, yaw, elbow, wrist roll) with a 1-servo two-finger gripper, and a head with a depth camera on neck yaw and pitch: 27 actuated DoF. Built standing, arms hanging straight down, every joint at 0. Frame: +X forward, +Y left, +Z up, soles on z=0; joint origins and axes in that frame and pose. Signs (right-hand rule): pitch about +Y (shoulder - raises the arm forward, elbow - flexes, knee + flexes, neck + looks down); roll about +X (+ moves the hand/foot to +Y); yaw about +Z. The right side mirrors roll and yaw limits. gripper_mimic_<side> follows gripper_<side> (one servo, rack and pinion). Actuators are catalog-size proxy cylinders; electronics and camera are proxy boxes with assumed masses. Standing centre of mass (1, 0, 627) mm; support box x -80..140, y -155..155 mm.",
+  "requirements": {
+    "task": "Stand, walk, squat and pick up light objects with two grippers; full-body Wave 2 robot",
+    "payload_kg": 1.0,
+    "reach_mm": 562,
+    "height_mm": 1352,
+    "mass_budget_kg": 45,
+    "torque_margin_target": 1.5
+  },
+  "parts": [
+    {
+      "label": "pelvis",
+      "name": "Pelvis",
+      "layer": "structure",
+      "side": "center",
+      "printed": {
+        "material": "PA12-CF",
+        "grams": 1725,
+        "hours": 95.8
+      },
+      "explode_dir": [
+        0.0,
+        0.0,
+        -1.0
+      ]
+    },
+    {
+      "label": "hip_yaw_bracket_left",
+      "name": "Hip yaw bracket (left)",
+      "layer": "structure",
+      "side": "left",
+      "printed": {
+        "material": "PA12-CF",
+        "grams": 95,
+        "hours": 5.3
+      },
+      "explode_dir": [
+        0.0,
+        0.2649,
+        -0.9643
+      ]
+    },
+    {
+      "label": "hip_roll_bracket_left",
+      "name": "Hip roll bracket (left)",
+      "layer": "structure",
+      "side": "left",
+      "printed": {
+        "material": "PA12-CF",
+        "grams": 152,
+        "hours": 8.4
+      },
+      "explode_dir": [
+        0.0,
+        0.1526,
+        -0.9883
+      ]
+    },
+    {
+      "label": "link_thigh_left",
+      "name": "Link thigh (left)",
+      "layer": "links",
+      "side": "left",
+      "printed": {
+        "material": "PA12-CF",
+        "grams": 439,
+        "hours": 24.4
+      },
+      "explode_dir": [
+        0.0208,
+        0.0802,
+        -0.9966
+      ]
+    },
+    {
+      "label": "link_shank_left",
+      "name": "Link shank (left)",
+      "layer": "links",
+      "side": "left",
+      "printed": {
+        "material": "PA12-CF",
+        "grams": 486,
+        "hours": 27.0
+      },
+      "explode_dir": [
+        0.0,
+        0.0506,
+        -0.9987
+      ]
+    },
+    {
+      "label": "ankle_bracket_left",
+      "name": "Ankle bracket (left)",
+      "layer": "structure",
+      "side": "left",
+      "printed": {
+        "material": "PA12-CF",
+        "grams": 124,
+        "hours": 6.9
+      },
+      "explode_dir": [
+        0.0,
+        0.041,
+        -0.9992
+      ]
+    },
+    {
+      "label": "foot_left",
+      "name": "Foot (left)",
+      "layer": "links",
+      "side": "left",
+      "printed": {
+        "material": "PA12-CF",
+        "grams": 197,
+        "hours": 10.9
+      },
+      "explode_dir": [
+        0.0303,
+        0.0363,
+        -0.9989
+      ]
+    },
+    {
+      "label": "actuator_hip_yaw_left",
+      "name": "Hip yaw actuator (left)",
+      "layer": "actuators",
+      "side": "left",
+      "actuator": "myactuator-x8-120",
+      "cad_fidelity": "proxy",
+      "drives": "hip_yaw_left",
+      "explode_dir": [
+        0.0,
+        0.4594,
+        -0.8882
+      ]
+    },
+    {
+      "label": "actuator_hip_roll_left",
+      "name": "Hip roll actuator (left)",
+      "layer": "actuators",
+      "side": "left",
+      "actuator": "myactuator-x8-120",
+      "cad_fidelity": "proxy",
+      "drives": "hip_roll_left",
+      "explode_dir": [
+        0.0,
+        0.1799,
+        -0.9837
+      ]
+    },
+    {
+      "label": "actuator_hip_pitch_left",
+      "name": "Hip pitch actuator (left)",
+      "layer": "actuators",
+      "side": "left",
+      "actuator": "myactuator-x12-320",
+      "cad_fidelity": "proxy",
+      "drives": "hip_pitch_left",
+      "explode_dir": [
+        0.0,
+        0.1033,
+        -0.9947
+      ]
+    },
+    {
+      "label": "actuator_knee_left",
+      "name": "Knee actuator (left)",
+      "layer": "actuators",
+      "side": "left",
+      "actuator": "myactuator-x12-320",
+      "cad_fidelity": "proxy",
+      "drives": "knee_left",
+      "explode_dir": [
+        0.0,
+        0.06,
+        -0.9982
+      ]
+    },
+    {
+      "label": "actuator_ankle_pitch_left",
+      "name": "Ankle pitch actuator (left)",
+      "layer": "actuators",
+      "side": "left",
+      "actuator": "myactuator-x8-120",
+      "cad_fidelity": "proxy",
+      "drives": "ankle_pitch_left",
+      "explode_dir": [
+        0.0,
+        0.0423,
+        -0.9991
+      ]
+    },
+    {
+      "label": "actuator_ankle_roll_left",
+      "name": "Ankle roll actuator (left)",
+      "layer": "actuators",
+      "side": "left",
+      "actuator": "myactuator-x4-36-l",
+      "cad_fidelity": "proxy",
+      "drives": "ankle_roll_left",
+      "explode_dir": [
+        0.0,
+        0.0377,
+        -0.9993
+      ]
+    },
+    {
+      "label": "hip_yaw_bracket_right",
+      "name": "Hip yaw bracket (right)",
+      "layer": "structure",
+      "side": "right",
+      "printed": {
+        "material": "PA12-CF",
+        "grams": 95,
+        "hours": 5.3
+      },
+      "explode_dir": [
+        0.0,
+        -0.2649,
+        -0.9643
+      ]
+    },
+    {
+      "label": "hip_roll_bracket_right",
+      "name": "Hip roll bracket (right)",
+      "layer": "structure",
+      "side": "right",
+      "printed": {
+        "material": "PA12-CF",
+        "grams": 152,
+        "hours": 8.4
+      },
+      "explode_dir": [
+        0.0,
+        -0.1526,
+        -0.9883
+      ]
+    },
+    {
+      "label": "link_thigh_right",
+      "name": "Link thigh (right)",
+      "layer": "links",
+      "side": "right",
+      "printed": {
+        "material": "PA12-CF",
+        "grams": 439,
+        "hours": 24.4
+      },
+      "explode_dir": [
+        0.0208,
+        -0.0802,
+        -0.9966
+      ]
+    },
+    {
+      "label": "link_shank_right",
+      "name": "Link shank (right)",
+      "layer": "links",
+      "side": "right",
+      "printed": {
+        "material": "PA12-CF",
+        "grams": 486,
+        "hours": 27.0
+      },
+      "explode_dir": [
+        0.0,
+        -0.0506,
+        -0.9987
+      ]
+    },
+    {
+      "label": "ankle_bracket_right",
+      "name": "Ankle bracket (right)",
+      "layer": "structure",
+      "side": "right",
+      "printed": {
+        "material": "PA12-CF",
+        "grams": 124,
+        "hours": 6.9
+      },
+      "explode_dir": [
+        0.0,
+        -0.041,
+        -0.9992
+      ]
+    },
+    {
+      "label": "foot_right",
+      "name": "Foot (right)",
+      "layer": "links",
+      "side": "right",
+      "printed": {
+        "material": "PA12-CF",
+        "grams": 197,
+        "hours": 10.9
+      },
+      "explode_dir": [
+        0.0303,
+        -0.0363,
+        -0.9989
+      ]
+    },
+    {
+      "label": "actuator_hip_yaw_right",
+      "name": "Hip yaw actuator (right)",
+      "layer": "actuators",
+      "side": "right",
+      "actuator": "myactuator-x8-120",
+      "cad_fidelity": "proxy",
+      "drives": "hip_yaw_right",
+      "explode_dir": [
+        0.0,
+        -0.4594,
+        -0.8882
+      ]
+    },
+    {
+      "label": "actuator_hip_roll_right",
+      "name": "Hip roll actuator (right)",
+      "layer": "actuators",
+      "side": "right",
+      "actuator": "myactuator-x8-120",
+      "cad_fidelity": "proxy",
+      "drives": "hip_roll_right",
+      "explode_dir": [
+        0.0,
+        -0.1799,
+        -0.9837
+      ]
+    },
+    {
+      "label": "actuator_hip_pitch_right",
+      "name": "Hip pitch actuator (right)",
+      "layer": "actuators",
+      "side": "right",
+      "actuator": "myactuator-x12-320",
+      "cad_fidelity": "proxy",
+      "drives": "hip_pitch_right",
+      "explode_dir": [
+        0.0,
+        -0.1033,
+        -0.9947
+      ]
+    },
+    {
+      "label": "actuator_knee_right",
+      "name": "Knee actuator (right)",
+      "layer": "actuators",
+      "side": "right",
+      "actuator": "myactuator-x12-320",
+      "cad_fidelity": "proxy",
+      "drives": "knee_right",
+      "explode_dir": [
+        0.0,
+        -0.06,
+        -0.9982
+      ]
+    },
+    {
+      "label": "actuator_ankle_pitch_right",
+      "name": "Ankle pitch actuator (right)",
+      "layer": "actuators",
+      "side": "right",
+      "actuator": "myactuator-x8-120",
+      "cad_fidelity": "proxy",
+      "drives": "ankle_pitch_right",
+      "explode_dir": [
+        0.0,
+        -0.0423,
+        -0.9991
+      ]
+    },
+    {
+      "label": "actuator_ankle_roll_right",
+      "name": "Ankle roll actuator (right)",
+      "layer": "actuators",
+      "side": "right",
+      "actuator": "myactuator-x4-36-l",
+      "cad_fidelity": "proxy",
+      "drives": "ankle_roll_right",
+      "explode_dir": [
+        0.0,
+        -0.0377,
+        -0.9993
+      ]
+    },
+    {
+      "label": "actuator_waist_yaw",
+      "name": "Waist yaw actuator",
+      "layer": "actuators",
+      "side": "center",
+      "actuator": "myactuator-x6-60",
+      "cad_fidelity": "proxy",
+      "drives": "waist_yaw",
+      "explode_dir": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "explode_mm": 60
+    },
+    {
+      "label": "torso",
+      "name": "Torso shell",
+      "layer": "structure",
+      "side": "center",
+      "printed": {
+        "material": "PA12-CF",
+        "grams": 831,
+        "hours": 46.2
+      },
+      "explode_dir": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "explode_mm": 160
+    },
+    {
+      "label": "battery",
+      "name": "Battery, 48 V 5 Ah Li-ion pack (assumed)",
+      "layer": "electronics",
+      "side": "center",
+      "cad_fidelity": "proxy",
+      "mass_kg": 1.4,
+      "explode_dir": [
+        1.0,
+        0.0,
+        0.0
+      ],
+      "explode_mm": 250
+    },
+    {
+      "label": "driver_board",
+      "name": "Power distribution and CAN bus board",
+      "layer": "electronics",
+      "side": "center",
+      "cad_fidelity": "proxy",
+      "mass_kg": 0.25,
+      "explode_dir": [
+        1.0,
+        0.0,
+        0.0
+      ],
+      "explode_mm": 250
+    },
+    {
+      "label": "compute",
+      "name": "Onboard computer (Jetson-class module + carrier)",
+      "layer": "electronics",
+      "side": "center",
+      "cad_fidelity": "proxy",
+      "mass_kg": 0.35,
+      "explode_dir": [
+        1.0,
+        0.0,
+        0.0
+      ],
+      "explode_mm": 250
+    },
+    {
+      "label": "imu",
+      "name": "IMU",
+      "layer": "sensors",
+      "side": "center",
+      "cad_fidelity": "proxy",
+      "mass_kg": 0.02,
+      "explode_dir": [
+        1.0,
+        0.0,
+        0.0
+      ],
+      "explode_mm": 250
+    },
+    {
+      "label": "actuator_shoulder_pitch_left",
+      "name": "Shoulder pitch actuator (left)",
+      "layer": "actuators",
+      "side": "left",
+      "actuator": "myactuator-x6-60",
+      "cad_fidelity": "proxy",
+      "drives": "shoulder_pitch_left",
+      "explode_dir": [
+        0.0,
+        1.0,
+        0.0
+      ]
+    },
+    {
+      "label": "shoulder_bracket_left",
+      "name": "Shoulder bracket (left)",
+      "layer": "structure",
+      "side": "left",
+      "printed": {
+        "material": "PA12-CF",
+        "grams": 72,
+        "hours": 4.0
+      },
+      "explode_dir": [
+        0.0,
+        0.8953,
+        -0.4455
+      ]
+    },
+    {
+      "label": "actuator_shoulder_roll_left",
+      "name": "Shoulder roll actuator (left)",
+      "layer": "actuators",
+      "side": "left",
+      "actuator": "myactuator-x6-60",
+      "cad_fidelity": "proxy",
+      "drives": "shoulder_roll_left",
+      "explode_dir": [
+        0.0,
+        0.4099,
+        -0.9121
+      ]
+    },
+    {
+      "label": "link_upper_left",
+      "name": "Link upper (left)",
+      "layer": "links",
+      "side": "left",
+      "printed": {
+        "material": "PA12-CF",
+        "grams": 121,
+        "hours": 6.7
+      },
+      "explode_dir": [
+        0.0,
+        0.3206,
+        -0.9472
+      ]
+    },
+    {
+      "label": "actuator_shoulder_yaw_left",
+      "name": "Shoulder yaw actuator (left)",
+      "layer": "actuators",
+      "side": "left",
+      "actuator": "myactuator-x4-36-l",
+      "cad_fidelity": "proxy",
+      "drives": "shoulder_yaw_left",
+      "explode_dir": [
+        0.0,
+        0.2113,
+        -0.9774
+      ]
+    },
+    {
+      "label": "elbow_bracket_left",
+      "name": "Elbow bracket (left)",
+      "layer": "structure",
+      "side": "left",
+      "printed": {
+        "material": "PA12-CF",
+        "grams": 44,
+        "hours": 2.4
+      },
+      "explode_dir": [
+        0.0,
+        0.1704,
+        -0.9854
+      ]
+    },
+    {
+      "label": "actuator_elbow_left",
+      "name": "Elbow actuator (left)",
+      "layer": "actuators",
+      "side": "left",
+      "actuator": "myactuator-x4-36-l",
+      "cad_fidelity": "proxy",
+      "drives": "elbow_left",
+      "explode_dir": [
+        0.0,
+        0.1521,
+        -0.9884
+      ]
+    },
+    {
+      "label": "link_forearm_left",
+      "name": "Link forearm (left)",
+      "layer": "links",
+      "side": "left",
+      "printed": {
+        "material": "PA12-CF",
+        "grams": 264,
+        "hours": 14.7
+      },
+      "explode_dir": [
+        0.0,
+        0.1099,
+        -0.9939
+      ]
+    },
+    {
+      "label": "actuator_wrist_roll_left",
+      "name": "Wrist roll actuator (left)",
+      "layer": "actuators",
+      "side": "left",
+      "actuator": "feetech-sts3250",
+      "cad_fidelity": "proxy",
+      "drives": "wrist_roll_left",
+      "explode_dir": [
+        0.0,
+        0.0861,
+        -0.9963
+      ]
+    },
+    {
+      "label": "gripper_palm_left",
+      "name": "Gripper palm (left)",
+      "layer": "gripper",
+      "side": "left",
+      "printed": {
+        "material": "PA12-CF",
+        "grams": 26,
+        "hours": 1.4
+      },
+      "explode_dir": [
+        0.0,
+        0.0807,
+        -0.9967
+      ]
+    },
+    {
+      "label": "actuator_gripper_left",
+      "name": "Gripper actuator (left)",
+      "layer": "actuators",
+      "side": "left",
+      "actuator": "servo-30kgcm",
+      "cad_fidelity": "proxy",
+      "drives": "gripper_left",
+      "explode_dir": [
+        0.0,
+        0.1618,
+        -0.9868
+      ]
+    },
+    {
+      "label": "finger_front_left",
+      "name": "Finger front (left)",
+      "layer": "gripper",
+      "side": "left",
+      "printed": {
+        "material": "PA12-CF",
+        "grams": 10,
+        "hours": 0.6
+      },
+      "explode_dir": [
+        0.0206,
+        0.0749,
+        -0.997
+      ]
+    },
+    {
+      "label": "finger_back_left",
+      "name": "Finger back (left)",
+      "layer": "gripper",
+      "side": "left",
+      "printed": {
+        "material": "PA12-CF",
+        "grams": 10,
+        "hours": 0.6
+      },
+      "explode_dir": [
+        -0.0206,
+        0.0749,
+        -0.997
+      ]
+    },
+    {
+      "label": "actuator_shoulder_pitch_right",
+      "name": "Shoulder pitch actuator (right)",
+      "layer": "actuators",
+      "side": "right",
+      "actuator": "myactuator-x6-60",
+      "cad_fidelity": "proxy",
+      "drives": "shoulder_pitch_right",
+      "explode_dir": [
+        0.0,
+        -1.0,
+        0.0
+      ]
+    },
+    {
+      "label": "shoulder_bracket_right",
+      "name": "Shoulder bracket (right)",
+      "layer": "structure",
+      "side": "right",
+      "printed": {
+        "material": "PA12-CF",
+        "grams": 72,
+        "hours": 4.0
+      },
+      "explode_dir": [
+        0.0,
+        -0.8953,
+        -0.4455
+      ]
+    },
+    {
+      "label": "actuator_shoulder_roll_right",
+      "name": "Shoulder roll actuator (right)",
+      "layer": "actuators",
+      "side": "right",
+      "actuator": "myactuator-x6-60",
+      "cad_fidelity": "proxy",
+      "drives": "shoulder_roll_right",
+      "explode_dir": [
+        0.0,
+        -0.4099,
+        -0.9121
+      ]
+    },
+    {
+      "label": "link_upper_right",
+      "name": "Link upper (right)",
+      "layer": "links",
+      "side": "right",
+      "printed": {
+        "material": "PA12-CF",
+        "grams": 121,
+        "hours": 6.7
+      },
+      "explode_dir": [
+        0.0,
+        -0.3206,
+        -0.9472
+      ]
+    },
+    {
+      "label": "actuator_shoulder_yaw_right",
+      "name": "Shoulder yaw actuator (right)",
+      "layer": "actuators",
+      "side": "right",
+      "actuator": "myactuator-x4-36-l",
+      "cad_fidelity": "proxy",
+      "drives": "shoulder_yaw_right",
+      "explode_dir": [
+        0.0,
+        -0.2113,
+        -0.9774
+      ]
+    },
+    {
+      "label": "elbow_bracket_right",
+      "name": "Elbow bracket (right)",
+      "layer": "structure",
+      "side": "right",
+      "printed": {
+        "material": "PA12-CF",
+        "grams": 44,
+        "hours": 2.4
+      },
+      "explode_dir": [
+        0.0,
+        -0.1704,
+        -0.9854
+      ]
+    },
+    {
+      "label": "actuator_elbow_right",
+      "name": "Elbow actuator (right)",
+      "layer": "actuators",
+      "side": "right",
+      "actuator": "myactuator-x4-36-l",
+      "cad_fidelity": "proxy",
+      "drives": "elbow_right",
+      "explode_dir": [
+        0.0,
+        -0.1521,
+        -0.9884
+      ]
+    },
+    {
+      "label": "link_forearm_right",
+      "name": "Link forearm (right)",
+      "layer": "links",
+      "side": "right",
+      "printed": {
+        "material": "PA12-CF",
+        "grams": 264,
+        "hours": 14.7
+      },
+      "explode_dir": [
+        0.0,
+        -0.1099,
+        -0.9939
+      ]
+    },
+    {
+      "label": "actuator_wrist_roll_right",
+      "name": "Wrist roll actuator (right)",
+      "layer": "actuators",
+      "side": "right",
+      "actuator": "feetech-sts3250",
+      "cad_fidelity": "proxy",
+      "drives": "wrist_roll_right",
+      "explode_dir": [
+        0.0,
+        -0.0861,
+        -0.9963
+      ]
+    },
+    {
+      "label": "gripper_palm_right",
+      "name": "Gripper palm (right)",
+      "layer": "gripper",
+      "side": "right",
+      "printed": {
+        "material": "PA12-CF",
+        "grams": 26,
+        "hours": 1.4
+      },
+      "explode_dir": [
+        0.0,
+        -0.0807,
+        -0.9967
+      ]
+    },
+    {
+      "label": "actuator_gripper_right",
+      "name": "Gripper actuator (right)",
+      "layer": "actuators",
+      "side": "right",
+      "actuator": "servo-30kgcm",
+      "cad_fidelity": "proxy",
+      "drives": "gripper_right",
+      "explode_dir": [
+        0.0,
+        -0.1618,
+        -0.9868
+      ]
+    },
+    {
+      "label": "finger_front_right",
+      "name": "Finger front (right)",
+      "layer": "gripper",
+      "side": "right",
+      "printed": {
+        "material": "PA12-CF",
+        "grams": 10,
+        "hours": 0.6
+      },
+      "explode_dir": [
+        0.0206,
+        -0.0749,
+        -0.997
+      ]
+    },
+    {
+      "label": "finger_back_right",
+      "name": "Finger back (right)",
+      "layer": "gripper",
+      "side": "right",
+      "printed": {
+        "material": "PA12-CF",
+        "grams": 10,
+        "hours": 0.6
+      },
+      "explode_dir": [
+        -0.0206,
+        -0.0749,
+        -0.997
+      ]
+    },
+    {
+      "label": "actuator_neck_yaw",
+      "name": "Neck yaw actuator",
+      "layer": "actuators",
+      "side": "center",
+      "actuator": "feetech-sts3250",
+      "cad_fidelity": "proxy",
+      "drives": "neck_yaw",
+      "explode_dir": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "explode_mm": 300
+    },
+    {
+      "label": "neck_bracket",
+      "name": "Neck bracket",
+      "layer": "structure",
+      "side": "center",
+      "printed": {
+        "material": "PA12-CF",
+        "grams": 24,
+        "hours": 1.3
+      },
+      "explode_dir": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "explode_mm": 300
+    },
+    {
+      "label": "actuator_neck_pitch",
+      "name": "Neck pitch actuator",
+      "layer": "actuators",
+      "side": "center",
+      "actuator": "feetech-sts3250",
+      "cad_fidelity": "proxy",
+      "drives": "neck_pitch",
+      "explode_dir": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "explode_mm": 300
+    },
+    {
+      "label": "head",
+      "name": "Head",
+      "layer": "links",
+      "side": "center",
+      "printed": {
+        "material": "PA12-CF",
+        "grams": 157,
+        "hours": 8.7
+      },
+      "explode_dir": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "explode_mm": 300
+    },
+    {
+      "label": "camera_head",
+      "name": "Head camera (depth)",
+      "layer": "sensors",
+      "side": "center",
+      "cad_fidelity": "proxy",
+      "mass_kg": 0.075,
+      "explode_dir": [
+        1.0,
+        0.0,
+        0.0
+      ],
+      "explode_mm": 120
+    }
+  ],
+  "joints": [
+    {
+      "name": "hip_yaw_left_mount",
+      "type": "fixed",
+      "parent": "pelvis",
+      "child": "actuator_hip_yaw_left",
+      "axis": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "origin_mm": [
+        0.0,
+        100.0,
+        779.0
+      ]
+    },
+    {
+      "name": "hip_yaw_left",
+      "type": "revolute",
+      "parent": "pelvis",
+      "child": "hip_yaw_bracket_left",
+      "axis": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "origin_mm": [
+        0.0,
+        100.0,
+        779.0
+      ],
+      "limits_deg": [
+        -40.0,
+        40.0
+      ],
+      "actuator": "myactuator-x8-120"
+    },
+    {
+      "name": "hip_yaw_right_mount",
+      "type": "fixed",
+      "parent": "pelvis",
+      "child": "actuator_hip_yaw_right",
+      "axis": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "origin_mm": [
+        0.0,
+        -100.0,
+        779.0
+      ]
+    },
+    {
+      "name": "hip_yaw_right",
+      "type": "revolute",
+      "parent": "pelvis",
+      "child": "hip_yaw_bracket_right",
+      "axis": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "origin_mm": [
+        0.0,
+        -100.0,
+        779.0
+      ],
+      "limits_deg": [
+        -40.0,
+        40.0
+      ],
+      "actuator": "myactuator-x8-120"
+    },
+    {
+      "name": "hip_roll_left_mount",
+      "type": "fixed",
+      "parent": "hip_yaw_bracket_left",
+      "child": "actuator_hip_roll_left",
+      "axis": [
+        1.0,
+        0.0,
+        0.0
+      ],
+      "origin_mm": [
+        0.0,
+        100.0,
+        673.0
+      ]
+    },
+    {
+      "name": "hip_roll_left",
+      "type": "revolute",
+      "parent": "hip_yaw_bracket_left",
+      "child": "hip_roll_bracket_left",
+      "axis": [
+        1.0,
+        0.0,
+        0.0
+      ],
+      "origin_mm": [
+        0.0,
+        100.0,
+        673.0
+      ],
+      "limits_deg": [
+        -25.0,
+        45.0
+      ],
+      "actuator": "myactuator-x8-120"
+    },
+    {
+      "name": "hip_pitch_left_mount",
+      "type": "fixed",
+      "parent": "hip_roll_bracket_left",
+      "child": "actuator_hip_pitch_left",
+      "axis": [
+        0.0,
+        1.0,
+        0.0
+      ],
+      "origin_mm": [
+        0.0,
+        100.0,
+        548.0
+      ]
+    },
+    {
+      "name": "hip_pitch_left",
+      "type": "revolute",
+      "parent": "hip_roll_bracket_left",
+      "child": "link_thigh_left",
+      "axis": [
+        0.0,
+        1.0,
+        0.0
+      ],
+      "origin_mm": [
+        0.0,
+        100.0,
+        548.0
+      ],
+      "limits_deg": [
+        -110.0,
+        30.0
+      ],
+      "actuator": "myactuator-x12-320"
+    },
+    {
+      "name": "knee_left_mount",
+      "type": "fixed",
+      "parent": "link_thigh_left",
+      "child": "actuator_knee_left",
+      "axis": [
+        0.0,
+        1.0,
+        0.0
+      ],
+      "origin_mm": [
+        0.0,
+        100.0,
+        338.0
+      ]
+    },
+    {
+      "name": "knee_left",
+      "type": "revolute",
+      "parent": "link_thigh_left",
+      "child": "link_shank_left",
+      "axis": [
+        0.0,
+        1.0,
+        0.0
+      ],
+      "origin_mm": [
+        0.0,
+        100.0,
+        338.0
+      ],
+      "limits_deg": [
+        0.0,
+        135.0
+      ],
+      "actuator": "myactuator-x12-320"
+    },
+    {
+      "name": "ankle_pitch_left_mount",
+      "type": "fixed",
+      "parent": "link_shank_left",
+      "child": "actuator_ankle_pitch_left",
+      "axis": [
+        0.0,
+        1.0,
+        0.0
+      ],
+      "origin_mm": [
+        0.0,
+        100.0,
+        128.0
+      ]
+    },
+    {
+      "name": "ankle_pitch_left",
+      "type": "revolute",
+      "parent": "link_shank_left",
+      "child": "ankle_bracket_left",
+      "axis": [
+        0.0,
+        1.0,
+        0.0
+      ],
+      "origin_mm": [
+        0.0,
+        100.0,
+        128.0
+      ],
+      "limits_deg": [
+        -40.0,
+        40.0
+      ],
+      "actuator": "myactuator-x8-120"
+    },
+    {
+      "name": "ankle_roll_left_mount",
+      "type": "fixed",
+      "parent": "ankle_bracket_left",
+      "child": "actuator_ankle_roll_left",
+      "axis": [
+        1.0,
+        0.0,
+        0.0
+      ],
+      "origin_mm": [
+        0.0,
+        100.0,
+        42.5
+      ]
+    },
+    {
+      "name": "ankle_roll_left",
+      "type": "revolute",
+      "parent": "ankle_bracket_left",
+      "child": "foot_left",
+      "axis": [
+        1.0,
+        0.0,
+        0.0
+      ],
+      "origin_mm": [
+        0.0,
+        100.0,
+        42.5
+      ],
+      "limits_deg": [
+        -25.0,
+        25.0
+      ],
+      "actuator": "myactuator-x4-36-l"
+    },
+    {
+      "name": "hip_roll_right_mount",
+      "type": "fixed",
+      "parent": "hip_yaw_bracket_right",
+      "child": "actuator_hip_roll_right",
+      "axis": [
+        1.0,
+        0.0,
+        0.0
+      ],
+      "origin_mm": [
+        0.0,
+        -100.0,
+        673.0
+      ]
+    },
+    {
+      "name": "hip_roll_right",
+      "type": "revolute",
+      "parent": "hip_yaw_bracket_right",
+      "child": "hip_roll_bracket_right",
+      "axis": [
+        1.0,
+        0.0,
+        0.0
+      ],
+      "origin_mm": [
+        0.0,
+        -100.0,
+        673.0
+      ],
+      "limits_deg": [
+        -45.0,
+        25.0
+      ],
+      "actuator": "myactuator-x8-120"
+    },
+    {
+      "name": "hip_pitch_right_mount",
+      "type": "fixed",
+      "parent": "hip_roll_bracket_right",
+      "child": "actuator_hip_pitch_right",
+      "axis": [
+        0.0,
+        1.0,
+        0.0
+      ],
+      "origin_mm": [
+        0.0,
+        -100.0,
+        548.0
+      ]
+    },
+    {
+      "name": "hip_pitch_right",
+      "type": "revolute",
+      "parent": "hip_roll_bracket_right",
+      "child": "link_thigh_right",
+      "axis": [
+        0.0,
+        1.0,
+        0.0
+      ],
+      "origin_mm": [
+        0.0,
+        -100.0,
+        548.0
+      ],
+      "limits_deg": [
+        -110.0,
+        30.0
+      ],
+      "actuator": "myactuator-x12-320"
+    },
+    {
+      "name": "knee_right_mount",
+      "type": "fixed",
+      "parent": "link_thigh_right",
+      "child": "actuator_knee_right",
+      "axis": [
+        0.0,
+        1.0,
+        0.0
+      ],
+      "origin_mm": [
+        0.0,
+        -100.0,
+        338.0
+      ]
+    },
+    {
+      "name": "knee_right",
+      "type": "revolute",
+      "parent": "link_thigh_right",
+      "child": "link_shank_right",
+      "axis": [
+        0.0,
+        1.0,
+        0.0
+      ],
+      "origin_mm": [
+        0.0,
+        -100.0,
+        338.0
+      ],
+      "limits_deg": [
+        0.0,
+        135.0
+      ],
+      "actuator": "myactuator-x12-320"
+    },
+    {
+      "name": "ankle_pitch_right_mount",
+      "type": "fixed",
+      "parent": "link_shank_right",
+      "child": "actuator_ankle_pitch_right",
+      "axis": [
+        0.0,
+        1.0,
+        0.0
+      ],
+      "origin_mm": [
+        0.0,
+        -100.0,
+        128.0
+      ]
+    },
+    {
+      "name": "ankle_pitch_right",
+      "type": "revolute",
+      "parent": "link_shank_right",
+      "child": "ankle_bracket_right",
+      "axis": [
+        0.0,
+        1.0,
+        0.0
+      ],
+      "origin_mm": [
+        0.0,
+        -100.0,
+        128.0
+      ],
+      "limits_deg": [
+        -40.0,
+        40.0
+      ],
+      "actuator": "myactuator-x8-120"
+    },
+    {
+      "name": "ankle_roll_right_mount",
+      "type": "fixed",
+      "parent": "ankle_bracket_right",
+      "child": "actuator_ankle_roll_right",
+      "axis": [
+        1.0,
+        0.0,
+        0.0
+      ],
+      "origin_mm": [
+        0.0,
+        -100.0,
+        42.5
+      ]
+    },
+    {
+      "name": "ankle_roll_right",
+      "type": "revolute",
+      "parent": "ankle_bracket_right",
+      "child": "foot_right",
+      "axis": [
+        1.0,
+        0.0,
+        0.0
+      ],
+      "origin_mm": [
+        0.0,
+        -100.0,
+        42.5
+      ],
+      "limits_deg": [
+        -25.0,
+        25.0
+      ],
+      "actuator": "myactuator-x4-36-l"
+    },
+    {
+      "name": "waist_yaw_mount",
+      "type": "fixed",
+      "parent": "pelvis",
+      "child": "actuator_waist_yaw",
+      "axis": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "origin_mm": [
+        0.0,
+        0.0,
+        870.8
+      ]
+    },
+    {
+      "name": "waist_yaw",
+      "type": "revolute",
+      "parent": "pelvis",
+      "child": "torso",
+      "axis": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "origin_mm": [
+        0.0,
+        0.0,
+        904.5
+      ],
+      "limits_deg": [
+        -90.0,
+        90.0
+      ],
+      "actuator": "myactuator-x6-60"
+    },
+    {
+      "name": "battery_mount",
+      "type": "fixed",
+      "parent": "torso",
+      "child": "battery",
+      "axis": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "origin_mm": [
+        0.0,
+        0.0,
+        940.5
+      ]
+    },
+    {
+      "name": "driver_board_mount",
+      "type": "fixed",
+      "parent": "torso",
+      "child": "driver_board",
+      "axis": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "origin_mm": [
+        0.0,
+        0.0,
+        993.0
+      ]
+    },
+    {
+      "name": "compute_mount",
+      "type": "fixed",
+      "parent": "torso",
+      "child": "compute",
+      "axis": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "origin_mm": [
+        0.0,
+        0.0,
+        1033.0
+      ]
+    },
+    {
+      "name": "imu_mount",
+      "type": "fixed",
+      "parent": "torso",
+      "child": "imu",
+      "axis": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "origin_mm": [
+        0.0,
+        0.0,
+        1065.5
+      ]
+    },
+    {
+      "name": "shoulder_pitch_left_mount",
+      "type": "fixed",
+      "parent": "torso",
+      "child": "actuator_shoulder_pitch_left",
+      "axis": [
+        0.0,
+        1.0,
+        0.0
+      ],
+      "origin_mm": [
+        0.0,
+        210.0,
+        1120.5
+      ]
+    },
+    {
+      "name": "shoulder_pitch_left",
+      "type": "revolute",
+      "parent": "torso",
+      "child": "shoulder_bracket_left",
+      "axis": [
+        0.0,
+        1.0,
+        0.0
+      ],
+      "origin_mm": [
+        0.0,
+        210.0,
+        1120.5
+      ],
+      "limits_deg": [
+        -180.0,
+        60.0
+      ],
+      "actuator": "myactuator-x6-60"
+    },
+    {
+      "name": "shoulder_roll_left_mount",
+      "type": "fixed",
+      "parent": "shoulder_bracket_left",
+      "child": "actuator_shoulder_roll_left",
+      "axis": [
+        1.0,
+        0.0,
+        0.0
+      ],
+      "origin_mm": [
+        0.0,
+        210.0,
+        1031.5
+      ]
+    },
+    {
+      "name": "shoulder_roll_left",
+      "type": "revolute",
+      "parent": "shoulder_bracket_left",
+      "child": "link_upper_left",
+      "axis": [
+        1.0,
+        0.0,
+        0.0
+      ],
+      "origin_mm": [
+        0.0,
+        210.0,
+        1031.5
+      ],
+      "limits_deg": [
+        0.0,
+        90.0
+      ],
+      "actuator": "myactuator-x6-60"
+    },
+    {
+      "name": "shoulder_yaw_left_mount",
+      "type": "fixed",
+      "parent": "link_upper_left",
+      "child": "actuator_shoulder_yaw_left",
+      "axis": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "origin_mm": [
+        0.0,
+        210.0,
+        935.5
+      ]
+    },
+    {
+      "name": "shoulder_yaw_left",
+      "type": "revolute",
+      "parent": "link_upper_left",
+      "child": "elbow_bracket_left",
+      "axis": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "origin_mm": [
+        0.0,
+        210.0,
+        905.0
+      ],
+      "limits_deg": [
+        -90.0,
+        90.0
+      ],
+      "actuator": "myactuator-x4-36-l"
+    },
+    {
+      "name": "elbow_left_mount",
+      "type": "fixed",
+      "parent": "elbow_bracket_left",
+      "child": "actuator_elbow_left",
+      "axis": [
+        0.0,
+        1.0,
+        0.0
+      ],
+      "origin_mm": [
+        0.0,
+        210.0,
+        860.5
+      ]
+    },
+    {
+      "name": "elbow_left",
+      "type": "revolute",
+      "parent": "elbow_bracket_left",
+      "child": "link_forearm_left",
+      "axis": [
+        0.0,
+        1.0,
+        0.0
+      ],
+      "origin_mm": [
+        0.0,
+        210.0,
+        860.5
+      ],
+      "limits_deg": [
+        -120.0,
+        0.0
+      ],
+      "actuator": "myactuator-x4-36-l"
+    },
+    {
+      "name": "wrist_roll_left_mount",
+      "type": "fixed",
+      "parent": "link_forearm_left",
+      "child": "actuator_wrist_roll_left",
+      "axis": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "origin_mm": [
+        0.0,
+        210.0,
+        657.9
+      ]
+    },
+    {
+      "name": "wrist_roll_left",
+      "type": "revolute",
+      "parent": "link_forearm_left",
+      "child": "gripper_palm_left",
+      "axis": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "origin_mm": [
+        0.0,
+        210.0,
+        635.3
+      ],
+      "limits_deg": [
+        -150.0,
+        150.0
+      ],
+      "actuator": "feetech-sts3250"
+    },
+    {
+      "name": "gripper_left_mount",
+      "type": "fixed",
+      "parent": "gripper_palm_left",
+      "child": "actuator_gripper_left",
+      "axis": [
+        0.0,
+        1.0,
+        0.0
+      ],
+      "origin_mm": [
+        0.0,
+        252.6,
+        616.8
+      ]
+    },
+    {
+      "name": "gripper_left",
+      "type": "prismatic",
+      "parent": "gripper_palm_left",
+      "child": "finger_front_left",
+      "axis": [
+        1.0,
+        0.0,
+        0.0
+      ],
+      "origin_mm": [
+        11.0,
+        210.0,
+        618.3
+      ],
+      "limits_mm": [
+        0.0,
+        20.0
+      ],
+      "actuator": "servo-30kgcm"
+    },
+    {
+      "name": "gripper_mimic_left",
+      "type": "prismatic",
+      "parent": "gripper_palm_left",
+      "child": "finger_back_left",
+      "axis": [
+        -1.0,
+        0.0,
+        0.0
+      ],
+      "origin_mm": [
+        -11.0,
+        210.0,
+        618.3
+      ],
+      "limits_mm": [
+        0.0,
+        20.0
+      ]
+    },
+    {
+      "name": "shoulder_pitch_right_mount",
+      "type": "fixed",
+      "parent": "torso",
+      "child": "actuator_shoulder_pitch_right",
+      "axis": [
+        0.0,
+        1.0,
+        0.0
+      ],
+      "origin_mm": [
+        0.0,
+        -210.0,
+        1120.5
+      ]
+    },
+    {
+      "name": "shoulder_pitch_right",
+      "type": "revolute",
+      "parent": "torso",
+      "child": "shoulder_bracket_right",
+      "axis": [
+        0.0,
+        1.0,
+        0.0
+      ],
+      "origin_mm": [
+        0.0,
+        -210.0,
+        1120.5
+      ],
+      "limits_deg": [
+        -180.0,
+        60.0
+      ],
+      "actuator": "myactuator-x6-60"
+    },
+    {
+      "name": "shoulder_roll_right_mount",
+      "type": "fixed",
+      "parent": "shoulder_bracket_right",
+      "child": "actuator_shoulder_roll_right",
+      "axis": [
+        1.0,
+        0.0,
+        0.0
+      ],
+      "origin_mm": [
+        0.0,
+        -210.0,
+        1031.5
+      ]
+    },
+    {
+      "name": "shoulder_roll_right",
+      "type": "revolute",
+      "parent": "shoulder_bracket_right",
+      "child": "link_upper_right",
+      "axis": [
+        1.0,
+        0.0,
+        0.0
+      ],
+      "origin_mm": [
+        0.0,
+        -210.0,
+        1031.5
+      ],
+      "limits_deg": [
+        -90.0,
+        0.0
+      ],
+      "actuator": "myactuator-x6-60"
+    },
+    {
+      "name": "shoulder_yaw_right_mount",
+      "type": "fixed",
+      "parent": "link_upper_right",
+      "child": "actuator_shoulder_yaw_right",
+      "axis": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "origin_mm": [
+        0.0,
+        -210.0,
+        935.5
+      ]
+    },
+    {
+      "name": "shoulder_yaw_right",
+      "type": "revolute",
+      "parent": "link_upper_right",
+      "child": "elbow_bracket_right",
+      "axis": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "origin_mm": [
+        0.0,
+        -210.0,
+        905.0
+      ],
+      "limits_deg": [
+        -90.0,
+        90.0
+      ],
+      "actuator": "myactuator-x4-36-l"
+    },
+    {
+      "name": "elbow_right_mount",
+      "type": "fixed",
+      "parent": "elbow_bracket_right",
+      "child": "actuator_elbow_right",
+      "axis": [
+        0.0,
+        1.0,
+        0.0
+      ],
+      "origin_mm": [
+        0.0,
+        -210.0,
+        860.5
+      ]
+    },
+    {
+      "name": "elbow_right",
+      "type": "revolute",
+      "parent": "elbow_bracket_right",
+      "child": "link_forearm_right",
+      "axis": [
+        0.0,
+        1.0,
+        0.0
+      ],
+      "origin_mm": [
+        0.0,
+        -210.0,
+        860.5
+      ],
+      "limits_deg": [
+        -120.0,
+        0.0
+      ],
+      "actuator": "myactuator-x4-36-l"
+    },
+    {
+      "name": "wrist_roll_right_mount",
+      "type": "fixed",
+      "parent": "link_forearm_right",
+      "child": "actuator_wrist_roll_right",
+      "axis": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "origin_mm": [
+        0.0,
+        -210.0,
+        657.9
+      ]
+    },
+    {
+      "name": "wrist_roll_right",
+      "type": "revolute",
+      "parent": "link_forearm_right",
+      "child": "gripper_palm_right",
+      "axis": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "origin_mm": [
+        0.0,
+        -210.0,
+        635.3
+      ],
+      "limits_deg": [
+        -150.0,
+        150.0
+      ],
+      "actuator": "feetech-sts3250"
+    },
+    {
+      "name": "gripper_right_mount",
+      "type": "fixed",
+      "parent": "gripper_palm_right",
+      "child": "actuator_gripper_right",
+      "axis": [
+        0.0,
+        1.0,
+        0.0
+      ],
+      "origin_mm": [
+        0.0,
+        -252.6,
+        616.8
+      ]
+    },
+    {
+      "name": "gripper_right",
+      "type": "prismatic",
+      "parent": "gripper_palm_right",
+      "child": "finger_front_right",
+      "axis": [
+        1.0,
+        0.0,
+        0.0
+      ],
+      "origin_mm": [
+        11.0,
+        -210.0,
+        618.3
+      ],
+      "limits_mm": [
+        0.0,
+        20.0
+      ],
+      "actuator": "servo-30kgcm"
+    },
+    {
+      "name": "gripper_mimic_right",
+      "type": "prismatic",
+      "parent": "gripper_palm_right",
+      "child": "finger_back_right",
+      "axis": [
+        -1.0,
+        0.0,
+        0.0
+      ],
+      "origin_mm": [
+        -11.0,
+        -210.0,
+        618.3
+      ],
+      "limits_mm": [
+        0.0,
+        20.0
+      ]
+    },
+    {
+      "name": "neck_yaw_mount",
+      "type": "fixed",
+      "parent": "torso",
+      "child": "actuator_neck_yaw",
+      "axis": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "origin_mm": [
+        0.0,
+        0.0,
+        1138.9
+      ]
+    },
+    {
+      "name": "neck_yaw",
+      "type": "revolute",
+      "parent": "torso",
+      "child": "neck_bracket",
+      "axis": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "origin_mm": [
+        0.0,
+        0.0,
+        1162.5
+      ],
+      "limits_deg": [
+        -80.0,
+        80.0
+      ],
+      "actuator": "feetech-sts3250"
+    },
+    {
+      "name": "neck_pitch_mount",
+      "type": "fixed",
+      "parent": "neck_bracket",
+      "child": "actuator_neck_pitch",
+      "axis": [
+        0.0,
+        1.0,
+        0.0
+      ],
+      "origin_mm": [
+        0.0,
+        0.0,
+        1200.0
+      ]
+    },
+    {
+      "name": "neck_pitch",
+      "type": "revolute",
+      "parent": "neck_bracket",
+      "child": "head",
+      "axis": [
+        0.0,
+        1.0,
+        0.0
+      ],
+      "origin_mm": [
+        0.0,
+        0.0,
+        1200.0
+      ],
+      "limits_deg": [
+        -30.0,
+        30.0
+      ],
+      "actuator": "feetech-sts3250"
+    },
+    {
+      "name": "camera_head_mount",
+      "type": "fixed",
+      "parent": "head",
+      "child": "camera_head",
+      "axis": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "origin_mm": [
+        77.5,
+        0.0,
+        1293.0
+      ]
+    }
+  ],
+  "assets": {
+    "cad_module": "cad/templates/humanoid.py",
+    "glb": "portal/public/models/humanoid.glb"
+  },
+  "estimates": {
+    "total_mass_kg": 36.8,
+    "actuator_mass_kg": 24.55,
+    "notes": "Catalog actuator masses (24.55 kg) + PA12-CF printed parts at 0.575 g/cm3 of modelled volume (6.82 kg) + electronics and sensors as assumed (2.10 kg), +10% for fasteners, bearings and wiring. Computed by `cad run cad/templates/humanoid.py --mass`."
+  }
+}
