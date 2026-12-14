@@ -6,6 +6,7 @@ import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@
 import { Slider } from '@/components/ui/slider'
 import { cn } from '@/lib/utils'
 import { HARDWARE_TOTAL, MARGIN_TARGET, marginColor } from '@/data/project'
+import { sizingFor } from '@/data/sizing'
 import { actuatorRows, glbUrl, partName, ROBOTS, rowMargin, type Morphology, type RobotEntry, type RobotSpec } from '@/data/robots'
 import { Checkpoint, GlowPill, PageHeader, Panel, PanelTitle, Stat } from '@/components/kit'
 import { Page, Stagger } from '@/components/motion'
@@ -128,7 +129,8 @@ export default function DesignPage() {
   const margins = rows.map(rowMargin).filter((m): m is number => m !== null)
   const worst = margins.length ? Math.min(...margins) : null
   const failing = rows.filter(r => { const m = rowMargin(r); return m !== null && m < target })
-  const printedGrams = spec ? spec.parts.reduce((g, p) => g + (p.printed?.grams ?? 0), 0) : 0
+  const sizing = spec ? sizingFor(spec.id) : null
+  const stats = spec ? statsFor(spec, { worst, target, rows: rows.length, sizedMassKg: sizing?.totalMassKg ?? null }) : []
   const dof = spec ? spec.joints.filter(j => j.type !== 'fixed').length : 0
   const selectedPart = spec?.parts.find(p => p.label === selected)
 
@@ -139,17 +141,8 @@ export default function DesignPage() {
         right={<RobotPicker value={morph} onChange={pick} />} />
 
       {spec && (
-        <Stagger key={spec.id} className="grid grid-cols-2 gap-6 md:grid-cols-5" delay={0.15}>
-          {spec.requirements.height_mm ? <Stat value={spec.requirements.height_mm} unit="mm" label="Standing height" />
-            : <Stat value={spec.requirements.reach_mm ?? 0} unit="mm" label="Task reach" />}
-          {spec.requirements.payload_kg !== undefined ? <Stat value={spec.requirements.payload_kg} decimals={2} unit="kg" label="Payload" />
-            : spec.requirements.mass_budget_kg !== undefined ? <Stat value={spec.requirements.mass_budget_kg} unit="kg" label="Mass budget" />
-            : <Stat value={printedGrams} unit="g" label="Printed parts, filament" />}
-          <Stat value={dof} unit="DOF" label={`${spec.joints.filter(j => j.type === 'revolute').length} revolute · ${spec.joints.filter(j => j.type === 'prismatic').length} prismatic`} />
-          <Stat value={spec.parts.length} unit="parts" label={`${spec.parts.filter(p => p.printed).length} printed · ${spec.parts.filter(p => p.layer === 'actuators').length} actuators`} />
-          {worst !== null ? <Stat value={worst} decimals={2} unit="×" label={`Lowest torque margin · target ${target}×`} tone={marginColor(worst)} />
-            : spec.requirements.budget_usd !== undefined ? <Stat value={spec.requirements.budget_usd} prefix="$" label="Budget" />
-            : <Stat value={rows.length} unit="joints" label="Actuated · torque not sized yet" />}
+        <Stagger key={spec.id} className={cn('grid grid-cols-2 gap-6', STAT_COLS[stats.length])} delay={0.15}>
+          {stats.map(st => <Stat key={st.label} {...st} />)}
         </Stagger>
       )}
 
@@ -207,11 +200,13 @@ export default function DesignPage() {
 
       {spec && rows.length > 0 && (
         <Panel className="p-6">
-          <PanelTitle hint={`Check: every motor needs ≥ ${target}× the torque the simulated motion demands`}>Actuators</PanelTitle>
+          <PanelTitle hint={sizing
+            ? `Sized by the sizing engine (${sizing.method?.replace(/_/g, ' ') ?? 'static'}${sizing.posesEvaluated ? `, ${sizing.posesEvaluated.toLocaleString()} poses` : ''}, ${sizing.basis ?? 'rated'} torque) · target ≥ ${target}×`
+            : `Spec values; not yet run through the sizing engine · target ≥ ${target}×`}>Actuators</PanelTitle>
           <Table>
             <TableHeader>
               <TableRow className="border-line hover:bg-transparent">
-                {['Joint', 'Motor', 'Needs (N·m)', 'Rated (N·m)', 'Margin'].map((h, i) => (
+                {['Joint', 'Motor', 'Needs (N·m)', sizing?.basis === 'peak' ? 'Peak (N·m)' : 'Rated (N·m)', 'Margin'].map((h, i) => (
                   <TableHead key={h} className={cn('font-display text-[11px] uppercase tracking-[0.12em]', i > 1 && 'text-right')}>{h}</TableHead>
                 ))}
               </TableRow>
@@ -234,7 +229,11 @@ export default function DesignPage() {
                           </div>
                           <span className="w-12 font-mono tabular-nums" style={{ color: marginColor(m) }}>{m.toFixed(2)}×</span>
                         </div>
-                      ) : <span className="text-muted-foreground">not sized</span>}
+                      ) : (
+                        <span className="text-muted-foreground" title={a.note ?? undefined}>
+                          {a.sized && a.status === 'pass' ? 'no gravity load' : 'not sized'}
+                        </span>
+                      )}
                     </TableCell>
                   </TableRow>
                 )
@@ -246,7 +245,9 @@ export default function DesignPage() {
               <AlertTriangle className="mt-0.5 size-4 shrink-0 text-warn" />
               <p>
                 <span className="font-medium text-warn">{failing.map(a => a.jointLabel).join(', ')} below target. </span>
-                <span className="text-muted-foreground">{failing.map(a => `${a.jointLabel}: ${rowMargin(a)!.toFixed(2)}× vs ${target}×.`).join(' ')}{spec.morphology === 'arm' && ' Suggested fix: a 35 kg·cm servo on the shoulder (+$6).'}</span>
+                <span className="text-muted-foreground">
+                  {failing.map(a => `${a.jointLabel}: ${rowMargin(a)!.toFixed(2)}× vs ${target}×${a.suggestion ? `; lightest passing option: ${a.suggestion}` : ''}.`).join(' ')}
+                </span>
               </p>
             </div>
           )}
@@ -261,4 +262,29 @@ export default function DesignPage() {
 /** Stage input when a robot has no spec yet: the stage only shows the placeholder. */
 const PLACEHOLDER_SPEC: RobotSpec = {
   spec_version: '0.1', id: 'placeholder', name: 'Placeholder', morphology: 'humanoid', requirements: {}, parts: [], joints: [], assets: { cad_module: '' },
+}
+
+type StatProps = { value: number; decimals?: number; prefix?: string; unit?: string; label: string; tone?: string }
+const STAT_COLS: Record<number, string> = { 1: 'md:grid-cols-1', 2: 'md:grid-cols-2', 3: 'md:grid-cols-3', 4: 'md:grid-cols-4', 5: 'md:grid-cols-5' }
+
+/** Up to five stat cards, only for values the spec (or its sizing report) actually has, in priority order. */
+function statsFor(spec: RobotSpec, ctx: { worst: number | null; target: number; rows: number; sizedMassKg: number | null }): StatProps[] {
+  const r = spec.requirements
+  const out: StatProps[] = []
+  if (r.height_mm !== undefined) out.push({ value: r.height_mm, unit: 'mm', label: 'Standing height' })
+  else if (r.reach_mm !== undefined) out.push({ value: r.reach_mm, unit: 'mm', label: 'Task reach' })
+  if (r.payload_kg !== undefined) out.push({ value: r.payload_kg, decimals: 2, unit: 'kg', label: 'Payload' })
+  const mass = spec.estimates?.total_mass_kg ?? ctx.sizedMassKg
+  if (mass !== null && mass !== undefined) {
+    out.push({ value: mass, decimals: mass < 10 ? 2 : 1, unit: 'kg', label: r.mass_budget_kg !== undefined ? `Estimated mass · budget ${r.mass_budget_kg} kg` : 'Estimated mass' })
+  } else if (r.mass_budget_kg !== undefined) out.push({ value: r.mass_budget_kg, unit: 'kg', label: 'Mass budget' })
+  const dof = spec.joints.filter(j => j.type !== 'fixed').length
+  const rev = spec.joints.filter(j => j.type === 'revolute').length
+  const pri = spec.joints.filter(j => j.type === 'prismatic').length
+  out.push({ value: dof, unit: 'DOF', label: pri ? `${rev} revolute · ${pri} prismatic` : `${rev} revolute joints` })
+  out.push({ value: spec.parts.length, unit: 'parts', label: `${spec.parts.filter(p => p.printed).length} printed · ${spec.parts.filter(p => p.layer === 'actuators').length} actuators` })
+  if (ctx.worst !== null) out.push({ value: ctx.worst, decimals: 2, unit: '×', label: `Lowest torque margin · target ${ctx.target}×`, tone: marginColor(ctx.worst) })
+  else if (ctx.rows) out.push({ value: ctx.rows, unit: 'joints', label: 'Actuated · torque not sized yet' })
+  if (r.budget_usd !== undefined) out.push({ value: r.budget_usd, prefix: '$', label: 'Budget' })
+  return out.slice(0, 5)
 }

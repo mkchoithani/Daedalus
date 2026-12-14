@@ -4,7 +4,7 @@ import { CameraControls, CameraControlsImpl, ContactShadows, Environment, Grid, 
 import { Bloom, EffectComposer, Vignette } from '@react-three/postprocessing'
 import * as THREE from 'three'
 import { marginColor } from '@/data/project'
-import { actuatorRows, parentJoint, rowMargin, type RobotSpec } from '@/data/robots'
+import { actuatorRows, drivenJoint, parentJoint, rowMargin, type RobotSpec } from '@/data/robots'
 import { palette } from '@/lib/palette'
 import type { LayerStates } from './layers'
 
@@ -83,13 +83,19 @@ function prepare(scene: THREE.Group, spec: RobotSpec): Prepared {
     const src = m.material as THREE.MeshStandardMaterial
     const label = labelOf(m)
     const metal = label ? layerOf.get(label) === 'actuators' || layerOf.get(label) === 'fasteners' : false
+    const color = src.color?.clone() ?? new THREE.Color('#8a979e')
+    // Near-white printed parts get a softer satin finish: a glossy clearcoat on them blows out under the bloom.
+    const hsl = color.getHSL({ h: 0, s: 0, l: 0 })
+    const light = !metal && hsl.l > 0.62
     const mat = new THREE.MeshPhysicalMaterial({
-      color: src.color?.clone() ?? new THREE.Color('#8a979e'),
-      roughness: metal ? 0.28 : 0.42, metalness: metal ? 0.35 : 0.08, clearcoat: 0.6, clearcoatRoughness: 0.35,
+      color,
+      roughness: metal ? 0.28 : light ? 0.58 : 0.42, metalness: metal ? 0.35 : light ? 0.02 : 0.08,
+      clearcoat: light ? 0.18 : 0.6, clearcoatRoughness: light ? 0.6 : 0.35,
     })
     m.material = mat
     m.userData.part = label
     m.userData.baseColor = mat.color.clone()
+    m.userData.light = light
     m.castShadow = true
     m.receiveShadow = true
   })
@@ -103,23 +109,35 @@ function prepare(scene: THREE.Group, spec: RobotSpec): Prepared {
   const centres = new Map([...nodes].map(([l, n]) => [l, centre(n)]))
   const inJoints = new Set(spec.joints.flatMap(j => [j.parent, j.child]))
   const dirOf = new Map<string, THREE.Vector3>()
+  const absolute = new Set<string>() // parts with an explicit explode_mm: their travel is not added to their parent's
   const step = radius * 0.42
+
+  // Sided robots (legs, two arms): left and right halves also spread apart sideways, so they separate clearly.
+  const sideCentre = (side: 'left' | 'right') => {
+    const cs = spec.parts.filter(p => p.side === side && centres.has(p.label)).map(p => centres.get(p.label)!)
+    return cs.length ? cs.reduce((a, b) => a.add(b), new THREE.Vector3()).divideScalar(cs.length) : null
+  }
+  const lc = sideCentre('left'), rc = sideCentre('right')
+  const lateral = lc && rc && lc.distanceTo(rc) > radius * 0.05 ? lc.clone().sub(rc).normalize() : null
+  const sideOf = new Map(spec.parts.map(p => [p.label, p.side ?? 'center']))
   for (const p of spec.parts) {
     const node = nodes.get(p.label)
     if (!node) continue
     const c = centres.get(p.label)!
     const tiny = (v: THREE.Vector3) => v.length() < radius * 0.02
     const pj = parentJoint(spec, p.label)
+    const driven = p.layer === 'actuators' ? drivenJoint(spec, p) ?? pj : pj
     let len = step
     let dir: THREE.Vector3
+    if (p.explode_mm !== undefined) absolute.add(p.label)
     if (p.explode_dir) {
       // 1. The spec's own direction, in the CAD frame (the frame of the part's parent node).
       const q = node.parent!.getWorldQuaternion(new THREE.Quaternion())
       dir = new THREE.Vector3(...p.explode_dir).applyQuaternion(q)
-    } else if (pj && p.layer === 'actuators' && new THREE.Vector3(...pj.axis).lengthSq() > 0) {
-      // 2a. An actuator slides out of its mount along its joint axis, away from the assembly centre.
+    } else if (driven && p.layer === 'actuators' && new THREE.Vector3(...driven.axis).lengthSq() > 0) {
+      // 2a. An actuator slides out along the axis of the joint it drives, away from the assembly centre.
       const q = node.parent!.getWorldQuaternion(new THREE.Quaternion())
-      dir = new THREE.Vector3(...pj.axis).normalize().applyQuaternion(q)
+      dir = new THREE.Vector3(...driven.axis).normalize().applyQuaternion(q)
       const away = c.clone().sub(sphere.center)
       if (dir.dot(away) < 0 || (Math.abs(dir.dot(away)) < 1e-6 && dir.x + dir.y + dir.z < 0)) dir.negate()
       len = step * 1.3
@@ -138,6 +156,13 @@ function prepare(scene: THREE.Group, spec: RobotSpec): Prepared {
     }
     if (dir.lengthSq() > 1e-9) dir.normalize().multiplyScalar(len)
     else if (pj || !inJoints.has(p.label)) dir.set(0, len, 0)
+    // Where a left or right half starts (its parent is on the centre line), push the whole half sideways.
+    const side = sideOf.get(p.label)
+    if (lateral && !p.explode_dir && (side === 'left' || side === 'right') && (!pj || sideOf.get(pj.parent) !== side)) {
+      dir.addScaledVector(lateral, (side === 'left' ? 1 : -1) * step * 0.7)
+    }
+    // Spec 0.2: explode_mm is the part's own travel at full explode, along explode_dir or the derived direction.
+    if (p.explode_mm !== undefined && dir.lengthSq() > 1e-9) dir.setLength(p.explode_mm)
     dirOf.set(p.label, dir)
   }
 
@@ -148,7 +173,7 @@ function prepare(scene: THREE.Group, spec: RobotSpec): Prepared {
     if (done) return done
     const own = dirOf.get(label)?.clone() ?? new THREE.Vector3()
     const pj = parentJoint(spec, label)
-    if (pj && !seen.has(pj.parent) && nodes.has(pj.parent)) own.add(resolve(pj.parent, new Set([...seen, label])))
+    if (!absolute.has(label) && pj && !seen.has(pj.parent) && nodes.has(pj.parent)) own.add(resolve(pj.parent, new Set([...seen, label])))
     worldOffset.set(label, own)
     return own
   }
@@ -224,7 +249,9 @@ function RobotModel({ spec, url, layers, selected, onSelect, colorByMargin, expl
       const isAct = layerOfPart.get(part) === 'actuators'
       mat.color.copy(tint ?? m.userData.baseColor)
       mat.emissive.set(part === selected || part === hovered ? palette.teal : tint ?? (isAct ? palette.teal : '#000000'))
-      mat.emissiveIntensity = part === selected ? 1.1 : part === hovered ? 0.45 : tint ? 0.5 : isAct ? 0.12 : 0
+      // Light parts already sit near the bloom threshold, so they get a gentler highlight.
+      const light = m.userData.light as boolean
+      mat.emissiveIntensity = part === selected ? (light ? 0.1 : 1.1) : part === hovered ? (light ? 0.08 : 0.45) : tint ? 0.5 : isAct ? 0.12 : 0
     })
   }, [prep, spec, layers, selected, hovered, colorByMargin, layerOfPart])
 
@@ -518,7 +545,7 @@ export default function RobotStage(props: StageProps & { status: 'checking' | 'r
       <CameraRig prep={status === 'ready' ? prep : null} selected={props.selected} autoRotate={autoRotate} onInteract={onInteract} command={command} explode={props.explode} />
 
       <EffectComposer multisampling={4}>
-        <Bloom intensity={0.9} luminanceThreshold={0.85} luminanceSmoothing={0.2} mipmapBlur radius={0.7} />
+        <Bloom intensity={0.9} luminanceThreshold={1} luminanceSmoothing={0.12} mipmapBlur radius={0.7} />
         <Vignette offset={0.25} darkness={0.75} />
       </EffectComposer>
     </Canvas>

@@ -47,3 +47,34 @@ Open http://localhost:4317/design, plus `?explode=1`, `?part=motor_shoulder`, `?
 ```bash
 "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome" --headless=new --use-angle=swiftshader --enable-unsafe-swiftshader --user-data-dir=/tmp/chrome-shot --window-size=1440,900 --virtual-time-budget=10000 --screenshot=out.png "http://localhost:4317/design?spin=0&explode=1"
 ```
+
+---
+
+# Wave 2 · D2 · Portal polish + humanoid view
+
+**Branch:** `wave2/portal` (from `wave1/portal-views` + `origin/feat/portal-ui` at 355784e, spec 0.2). **Owns:** `portal/` (except GLBs) and this file.
+
+## Done
+- [x] Merged `origin/feat/portal-ui` (spec 0.2); my Wave 1 framing/stats commit `b8aa291`, which was not merged yet, is included
+- [x] Spec 0.2 types: `drives`, `explode_mm`, `mass_kg`, `limits_mm`, `summary`, `estimates`. `drivenJoint()` uses `drives` first; the 0.1 guesses remain only as a fallback
+- [x] Stats: built from what the spec has (`statsFor()` in DesignPage): height or reach, payload, estimated mass (`estimates.total_mass_kg`, else the sizing report's total, else the mass budget), DOF, parts, lowest margin (else "N joints · torque not sized yet"), budget; at most 5, grid adapts. No more 0 kg / $0 cards
+- [x] Framing: fits the robot's bounding box from the current view angle, for the explode target, in both normal and exploded states (done in `b8aa291`, rechecked on all robots)
+- [x] Explode (0.2 rule): `explode_mm` sets the part's own travel along `explode_dir` or the derived direction, and is absolute (not added to the parent's travel); without it, travel is derived and children inherit their parent's. Actuators slide along the axis of the joint they `drive`. Left/right halves (legs, arms) also spread apart sideways from where they leave the centre line, so the legs separate clearly without `explode_dir`
+- [x] Sizing: `portal/src/data/sizing.ts` is the only reader of `engine/sizing/out/*.sizing.json` (build-time glob, tolerant of missing fields; no file means the spec's numbers). The actuator table shows required torque, capacity (rated/peak basis), the report's margin, "no gravity load", "not sized" (prismatic), and the lightest passing suggestion; the panel hint names the method and pose count
+- [x] Humanoid: nothing to wire. Tested with a temporary local `humanoid.robot.json`: GLB missing → placeholder card; GLB present → renders; the picker enables Humanoid when a spec exists
+- [x] Bloom: near-white printed parts get a satin finish (low clearcoat); bloom threshold 1.0, so only HDR highlights (emissive glows) bloom; gentler selection glow on light parts
+- [x] `npm run build` passes, no warnings. Screenshots (headless Chrome, 1440 wide): every robot normal / exploded / isolated, humanoid placeholder and loaded, arm sizing table (shared notes folder `wave2-portal-screens/`)
+
+## Next
+- [ ] When `wave2/sizing` changes the report format: adjust `parse()` in `portal/src/data/sizing.ts` only
+- [ ] When `wave2/humanoid` lands: screenshot `?robot=humanoid` normal / exploded / isolated
+- [ ] When `wave2/biped-rev` lands: recheck the legs framing and explode
+
+## Decisions (Wave 2)
+- `explode_mm` is absolute travel (the contract says "moves along explode_dir by explode_mm"); derived travel accumulates down the chain. If integration wants `explode_mm` to be relative to the parent, it's a one-line change in `prepare()` (the `absolute` set).
+- Sizing values replace the spec's `required_torque_nm` and the catalog's rated torque when a report exists; a report's `margin: null` with status `pass` is shown as "no gravity load".
+- Prismatic joints marked `not_sized` show "–" instead of the spec's demo number.
+
+## Open questions (Wave 2)
+- The sizing report has no per-file schema yet; the reader assumes `{robot, basis, poses_evaluated, total_mass_kg, warnings[], joints[{joint, required_torque_nm, capacity_nm, margin, status, suggestion, note, method}]}`, the format `engine/sizing` writes today.
+- Should `explode_mm` be relative to the parent part (children inherit) or absolute? The portal treats it as absolute.
