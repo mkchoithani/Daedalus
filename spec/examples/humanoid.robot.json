@@ -4,7 +4,7 @@
   "name": "Daedalus humanoid",
   "summary": "A 1.35 m humanoid: the biped legs plus a turning waist, torso, two arms with grippers and a camera head.",
   "morphology": "humanoid",
-  "description": "Assembled in cad/templates/humanoid.py from the biped legs (imported from cad/templates/biped.py) plus a waist yaw, a torso shell with an electronics bay (battery, driver board, compute, IMU), two 5-joint arms (shoulder pitch, roll, yaw, elbow, wrist roll) with a 1-servo two-finger gripper, and a head with a depth camera on neck yaw and pitch: 27 actuated DoF. Built standing, arms hanging straight down, every joint at 0. Frame: +X forward, +Y left, +Z up, soles on z=0; joint origins and axes in that frame and pose. Signs (right-hand rule): pitch about +Y (shoulder - raises the arm forward, elbow - flexes, knee + flexes, neck + looks down); roll about +X (+ moves the hand/foot to +Y); yaw about +Z. The right side mirrors roll and yaw limits. gripper_mimic_<side> follows gripper_<side> (one servo, rack and pinion). Actuators are catalog-size proxy cylinders; electronics and camera are proxy boxes with assumed masses. Standing centre of mass (1, 0, 627) mm; support box x -80..140, y -155..155 mm.",
+  "description": "Assembled in cad/templates/humanoid.py from the biped legs (imported from cad/templates/biped.py) plus a waist yaw, a torso shell with an electronics bay (battery, driver board, compute, IMU), two 5-joint arms (shoulder pitch, roll, yaw, elbow, wrist roll) with a 1-servo two-finger gripper, and a head with a depth camera on neck yaw and pitch: 27 actuated DoF. Built standing, arms hanging straight down, every joint at 0. Frame: +X forward, +Y left, +Z up, soles on z=0; joint origins and axes in that frame and pose. Signs (right-hand rule): pitch about +Y (shoulder - raises the arm forward, elbow - flexes, knee + flexes, neck + looks down); roll about +X (+ moves the hand/foot to +Y); yaw about +Z. The right side mirrors roll and yaw limits. gripper_mimic_<side> follows gripper_<side> (one servo, rack and pinion). Actuators are catalog-size proxy cylinders; electronics and camera are proxy boxes with assumed masses. Standing centre of mass (1, 0, 628) mm; support box x -80..140, y -155..155 mm.",
   "requirements": {
     "task": "Stand, walk, squat and pick up light objects with two grippers; full-body Wave 2 robot",
     "payload_kg": 1.0,
@@ -412,8 +412,8 @@
       "side": "center",
       "printed": {
         "material": "PA12-CF",
-        "grams": 831,
-        "hours": 46.2
+        "grams": 867,
+        "hours": 48.2
       },
       "explode_dir": [
         0.0,
@@ -1507,7 +1507,7 @@
       ],
       "origin_mm": [
         0.0,
-        210.0,
+        219.4,
         1120.5
       ]
     },
@@ -1523,7 +1523,7 @@
       ],
       "origin_mm": [
         0.0,
-        210.0,
+        219.4,
         1120.5
       ],
       "limits_deg": [
@@ -1544,7 +1544,7 @@
       ],
       "origin_mm": [
         0.0,
-        210.0,
+        219.4,
         1031.5
       ]
     },
@@ -1560,7 +1560,7 @@
       ],
       "origin_mm": [
         0.0,
-        210.0,
+        219.4,
         1031.5
       ],
       "limits_deg": [
@@ -1581,7 +1581,7 @@
       ],
       "origin_mm": [
         0.0,
-        210.0,
+        219.4,
         935.5
       ]
     },
@@ -1597,7 +1597,7 @@
       ],
       "origin_mm": [
         0.0,
-        210.0,
+        219.4,
         905.0
       ],
       "limits_deg": [
@@ -1618,7 +1618,7 @@
       ],
       "origin_mm": [
         0.0,
-        210.0,
+        219.4,
         860.5
       ]
     },
@@ -1634,7 +1634,7 @@
       ],
       "origin_mm": [
         0.0,
-        210.0,
+        219.4,
         860.5
       ],
       "limits_deg": [
@@ -1655,7 +1655,7 @@
       ],
       "origin_mm": [
         0.0,
-        210.0,
+        219.4,
         657.9
       ]
     },
@@ -1671,7 +1671,7 @@
       ],
       "origin_mm": [
         0.0,
-        210.0,
+        219.4,
         635.3
       ],
       "limits_deg": [
@@ -1692,7 +1692,7 @@
       ],
       "origin_mm": [
         0.0,
-        252.6,
+        262.0,
         616.8
       ]
     },
@@ -1708,7 +1708,7 @@
       ],
       "origin_mm": [
         11.0,
-        210.0,
+        219.4,
         618.3
       ],
       "limits_mm": [
@@ -1729,7 +1729,7 @@
       ],
       "origin_mm": [
         -11.0,
-        210.0,
+        219.4,
         618.3
       ],
       "limits_mm": [
@@ -1749,7 +1749,7 @@
       ],
       "origin_mm": [
         0.0,
-        -210.0,
+        -219.4,
         1120.5
       ]
     },
@@ -1765,7 +1765,7 @@
       ],
       "origin_mm": [
         0.0,
-        -210.0,
+        -219.4,
         1120.5
       ],
       "limits_deg": [
@@ -1786,7 +1786,7 @@
       ],
       "origin_mm": [
         0.0,
-        -210.0,
+        -219.4,
         1031.5
       ]
     },
@@ -1802,7 +1802,7 @@
       ],
       "origin_mm": [
         0.0,
-        -210.0,
+        -219.4,
         1031.5
       ],
       "limits_deg": [
@@ -1823,7 +1823,7 @@
       ],
       "origin_mm": [
         0.0,
-        -210.0,
+        -219.4,
         935.5
       ]
     },
@@ -1839,7 +1839,7 @@
       ],
       "origin_mm": [
         0.0,
-        -210.0,
+        -219.4,
         905.0
       ],
       "limits_deg": [
@@ -1860,7 +1860,7 @@
       ],
       "origin_mm": [
         0.0,
-        -210.0,
+        -219.4,
         860.5
       ]
     },
@@ -1876,7 +1876,7 @@
       ],
       "origin_mm": [
         0.0,
-        -210.0,
+        -219.4,
         860.5
       ],
       "limits_deg": [
@@ -1897,7 +1897,7 @@
       ],
       "origin_mm": [
         0.0,
-        -210.0,
+        -219.4,
         657.9
       ]
     },
@@ -1913,7 +1913,7 @@
       ],
       "origin_mm": [
         0.0,
-        -210.0,
+        -219.4,
         635.3
       ],
       "limits_deg": [
@@ -1934,7 +1934,7 @@
       ],
       "origin_mm": [
         0.0,
-        -252.6,
+        -262.0,
         616.8
       ]
     },
@@ -1950,7 +1950,7 @@
       ],
       "origin_mm": [
         11.0,
-        -210.0,
+        -219.4,
         618.3
       ],
       "limits_mm": [
@@ -1971,7 +1971,7 @@
       ],
       "origin_mm": [
         -11.0,
-        -210.0,
+        -219.4,
         618.3
       ],
       "limits_mm": [
@@ -2077,6 +2077,6 @@
   "estimates": {
     "total_mass_kg": 36.8,
     "actuator_mass_kg": 24.55,
-    "notes": "Catalog actuator masses (24.55 kg) + PA12-CF printed parts at 0.575 g/cm3 of modelled volume (6.82 kg) + electronics and sensors as assumed (2.10 kg), +10% for fasteners, bearings and wiring. Computed by `cad run cad/templates/humanoid.py --mass`."
+    "notes": "Catalog actuator masses (24.55 kg) + PA12-CF printed parts at 0.575 g/cm3 of modelled volume (6.86 kg) + electronics and sensors as assumed (2.10 kg), +10% for fasteners, bearings and wiring. Computed by `cad run cad/templates/humanoid.py --mass`."
   }
 }
