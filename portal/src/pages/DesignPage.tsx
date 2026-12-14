@@ -29,12 +29,27 @@ function StageLoading() {
 import { InspectorOverlay, LayersOverlay } from '@/components/viewer/Overlays'
 import { initialLayerStates, layerDefsFor, type LayerId, type LayerStates } from '@/components/viewer/layers'
 
-function Toggle({ on, onClick, icon: Icon, children }: { on: boolean; onClick: () => void; icon: typeof Gauge; children: string }) {
+function Toggle({ on, onClick, icon: Icon, children, compact }: { on: boolean; onClick: () => void; icon: typeof Gauge; children: string; compact?: boolean }) {
   return (
-    <button onClick={onClick} className={cn('flex items-center gap-2 rounded-full px-3.5 py-1.5 text-xs font-medium transition', on ? 'bg-teal/15 text-teal ring-1 ring-teal/40' : 'text-muted-foreground hover:text-foreground')}>
-      <Icon className="size-3.5" /> {children}
+    <button onClick={onClick} aria-label={children} title={children} aria-pressed={on}
+      className={cn('flex items-center gap-2 rounded-full py-1.5 text-xs font-medium transition', compact ? 'px-2' : 'px-3.5', on ? 'bg-teal/15 text-teal ring-1 ring-teal/40' : 'text-muted-foreground hover:text-foreground')}>
+      <Icon className="size-3.5" /> {!compact && children}
     </button>
   )
+}
+
+/** True when the viewport is at least `px` wide; follows resizes. */
+function useWide(px: number) {
+  const query = `(min-width: ${px}px)`
+  const [wide, setWide] = useState(() => typeof window === 'undefined' || window.matchMedia(query).matches)
+  useEffect(() => {
+    const mq = window.matchMedia(query)
+    const on = () => setWide(mq.matches)
+    on()
+    mq.addEventListener('change', on)
+    return () => mq.removeEventListener('change', on)
+  }, [query])
+  return wide
 }
 
 function IconButton({ label, onClick, disabled, children }: { label: string; onClick: () => void; disabled?: boolean; children: React.ReactNode }) {
@@ -102,6 +117,7 @@ export default function DesignPage() {
   })
   // Deep links: ?robot=biped&part=link_upper&explode=0.6&hide=structure,links
   const [selected, setSelected] = useState<string | null>(() => params.get('part'))
+  const wide = useWide(1024)
   const [colorByMargin, setColorByMargin] = useState(false)
   const [autoRotate, setAutoRotate] = useState(() => !params.get('part') && params.get('spin') !== '0')
   const [explode, setExplode] = useState(() => Math.min(Math.max(Number(params.get('explode')) || 0, 0), 1))
@@ -155,7 +171,7 @@ export default function DesignPage() {
         </Suspense>
 
         <div className="pointer-events-none absolute inset-4 flex items-start justify-between gap-4">
-          <LayersOverlay spec={spec} defs={defs} layers={layers} onChange={update} selected={selected} onSelect={p => select(p === selected ? null : p)} />
+          <LayersOverlay spec={spec} defs={defs} layers={layers} onChange={update} selected={selected} onSelect={p => select(p === selected ? null : p)} compact={!wide} />
           <InspectorOverlay spec={spec} part={selected} onClose={() => setSelected(null)} hint={status === 'ready'} />
         </div>
 
@@ -168,7 +184,7 @@ export default function DesignPage() {
         <AnimatePresence>
           {selectedPart && (
             <motion.div initial={{ opacity: 0, y: -8 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -8 }}
-              className="glass absolute left-1/2 top-4 flex -translate-x-1/2 items-center gap-2 rounded-full py-1 pl-3.5 pr-1 text-xs">
+              className={cn('glass absolute left-1/2 flex -translate-x-1/2 items-center gap-2 whitespace-nowrap rounded-full py-1 pl-3.5 pr-1 text-xs', wide ? 'top-4' : 'bottom-16')}>
               <Focus className="size-3.5 text-teal" />
               <span className="text-muted-foreground">Isolated</span>
               <span className="font-medium">{partName(selectedPart)}</span>
@@ -180,15 +196,16 @@ export default function DesignPage() {
         </AnimatePresence>
 
         <div className="glass absolute bottom-4 left-1/2 flex -translate-x-1/2 items-center gap-1 rounded-full p-1">
-          <Toggle on={autoRotate && !selected} onClick={() => setAutoRotate(v => !v)} icon={RotateCw}>Turntable</Toggle>
-          {margins.length > 0 && <Toggle on={colorByMargin} onClick={() => setColorByMargin(v => !v)} icon={Gauge}>Torque margin</Toggle>}
+          <Toggle compact={!wide} on={autoRotate && !selected} onClick={() => setAutoRotate(v => !v)} icon={RotateCw}>Turntable</Toggle>
+          {margins.length > 0 && <Toggle compact={!wide} on={colorByMargin} onClick={() => setColorByMargin(v => !v)} icon={Gauge}>Torque margin</Toggle>}
           <span className="mx-1 h-4 w-px bg-white/10" />
           <button onClick={() => setExplode(e => (e > 0.5 ? 0 : 1))} disabled={status !== 'ready'}
-            className={cn('flex w-[6.5rem] items-center gap-2 rounded-full px-3.5 py-1.5 text-xs font-medium transition disabled:opacity-30',
+            aria-label={explode > 0.5 ? 'Assemble' : 'Explode'} title={explode > 0.5 ? 'Assemble' : 'Explode'}
+            className={cn('flex items-center gap-2 rounded-full py-1.5 text-xs font-medium transition disabled:opacity-30', wide ? 'w-[6.5rem] px-3.5' : 'px-2',
               explode > 0 ? 'bg-teal/15 text-teal ring-1 ring-teal/40' : 'text-muted-foreground hover:text-foreground')}>
-            {explode > 0.5 ? <Shrink className="size-3.5" /> : <Expand className="size-3.5" />} {explode > 0.5 ? 'Assemble' : 'Explode'}
+            {explode > 0.5 ? <Shrink className="size-3.5" /> : <Expand className="size-3.5" />} {wide && (explode > 0.5 ? 'Assemble' : 'Explode')}
           </button>
-          <Slider className="w-28 px-1" min={0} max={100} step={1} value={[Math.round(explode * 100)]} disabled={status !== 'ready'}
+          <Slider className={cn('px-1', wide ? 'w-28' : 'w-16')} min={0} max={100} step={1} value={[Math.round(explode * 100)]} disabled={status !== 'ready'}
             onValueChange={([v]) => setExplode(v / 100)} aria-label="Explode amount" />
           <span className="mx-1 h-4 w-px bg-white/10" />
           <IconButton label="Fit robot" onClick={() => send('fitRobot')} disabled={status !== 'ready'}><Scan className="size-3.5" /></IconButton>

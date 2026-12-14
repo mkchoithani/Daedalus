@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import { AnimatePresence, motion } from 'motion/react'
 import { Boxes, Eye, EyeOff, Layers3, MousePointerClick, ScanSearch, X } from 'lucide-react'
 import { Slider } from '@/components/ui/slider'
@@ -49,8 +49,10 @@ function PartsList({ spec, layers, selected, onSelect }: { spec: RobotSpec; laye
   )
 }
 
-export function LayersOverlay({ spec, defs, layers, onChange, selected, onSelect }: {
+export function LayersOverlay({ spec, defs, layers, onChange, selected, onSelect, compact = false }: {
   spec: RobotSpec | null
+  /** Narrow screens: start collapsed to a pill so the robot stays visible. */
+  compact?: boolean
   defs: LayerDef[]
   layers: LayerStates
   onChange: (id: LayerId, p: Partial<LayerStates[LayerId]>) => void
@@ -58,6 +60,8 @@ export function LayersOverlay({ spec, defs, layers, onChange, selected, onSelect
   onSelect: (p: string) => void
 }) {
   const [tab, setTab] = useState<'layers' | 'parts'>('layers')
+  const [open, setOpen] = useState(!compact)
+  useEffect(() => setOpen(!compact), [compact])
   const group = (kind: LayerDef['kind'], title: string) => (
     <>
       <p className="px-2.5 pb-1 pt-2 font-display text-[10px] font-semibold uppercase tracking-[0.18em] text-muted-foreground">{title}</p>
@@ -74,12 +78,25 @@ export function LayersOverlay({ spec, defs, layers, onChange, selected, onSelect
       </button>
     )
   }
+  if (!open) {
+    return (
+      <motion.button initial={{ opacity: 0, x: -8 }} animate={{ opacity: 1, x: 0 }} onClick={() => setOpen(true)}
+        className="glass pointer-events-auto flex shrink-0 items-center gap-2 rounded-full px-3.5 py-2 text-xs font-medium text-muted-foreground transition hover:text-foreground">
+        <Layers3 className="size-3.5 text-teal" /> Layers{spec ? ` · ${spec.parts.length} parts` : ''}
+      </motion.button>
+    )
+  }
   return (
-    <motion.aside initial={{ opacity: 0, x: -16 }} animate={{ opacity: 1, x: 0 }} transition={{ delay: 0.25, duration: 0.6 }}
-      className="glass pointer-events-auto flex max-h-full w-64 flex-col overflow-hidden rounded-2xl">
+    <motion.aside initial={{ opacity: 0, x: -16 }} animate={{ opacity: 1, x: 0 }} transition={{ delay: compact ? 0 : 0.25, duration: compact ? 0.3 : 0.6 }}
+      className={cn('glass pointer-events-auto flex max-h-full shrink-0 flex-col overflow-hidden rounded-2xl', compact ? 'w-60' : 'w-64')}>
       <div className="flex gap-1 border-b border-white/5 p-1.5">
         {tabBtn('layers', Layers3, 'Layers')}
         {tabBtn('parts', Boxes, spec ? `Parts · ${spec.parts.length}` : 'Parts')}
+        {compact && (
+          <button onClick={() => setOpen(false)} aria-label="Collapse layers" className="grid w-7 shrink-0 place-items-center rounded-lg text-muted-foreground hover:bg-white/10 hover:text-foreground">
+            <X className="size-3.5" />
+          </button>
+        )}
       </div>
       <div className="overflow-y-auto p-1.5">
         {tab === 'layers' ? (
@@ -103,7 +120,7 @@ export function InspectorOverlay({ spec, part, onClose, hint = true }: { spec: R
     <AnimatePresence mode="wait">
       {spec && part ? (
         <motion.aside key={part} initial={{ opacity: 0, x: 16, filter: 'blur(6px)' }} animate={{ opacity: 1, x: 0, filter: 'blur(0px)' }} exit={{ opacity: 0, x: 12 }}
-          transition={{ duration: 0.35 }} className="glass pointer-events-auto w-72 rounded-2xl p-4">
+          transition={{ duration: 0.35 }} className="glass pointer-events-auto max-h-full w-[min(18rem,calc(100vw-7rem))] overflow-y-auto rounded-2xl p-4">
           <InspectorBody spec={spec} label={part} onClose={onClose} />
         </motion.aside>
       ) : hint ? (

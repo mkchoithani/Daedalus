@@ -110,7 +110,11 @@ function prepare(scene: THREE.Group, spec: RobotSpec): Prepared {
   const inJoints = new Set(spec.joints.flatMap(j => [j.parent, j.child]))
   const dirOf = new Map<string, THREE.Vector3>()
   const absolute = new Set<string>() // parts with an explicit explode_mm: their travel is not added to their parent's
-  const step = radius * 0.42
+  // Travel per level of the joint chain, from the typical part size rather than the whole robot's size:
+  // a tall robot (legs, humanoid) has a long chain, and radius-sized steps stack into a thin column.
+  const diag = [...nodes.values()].map(n => new THREE.Box3().setFromObject(n).getSize(new THREE.Vector3()).length()).sort((a, b) => a - b)
+  const medianDiag = diag.length ? diag[Math.floor(diag.length / 2)] : radius * 0.3
+  const step = THREE.MathUtils.clamp(medianDiag * 1.25, radius * 0.12, radius * 0.42)
 
   // Sided robots (legs, two arms): left and right halves also spread apart sideways, so they separate clearly.
   const sideCentre = (side: 'left' | 'right') => {
@@ -176,6 +180,26 @@ function prepare(scene: THREE.Group, spec: RobotSpec): Prepared {
     if (!absolute.has(label) && pj && !seen.has(pj.parent) && nodes.has(pj.parent)) own.add(resolve(pj.parent, new Set([...seen, label])))
     worldOffset.set(label, own)
     return own
+  }
+
+  // Keep the exploded robot roughly as wide as it is tall: if derived travel stacks the parts into a column
+  // much taller than the robot is wide, squash the vertical part of that travel (explicit explode_mm is kept).
+  for (const label of nodes.keys()) resolve(label)
+  {
+    const size = box.getSize(new THREE.Vector3())
+    const width = Math.max(size.x, size.z)
+    let up = 0, down = 0, side = 0
+    for (const [label, o] of worldOffset) {
+      if (absolute.has(label)) continue
+      up = Math.max(up, o.y); down = Math.min(down, o.y); side = Math.max(side, Math.hypot(o.x, o.z))
+    }
+    const explodedH = size.y + up - down
+    const explodedW = width + 2 * side
+    const maxH = Math.max(size.y * 1.6, explodedW * 1.3)
+    if (explodedH > maxH && up - down > 1e-6) {
+      const k = Math.max(0, maxH - size.y) / (up - down)
+      for (const [label, o] of worldOffset) if (!absolute.has(label)) o.y *= k
+    }
   }
 
   const rigs: PartRig[] = []
