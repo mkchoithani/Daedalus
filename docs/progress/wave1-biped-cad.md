@@ -13,7 +13,26 @@ Brief (from integration, 2026-12-14): verified actuators, lower the hip, explode
 - [x] Lower the hip: spherical hip, stack 289 → 184 mm (pelvis top 842 → 737 mm)
 - [x] `explode_dir` + `explode_mm` on every part (`EXPLODE` / `explode()` in `biped.py`)
 - [x] Interference (4 poses + 3 extra), joint stops, mass + `estimates`, validate, GLB
-- [ ] Integration / user decision: hip roll and hip yaw are under the 1.5 rated-torque margin on the X8-120 (see Sizing)
+- [x] Hip roll and hip yaw → X10-200, stance widened (user decision, 2026-12-14; see "Revision 2")
+- [ ] Integration / user decision: knee at ×1.39 rated on the X10-200 (RH-25 would pass; X12-320 is unverified)
+
+### Revision 2 (user, 2026-12-14): X10-200 at hip roll and yaw, wider stance
+Supersedes the numbers below where they differ.
+- **Actuators:** hip yaw, hip roll, hip pitch, knee: X10-200; ankle pitch: X8-120; ankle roll: X6-60.
+- **Stance:** `HIP_Y` 100 → 110 mm (legs 220 mm apart); the pelvis is 368 mm wide (was 320).
+- **Hip:** the roll actuator moved back by `HIP_ROLL_SETBACK` = 8 mm (`X_HIP_ROLL` = −116.75, `X_HIP_YAW` = −58.4).
+  Without the setback the thigh met the roll bracket's lower bridge at +28° hip extension. The yaw bracket's cradle now
+  spans the wider roll actuator. Heights: hip pitch/roll 553, hip yaw 685, pelvis top **724 mm**.
+- **Interference:** clean at standing, squat, swing, splay (toes out 30°), one foot in 30°, in 30°/15°, and both hips
+  extended +30°. Both feet turned in 30° at once touches toe to toe (563 mm³): a pose clash for the simulator.
+- **Joint stops:** hip pitch −111/+32, knee −74/+137, ankle pitch ±72, ankle roll ±65, hip roll ±94, yaw clear. All
+  limits lie inside.
+- **Mass:** actuators 17.6 + printed 4.8 + 10 % 2.2 = **24.5 kg**; standing CoM x = −34 mm (foot centre −25), z = 436 mm.
+- **Sizing (C's engine, 3f6669d, rated, target 1.5):** hip yaw 35 N·m → ×1.70 pass; hip roll 37 → ×1.63 pass; hip pitch
+  34 → ×1.77 pass; **knee 43 → ×1.39 fail** (peak ×4.6); ankle pitch 19 → ×2.21 pass; ankle roll 9.9 → ×2.02 pass.
+- `uv run spec/validate.py` OK; GLB re-exported (nodes = labels + root); snapshots refreshed in `biped-snapshots/`.
+- API: added `HIP_ROLL_SETBACK`; nothing renamed.
+
 
 ### What changed
 - **Spherical hip.** The hip roll actuator (axis X) now sits *behind* the hip pitch actuator at the pitch axis's height

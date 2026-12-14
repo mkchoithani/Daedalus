@@ -2,12 +2,12 @@
   "spec_version": "0.2",
   "id": "biped",
   "name": "Daedalus biped legs",
-  "summary": "A pelvis and two 6-joint legs, about 0.74 m tall: the lower half of the humanoid.",
+  "summary": "A pelvis and two 6-joint legs, about 0.72 m tall: the lower half of the humanoid.",
   "morphology": "biped",
-  "description": "Pelvis and two 6-joint legs (hip yaw, hip roll, hip pitch, knee, ankle pitch, ankle roll) from cad/templates/biped.py, built standing straight (all joints 0). Frame: +X forward, +Y left, +Z up, soles on z=0; joint origins and axes are in this root frame in the built pose. Spherical hip: the roll actuator sits behind the pitch actuator so the roll and pitch axes cross; the yaw axis is 57 mm behind them. Actuators are proxy cylinders of the catalog size, cases fixed to the parent link. Pitch joints about +Y (knee + flexes, hip - swings forward, ankle - lifts the toe); roll about +X (+ moves the foot to +Y); yaw about +Z.",
+  "description": "Pelvis and two 6-joint legs (hip yaw, hip roll, hip pitch, knee, ankle pitch, ankle roll) from cad/templates/biped.py, built standing straight (all joints 0). Frame: +X forward, +Y left, +Z up, soles on z=0; joint origins and axes are in this root frame in the built pose. Spherical hip: the roll actuator sits behind the pitch actuator so the roll and pitch axes cross; the yaw axis is 58 mm behind them. Actuators are proxy cylinders of the catalog size, cases fixed to the parent link. Pitch joints about +Y (knee + flexes, hip - swings forward, ankle - lifts the toe); roll about +X (+ moves the foot to +Y); yaw about +Z.",
   "requirements": {
     "task": "Stand, squat and walk on flat ground; lower body for the Wave 2 humanoid",
-    "height_mm": 737,
+    "height_mm": 724,
     "mass_budget_kg": 30,
     "torque_margin_target": 1.5
   },
@@ -19,8 +19,8 @@
       "side": "center",
       "printed": {
         "material": "PA12-CF",
-        "grams": 1725,
-        "hours": 95.8
+        "grams": 1542,
+        "hours": 85.7
       },
       "explode_dir": [
         0.0,
@@ -36,8 +36,8 @@
       "side": "left",
       "printed": {
         "material": "PA12-CF",
-        "grams": 182,
-        "hours": 10.1
+        "grams": 203,
+        "hours": 11.3
       },
       "explode_dir": [
         0.0,
@@ -53,8 +53,8 @@
       "side": "left",
       "printed": {
         "material": "PA12-CF",
-        "grams": 208,
-        "hours": 11.6
+        "grams": 267,
+        "hours": 14.8
       },
       "explode_dir": [
         0.0,
@@ -136,7 +136,7 @@
       "name": "Hip yaw actuator (left)",
       "layer": "actuators",
       "side": "left",
-      "actuator": "myactuator-x8-120",
+      "actuator": "myactuator-x10-200",
       "cad_fidelity": "proxy",
       "drives": "hip_yaw_left",
       "explode_dir": [
@@ -151,7 +151,7 @@
       "name": "Hip roll actuator (left)",
       "layer": "actuators",
       "side": "left",
-      "actuator": "myactuator-x8-120",
+      "actuator": "myactuator-x10-200",
       "cad_fidelity": "proxy",
       "drives": "hip_roll_left",
       "explode_dir": [
@@ -228,8 +228,8 @@
       "side": "right",
       "printed": {
         "material": "PA12-CF",
-        "grams": 182,
-        "hours": 10.1
+        "grams": 203,
+        "hours": 11.3
       },
       "explode_dir": [
         0.0,
@@ -245,8 +245,8 @@
       "side": "right",
       "printed": {
         "material": "PA12-CF",
-        "grams": 208,
-        "hours": 11.6
+        "grams": 267,
+        "hours": 14.8
       },
       "explode_dir": [
         0.0,
@@ -328,7 +328,7 @@
       "name": "Hip yaw actuator (right)",
       "layer": "actuators",
       "side": "right",
-      "actuator": "myactuator-x8-120",
+      "actuator": "myactuator-x10-200",
       "cad_fidelity": "proxy",
       "drives": "hip_yaw_right",
       "explode_dir": [
@@ -343,7 +343,7 @@
       "name": "Hip roll actuator (right)",
       "layer": "actuators",
       "side": "right",
-      "actuator": "myactuator-x8-120",
+      "actuator": "myactuator-x10-200",
       "cad_fidelity": "proxy",
       "drives": "hip_roll_right",
       "explode_dir": [
@@ -426,9 +426,9 @@
         1
       ],
       "origin_mm": [
-        -57.5,
-        100.0,
-        678.9
+        -58.4,
+        110.0,
+        672.6
       ]
     },
     {
@@ -442,15 +442,15 @@
         1
       ],
       "origin_mm": [
-        -57.5,
-        100.0,
-        678.9
+        -58.4,
+        110.0,
+        672.6
       ],
       "limits_deg": [
         -30,
         30
       ],
-      "actuator": "myactuator-x8-120"
+      "actuator": "myactuator-x10-200"
     },
     {
       "name": "hip_roll_left_mount",
@@ -463,8 +463,8 @@
         0
       ],
       "origin_mm": [
-        -115.0,
-        100.0,
+        -116.8,
+        110.0,
         553.0
       ]
     },
@@ -479,15 +479,15 @@
         0
       ],
       "origin_mm": [
-        -115.0,
-        100.0,
+        -116.8,
+        110.0,
         553.0
       ],
       "limits_deg": [
         -25,
         45
       ],
-      "actuator": "myactuator-x8-120"
+      "actuator": "myactuator-x10-200"
     },
     {
       "name": "hip_pitch_left_mount",
@@ -501,7 +501,7 @@
       ],
       "origin_mm": [
         0.0,
-        100.0,
+        110.0,
         553.0
       ]
     },
@@ -517,7 +517,7 @@
       ],
       "origin_mm": [
         0.0,
-        100.0,
+        110.0,
         553.0
       ],
       "limits_deg": [
@@ -538,7 +538,7 @@
       ],
       "origin_mm": [
         0.0,
-        100.0,
+        110.0,
         353.0
       ]
     },
@@ -554,7 +554,7 @@
       ],
       "origin_mm": [
         0.0,
-        100.0,
+        110.0,
         353.0
       ],
       "limits_deg": [
@@ -575,7 +575,7 @@
       ],
       "origin_mm": [
         0.0,
-        100.0,
+        110.0,
         153.0
       ]
     },
@@ -591,7 +591,7 @@
       ],
       "origin_mm": [
         0.0,
-        100.0,
+        110.0,
         153.0
       ],
       "limits_deg": [
@@ -612,7 +612,7 @@
       ],
       "origin_mm": [
         0.0,
-        100.0,
+        110.0,
         55.0
       ]
     },
@@ -628,7 +628,7 @@
       ],
       "origin_mm": [
         0.0,
-        100.0,
+        110.0,
         55.0
       ],
       "limits_deg": [
@@ -648,9 +648,9 @@
         1
       ],
       "origin_mm": [
-        -57.5,
-        -100.0,
-        678.9
+        -58.4,
+        -110.0,
+        672.6
       ]
     },
     {
@@ -664,15 +664,15 @@
         1
       ],
       "origin_mm": [
-        -57.5,
-        -100.0,
-        678.9
+        -58.4,
+        -110.0,
+        672.6
       ],
       "limits_deg": [
         -30,
         30
       ],
-      "actuator": "myactuator-x8-120"
+      "actuator": "myactuator-x10-200"
     },
     {
       "name": "hip_roll_right_mount",
@@ -685,8 +685,8 @@
         0
       ],
       "origin_mm": [
-        -115.0,
-        -100.0,
+        -116.8,
+        -110.0,
         553.0
       ]
     },
@@ -701,15 +701,15 @@
         0
       ],
       "origin_mm": [
-        -115.0,
-        -100.0,
+        -116.8,
+        -110.0,
         553.0
       ],
       "limits_deg": [
         -45,
         25
       ],
-      "actuator": "myactuator-x8-120"
+      "actuator": "myactuator-x10-200"
     },
     {
       "name": "hip_pitch_right_mount",
@@ -723,7 +723,7 @@
       ],
       "origin_mm": [
         0.0,
-        -100.0,
+        -110.0,
         553.0
       ]
     },
@@ -739,7 +739,7 @@
       ],
       "origin_mm": [
         0.0,
-        -100.0,
+        -110.0,
         553.0
       ],
       "limits_deg": [
@@ -760,7 +760,7 @@
       ],
       "origin_mm": [
         0.0,
-        -100.0,
+        -110.0,
         353.0
       ]
     },
@@ -776,7 +776,7 @@
       ],
       "origin_mm": [
         0.0,
-        -100.0,
+        -110.0,
         353.0
       ],
       "limits_deg": [
@@ -797,7 +797,7 @@
       ],
       "origin_mm": [
         0.0,
-        -100.0,
+        -110.0,
         153.0
       ]
     },
@@ -813,7 +813,7 @@
       ],
       "origin_mm": [
         0.0,
-        -100.0,
+        -110.0,
         153.0
       ],
       "limits_deg": [
@@ -834,7 +834,7 @@
       ],
       "origin_mm": [
         0.0,
-        -100.0,
+        -110.0,
         55.0
       ]
     },
@@ -850,7 +850,7 @@
       ],
       "origin_mm": [
         0.0,
-        -100.0,
+        -110.0,
         55.0
       ],
       "limits_deg": [
@@ -865,8 +865,8 @@
     "glb": "portal/public/models/biped.glb"
   },
   "estimates": {
-    "total_mass_kg": 23.5,
-    "actuator_mass_kg": 16.6,
-    "notes": "Workstream B2 estimate: catalog actuator masses (16.6 kg) + PA12-CF printed parts at ~50% solid (4.8 kg) + 10% for fasteners, bearings and wiring (2.1 kg). Standing centre of mass x = -31 mm, z = 430 mm."
+    "total_mass_kg": 24.5,
+    "actuator_mass_kg": 17.6,
+    "notes": "Workstream B2 estimate: catalog actuator masses (17.6 kg) + PA12-CF printed parts at ~50% solid (4.8 kg) + 10% for fasteners, bearings and wiring (2.2 kg). Standing centre of mass x = -34 mm, z = 436 mm."
   }
 }
