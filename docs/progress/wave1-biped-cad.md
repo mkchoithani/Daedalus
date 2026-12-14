@@ -3,7 +3,64 @@
 **Goal:** a parametric build123d pelvis + two 6-joint legs (`cad/templates/biped.py`), its robot spec
 (`spec/examples/biped.robot.json`) and a labelled GLB (`portal/public/models/biped.glb`).
 
-## Next
+## Wave 2 · B2 · Legs revision (`wave2/biped-rev`)
+
+Brief (from integration, 2026-12-14): verified actuators, lower the hip, explode directions, re-run every check, spec 0.2.
+
+### Next
+- [x] Merge `origin/feat/portal-ui` (spec 0.2, commit 355784e); conflict in `biped.robot.json` resolved by regenerating it
+- [x] Actuators: X10-200 at hip pitch and knee, X6-60 at ankle roll (user-approved); X8-120 joints re-checked (below)
+- [x] Lower the hip: spherical hip, stack 289 → 184 mm (pelvis top 842 → 737 mm)
+- [x] `explode_dir` + `explode_mm` on every part (`EXPLODE` / `explode()` in `biped.py`)
+- [x] Interference (4 poses + 3 extra), joint stops, mass + `estimates`, validate, GLB
+- [ ] Integration / user decision: hip roll and hip yaw are under the 1.5 rated-torque margin on the X8-120 (see Sizing)
+
+### What changed
+- **Spherical hip.** The hip roll actuator (axis X) now sits *behind* the hip pitch actuator at the pitch axis's height
+  (`X_HIP_ROLL` = −116.75 mm), so the roll and pitch axes cross at (0, ±100, 553). The roll bracket is a yoke fore and aft of
+  the roll actuator with a bridge underneath and a saddle forward over the pitch actuator. The yaw actuator is tucked into
+  the pelvis right above, its axis at `X_HIP_YAW` = −58.4 mm (over the middle of the hip, not through the crossing: with it at
+  x = 0, toes-out 30° swung the two rear roll actuators into each other). The yaw bracket is a disc on the yaw output with
+  an arm back to a cradle over the roll actuator; its underside clears the pitch saddle's roll sweep (`ROLL_SWEEP`).
+  Hip pitch → pelvis top: 289 → 184 mm. Heights: hip pitch/roll 553, hip yaw 679, pelvis top 737 mm.
+- **Foot** re-centred under the centre of mass: `FOOT_X` 30 → −25 mm (standing CoM x = −31 mm, z = 430 mm).
+- **Hip yaw limits** ±40 → ±30 (leg-to-leg clearance with toes in or out; a 30° pose is checked clean).
+- **Spec 0.2:** `summary`, `estimates`, `drives` on each actuator, `explode_dir`/`explode_mm` on each part.
+- **Public API kept for the humanoid workstream (H):** `biped()`, `biped_parts()`, `leg(side)`, `pelvis_part()`, `CHAIN`,
+  `limits()`, `ACTUATOR`, `LIMITS`, all part labels and joint names: **no renames**. Added: `EXPLODE`, `explode(key, side)`,
+  `X_HIP_ROLL`, `X_HIP_YAW`, `Z_YAW_ARM`, `THIGH_DISC`, `ROLL_SWEEP`. Removed: `CRADLE_H`. `Z_HIP_ROLL` now equals `Z_HIP`.
+  The pelvis is centred on x = `X_HIP_YAW` (a torso should sit over it).
+
+### Checks (2026-12-14)
+- Interference: clean at standing, squat, swing, splay (toes out 30°, roll 30°, ankle roll 25°), toes-in 30°, and both hips
+  extended +30°. Both hips adducted −25° at once crosses the legs (thighs/shanks share volume): a leg-to-leg pose clash
+  for the simulator's contacts, as in Wave 1 (one hip adducting −12° already brings a foot to the other ankle).
+- Joint stops (`cad model ranges`): hip pitch −111/+33, knee −74/+137, ankle pitch ±72, ankle roll ±65, hip roll ±102, yaw
+  clear. All limits lie inside (hip pitch −110/+30, knee 0/135, ankle pitch ±40, ankle roll ±25, hip roll −25/+45, yaw ±30).
+- Mass: actuators 16.6 kg + printed 4.8 kg + 10 % 2.1 kg = **23.5 kg** (`estimates.total_mass_kg`).
+- `uv run spec/validate.py`: OK (arm, bimanual, biped, catalog). GLB: 25 nodes = spec labels + root `daedalus_biped`.
+- Snapshots (shared notes folder, `biped-snapshots/`): front, side, three-quarter, back three-quarter, squat, swing, exploded.
+
+### Sizing (workstream C's balance-aware engine, commit 3f6669d on `wave1/actuators`, not yet on `feat/portal-ui`)
+Rated torque, margin target 1.5, 40 000 poses, single support with the CoM over the sole:
+
+| joint | needs N·m | actuator | rated | margin | |
+|---|---|---|---|---|---|
+| hip yaw | 33–35 | X8-120 | 43 | 1.23–1.31 | fail |
+| hip roll | 34 | X8-120 | 43 | 1.27 | fail |
+| hip pitch | 28–32 | X10-200 | 60 | 1.89–2.17 | pass |
+| knee | 42 | X10-200 | 60 | 1.43–1.44 | just under (peak ×4.8) |
+| ankle pitch | 19 | X8-120 | 43 | 2.24 | pass |
+| ankle roll | 9.7 | X6-60 | 20 | 2.07 | pass |
+
+(`feat/portal-ui`'s older engine, without the balance filter, gives ankle loads of ~95 N·m, which are not physical.)
+Options, not taken without a decision: X10-200 at hip roll and yaw (rated 60 → ×1.7–1.8, +1.0 kg). The Ø124 actuators
+bring back the toes-out clash, so the stance would widen (`HIP_Y` 100 → ~110 mm, pelvis ~+40 mm). The knee could go to the
+RH-25 (rated 108, +0.8 kg each, Ø110 × 89.5) or stay on the X10-200 at 1.43, which is fine for walking duty.
+
+## Wave 1 (history)
+
+### Next
 - [x] `cad/templates/biped.py`: pelvis, two legs (hip yaw, hip roll, hip pitch, knee, ankle pitch, ankle roll), feet, proxy actuators
 - [x] build123d joints; `cad model ranges`; limits set inside the geometric stops
 - [x] `cad model interference` at standing, squat, swing, splay; snapshots front / side / three-quarter / squat / swing
