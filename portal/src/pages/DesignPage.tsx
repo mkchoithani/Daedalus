@@ -1,12 +1,12 @@
-import { lazy, Suspense, useCallback, useEffect, useMemo, useState } from 'react'
+import { Fragment, lazy, Suspense, useCallback, useEffect, useMemo, useState } from 'react'
 import { useSearchParams } from 'react-router-dom'
 import { AnimatePresence, motion } from 'motion/react'
-import { AlertTriangle, Expand, Focus, Gauge, Minus, Plus, RotateCw, Scan, Shrink, Sparkles, Undo2 } from 'lucide-react'
+import { AlertTriangle, Lightbulb, Expand, Focus, Gauge, Minus, Plus, RotateCw, Scan, Shrink, Sparkles, Undo2 } from 'lucide-react'
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@/components/ui/table'
 import { Slider } from '@/components/ui/slider'
 import { cn } from '@/lib/utils'
 import { HARDWARE_TOTAL, MARGIN_TARGET, marginColor } from '@/data/project'
-import { sizingFor } from '@/data/sizing'
+import { sizingFor, sizingMethodLine } from '@/data/sizing'
 import { actuatorRows, glbUrl, partName, ROBOTS, rowMargin, type Morphology, type RobotEntry, type RobotSpec } from '@/data/robots'
 import { Checkpoint, GlowPill, PageHeader, Panel, PanelTitle, Stat } from '@/components/kit'
 import { Page, Stagger } from '@/components/motion'
@@ -128,7 +128,7 @@ export default function DesignPage() {
   const target = spec?.requirements.torque_margin_target ?? MARGIN_TARGET
   const margins = rows.map(rowMargin).filter((m): m is number => m !== null)
   const worst = margins.length ? Math.min(...margins) : null
-  const failing = rows.filter(r => { const m = rowMargin(r); return m !== null && m < target })
+  const failing = rows.filter(r => { const m = rowMargin(r); return r.status ? r.status === 'fail' : m !== null && m < target })
   const sizing = spec ? sizingFor(spec.id) : null
   const stats = spec ? statsFor(spec, { worst, target, rows: rows.length, sizedMassKg: sizing?.totalMassKg ?? null }) : []
   const dof = spec ? spec.joints.filter(j => j.type !== 'fixed').length : 0
@@ -201,7 +201,7 @@ export default function DesignPage() {
       {spec && rows.length > 0 && (
         <Panel className="p-6">
           <PanelTitle hint={sizing
-            ? `Sized by the sizing engine (${sizing.method?.replace(/_/g, ' ') ?? 'static'}${sizing.posesEvaluated ? `, ${sizing.posesEvaluated.toLocaleString()} poses` : ''}, ${sizing.basis ?? 'rated'} torque) · target ≥ ${target}×`
+            ? `Sizing engine: ${sizingMethodLine(sizing)} · target ≥ ${target}×`
             : `Spec values; not yet run through the sizing engine · target ≥ ${target}×`}>Actuators</PanelTitle>
           <Table>
             <TableHeader>
@@ -215,11 +215,15 @@ export default function DesignPage() {
               {rows.map(a => {
                 const m = rowMargin(a)
                 return (
-                  <TableRow key={a.joint} data-state={a.part && a.part === selected ? 'selected' : undefined} onClick={() => a.part && select(a.part)}
+                  <Fragment key={a.joint}>
+                  <TableRow data-state={a.part && a.part === selected ? 'selected' : undefined} onClick={() => a.part && select(a.part)}
                     className={cn('border-line data-[state=selected]:bg-teal/10', a.part && 'cursor-pointer')}>
                     <TableCell className="font-medium">{a.jointLabel}</TableCell>
                     <TableCell className="text-muted-foreground">{a.motor}{!a.verified && <span className="ml-1.5 text-[10px] uppercase tracking-wider text-muted-foreground/60">unverified</span>}</TableCell>
-                    <TableCell className="text-right font-mono tabular-nums">{a.requiredNm?.toFixed(2) ?? '–'}</TableCell>
+                    <TableCell className="text-right font-mono tabular-nums"
+                      title={a.source ? `From ${a.source === 'realistic' ? 'realistic task poses' : a.source === 'envelope' ? 'the worst pose of the sweep' : a.source}${a.worstPose ? `: ${a.worstPose}` : ''}` : undefined}>
+                      {a.requiredNm?.toFixed(2) ?? '–'}
+                    </TableCell>
                     <TableCell className="text-right font-mono tabular-nums">{a.ratedNm?.toFixed(2) ?? '–'}</TableCell>
                     <TableCell className="text-right">
                       {m !== null ? (
@@ -227,15 +231,29 @@ export default function DesignPage() {
                           <div className="h-1 flex-1 overflow-hidden rounded-full bg-white/10">
                             <div className="h-full rounded-full" style={{ width: `${Math.min(m / 4, 1) * 100}%`, background: marginColor(m) }} />
                           </div>
-                          <span className="w-12 font-mono tabular-nums" style={{ color: marginColor(m) }}>{m.toFixed(2)}×</span>
+                          <span className="w-12 font-mono tabular-nums" style={{ color: marginColor(m) }} title={`${m.toFixed(2)}×`}>{m > 99 ? '>99×' : `${m.toFixed(2)}×`}</span>
                         </div>
                       ) : (
                         <span className="text-muted-foreground" title={a.note ?? undefined}>
-                          {a.sized && a.status === 'pass' ? 'no gravity load' : 'not sized'}
+                          {a.sized && a.status === 'pass' ? 'no gravity load' : a.status === 'no_actuator' ? 'no actuator' : 'not sized'}
                         </span>
                       )}
                     </TableCell>
                   </TableRow>
+                  {a.status === 'fail' && (a.reason || a.suggestion) && (
+                    <TableRow className="border-line hover:bg-transparent">
+                      <TableCell colSpan={5} className="pb-3 pt-0 whitespace-normal">
+                        <div className="flex items-start gap-2 pl-3 text-[12px] leading-relaxed text-muted-foreground">
+                          <Lightbulb className="mt-0.5 size-3.5 shrink-0 text-warn" />
+                          <span>
+                            {a.suggestion && <span className="font-medium text-foreground">Use {a.suggestion}. </span>}
+                            {a.reason}
+                          </span>
+                        </div>
+                      </TableCell>
+                    </TableRow>
+                  )}
+                  </Fragment>
                 )
               })}
             </TableBody>
@@ -246,10 +264,15 @@ export default function DesignPage() {
               <p>
                 <span className="font-medium text-warn">{failing.map(a => a.jointLabel).join(', ')} below target. </span>
                 <span className="text-muted-foreground">
-                  {failing.map(a => `${a.jointLabel}: ${rowMargin(a)!.toFixed(2)}× vs ${target}×${a.suggestion ? `; lightest passing option: ${a.suggestion}` : ''}.`).join(' ')}
+                  {failing.map(a => `${a.jointLabel}: ${rowMargin(a)!.toFixed(2)}×`).join(' · ')} vs {target}×. Each failing joint lists the sizing engine's recommendation above.
                 </span>
               </p>
             </div>
+          )}
+          {sizing && sizing.warnings.length > 0 && (
+            <ul className="mt-3 space-y-1 text-[11px] text-muted-foreground">
+              {sizing.warnings.map(w => <li key={w}>Sizing note: {w}</li>)}
+            </ul>
           )}
         </Panel>
       )}
@@ -282,9 +305,9 @@ function statsFor(spec: RobotSpec, ctx: { worst: number | null; target: number; 
   const rev = spec.joints.filter(j => j.type === 'revolute').length
   const pri = spec.joints.filter(j => j.type === 'prismatic').length
   out.push({ value: dof, unit: 'DOF', label: pri ? `${rev} revolute · ${pri} prismatic` : `${rev} revolute joints` })
-  out.push({ value: spec.parts.length, unit: 'parts', label: `${spec.parts.filter(p => p.printed).length} printed · ${spec.parts.filter(p => p.layer === 'actuators').length} actuators` })
   if (ctx.worst !== null) out.push({ value: ctx.worst, decimals: 2, unit: '×', label: `Lowest torque margin · target ${ctx.target}×`, tone: marginColor(ctx.worst) })
   else if (ctx.rows) out.push({ value: ctx.rows, unit: 'joints', label: 'Actuated · torque not sized yet' })
+  out.push({ value: spec.parts.length, unit: 'parts', label: `${spec.parts.filter(p => p.printed).length} printed · ${spec.parts.filter(p => p.layer === 'actuators').length} actuators` })
   if (r.budget_usd !== undefined) out.push({ value: r.budget_usd, prefix: '$', label: 'Budget' })
   return out.slice(0, 5)
 }

@@ -66,7 +66,7 @@ Open http://localhost:4317/design, plus `?explode=1`, `?part=motor_shoulder`, `?
 - [x] `npm run build` passes, no warnings. Screenshots (headless Chrome, 1440 wide): every robot normal / exploded / isolated, humanoid placeholder and loaded, arm sizing table (shared notes folder `wave2-portal-screens/`)
 
 ## Next
-- [ ] When `wave2/sizing` changes the report format: adjust `parse()` in `portal/src/data/sizing.ts` only
+- [x] Sizing reader on `daedalus-sizing` 1.0 (merged `origin/wave2/sizing` 220a4f4 to test against the real reports for arm, bimanual, biped). Reads `capacity.value_nm`/basis, `recommended.{id, reason}`, `required_source` + the pose behind it, `mass.used_kg`, `settings.basis/required_from`, `envelope.poses_evaluated/stances`, `summary.failing_joints`, `warnings`; still reads the pre-1.0 layout. Table: subtitle names the method, failing joints get a sub-row "Use X. <reason>", report warnings listed under the table, margins over 99× shown as ">99×", joints with no actuator anywhere are left out, `fail` status drives the warning. Stat order: margin before part count
 - [x] `wave2/humanoid` (178b203) checked from local copies, no portal change needed: picker enables Humanoid, 62 parts across 6 layers (electronics and sensors appear), 29 DOF, 36.8 kg estimate; normal / exploded / isolated screenshots in `wave2-portal-screens/hu-*.png`
 - [ ] After integration merges `wave2/humanoid`: recheck on the merged branch
 - [ ] When `wave2/biped-rev` lands: recheck the legs framing and explode
@@ -77,5 +77,5 @@ Open http://localhost:4317/design, plus `?explode=1`, `?part=motor_shoulder`, `?
 - Prismatic joints marked `not_sized` show "–" instead of the spec's demo number.
 
 ## Open questions (Wave 2)
-- The sizing report has no per-file schema yet; the reader assumes `{robot, basis, poses_evaluated, total_mass_kg, warnings[], joints[{joint, required_torque_nm, capacity_nm, margin, status, suggestion, note, method}]}`, the format `engine/sizing` writes today.
+- ~~Sizing report schema~~ resolved: `engine/sizing/sizing-report.schema.json` (format 1.0).
 - Should `explode_mm` be relative to the parent part (children inherit) or absolute? The portal treats it as absolute.

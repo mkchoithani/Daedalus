@@ -132,7 +132,12 @@ export interface ActuatorRow {
   /** From the sizing report, when there is one. */
   margin?: number | null
   status?: string | null
+  /** Recommended catalog actuator (display name) when it differs from the current one, and the engine's reason. */
   suggestion?: string | null
+  reason?: string | null
+  /** 'envelope' | 'realistic' | 'mujoco', and the pose that sets the requirement. */
+  source?: string | null
+  worstPose?: string | null
   note?: string | null
   sized: boolean
 }
@@ -141,21 +146,29 @@ export interface ActuatorRow {
 export function actuatorRows(spec: RobotSpec): ActuatorRow[] {
   const bodies = spec.parts.filter(p => p.layer === 'actuators')
   const sizing = sizingFor(spec.id)
-  return spec.joints.filter(j => j.actuator && j.type !== 'fixed').map(j => {
-    const cat = actuatorById(j.actuator)
-    const body = bodies.find(b => drivenJoint(spec, b)?.name === j.name)
+  const bodyOf = (name: string) => bodies.find(b => drivenJoint(spec, b)?.name === name)
+  // Actuated: the joint names an actuator, an actuator part drives it, or the sizing engine sized it.
+  const actuated = spec.joints.filter(j => j.type !== 'fixed' && (j.actuator || bodyOf(j.name)?.actuator || sizing?.joints.get(j.name)?.actuator))
+  return actuated.map(j => {
+    const body = bodyOf(j.name)
     const sz = sizing?.joints.get(j.name)
+    const actuatorId = j.actuator ?? body?.actuator ?? sz?.actuator ?? undefined
+    const cat = actuatorById(actuatorId)
+    const recommended = sz?.recommendedId && sz.recommendedId !== actuatorId ? sz.recommendedId : null
     return {
       joint: j.name,
       jointLabel: humanize(j.name),
       part: body?.label ?? null,
-      motor: cat?.model ?? j.actuator!,
+      motor: cat?.model ?? actuatorId ?? 'No actuator',
       requiredNm: sz?.status === 'not_sized' ? null : sz?.requiredNm ?? j.required_torque_nm ?? null,
       ratedNm: sz?.capacityNm ?? (cat ? ratedTorque(cat) : null),
       verified: cat?.verified ?? false,
       margin: sz ? sz.margin : undefined,
       status: sz?.status ?? null,
-      suggestion: sz?.suggestion && sz.suggestion !== j.actuator ? (actuatorById(sz.suggestion)?.model ?? sz.suggestion) : null,
+      suggestion: recommended ? (actuatorById(recommended)?.model ?? recommended) : null,
+      reason: sz?.reason ?? null,
+      source: sz?.requiredSource ?? null,
+      worstPose: sz?.worstPose ?? null,
       note: sz?.note ?? null,
       sized: !!sz,
     }
