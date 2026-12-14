@@ -1,0 +1,247 @@
+{
+  "robot": "arm",
+  "floating_base": false,
+  "torque_limit": "peak",
+  "files": {
+    "urdf": "sim/arm/arm.urdf",
+    "mjcf": "sim/arm/arm.xml",
+    "scene": "sim/arm/scene.xml",
+    "meshes": "sim/arm/meshes"
+  },
+  "mass": {
+    "total_kg": 0.528,
+    "actuator_kg": 0.183,
+    "spec_estimate_total_kg": null,
+    "spec_estimate_actuator_kg": null,
+    "spec_mass_budget_kg": null
+  },
+  "links": {
+    "base_plate": {
+      "parts": [
+        "base_plate",
+        "actuator_base_yaw"
+      ],
+      "mass_kg": 0.15,
+      "parent": null,
+      "joint": null
+    },
+    "turntable": {
+      "parts": [
+        "turntable",
+        "shoulder_bracket",
+        "actuator_shoulder_pitch"
+      ],
+      "mass_kg": 0.185,
+      "parent": "base_plate",
+      "joint": "base_yaw"
+    },
+    "link_upper": {
+      "parts": [
+        "link_upper",
+        "actuator_elbow_pitch"
+      ],
+      "mass_kg": 0.103,
+      "parent": "turntable",
+      "joint": "shoulder_pitch"
+    },
+    "link_forearm": {
+      "parts": [
+        "link_forearm",
+        "actuator_wrist_pitch"
+      ],
+      "mass_kg": 0.054,
+      "parent": "link_upper",
+      "joint": "elbow_pitch"
+    },
+    "link_wrist": {
+      "parts": [
+        "link_wrist",
+        "gripper_palm"
+      ],
+      "mass_kg": 0.026,
+      "parent": "link_forearm",
+      "joint": "wrist_pitch"
+    },
+    "finger_left": {
+      "parts": [
+        "finger_left"
+      ],
+      "mass_kg": 0.005,
+      "parent": "link_wrist",
+      "joint": "finger_left_slide"
+    },
+    "finger_right": {
+      "parts": [
+        "finger_right"
+      ],
+      "mass_kg": 0.005,
+      "parent": "link_wrist",
+      "joint": "finger_right_slide"
+    }
+  },
+  "parts": {
+    "base_plate": {
+      "mass_kg": 0.095,
+      "source": "spec printed.grams"
+    },
+    "turntable": {
+      "mass_kg": 0.07,
+      "source": "spec printed.grams"
+    },
+    "actuator_base_yaw": {
+      "mass_kg": 0.055,
+      "source": "catalog servo-20kgcm"
+    },
+    "shoulder_bracket": {
+      "mass_kg": 0.06,
+      "source": "spec printed.grams"
+    },
+    "actuator_shoulder_pitch": {
+      "mass_kg": 0.055,
+      "source": "catalog servo-30kgcm"
+    },
+    "link_upper": {
+      "mass_kg": 0.048,
+      "source": "spec printed.grams"
+    },
+    "actuator_elbow_pitch": {
+      "mass_kg": 0.055,
+      "source": "catalog servo-20kgcm"
+    },
+    "link_forearm": {
+      "mass_kg": 0.036,
+      "source": "spec printed.grams"
+    },
+    "actuator_wrist_pitch": {
+      "mass_kg": 0.018,
+      "source": "catalog servo-6kgcm"
+    },
+    "link_wrist": {
+      "mass_kg": 0.012,
+      "source": "spec printed.grams"
+    },
+    "gripper_palm": {
+      "mass_kg": 0.014,
+      "source": "spec printed.grams"
+    },
+    "finger_left": {
+      "mass_kg": 0.005,
+      "source": "spec printed.grams"
+    },
+    "finger_right": {
+      "mass_kg": 0.005,
+      "source": "spec printed.grams"
+    }
+  },
+  "drives": {
+    "base_yaw": {
+      "type": "revolute",
+      "actuator": "servo-20kgcm",
+      "force_limit": 1.91,
+      "rated": 0.64,
+      "peak": 1.91,
+      "kp": 19.1,
+      "kv": "dampratio 1",
+      "armature": 0.018949,
+      "damping": 0.02171,
+      "velocity": 4.3982,
+      "range": [
+        -2.96706,
+        2.96706
+      ],
+      "mimic_of": null
+    },
+    "shoulder_pitch": {
+      "type": "revolute",
+      "actuator": "servo-30kgcm",
+      "force_limit": 2.94,
+      "rated": 0.98,
+      "peak": 2.94,
+      "kp": 29.4,
+      "kv": "dampratio 1",
+      "armature": 0.018949,
+      "damping": 0.03119,
+      "velocity": 4.7124,
+      "range": [
+        -0.17453,
+        2.0944
+      ],
+      "mimic_of": null
+    },
+    "elbow_pitch": {
+      "type": "revolute",
+      "actuator": "servo-20kgcm",
+      "force_limit": 1.91,
+      "rated": 0.64,
+      "peak": 1.91,
+      "kp": 19.1,
+      "kv": "dampratio 1",
+      "armature": 0.018949,
+      "damping": 0.02171,
+      "velocity": 4.3982,
+      "range": [
+        -2.35619,
+        2.35619
+      ],
+      "mimic_of": null
+    },
+    "wrist_pitch": {
+      "type": "revolute",
+      "actuator": "servo-6kgcm",
+      "force_limit": 0.52,
+      "rated": null,
+      "peak": 0.52,
+      "kp": 5.2,
+      "kv": "dampratio 1",
+      "armature": 0.004554,
+      "damping": 0.00241,
+      "velocity": 10.7861,
+      "range": [
+        -2.0944,
+        2.0944
+      ],
+      "mimic_of": null
+    },
+    "finger_left_slide": {
+      "type": "prismatic",
+      "actuator": "servo-6kgcm",
+      "force_limit": 52.0,
+      "rated": null,
+      "peak": 0.52,
+      "kp": 10400.0,
+      "kv": "dampratio 1",
+      "armature": 45.543062,
+      "damping": 24.10502,
+      "velocity": 0.1079,
+      "range": [
+        0.0,
+        0.015
+      ],
+      "mimic_of": null
+    },
+    "finger_right_slide": {
+      "type": "prismatic",
+      "actuator": null,
+      "force_limit": 0.0,
+      "rated": null,
+      "peak": null,
+      "kp": 0.0,
+      "kv": "dampratio 1",
+      "armature": 45.543062,
+      "damping": 24.10502,
+      "velocity": 0.0,
+      "range": [
+        0.0,
+        0.015
+      ],
+      "mimic_of": "finger_left_slide"
+    }
+  },
+  "contact_excludes": [
+    [
+      "base_plate",
+      "turntable"
+    ]
+  ],
+  "warnings": []
+}

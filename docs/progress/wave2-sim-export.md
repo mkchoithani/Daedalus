@@ -1,0 +1,47 @@
+# Wave 2 · S · URDF / MJCF export
+
+Branch: `wave2/sim-export` · Owns: `sim/` and this file.
+
+## Goal
+
+A repeatable generator that, for a robot id, writes `sim/<id>/<id>.urdf`, `sim/<id>/<id>.xml` (MJCF),
+`sim/<id>/scene.xml` and `sim/<id>/meshes/*.stl` from the spec, the actuator catalog and the CAD module,
+plus checks (load, sweep, hold pose, stand) as scripts and pytest.
+
+## Next
+
+- [x] Generator `sim/build.py` (meshes, kinematic tree, inertia, actuators) — arm
+- [x] Checks `sim/checks.py` + `sim/tests/test_sim.py` — arm loads, sweeps, holds pose
+- [ ] Bimanual export + checks
+- [ ] Biped export + 5 s standing check with floating base (report gains)
+- [ ] Mass report vs spec `estimates`; README in `sim/`; final report
+
+## Done
+
+- Arm: `sim/arm/{arm.urdf,arm.xml,scene.xml,meshes/}`; `cad urdf validate` OK, `cad mujoco check` OK,
+  checks PASS (hold drift 0.42 deg / 5 s). Sweep: shoulder stops at +101.5 of 120, elbow at +57 of 135,
+  wrist at +104 of 120 (self-collision in the built geometry).
+
+## Decisions
+
+- Meshes come from each CAD module's `<stem>_parts()` function (no CAD server needed), tessellated with
+  build123d and written in metres in each link's frame. Collision = convex hull per part.
+- Link frames are parallel to the root frame and sit on the driving joint's origin, so joint rpy = 0 and
+  axes are the spec's as given. Floating base: root link frame at the root part's bbox centre.
+- Inertia: exact CAD solid (OpenCascade MatrixOfInertia, checked against trimesh), scaled to the part mass.
+- Torque: MJCF actuator forcerange and URDF effort = catalog peak (`--torque rated` for rated).
+  kp = limit / 0.1 rad, dampratio 1. Armature = 0.5 x (10 % mass) x (0.3 d)^2 x gear^2 (servo gear 250 if
+  not stated). Damping = 0.05 x peak / no-load speed.
+- Gripper slide: servo torque through an assumed 10 mm pinion; second finger mimics the first.
+- Bodies touching in the built pose get a `<contact><exclude>`.
+
+## Open questions
+
+(none yet)
+
+## How to verify
+
+```bash
+uv run sim/build.py arm        # or bimanual, biped, all
+uv run sim/checks.py arm
+```
