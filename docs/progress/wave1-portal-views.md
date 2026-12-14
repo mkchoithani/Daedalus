@@ -67,7 +67,8 @@ Open http://localhost:4317/design, plus `?explode=1`, `?part=motor_shoulder`, `?
 
 ## Next
 - [ ] When `wave2/sizing` changes the report format: adjust `parse()` in `portal/src/data/sizing.ts` only
-- [ ] When `wave2/humanoid` lands: screenshot `?robot=humanoid` normal / exploded / isolated
+- [x] `wave2/humanoid` (178b203) checked from local copies, no portal change needed: picker enables Humanoid, 62 parts across 6 layers (electronics and sensors appear), 29 DOF, 36.8 kg estimate; normal / exploded / isolated screenshots in `wave2-portal-screens/hu-*.png`
+- [ ] After integration merges `wave2/humanoid`: recheck on the merged branch
 - [ ] When `wave2/biped-rev` lands: recheck the legs framing and explode
 
 ## Decisions (Wave 2)
