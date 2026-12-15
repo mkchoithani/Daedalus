@@ -53,6 +53,12 @@ These are static envelopes over any balanced single-support pose within the join
 
 The demo values are 1.7-2.6x higher than the static worst case. They pass easily against stall torque, but shoulder and elbow fail against Feetech's rated (continuous) torque.
 
+- [x] Merged feat/portal-ui @b660b70 (Wave 3 contract)
+- [x] Hand candidates: Feetech SCS0009, STS3032. Face candidates: TowerPro MG90S, KST X08H Plus (coreless, quiet), Savox SH-0257MG+ (digital, official STEP). All checked on the makers' pages.
+- [x] Humanoid pose set (61 poses, all valid) and sizing (`out/humanoid.*`). Fails on rated: hip roll 1.43× (X10-200), ankle pitch 1.34× (X8-120), ankle roll 1.35× (X6-60), all when walking while carrying 2 kg. Recommendations are in REPORT.md.
+- [x] Payload for humanoids goes to the grippers. Sole overrides use `offset_mm` from the foot joint (follows leg spacing); `biped-rev.overrides.json` is folded into `biped.overrides.json`.
+- [x] Biped re-sized on the merged spec: every joint passes (hip roll 1.98×)
+
 ## Next
 - [ ] Wave 2: run the `--mjcf` path on real MJCFs; add RH-17 / RH-20 if the humanoid needs harmonic joints
 
@@ -101,6 +107,9 @@ The demo values are 1.7-2.6x higher than the static worst case. They pass easily
 - [x] 22 tests pass (6 new: double support, squat knee, single support versus stance formula, invalid poses, CoP excursion, schema)
 - [x] STEP and zip sizes added to `actuators/README.md`. The pages don't show sizes, so they come from the server's `Content-Length` header; nothing downloaded.
 
+- [x] MuJoCo cross-check (`engine/sizing/mujoco_check.py`) against S's MJCFs (wave2/sim-export @4b0f1a1). Using the engine's own mass estimate: arms within 4% (≤0.005 N·m); legs within ±11% (knee 11% low), caused by up to 30 mm of centre-of-mass error from the link-midpoint guess. With `--inertials-from` (new: MJCF masses and centres of mass) the engine matches MuJoCo to ≤0.0005 N·m. 24 tests pass, including two that build an MJCF from a test model.
+- [x] `poses[].torques_nm` now uses the holding-torque sign (same as MuJoCo)
+
 ## Results (static, rated basis, 1.5× target)
 
 Biped, realistic set: hip roll 31.3 N·m (X8-120 at 1.38×, fails) and ankle roll 9.9 N·m (X4-36-L at 1.06×, fails); every other joint is at least 1.9×.
@@ -121,13 +130,16 @@ That set is all verified and 2.7 kg lighter.
 Arms (envelope = realistic for a fixed base): STS3250 for shoulder pitch (1.41× two arms, 1.29× arm) and STS3215 12 V for the elbow (1.74×).
 
 ## Next
-- [ ] Size from a motion: E2 gait trajectory (`--trajectory`) or S's MJCF (`--mjcf`). This covers yaw axes and dynamics.
-- [ ] Humanoid spec (H) with a humanoid pose set; torso loads on hips and knees
+- [ ] Size from a motion: E2 gait trajectory (`--trajectory`); covers yaw axes and dynamics
+- [ ] Regenerate `out/biped.*` with `--inertials-from sim/biped/biped.xml` once S rebuilds the MJCF from the current biped spec (the merged MJCF has legs at ±100 mm, the spec ±110)
 - [x] Checked B2's revised legs (wave2/biped-rev @1938548): every joint passes the realistic set; hip roll is tightest at 1.59×. Summary in REPORT.md; `examples/biped-rev.overrides.json` added.
-- [ ] Regenerate `out/biped.*` with `biped-rev.overrides.json` once the revised legs reach feat/portal-ui
 
 ## Open questions
+0. `wave2/sim-export` carries a stale Wave 1 biped spec while its `biped.xml` is built from the revised legs (wave2/biped-rev).
 1. Should the realistic set (not the envelope) be the contract for `required_torque_nm` on legged robots? It is the engine's default when a pose set is given.
 2. A sole size (`foot` footprint) in the spec would replace `engine/sizing/examples/biped.overrides.json`.
 3. Grip force (`requirements.grip_force_n`) is needed to size the gripper slides.
 4. The X12-320 and RH-32 are still unverified: drop them from the catalog?
+5. Linear micro actuators (Actuonix PQ12, L12) need a `linear` kind and a `peak_force_n` / `rated_force_n` / `stroke_mm` in `actuator.schema.json`. actuonix.com also blocks automated access, so their datasheets must be supplied or checked by hand.
+6. Humanoid hand joints (5 fingers, coupled) are not in the spec yet; sizing needs a fingertip force requirement and the tendon or linkage ratio.
+7. Should the humanoid payload (1 kg) be per hand or total? The engine puts it in each gripper.

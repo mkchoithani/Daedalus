@@ -281,6 +281,49 @@ def build_model(spec: dict, catalog: dict[str, dict], overrides: dict | None = N
     return model
 
 
+def use_mjcf_inertials(model: Model, mjcf: Path, scale_to_estimate: bool = True) -> None:
+    """Replace the part point masses with the MJCF bodies' masses and centres of mass (from the CAD,
+    via sim/build.py). Body names must be part labels; link frames are parallel to the root frame and
+    sit on their joint origins in the built pose (sim/README.md), so a body's centre of mass in the
+    built pose is the sum of the body positions down the tree plus its inertial pos. With
+    scale_to_estimate, every body is scaled by estimates.total_mass_kg / MJCF total when the estimate
+    is larger (fasteners and wiring spread in proportion; centres of mass unchanged). Payload stays."""
+    import xml.etree.ElementTree as ET
+
+    root = ET.parse(mjcf).getroot()
+    wb = root.find("worldbody")
+    found: list[Mass] = []
+
+    def walk(el, base):
+        for b in el.findall("body"):
+            pos = tuple(float(x) for x in b.get("pos", "0 0 0").split())
+            if b.get("quat") or b.get("euler") or b.get("axisangle") or b.get("xyaxes") or b.get("zaxis"):
+                raise ValueError(f"{mjcf}: body {b.get('name')} is rotated; only root-parallel link frames are supported")
+            here = add(base, pos)
+            inert = b.find("inertial")
+            if inert is not None and float(inert.get("mass", "0")) > 0:
+                ipos = tuple(float(x) for x in inert.get("pos", "0 0 0").split())
+                name = b.get("name")
+                if name not in model.children:
+                    raise ValueError(f"{mjcf}: body {name} is not a part label of the spec")
+                found.append(Mass(name, float(inert.get("mass")), add(here, ipos), "part"))
+            walk(b, here)
+
+    walk(wb, (0.0, 0.0, 0.0))
+    total = sum(m.kg for m in found)
+    payload = [m for m in model.masses if m.what == "payload"]
+    est = (model.spec.get("estimates") or {}).get("total_mass_kg")
+    k = 1.0
+    if scale_to_estimate and est and est > total * 1.01:
+        k = est / total
+        for m in found:
+            m.kg *= k
+        model.warnings.append(f"MJCF bodies add up to {total:.2f} kg; scaled x{k:.3f} to estimates.total_mass_kg {est} kg")
+    model.masses[:] = found + payload
+    model.mass_info.update(parts_kg=round(total, 4), used_kg=round(total * k, 4), non_actuator_scale=None,
+                           all_bodies_scale=round(k, 4), source=f"mjcf:{Path(mjcf).name}")
+
+
 def payload_points(model: Model, spec: dict, overrides: dict) -> list[tuple[str, Vec]]:
     """Where the payload hangs: override, else the deepest parts of each chain (arm end effector).
 
@@ -292,12 +335,20 @@ def payload_points(model: Model, spec: dict, overrides: dict) -> list[tuple[str,
     if p:
         return [(p["part"], mm(p["at_mm"]) if "at_mm" in p else
                  next(m.com for m in model.masses if m.label == p["part"]))]
-    if spec.get("morphology") in ("biped", "humanoid"):
+    if spec.get("morphology") == "biped":
         root_com = next((m.com for m in model.masses if m.label == model.root), (0.0, 0.0, 0.0))
         return [(model.root, root_com)]
     depth = {label: len(model.ancestors_joints(label)) for label in model.children}
     parts = {p["label"]: p for p in spec["parts"]}
     leaves = [l for l in model.children if not model.children[l] and parts[l].get("layer") != "actuators"]
+    if spec.get("morphology") == "humanoid":
+        # the hands carry it: drop leaves under a leg (feet) and the head's sensors; prefer gripper parts
+        leg_tops = {model.ancestors_joints(f)[0].child for f in model.children
+                    if f.startswith("foot") and model.ancestors_joints(f)}
+        leaves = [l for l in leaves if not any(l in model.subtree(t) for t in leg_tops)
+                  and parts[l].get("layer") not in ("sensors", "electronics")]
+        hands = [l for l in leaves if parts[l].get("layer") == "gripper"]
+        leaves = hands or leaves
     if not leaves:
         return []
     deepest = max(depth[l] for l in leaves)
@@ -356,13 +407,19 @@ def centre_of_mass(model: Model, tf: dict[str, Tf]) -> Vec:
 
 def footprint(model: Model, label: str, overrides: dict | None = None) -> tuple[float, float, float, float]:
     """(centre x, centre y, half length, half width) in m of a stance part's sole, zero pose.
-    From overrides {"feet": {label: {"size_mm": [L, W], "center_mm": [x, y]}}}; otherwise centred
+    From overrides {"feet": {label: {"size_mm": [L, W], "offset_mm": [dx, dy]}}} (sole centre relative
+    to the foot joint's origin) or "center_mm": [x, y] (absolute); otherwise centred
     under the part's joint origin with L = 0.25 x height_mm and W = L / 2 (warned)."""
     f = (overrides or {}).get("feet", {}).get(label)
     origin = model.child_joint[label].origin if label in model.child_joint else (0.0, 0.0, 0.0)
     if f:
         L, W = f["size_mm"]
-        c = mm(list(f["center_mm"]) + [0]) if "center_mm" in f else origin
+        if "center_mm" in f:  # absolute, robot frame
+            c = mm(list(f["center_mm"]) + [0])
+        elif "offset_mm" in f:  # from the foot's joint origin: follows geometry changes
+            c = add(origin, mm(list(f["offset_mm"]) + [0]))
+        else:
+            c = origin
         return (c[0], c[1], L / 2000.0, W / 2000.0)
     h = model.spec.get("requirements", {}).get("height_mm")
     if not h:
@@ -660,6 +717,7 @@ def run_pose_set(model: Model, pose_set: list[dict], soles: dict[str, tuple], co
             q, resid = auto_balance(model, q, feet[0], soles[feet[0]])
             info["balance_residual_mm"] = round(resid * 1000, 3)
         info["q_deg"] = {k: round(math.degrees(v), 2) for k, v in q.items() if abs(v) > 1e-9}
+        info["q"] = dict(q)  # exact radians / metres (dropped from the report)
         over = []
         for name, v in q.items():
             jt = model.joints[name]
@@ -688,6 +746,7 @@ def run_pose_set(model: Model, pose_set: list[dict], soles: dict[str, tuple], co
                 off = (fx[0] * dx + fy[0] * dy, fx[1] * dx + fy[1] * dy)
                 l2, d2 = contact_loads(model, q, feet, soles, off)
                 results.append({**{k: v for k, v in info.items() if k not in ("loads", "name", "description")},
+                                "cop_offset_mm": [round(off[0] * 1000, 3), round(off[1] * 1000, 3)],
                                 "name": f"{p['name']}@cop_{tag}",
                                 "description": f"{p['name']} with the CoP at {cop_excursion:.0%} towards the {tag.replace('_', ' ')}",
                                 **d2, "loads": l2})
@@ -844,6 +903,7 @@ def size(model: Model, catalog: dict[str, dict], poses: list[dict] | None = None
         soles = {f: footprint(model, f, opts.overrides) for f in feet}
         for r in run_pose_set(model, pose_set, soles, opts.cop_excursion):
             loads = r.pop("loads")
+            r.pop("q", None)
             pose_reports.append(r)
             if not r["valid"]:
                 model.warnings.append(f"pose {r['name']} is not valid (limits {r['outside_limits']}, CoP inside "
@@ -855,7 +915,8 @@ def size(model: Model, catalog: dict[str, dict], poses: list[dict] | None = None
                 v = abs(ld["torque_nm"])
                 if jn not in real_worst or v > real_worst[jn]["torque_nm"]:
                     real_worst[jn] = {"torque_nm": round(v, 4), "pose": r["name"]}
-            r["torques_nm"] = {jn: round(ld["torque_nm"], 4) for jn, ld in loads.items() if "torque_nm" in ld}
+            # holding torque the actuator applies (MuJoCo's sign): minus the load moment
+            r["torques_nm"] = {jn: round(-ld["torque_nm"], 4) + 0.0 for jn, ld in loads.items() if "torque_nm" in ld}
 
     source = opts.required_from
     if source == "auto":
