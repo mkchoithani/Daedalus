@@ -29,7 +29,7 @@ import numpy as np
 
 SIM = Path(__file__).resolve().parent
 REPO = SIM.parent
-ROBOTS = ("arm", "bimanual", "biped", "humanoid")
+ROBOTS = ("arm", "bimanual", "biped", "humanoid", "humanoid_expressive")
 
 HOLD_MAX_DRIFT_DEG = 5.0
 STAND_SECONDS = 5.0

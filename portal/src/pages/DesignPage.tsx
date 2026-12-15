@@ -66,14 +66,14 @@ function IconButton({ label, onClick, disabled, children }: { label: string; onC
   )
 }
 
-function RobotPicker({ value, onChange }: { value: Morphology | null; onChange: (m: Morphology) => void }) {
+function RobotPicker({ value, onChange }: { value: string | null; onChange: (m: string) => void }) {
   return (
     <div role="radiogroup" aria-label="Robot" className="glass flex items-center gap-1 rounded-full p-1">
       {ROBOTS.map(r => {
-        const active = r.morphology === value
+        const active = (r.id ?? r.morphology) === value
         const disabled = !r.spec && r.morphology === 'humanoid'
         return (
-          <button key={r.morphology} role="radio" aria-checked={active} disabled={disabled} onClick={() => onChange(r.morphology)}
+          <button key={r.id ?? r.morphology} role="radio" aria-checked={active} disabled={disabled} onClick={() => onChange(r.id ?? r.morphology)}
             title={r.spec ? r.blurb : `${r.blurb} · ${r.pending}`}
             className={cn('relative flex items-center gap-1.5 rounded-full px-3.5 py-1.5 text-xs font-medium transition',
               active ? 'text-ink' : 'text-muted-foreground hover:text-foreground', disabled && 'cursor-not-allowed opacity-55 hover:text-muted-foreground')}>
@@ -116,10 +116,10 @@ export default function DesignPage() {
   const [showGhost, setShowGhost] = useState(() => params.get('ghost') === '1')
   useEffect(() => { setCorrStatus({}); setHighlightedCorr(null) }, [imp?.id])
   const corrected = useMemo(() => (imp ? applyCorrections(imp.imported, imp.corrections?.corrections ?? [], corrStatus) : null), [imp, corrStatus])
-  const morph = imp ? null : ((ROBOTS.find(r => r.morphology === params.get('robot'))?.morphology ?? 'arm') as Morphology)
+  const morph = imp ? null : (ROBOTS.find(r => (r.id ?? r.morphology) === params.get('robot')) ? params.get('robot')! : 'arm')
   const entry: RobotEntry = imp
     ? { morphology: imp.imported.morphology, label: 'Imported design', blurb: imp.imported.summary ?? 'An imported design', spec: corrected, pending: '', fixture: imp.fixture }
-    : ROBOTS.find(r => r.morphology === morph)!
+    : ROBOTS.find(r => (r.id ?? r.morphology) === morph)!
   const spec = entry.spec
   const stageSpec = imp ? imp.imported : spec
   const sectionRef = useRef<HTMLElement>(null)
@@ -156,7 +156,7 @@ export default function DesignPage() {
   const update = (id: LayerId, p: Partial<LayerStates[LayerId]>) => setLayers(l => ({ ...l, [id]: { ...l[id], ...p } }))
   const defs = useMemo(() => layerDefsFor(spec), [spec])
 
-  const pick = (m: Morphology) => {
+  const pick = (m: string) => {
     setSelected(null)
     setExplode(0)
     setFacePanel(false)
@@ -222,7 +222,7 @@ export default function DesignPage() {
       <motion.section ref={sectionRef} initial={{ opacity: 0, scale: 0.985 }} animate={{ opacity: 1, scale: 1 }} transition={{ duration: 0.8, ease: [0.22, 1, 0.36, 1], delay: 0.1 }}
         className="relative h-[min(74vh,760px)] min-h-[560px] overflow-hidden rounded-3xl border border-line bg-ink">
         <Suspense fallback={<StageLoading />}>
-        <RobotStage key={imp ? `import-${imp.id}` : entry.morphology} spec={stageSpec ?? PLACEHOLDER_SPEC} url={url ?? ''} status={status} onError={() => setLoadFailed(url)}
+        <RobotStage key={imp ? `import-${imp.id}` : (entry.id ?? entry.morphology)} spec={stageSpec ?? PLACEHOLDER_SPEC} url={url ?? ''} status={status} onError={() => setLoadFailed(url)}
           layers={layers} selected={selected} onSelect={select} colorByMargin={colorByMargin} explode={explode}
           autoRotate={autoRotate && !selected} onInteract={() => setAutoRotate(false)} command={command}
           face={faceHost && status === 'ready' ? { ...faceHost, emotion, gaze } : null} pose={pose}
