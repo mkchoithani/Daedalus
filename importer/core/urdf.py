@@ -70,9 +70,9 @@ def _geoms(link_el, role: str, urdf_path: Path, root: Path, unread: list[str], l
                 unread.append(f"link {link}: {role} mesh {ref!r} not found in the source")
             out.append(Geom("mesh", T, path, ref, _floats(shape.get("scale"), 3, 1.0), role=role))
         elif shape.tag == "box":
-            out.append(Geom("box", T, size=_floats(shape.get("size"), 3), role=role))
+            out.append(Geom("box", T, size=tuple(x / 2 for x in _floats(shape.get("size"), 3)), role=role))
         elif shape.tag == "cylinder":
-            out.append(Geom("cylinder", T, size=(float(shape.get("radius", 0)), float(shape.get("length", 0))), role=role))
+            out.append(Geom("cylinder", T, size=(float(shape.get("radius", 0)), float(shape.get("length", 0)) / 2), role=role))
         elif shape.tag == "sphere":
             out.append(Geom("sphere", T, size=(float(shape.get("radius", 0)),), role=role))
         else:

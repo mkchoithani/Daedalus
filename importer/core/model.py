@@ -43,7 +43,7 @@ class Geom:
     mesh: str | None = None         # path relative to the source root, when resolved
     mesh_ref: str | None = None     # as written in the source (package://..., relative path)
     scale: tuple = (1.0, 1.0, 1.0)
-    size: tuple = ()                # primitive dimensions (m), as in the source
+    size: tuple = ()                # primitive half-extents (m), MuJoCo style: box (hx,hy,hz), cylinder (r, half-length), sphere (r)
     role: str = "visual"            # visual | collision
     verts: np.ndarray | None = None # compiled vertices in the geom frame (m), when the reader has them
 
