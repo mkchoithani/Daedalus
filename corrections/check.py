@@ -53,6 +53,8 @@ def check(spec_path: Path, out_path: Path | None = None, only=None, skip=(), opt
             continue
         found += fs
         ran |= set(mod.CHECKS)
+        if name == "mass":   # sizing uses the mass errors' proposed fixes, or one typo poisons every motor
+            ctx.opts["mass_fixes"] = [f for f in fs if f["severity"] == "error" and "after" in f and f.get("field")]
         if verbose:
             print(f"  {name:13s} {len(fs)} finding(s)")
     # Two checks can flag the same thing under one id; keep the first.

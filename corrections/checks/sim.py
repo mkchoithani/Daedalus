@@ -61,15 +61,31 @@ def run(ctx: Context) -> list[dict]:
         return mujoco.MjModel.from_xml_path(str(scene_path if scene else robot_path))
     sc.load = _load
     ctx.log.append(("sim", f"model {rel(scene)}"))
-    out = []
+    out: list[dict] = []
     spec_joints = {j["name"]: (i, j) for i, j in enumerate(ctx.spec.get("joints", []))}
 
     try:
-        load = sc.check_load("x")
+        m0 = sc.load("x")
     except Exception as e:  # MuJoCo raises ValueError with the compiler message
         return [finding("sim-load", "error", "simulation", "spec", "/assets/mjcf",
                         "The simulation model of this robot doesn't load in MuJoCo, so it can't be simulated or "
                         "trained.", "sim_load", details=str(e).splitlines()[0][:300])]
+    # sim/checks.py's sweep, hold and stand drive the home key with position servos, as sim/build.py writes them.
+    # A model from elsewhere (torque motors, no home key) only gets the load and mass checks.
+    position = all(int(m0.actuator_biastype[a]) == int(mujoco.mjtBias.mjBIAS_AFFINE) for a in range(m0.nu))
+    native = m0.nkey >= 1 and m0.nu > 0 and position
+    if native:
+        load = sc.check_load("x")
+    else:
+        d0 = mujoco.MjData(m0)
+        mujoco.mj_forward(m0, d0)
+        load = {"ok": sc._healthy(d0), "floating_base": sc._floating(m0), "contacts_at_home": 0}
+        why = ("it has no 'home' pose" if m0.nkey < 1 else "its motors are " + ("missing" if m0.nu == 0 else
+               "torque motors, not position servos"))
+        out.append(finding("sim-model-not-daedalus", "info", "simulation", "spec", "/assets/mjcf",
+                           f"The simulation model came with the design and {why}, so only the load and weight checks "
+                           f"ran; the joint-range, hold and stand tests need a model built by Daedalus (sim/build.py).",
+                           "sim_model", details=f"{m0.nu} actuators, {m0.nkey} keyframes"))
     if not load["ok"]:
         out.append(finding("sim-load", "error", "simulation", "spec", "/assets/mjcf",
                            "The simulation model loads but its state blows up (NaN) in the very first step.", "sim_load"))
@@ -102,7 +118,7 @@ def run(ctx: Context) -> list[dict]:
                            f"overlap in the simulator. Parts that overlap can't both be printed and assembled.",
                            "sim_load", value=load["contacts_at_home"], limit=0))
 
-    if not ctx.opts.get("quick"):
+    if native and not ctx.opts.get("quick"):
         sw = sc.check_sweep("x")
         if not (sw["kinematic_ok"] and sw["dynamic_ok"]):
             out.append(finding("sim-sweep-unstable", "error", "simulation", "spec", "/joints",
@@ -135,7 +151,9 @@ def run(ctx: Context) -> list[dict]:
                                value=qlo if new_lo != lo else qhi, limit=lo if new_lo != lo else hi, unit=unit,
                                details=f"range {v['range']}, reached {v['reached']} with gravity off and self-collision on"))
 
-    if load["floating_base"]:
+    if not native:
+        pass
+    elif load["floating_base"]:
         if not ctx.opts.get("quick"):
             st = sc.check_stand("x")
             a = st["at_generated_gains"]

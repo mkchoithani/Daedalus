@@ -76,6 +76,7 @@ def run(ctx: Context) -> list[dict]:
             orig = (p.get("source") or {}).get("original_label")
             key = base_key(snake(orig)) if orig else base_key(p["label"])
             names = {key, p["label"], snake(p.get("name", "")), base_key(snake(p.get("name", "")))}
+            names |= {re.sub(r"^(link|part|bracket)_", "", key)}
             if orig:
                 names |= {snake(orig)}
         g = groups.setdefault(key, {"labels": [], "names": set(), "layer": p.get("layer")})
@@ -87,7 +88,9 @@ def run(ctx: Context) -> list[dict]:
     for r in rows:
         hit = None
         for key, g in groups.items():
-            if r["keys"] & g["names"] or base_key(snake(r["name"])) in g["names"]:
+            words = frozenset(base_key(snake(r["name"])).split("_"))
+            if r["keys"] & g["names"] or base_key(snake(r["name"])) in g["names"] \
+                    or any(frozenset(n.split("_")) == words for n in g["names"]):
                 hit = key
                 break
         if hit is None and key_contains(r, groups):

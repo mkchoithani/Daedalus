@@ -204,7 +204,9 @@ def resolve_asset(spec_path: Path, p: str | None) -> Path | None:
     """An asset path from the spec: tried relative to the repo, then to the spec's folder."""
     if not p:
         return None
-    for base in (REPO, Path(spec_path).resolve().parent):
+    here = Path(spec_path).resolve().parent
+    # Repo root, the spec's folder, then its ancestors (an import's paths are relative to its own checkout).
+    for base in (REPO, here, *here.parents):
         q = (base / p)
         if q.exists():
             return q.resolve()

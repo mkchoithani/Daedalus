@@ -3,7 +3,7 @@ from __future__ import annotations
 
 import re
 
-from common import finding, git_tracked
+from common import finding, git_tracked, load_json
 from checks import Context, Skip
 
 CHECKS = ("licence",)
@@ -67,6 +67,18 @@ def run(ctx: Context) -> list[dict]:
                                f"{len(tracked)} file(s) of this {eff.replace('_', ' ')} design are committed to the "
                                f"repository. They must stay only on your machine (git-ignored).", "licence",
                                value=len(tracked), limit=0, unit="files", details=", ".join(tracked[:10])))
+    rep = ctx.spec_path.resolve().parent / "import_report.json"
+    if rep.exists():
+        try:
+            notes = " ".join((load_json(rep).get("licence") or {}).get("notes", []))
+        except ValueError:
+            notes = ""
+        if "found nothing" in notes or "no licence" in notes.lower():
+            out.append(finding("licence-not-in-source", "warning", "licence", "spec", "/provenance/license",
+                               f"The source has no licence file; {lic} was supplied by hand at import. Without a licence "
+                               f"a design is formally 'all rights reserved', so confirm the licence with the authors "
+                               f"of {src} before sharing anything derived from it.", "licence",
+                               details=f"import_report.json: {notes[:200]}"))
     if not prov.get("commit"):
         out.append(finding("licence-not-pinned", "warning", "licence", "spec", "/provenance/commit",
                            "The design isn't pinned to a version (commit, tag or archive), so the corrections can't "

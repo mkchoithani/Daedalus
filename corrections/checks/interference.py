@@ -23,6 +23,8 @@ def run(ctx: Context) -> list[dict]:
     mod = resolve_asset(ctx.spec_path, ctx.spec.get("assets", {}).get("cad_module"))
     if mod is None:
         raise Skip("no CAD module for this design")
+    if mod.suffix != ".py":
+        raise Skip(f"the CAD asset {mod.name} is not a build123d script")
     r = subprocess.run(["cad", "run", str(mod)], capture_output=True, text=True, cwd=REPO, timeout=1200)
     m = re.search(r"\bid:\s*([0-9a-f-]{36})", r.stdout + r.stderr)
     if not m:

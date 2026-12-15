@@ -1,0 +1,66 @@
+{
+  "corrections_version": "0.1",
+  "source_spec": "corrections/fixtures/pendulum/pendulum.robot.json",
+  "corrections": [
+    {
+      "id": "sim-hold",
+      "severity": "error",
+      "category": "simulation",
+      "target": {
+        "kind": "joint",
+        "ref": "swing"
+      },
+      "reason": "Held still in its built pose, the robot sags under its own weight in the simulator: joint 'swing' drifts 31.56° in 5 s (more than 5°). The motors are too weak or the gains too low.",
+      "evidence": {
+        "check": "sim_hold",
+        "value": 31.56,
+        "limit": 5.0,
+        "unit": "deg"
+      },
+      "status": "proposed"
+    },
+    {
+      "id": "sim-limit-swing",
+      "severity": "warning",
+      "category": "kinematics",
+      "target": {
+        "kind": "joint",
+        "ref": "swing"
+      },
+      "field": "/joints/0/limits_deg",
+      "before": [
+        -150,
+        150
+      ],
+      "after": [
+        -150,
+        32
+      ],
+      "reason": "Joint 'swing' can't reach its full range: in the simulator its parts run into each other before the maximum 150 deg (stops at 32.9). Either the range is wider than the parts allow, or the parts need reshaping. Narrowing the range to what the parts allow is safe.",
+      "evidence": {
+        "check": "sim_sweep",
+        "value": 32.9,
+        "limit": 150.0,
+        "unit": "deg",
+        "details": "range [-150.0, 150.0], reached [-150.4, 32.9] with gravity off and self-collision on"
+      },
+      "status": "proposed"
+    },
+    {
+      "id": "assets-missing-cad_module",
+      "severity": "warning",
+      "category": "other",
+      "target": {
+        "kind": "spec",
+        "ref": "/assets/cad_module"
+      },
+      "field": "/assets/cad_module",
+      "before": "cad/does_not_exist.py",
+      "reason": "The design points to a cad module file 'cad/does_not_exist.py' that isn't there, so the checks that need it could not run.",
+      "evidence": {
+        "check": "assets"
+      },
+      "status": "proposed"
+    }
+  ]
+}

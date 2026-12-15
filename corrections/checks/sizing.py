@@ -11,7 +11,7 @@ import sys
 import tempfile
 from pathlib import Path
 
-from common import REPO, finding, load_json, rel
+from common import REPO, finding, load_json, ptr_set, rel
 from checks import Context, Skip
 
 CHECKS = ("sizing",)
@@ -50,7 +50,16 @@ def sizing_args(ctx: Context) -> list[str]:
 
 def run_sizing(ctx: Context) -> dict:
     with tempfile.TemporaryDirectory(prefix="daedalus-sizing-") as td:
-        cmd = [sys.executable, str(SIZE), str(ctx.spec_path), "--out", td] + sizing_args(ctx)
+        spec_in = ctx.spec_path
+        fixes = ctx.opts.get("mass_fixes") or []
+        if fixes:
+            spec = json.loads(json.dumps(ctx.spec))
+            for f in fixes:
+                ptr_set(spec, f["field"], f["after"])
+            spec_in = Path(td) / "in" / ctx.spec_path.name
+            spec_in.parent.mkdir()
+            spec_in.write_text(json.dumps(spec))
+        cmd = [sys.executable, str(SIZE), str(spec_in), "--out", td] + sizing_args(ctx)
         r = subprocess.run(cmd, capture_output=True, text=True, timeout=1800, cwd=REPO)
         reps = list(Path(td).glob("*.sizing.json"))
         if not reps:
@@ -59,6 +68,9 @@ def run_sizing(ctx: Context) -> dict:
         rep = load_json(reps[0])
         shown = [rel(Path(c)) if c.startswith(str(REPO)) else c for c in cmd[2:3] + cmd[5:]]
         rep["_cmd"] = "uv run engine/sizing/size.py " + " ".join(shown)
+        if fixes:
+            rep["_cmd"] = (f"sized with the proposed mass fixes applied ({', '.join(f['id'] for f in fixes)}); "
+                           f"if you reject those, re-run the check; " + rep["_cmd"].replace(str(spec_in), rel(ctx.spec_path)))
         return rep
 
 

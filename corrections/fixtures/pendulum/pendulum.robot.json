@@ -1,0 +1,20 @@
+{
+  "spec_version": "0.2",
+  "id": "pendulum",
+  "name": "Pendulum (test fixture)",
+  "morphology": "arm",
+  "description": "Fixture for corrections/: one revolute joint whose range runs into a stop in the MJCF, with a motor too weak to hold the link level.",
+  "requirements": {"torque_margin_target": 1.5},
+  "parts": [
+    {"label": "base", "layer": "structure", "mass_kg": 0.3},
+    {"label": "link", "layer": "links", "mass_kg": 0.5},
+    {"label": "actuator_swing", "layer": "actuators", "actuator": "servo-6kgcm", "drives": "swing", "cad_fidelity": "proxy"}
+  ],
+  "joints": [
+    {"name": "swing", "type": "revolute", "parent": "base", "child": "link", "axis": [0, 1, 0],
+     "origin_mm": [0, 0, 500], "limits_deg": [-150, 150], "actuator": "servo-6kgcm"},
+    {"name": "swing_motor_mount", "type": "fixed", "parent": "base", "child": "actuator_swing", "axis": [0, 0, 1],
+     "origin_mm": [0, 0, 500]}
+  ],
+  "assets": {"cad_module": "cad/does_not_exist.py", "mjcf": "pendulum.xml"}
+}

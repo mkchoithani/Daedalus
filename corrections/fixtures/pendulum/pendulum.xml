@@ -1,0 +1,21 @@
+<!-- Fixture for corrections/: a one-joint arm whose range runs into a block and whose motor is too weak. -->
+<mujoco model="pendulum">
+  <compiler angle="radian"/>
+  <option timestep="0.002"/>
+  <worldbody>
+    <body name="base" pos="0 0 0.5">
+      <geom type="box" size="0.03 0.03 0.03" mass="0.3"/>
+      <body name="link" pos="0 0 0">
+        <joint name="swing" type="hinge" axis="0 1 0" range="-2.618 2.618" limited="true" damping="0.01"/>
+        <geom type="capsule" fromto="0.06 0 0 0.2 0 0" size="0.012" mass="0.5"/>
+      </body>
+    </body>
+    <body name="stop" pos="0.12 0 0.38">
+      <geom type="box" size="0.02 0.03 0.02"/>
+    </body>
+  </worldbody>
+  <actuator>
+    <position name="swing" joint="swing" kp="2" ctrlrange="-2.618 2.618" forcerange="-0.1 0.1" dampratio="1"/>
+  </actuator>
+  <keyframe><key name="home" qpos="0" ctrl="0"/></keyframe>
+</mujoco>
