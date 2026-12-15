@@ -128,6 +128,24 @@
       "status": "proposed"
     },
     {
+      "id": "licence-files-committed",
+      "severity": "error",
+      "category": "licence",
+      "target": {
+        "kind": "spec",
+        "ref": "/provenance/files"
+      },
+      "reason": "1 file(s) of this copyleft local only design are committed to the repository. They must stay only on your machine (git-ignored).",
+      "evidence": {
+        "check": "licence",
+        "value": 1.0,
+        "limit": 0.0,
+        "unit": "files",
+        "details": "corrections/fixtures/broken_arm/bom.csv"
+      },
+      "status": "proposed"
+    },
+    {
       "id": "mass-implausible-link_forearm",
       "severity": "error",
       "category": "mass",

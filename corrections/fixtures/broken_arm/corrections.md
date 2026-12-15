@@ -6,7 +6,7 @@ Checked with [Daedalus](https://github.com/mkchoithani/Daedalus) (MIT): spec val
 
 | Severity | Count |
 |---|---|
-| Must fix (error) | 11 |
+| Must fix (error) | 12 |
 | Should fix (warning) | 10 |
 | Worth knowing (info) | 5 |
 
@@ -64,6 +64,15 @@ The design is marked 'compatible', but its licence GPL-3.0-only is copyleft loca
   - license 'GPL-3.0-only' → copyleft_local_only
 - **Proposed fix:** set `/provenance/license_compat` from `"compatible"` to `"copyleft_local_only"`
 - **Status:** proposed · id `licence-compat-wrong`
+
+### Spec `/provenance/files`: licence
+
+1 file(s) of this copyleft local only design are committed to the repository. They must stay only on your machine (git-ignored).
+
+- **Evidence** (licence): measured **1** files; limit **0**
+  - corrections/fixtures/broken_arm/bom.csv
+- **Proposed fix:** none automatic; needs a designer's decision
+- **Status:** proposed · id `licence-files-committed`
 
 ### Part `link_forearm`: mass
 
