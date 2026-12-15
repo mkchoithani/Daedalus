@@ -12,25 +12,25 @@
     "kinematic_ok": true,
     "dynamic_ok": true,
     "max_tracking_error": {
-      "shoulder_yaw_left": 37.49,
+      "shoulder_yaw_left": 24.17,
       "shoulder_yaw_left_unit": "deg",
-      "shoulder_pitch_left": 26.77,
+      "shoulder_pitch_left": 24.59,
       "shoulder_pitch_left_unit": "deg",
-      "elbow_pitch_left": 17.16,
+      "elbow_pitch_left": 14.1,
       "elbow_pitch_left_unit": "deg",
-      "wrist_pitch_left": 9.39,
+      "wrist_pitch_left": 9.38,
       "wrist_pitch_left_unit": "deg",
       "wrist_roll_left": 13.84,
       "wrist_roll_left_unit": "deg",
       "finger_left_slide_left": 2.85,
       "finger_left_slide_left_unit": "mm",
-      "shoulder_yaw_right": 37.49,
+      "shoulder_yaw_right": 24.17,
       "shoulder_yaw_right_unit": "deg",
-      "shoulder_pitch_right": 26.77,
+      "shoulder_pitch_right": 24.59,
       "shoulder_pitch_right_unit": "deg",
-      "elbow_pitch_right": 17.16,
+      "elbow_pitch_right": 14.1,
       "elbow_pitch_right_unit": "deg",
-      "wrist_pitch_right": 9.39,
+      "wrist_pitch_right": 9.38,
       "wrist_pitch_right_unit": "deg",
       "wrist_roll_right": 13.84,
       "wrist_roll_right_unit": "deg",
@@ -45,7 +45,7 @@
           90.0
         ],
         "reached": [
-          -52.6,
+          -66.1,
           90.0
         ]
       },
@@ -55,7 +55,7 @@
           120.0
         ],
         "reached": [
-          -23.4,
+          -25.5,
           120.0
         ]
       },
@@ -75,7 +75,7 @@
           120.0
         ],
         "reached": [
-          -112.6,
+          -111.1,
           120.0
         ]
       },
@@ -106,7 +106,7 @@
         ],
         "reached": [
           -90.0,
-          52.6
+          66.1
         ]
       },
       "shoulder_pitch_right": {
@@ -115,7 +115,7 @@
           120.0
         ],
         "reached": [
-          -23.4,
+          -25.5,
           120.0
         ]
       },
@@ -135,7 +135,7 @@
           120.0
         ],
         "reached": [
-          -112.6,
+          -111.1,
           120.0
         ]
       },
@@ -167,7 +167,7 @@
           90.0
         ],
         "reached": [
-          -52.6,
+          -66.1,
           90.0
         ]
       },
@@ -177,7 +177,7 @@
           120.0
         ],
         "reached": [
-          -23.4,
+          -25.5,
           120.0
         ]
       },
@@ -188,7 +188,7 @@
         ],
         "reached": [
           -90.0,
-          52.6
+          66.1
         ]
       },
       "shoulder_pitch_right": {
@@ -197,7 +197,7 @@
           120.0
         ],
         "reached": [
-          -23.4,
+          -25.5,
           120.0
         ]
       }
@@ -206,8 +206,8 @@
   },
   "mass": {
     "ok": true,
-    "model_total_kg": 1.243,
-    "actuator_kg": 0.402,
+    "model_total_kg": 1.27,
+    "actuator_kg": 0.441,
     "spec_estimate_total_kg": null,
     "spec_estimate_actuator_kg": null,
     "vs_estimate": "no estimate in spec"
@@ -215,34 +215,34 @@
   "hold": {
     "ok": true,
     "seconds": 5.0,
-    "max_drift_deg": 0.6,
+    "max_drift_deg": 0.33,
     "drift": {
       "shoulder_yaw_left": 0.0,
-      "shoulder_pitch_left": -0.6,
-      "elbow_pitch_left": -0.31,
+      "shoulder_pitch_left": -0.33,
+      "elbow_pitch_left": -0.21,
       "wrist_pitch_left": -0.12,
-      "wrist_roll_left": 0.0,
-      "finger_left_slide_left": 0.0,
-      "finger_right_slide_left": -0.0,
+      "wrist_roll_left": -0.0,
+      "finger_left_slide_left": -0.0,
+      "finger_right_slide_left": 0.0,
       "shoulder_yaw_right": 0.0,
-      "shoulder_pitch_right": -0.6,
-      "elbow_pitch_right": -0.31,
+      "shoulder_pitch_right": -0.33,
+      "elbow_pitch_right": -0.21,
       "wrist_pitch_right": -0.12,
-      "wrist_roll_right": -0.0,
-      "finger_left_slide_right": -0.0,
-      "finger_right_slide_right": 0.0
+      "wrist_roll_right": 0.0,
+      "finger_left_slide_right": 0.0,
+      "finger_right_slide_right": -0.0
     },
     "peak_force_fraction_of_limit": {
       "shoulder_yaw_left": 0.0,
-      "shoulder_pitch_left": 0.121,
-      "elbow_pitch_left": 0.064,
-      "wrist_pitch_left": 0.027,
+      "shoulder_pitch_left": 0.067,
+      "elbow_pitch_left": 0.042,
+      "wrist_pitch_left": 0.026,
       "wrist_roll_left": 0.0,
       "finger_left_slide_left": 0.0,
       "shoulder_yaw_right": 0.0,
-      "shoulder_pitch_right": 0.121,
-      "elbow_pitch_right": 0.064,
-      "wrist_pitch_right": 0.027,
+      "shoulder_pitch_right": 0.067,
+      "elbow_pitch_right": 0.042,
+      "wrist_pitch_right": 0.026,
       "wrist_roll_right": 0.0,
       "finger_left_slide_right": 0.0
     },

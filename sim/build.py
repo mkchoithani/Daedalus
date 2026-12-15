@@ -28,9 +28,10 @@ Model (all from the spec, spec 0.2 conventions):
     FALLBACK_DENSITY x CAD volume. Inertia: the part's exact CAD solid (OpenCascade), uniform density
     scaled to that mass, summed per link with the parallel-axis theorem.
   * Actuators: one MuJoCo position actuator per joint with a catalog `actuator`; force limited to the
-    catalog peak torque (or rated, `--torque rated`). A prismatic joint with no actuator of its own and a
-    driven prismatic sibling on the same parent link (the second gripper finger) follows it 1:1
-    (MJCF joint equality, URDF mimic).
+    catalog peak torque (or rated, `--torque rated`).
+  * Coupled joints: a joint with `mimic` {joint, ratio, offset} (spec units: deg / mm) follows its leader
+    (MJCF joint equality, URDF mimic) and gets no actuator. Without `mimic`, a prismatic joint with no
+    actuator and a driven prismatic sibling on the same parent part (a gripper's second finger) follows it 1:1.
 """
 from __future__ import annotations
 
@@ -261,6 +262,9 @@ class Drive:
     lower: float                           # rad or m
     upper: float
     mimic_of: str | None = None
+    mimic_ratio: float = 1.0               # SI: follower = ratio * leader + offset (rad or m)
+    mimic_offset: float = 0.0
+    mimic_source: str = ""                 # "spec" (joint.mimic) or "inferred" (gripper finger pair)
 
 
 def armature_of(a: dict) -> float:
@@ -298,14 +302,35 @@ def make_drives(spec, catalog, torque_mode):
                                       kp=force / KP_SATURATION_M, armature=armature_of(a) / r2,
                                       damping=DAMPING_FRACTION * peak / omega / r2,
                                       velocity=omega * PINION_RADIUS_M, lower=lo, upper=hi)
-    # Undriven prismatic joints follow a driven prismatic sibling on the same parent part.
+    # Coupled joints, from the contract: joint.mimic = {joint, ratio, offset}, in the spec's units
+    # (deg for revolute, mm for prismatic): follower = ratio * leader + offset. A follower gets no actuator.
+    unit = {"revolute": math.pi / 180, "prismatic": 0.001}
+    types = {j["name"]: j["type"] for j in moving}
+    for j in moving:
+        mim = j.get("mimic")
+        if not mim:
+            continue
+        if mim["joint"] not in drives:
+            raise SystemExit(f"joint {j['name']}: mimic leader {mim['joint']!r} is not a moving joint")
+        d = drives[j["name"]]
+        if d.actuator:
+            print(f"warning: {j['name']} mimics {mim['joint']} and names an actuator; the actuator is dropped")
+            d.actuator = None
+        d.mimic_of, d.mimic_source = mim["joint"], "spec"
+        d.mimic_ratio = mim["ratio"] * unit[j["type"]] / unit[types[mim["joint"]]]
+        d.mimic_offset = mim.get("offset", 0.0) * unit[j["type"]]
+        lead = drives[mim["joint"]]
+        if lead.type == d.type:
+            d.armature, d.damping = lead.armature, lead.damping
+    # Fallback for specs without joint.mimic: an undriven prismatic joint follows a driven prismatic
+    # sibling on the same parent part 1:1 (the second finger of a one-servo gripper).
     for j in moving:
         d = drives[j["name"]]
-        if d.actuator is None and j["type"] == "prismatic":
+        if d.actuator is None and d.mimic_of is None and j["type"] == "prismatic":
             sib = [k for k in moving if k is not j and k["type"] == "prismatic" and k["parent"] == j["parent"]
                    and drives[k["name"]].actuator]
             if sib:
-                d.mimic_of = sib[0]["name"]
+                d.mimic_of, d.mimic_source = sib[0]["name"], "inferred"
                 lead = drives[d.mimic_of]
                 d.armature, d.damping = lead.armature, lead.damping
     return drives
@@ -356,7 +381,7 @@ def write_urdf(robot_id, links, order, drives, col, out: Path):
               f'    <limit lower="{f(d.lower)}" upper="{f(d.upper)}" effort="{f(effort)}" velocity="{f(vel)}"/>',
               f'    <dynamics damping="{f(d.damping)}"/>']
         if d.mimic_of:
-            L.append(f'    <mimic joint="{d.mimic_of}" multiplier="1" offset="0"/>')
+            L.append(f'    <mimic joint="{d.mimic_of}" multiplier="{f(d.mimic_ratio)}" offset="{f(d.mimic_offset)}"/>')
         L.append("  </joint>")
     L.append("</robot>")
     out.write_text("\n".join(L) + "\n")
@@ -425,7 +450,8 @@ def write_mjcf(robot_id, links, order, root, drives, floating, excludes, col, ou
     if mimics:
         L.append(f"{ind}<equality>")
         for d in mimics:
-            L.append(f'{ind*2}<joint joint1="{d.joint}" joint2="{d.mimic_of}" polycoef="0 1 0 0 0"/>')
+            L.append(f'{ind*2}<joint joint1="{d.joint}" joint2="{d.mimic_of}" '
+                     f'polycoef="{f(d.mimic_offset)} {f(d.mimic_ratio)} 0 0 0"/>')
         L.append(f"{ind}</equality>")
     L.append(f"{ind}<actuator>")
     for name in order:
@@ -611,7 +637,9 @@ def build(robot_id: str, torque_mode: str = "peak") -> dict:
                        "rated": d.rated, "peak": d.peak, "kp": round(d.kp, 4), "kv": "dampratio 1",
                        "armature": round(d.armature, 6), "damping": round(d.damping, 5),
                        "velocity": round(d.velocity, 4), "range": [round(d.lower, 5), round(d.upper, 5)],
-                       "mimic_of": d.mimic_of} for n, d in drives.items()},
+                       "mimic_of": d.mimic_of, "mimic_ratio": d.mimic_ratio if d.mimic_of else None,
+                       "mimic_offset": d.mimic_offset if d.mimic_of else None,
+                       "mimic_source": d.mimic_source or None} for n, d in drives.items()},
         "collision_meshes": {l: len(c) for l, c in col.items()},
         "coacd_refined": {l: a["threshold"] for l, a in coacd_used.items() if a is not COACD},
         "contact_excludes": excludes,

@@ -5,7 +5,7 @@ Generated from the robot spec (`spec/examples/<id>.robot.json`), the actuator ca
 inputs and rerun.
 
 ```bash
-uv run sim/build.py biped              # one robot (arm, bimanual, biped), or: all
+uv run sim/build.py biped              # one robot (arm, bimanual, biped, humanoid), or: all
 uv run sim/build.py biped --torque rated   # force limits at the catalog's rated torque instead of peak
 uv run sim/checks.py biped             # load, sweep, hold / stand, mass; writes sim/biped/checks.json
 uv run --with pytest --with mujoco --with numpy python -m pytest sim/tests -q
@@ -45,11 +45,15 @@ cad run mujoco-studio --model sim/biped/scene.xml   # look at it
   `dampratio` 1. Joint `armature` = 0.5 × (10 % of the actuator mass) × (0.3 × diameter)² × gear²
   (gear 250 where the catalog gives none); joint `damping` = 0.05 × peak torque / no-load speed.
   These are estimates, not measurements: tune them against hardware.
-- **Grippers:** the driven finger slide converts servo torque through an assumed 10 mm pinion; the other
-  finger follows it 1:1 (MJCF `<equality><joint>`, URDF `<mimic>`).
+- **Coupled joints:** a joint with `mimic` `{joint, ratio, offset}` (spec units: deg, mm) follows its
+  leader as follower = ratio × leader + offset (MJCF `<equality><joint polycoef="offset ratio 0 0 0">`, URDF
+  `<mimic>`) and gets no actuator. Without `mimic`, a gripper's undriven finger slide follows the driven one
+  1:1. The driven slide converts servo torque through an assumed 10 mm pinion.
 - **Collision:** each part's convex hull, or its CoACD decomposition when the part is concave (one hull of a
-  U-bracket would fill the U and stop joints that the real part clears). Body pairs already touching in the built pose get a
-  `<contact><exclude>` (written into the MJCF and listed in `build_report.json`).
+  U-bracket would fill the U and stop joints that the real part clears). Bodies touching in the built pose
+  first get their decomposed parts redone more finely; pairs still touching get a `<contact><exclude>`
+  (listed in `build_report.json`).
+- **CAD parts** come from the module's `<stem>_parts()` (a list of labelled shapes) or else `build()`.
 
 ## Checks
 
