@@ -7,6 +7,8 @@ import { marginColor } from '@/data/project'
 import { actuatorRows, drivenJoint, parentJoint, rowMargin, type RobotSpec } from '@/data/robots'
 import { palette } from '@/lib/palette'
 import type { LayerStates } from './layers'
+import EmotionFace from './EmotionFace'
+import type { Emotion } from './faceEmotions'
 
 /** CAD frame (X, Y, Z-up, mm) → scene frame (X, Y-up, -Z). */
 const cad = (x: number, y: number, z: number) => new THREE.Vector3(x, z, -y)
@@ -18,6 +20,14 @@ const WAYPOINTS = [cad(229, 0, 102), cad(240, 35, 120), cad(236, 70, 80), cad(23
 const TARGET = cad(230, 80, 15)
 
 const FADED_OPACITY = 0.07
+
+export interface FaceState {
+  label: string
+  preview: boolean
+  sizeMm: [number, number] | null
+  emotion: Emotion
+  gaze: boolean
+}
 
 export type StageCommand = { n: number; kind: 'fitRobot' | 'fitPart' | 'zoomIn' | 'zoomOut' }
 
@@ -34,6 +44,8 @@ export interface StageProps {
   onInteract: () => void
   command: StageCommand
   onError: () => void
+  /** The screen face, for robots with a display (or a head preview); null for none. */
+  face?: FaceState | null
 }
 
 /* ------------------------------------------------------------------ model prep */
@@ -248,7 +260,7 @@ interface ModelProps extends Omit<StageProps, 'url' | 'autoRotate' | 'onInteract
   onReady: (p: Prepared) => void
 }
 
-function RobotModel({ spec, url, layers, selected, onSelect, colorByMargin, explode, explodeRef, onReady }: ModelProps) {
+function RobotModel({ spec, url, layers, selected, onSelect, colorByMargin, explode, explodeRef, onReady, face }: ModelProps) {
   const { scene } = useGLTF(url)
   const prep = useMemo(() => prepare(scene, spec), [scene, spec])
   const [hovered, setHovered] = useState<string | null>(null)
@@ -310,13 +322,17 @@ function RobotModel({ spec, url, layers, selected, onSelect, colorByMargin, expl
     })
   })
 
+  const faceHost = face ? prep.byLabel.get(face.label)?.node ?? null : null
   return (
+    <>
+    {face && faceHost && <EmotionFace host={faceHost} emotion={face.emotion} gaze={face.gaze} sizeMm={face.sizeMm} preview={face.preview} />}
     <primitive
       object={prep.root}
       onClick={(e: ThreeEvent<MouseEvent>) => { e.stopPropagation(); onSelect(prep.labelOf(e.object)) }}
       onPointerOver={(e: ThreeEvent<PointerEvent>) => { e.stopPropagation(); setHovered(prep.labelOf(e.object)); document.body.style.cursor = 'pointer' }}
       onPointerOut={() => { setHovered(null); document.body.style.cursor = '' }}
     />
+    </>
   )
 }
 

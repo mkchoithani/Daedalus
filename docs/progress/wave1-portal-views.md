@@ -81,3 +81,10 @@ Open http://localhost:4317/design, plus `?explode=1`, `?part=motor_shoulder`, `?
 ## Open questions (Wave 2)
 - ~~Sizing report schema~~ resolved: `engine/sizing/sizing-report.schema.json` (format 1.0).
 - Should `explode_mm` be relative to the parent part (children inherit) or absolute? The portal treats it as absolute.
+
+## Screen face (Wave 2 follow-up)
+- [x] `portal/src/components/viewer/EmotionFace.tsx` (three.js, self-contained): animated canvas texture on the part that carries the face, placed on its front (CAD +X) in the part's own frame; teal on black with an HDR colour so it blooms; follows the part's layer visibility and isolate fade; clicking it selects the part
+- [x] `faceEmotions.ts` (no three.js): 7 emotions (neutral, happy, sad, surprised, angry, thinking, sleepy) as numeric face parameters, eased per frame; idle blink every 2–5.5 s; gaze follows the cursor (toggle); `faceHostFor(spec)` picks `display_face`, or a preview on a humanoid's `head` until that part exists
+- [x] Controls: "Face" toggle in the stage toolbar opens an emotion picker; the same picker appears in the inspector when the face part is selected; `?face=happy&gaze=0` for screenshots
+- [x] Checked with the merged humanoid (bbae0ab, no `display_face` yet): preview face on the head's front, below the depth camera; screenshots of every emotion in `wave2-portal-screens/face-*.png`
+- Note: the Design chunk is ~175 kB because specs and sizing reports are bundled; the legs report alone carries ~40 kB of pose lists the portal doesn't use (trim at build time if it matters)

@@ -1,7 +1,7 @@
 import { Fragment, lazy, Suspense, useCallback, useEffect, useMemo, useState } from 'react'
 import { useSearchParams } from 'react-router-dom'
 import { AnimatePresence, motion } from 'motion/react'
-import { AlertTriangle, Lightbulb, Expand, Focus, Gauge, Minus, Plus, RotateCw, Scan, Shrink, Sparkles, Undo2 } from 'lucide-react'
+import { AlertTriangle, Lightbulb, Smile, Expand, Focus, Gauge, Minus, Plus, RotateCw, Scan, Shrink, Sparkles, Undo2 } from 'lucide-react'
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@/components/ui/table'
 import { Slider } from '@/components/ui/slider'
 import { cn } from '@/lib/utils'
@@ -27,6 +27,8 @@ function StageLoading() {
   )
 }
 import { InspectorOverlay, LayersOverlay } from '@/components/viewer/Overlays'
+import { EmotionPicker } from '@/components/viewer/EmotionPicker'
+import { faceHostFor, isEmotion, type Emotion } from '@/components/viewer/faceEmotions'
 import { initialLayerStates, layerDefsFor, type LayerId, type LayerStates } from '@/components/viewer/layers'
 
 function Toggle({ on, onClick, icon: Icon, children, compact }: { on: boolean; onClick: () => void; icon: typeof Gauge; children: string; compact?: boolean }) {
@@ -121,6 +123,10 @@ export default function DesignPage() {
   const [colorByMargin, setColorByMargin] = useState(false)
   const [autoRotate, setAutoRotate] = useState(() => !params.get('part') && params.get('spin') !== '0')
   const [explode, setExplode] = useState(() => Math.min(Math.max(Number(params.get('explode')) || 0, 0), 1))
+  // Screen face (robots with a display_face, or a preview on a humanoid's head): ?face=happy&gaze=0
+  const [emotion, setEmotion] = useState<Emotion>(() => { const f = params.get('face'); return isEmotion(f) ? f : 'neutral' })
+  const [gaze, setGaze] = useState(() => params.get('gaze') !== '0')
+  const [facePanel, setFacePanel] = useState(() => isEmotion(params.get('face')))
   const [command, setCommand] = useState<StageCommand>({ n: 0, kind: 'fitRobot' })
   const send = (kind: StageCommand['kind']) => setCommand(c => ({ n: c.n + 1, kind }))
   const update = (id: LayerId, p: Partial<LayerStates[LayerId]>) => setLayers(l => ({ ...l, [id]: { ...l[id], ...p } }))
@@ -129,6 +135,7 @@ export default function DesignPage() {
   const pick = (m: Morphology) => {
     setSelected(null)
     setExplode(0)
+    setFacePanel(false)
     setLayers(initialLayerStates())
     setParams(m === 'arm' ? {} : { robot: m }, { replace: true })
   }
@@ -140,6 +147,7 @@ export default function DesignPage() {
     return () => window.removeEventListener('keydown', onKey)
   }, [])
 
+  const faceHost = useMemo(() => faceHostFor(spec), [spec])
   const rows = useMemo(() => (spec ? actuatorRows(spec) : []), [spec])
   const target = spec?.requirements.torque_margin_target ?? MARGIN_TARGET
   const margins = rows.map(rowMargin).filter((m): m is number => m !== null)
@@ -167,12 +175,19 @@ export default function DesignPage() {
         <Suspense fallback={<StageLoading />}>
         <RobotStage key={entry.morphology} spec={spec ?? PLACEHOLDER_SPEC} url={url ?? ''} status={status} onError={() => setLoadFailed(url)}
           layers={layers} selected={selected} onSelect={select} colorByMargin={colorByMargin} explode={explode}
-          autoRotate={autoRotate && !selected} onInteract={() => setAutoRotate(false)} command={command} />
+          autoRotate={autoRotate && !selected} onInteract={() => setAutoRotate(false)} command={command}
+          face={faceHost && status === 'ready' ? { ...faceHost, emotion, gaze } : null} />
         </Suspense>
 
         <div className="pointer-events-none absolute inset-4 flex items-start justify-between gap-4">
           <LayersOverlay spec={spec} defs={defs} layers={layers} onChange={update} selected={selected} onSelect={p => select(p === selected ? null : p)} compact={!wide} />
-          <InspectorOverlay spec={spec} part={selected} onClose={() => setSelected(null)} hint={status === 'ready'} />
+          <InspectorOverlay spec={spec} part={selected} onClose={() => setSelected(null)} hint={status === 'ready'}
+            extra={faceHost && selected === faceHost.label ? (
+              <div className="mt-4 border-t border-white/5 pt-3">
+                <p className="mb-2 font-display text-[10px] font-semibold uppercase tracking-[0.18em] text-teal">Face{faceHost.preview ? ' · preview' : ''}</p>
+                <EmotionPicker value={emotion} onChange={setEmotion} gaze={gaze} onGaze={setGaze} layoutId="emotion-pick-inspector" />
+              </div>
+            ) : undefined} />
         </div>
 
         {status === 'missing' && (
@@ -195,6 +210,20 @@ export default function DesignPage() {
           )}
         </AnimatePresence>
 
+        <AnimatePresence>
+          {faceHost && status === 'ready' && facePanel && (
+            <motion.div initial={{ opacity: 0, y: 8, filter: 'blur(4px)' }} animate={{ opacity: 1, y: 0, filter: 'blur(0px)' }} exit={{ opacity: 0, y: 8 }}
+              className="glass absolute bottom-16 left-1/2 w-max max-w-[calc(100%-2rem)] -translate-x-1/2 rounded-2xl p-1.5">
+              <div className="flex items-center gap-2 px-2 pb-1 pt-0.5 text-[10px] text-muted-foreground">
+                <Smile className="size-3 text-teal" />
+                <span className="font-display font-semibold uppercase tracking-[0.18em] text-teal">Face</span>
+                {faceHost.preview && <span>preview on the head until the display_face part lands</span>}
+              </div>
+              <EmotionPicker value={emotion} onChange={setEmotion} gaze={gaze} onGaze={setGaze} />
+            </motion.div>
+          )}
+        </AnimatePresence>
+
         <div className="glass absolute bottom-4 left-1/2 flex -translate-x-1/2 items-center gap-1 rounded-full p-1">
           <Toggle compact={!wide} on={autoRotate && !selected} onClick={() => setAutoRotate(v => !v)} icon={RotateCw}>Turntable</Toggle>
           {margins.length > 0 && <Toggle compact={!wide} on={colorByMargin} onClick={() => setColorByMargin(v => !v)} icon={Gauge}>Torque margin</Toggle>}
@@ -212,6 +241,12 @@ export default function DesignPage() {
           <IconButton label="Fit part" onClick={() => send('fitPart')} disabled={!selected}><Focus className="size-3.5" /></IconButton>
           <IconButton label="Zoom out" onClick={() => send('zoomOut')} disabled={status !== 'ready'}><Minus className="size-3.5" /></IconButton>
           <IconButton label="Zoom in" onClick={() => send('zoomIn')} disabled={status !== 'ready'}><Plus className="size-3.5" /></IconButton>
+          {faceHost && status === 'ready' && (
+            <>
+              <span className="mx-1 h-4 w-px bg-white/10" />
+              <Toggle compact={!wide} on={facePanel} onClick={() => setFacePanel(v => !v)} icon={Smile}>Face</Toggle>
+            </>
+          )}
         </div>
       </motion.section>
 
