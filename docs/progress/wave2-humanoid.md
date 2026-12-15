@@ -21,6 +21,8 @@ Target 1.2–1.4 m standing, 24–30 DoF.
 - [x] Wave 3 contract merged (feat/portal-ui b660b70): `expressions.screen` for the face, `mimic` on coupled finger joints
 - [x] Five-finger hands (request 2026-12-14): 6 drives per hand, PIP/DIP/IP as `mimic`, couplings in the CAD, poses
       hands_open / fist / pinch, interference, ranges, mass/CoM, spec + GLB; head split into a swappable module
+- [x] Leg actuator upgrades (user-approved): merged wave2/biped-rev @ 2fad9f5 and feat/portal-ui 4f8cc3c; legs built with
+      `biped_parts(actuators=HUMANOID_ACTUATORS)`; spec ids from `actuators_for()`; checks, spec and GLB redone
 - [ ] If biped.py changes again: `cad run cad/templates/humanoid.py --spec`, re-export the GLB, re-run interference and
       `--mass` (the CAD follows the legs; the spec and GLB are generated files)
 
@@ -96,6 +98,21 @@ Target 1.2–1.4 m standing, 24–30 DoF.
   gives the mount (parent `neck_bracket`, joint `neck_pitch` axis +Y at (x0, 0, 1127), yoke gap 47.2 mm, keep above the
   neck bracket disc). The expressive head (wave3/expressive-head) can mount there.
   Snapshots `hand_standing/fist/pinch/hands_open.png`, `three_quarter_front.png` in the shared notes folder.
+
+- **Leg actuator upgrades (biped rev 3, 2fad9f5):** hip roll RH-25, ankle pitch X10-200, ankle roll X8-120 (hip yaw, hip
+  pitch, knee stay X10-200), passed through `LEG_OVERRIDES = legs.HUMANOID_ACTUATORS`; `LEG_ACT = legs.actuators_for(...)`
+  feeds the spec's leg joint/part actuator ids and the mass table. Result: 1309 mm tall (pelvis top 724 → 754), waist axis /
+  pelvis centre x = −84.4 (was −58.4), shoulders 571 mm, 37 DoF, 102 parts.
+  **Mass:** 39.9 kg (actuators 26.76 kg, +3.2 kg over rev 2; printed 7.36, electronics/sensors 2.19, +10 %): the ask said
+  "about +1.6 kg", the legs session's own actuator total is +3.2 kg, which is what the catalog gives.
+  **CoM (standing):** (−55.9, 0, 586) mm; support box x −135…85, y ±165: 79 mm ahead of the heels, 141 mm behind the toes.
+  **Checks:** interference clean at standing, hands_open, fist, pinch, squat, arms_raised, t_pose, reach, swing, waist −89,
+  neck ±29/±79, elbows −120, shoulder yaw/wrist extremes, ankles ±40 pitch / ±25 roll, hip roll 10/12/15, toes out ≤ 25.
+  Pose clashes with the arms hanging (simulator contacts, not stops): waist yaw beyond ±27 (`ranges`: fingertips meet the
+  shanks; the waist itself is clear over a full turn), hip yaw ±30 both toes out (thumb tip vs thigh, 14 mm³). Cause: the
+  pelvis/waist axis moved 26 mm back while the hips and feet stayed at x = 0, so the legs sit 84 mm ahead of the waist axis
+  and the hanging hands sweep into them. A possible fix (not done, it changes the layout): sit the waist actuator and torso
+  at the pelvis's front edge (x ≈ −44) instead of its centre; that also brings the CoM forward towards the feet's centre.
 
 ## Decisions
 - **Legs imported, not copied.** `import biped as legs; legs.biped_parts()` builds pelvis + legs with their joints; the upper body
