@@ -4,7 +4,7 @@ import { CameraControls, CameraControlsImpl, ContactShadows, Environment, Grid, 
 import { Bloom, EffectComposer, Vignette } from '@react-three/postprocessing'
 import * as THREE from 'three'
 import { marginColor } from '@/data/project'
-import { actuatorRows, drivenJoint, parentJoint, rowMargin, type RobotSpec } from '@/data/robots'
+import { actuatorRows, drivenJoint, parentJoint, rowMargin, type RobotSpec, type SpecJoint } from '@/data/robots'
 import { palette } from '@/lib/palette'
 import type { LayerStates } from './layers'
 import EmotionFace from './EmotionFace'
@@ -46,6 +46,8 @@ export interface StageProps {
   onError: () => void
   /** The screen face, for robots with a display (or a head preview); null for none. */
   face?: FaceState | null
+  /** Joint positions to move to (deg / mm), e.g. from an expression; the stage eases toward them. */
+  pose?: Record<string, number> | null
 }
 
 /* ------------------------------------------------------------------ model prep */
@@ -57,9 +59,13 @@ interface PartRig {
   offsetLocal: THREE.Vector3 // full-explode offset in the parent frame
   offsetWorldY: number // its scene-Y component, for keeping the model above the floor
   baseMinY: number
+  baseMatrix: THREE.Matrix4 // CAD pose of the node in its parent frame (position, rotation, scale)
+  joint: SpecJoint | undefined // the joint this part hangs from, for posing (expressions)
 }
 
 interface Prepared {
+  /** Current joint positions (deg / mm), eased toward the requested pose. Empty = built pose. */
+  q: Record<string, number>
   root: THREE.Group
   rigs: PartRig[]
   byLabel: Map<string, PartRig>
@@ -223,17 +229,47 @@ function prepare(scene: THREE.Group, spec: RobotSpec): Prepared {
     rigs.push({
       label, node, base: node.position.clone(), offsetLocal: b.sub(a), offsetWorldY: w.y,
       baseMinY: new THREE.Box3().setFromObject(node).min.y,
+      baseMatrix: new THREE.Matrix4().compose(node.position, node.quaternion, node.scale),
+      joint: parentJoint(spec, label),
     })
   }
-  return { root, rigs, byLabel: new Map(rigs.map(r => [r.label, r])), labelOf, radius, floorLift: -box.min.y }
+  // Parents before children, so posing can compose transforms down the joint tree in one pass.
+  const depth = (l: string, seen = 0): number => { const j = parentJoint(spec, l); return j && seen < 64 ? 1 + depth(j.parent, seen + 1) : 0 }
+  rigs.sort((a, b) => depth(a.label) - depth(b.label))
+  return { q: {}, root, rigs, byLabel: new Map(rigs.map(r => [r.label, r])), labelOf, radius, floorLift: -box.min.y }
 }
 
 /** Put every part at explode amount `x` (0 = exact CAD pose) and keep the model on the floor. */
 function applyExplode(prep: Prepared, x: number) {
   let minY = Infinity
+  const posed = Object.values(prep.q).some(v => Math.abs(v) > 1e-6)
+  const chain = new Map<string, THREE.Matrix4>() // part label -> its joint-tree transform in the CAD frame
+  const m = new THREE.Matrix4()
   for (const r of prep.rigs) {
-    if (x === 0) r.node.position.copy(r.base)
-    else r.node.position.copy(r.base).addScaledVector(r.offsetLocal, x)
+    if (posed) {
+      // Joint origins and axes are in the robot root frame (spec 0.2) = the parts' parent frame.
+      const j = r.joint
+      const t = j ? (chain.get(j.parent)?.clone() ?? new THREE.Matrix4()) : new THREE.Matrix4()
+      const v = j ? prep.q[j.name] ?? 0 : 0
+      if (j && v) {
+        const axis = new THREE.Vector3(...j.axis).normalize()
+        if (j.type === 'revolute') {
+          const o = new THREE.Vector3(...j.origin_mm)
+          t.multiply(m.makeTranslation(o.x, o.y, o.z))
+            .multiply(new THREE.Matrix4().makeRotationAxis(axis, THREE.MathUtils.degToRad(v)))
+            .multiply(new THREE.Matrix4().makeTranslation(-o.x, -o.y, -o.z))
+        } else if (j.type === 'prismatic') {
+          t.multiply(m.makeTranslation(axis.x * v, axis.y * v, axis.z * v))
+        }
+      }
+      chain.set(r.label, t)
+      t.clone().multiply(r.baseMatrix).decompose(r.node.position, r.node.quaternion, r.node.scale)
+      if (x !== 0) r.node.position.addScaledVector(r.offsetLocal, x)
+    } else {
+      if (x === 0) r.node.position.copy(r.base)
+      else r.node.position.copy(r.base).addScaledVector(r.offsetLocal, x)
+      r.node.quaternion.setFromRotationMatrix(m.extractRotation(r.baseMatrix))
+    }
     minY = Math.min(minY, r.baseMinY + r.offsetWorldY * x)
   }
   prep.root.position.y = Number.isFinite(minY) ? -minY : prep.floorLift
@@ -260,7 +296,7 @@ interface ModelProps extends Omit<StageProps, 'url' | 'autoRotate' | 'onInteract
   onReady: (p: Prepared) => void
 }
 
-function RobotModel({ spec, url, layers, selected, onSelect, colorByMargin, explode, explodeRef, onReady, face }: ModelProps) {
+function RobotModel({ spec, url, layers, selected, onSelect, colorByMargin, explode, explodeRef, onReady, face, pose }: ModelProps) {
   const { scene } = useGLTF(url)
   const prep = useMemo(() => prepare(scene, spec), [scene, spec])
   const [hovered, setHovered] = useState<string | null>(null)
@@ -303,6 +339,15 @@ function RobotModel({ spec, url, layers, selected, onSelect, colorByMargin, expl
     vel.current = (v0 - w * (v0 + w * e0) * d) * decay
     if (Math.abs(x - explode) < 1e-4 && Math.abs(vel.current) < 1e-3) { x = explode; vel.current = 0 }
     explodeRef.current = x
+    // Ease joints toward the requested pose (expressions); exact at rest.
+    const kq = 1 - Math.exp(-Math.min(dt, 0.1) * 7)
+    for (const name of new Set([...Object.keys(prep.q), ...Object.keys(pose ?? {})])) {
+      const target = pose?.[name] ?? 0
+      const cur = prep.q[name] ?? 0
+      const next = Math.abs(target - cur) < 1e-3 ? target : cur + (target - cur) * kq
+      if (next === 0 && !pose?.[name]) delete prep.q[name]
+      else prep.q[name] = next
+    }
     applyExplode(prep, x)
 
     // Fade: isolate dims everything but the selected part.
@@ -361,8 +406,8 @@ function fitBox(c: CameraControlsImpl, box: THREE.Box3, fill: number, smooth: bo
   c.setLookAt(eye.x, eye.y, eye.z, centre.x, centre.y, centre.z, smooth)
 }
 
-function CameraRig({ prep, selected, autoRotate, onInteract, command, explode }: {
-  prep: Prepared | null; selected: string | null; autoRotate: boolean; onInteract: () => void; command: StageCommand; explode: number
+function CameraRig({ prep, selected, autoRotate, onInteract, command, explode, frontal }: {
+  prep: Prepared | null; selected: string | null; autoRotate: boolean; onInteract: () => void; command: StageCommand; explode: number; frontal?: boolean
 }) {
   const ref = useRef<CameraControlsImpl>(null)
   const dragging = useRef(false)
@@ -391,7 +436,9 @@ function CameraRig({ prep, selected, autoRotate, onInteract, command, explode }:
     if (!c || !prep) return
     c.minDistance = prep.radius * 0.15
     c.maxDistance = prep.radius * 10
-    c.rotateTo(Math.PI * 0.27, Math.PI * 0.36, false)
+    // Faces read best from the front (CAD +X = scene +X, azimuth π/2); everything else from three-quarters.
+    if (frontal) c.rotateTo(Math.PI * 0.4, Math.PI * 0.44, false)
+    else c.rotateTo(Math.PI * 0.27, Math.PI * 0.36, false)
     fitRobot(false)
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [prep])
@@ -582,7 +629,7 @@ export default function RobotStage(props: StageProps & { status: 'checking' | 'r
       )}
       <ContactShadows position={[0, 0.4, 0]} opacity={0.6} scale={r * 4.5} blur={2.6} far={r * 1.5} />
 
-      <CameraRig prep={status === 'ready' ? prep : null} selected={props.selected} autoRotate={autoRotate} onInteract={onInteract} command={command} explode={props.explode} />
+      <CameraRig prep={status === 'ready' ? prep : null} selected={props.selected} autoRotate={autoRotate} onInteract={onInteract} command={command} explode={props.explode} frontal={spec.morphology === 'head'} />
 
       <EffectComposer multisampling={4}>
         <Bloom intensity={0.9} luminanceThreshold={1} luminanceSmoothing={0.12} mipmapBlur radius={0.7} />

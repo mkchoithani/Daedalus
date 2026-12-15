@@ -1,0 +1,938 @@
+{
+  "spec_version": "0.2",
+  "id": "expressive_head_fixture",
+  "name": "Expressive head (sample)",
+  "morphology": "head",
+  "summary": "A sample expressive head: eyes, lids, brows, jaw and lip corners driven by facial action units.",
+  "description": "Portal fixture from portal/scripts/make_head_fixture.py, standing in for wave3/expressive-head. Not a design.",
+  "requirements": {
+    "height_mm": 200,
+    "task": "Show emotions with a mechanical face"
+  },
+  "parts": [
+    {
+      "label": "neck_mount",
+      "name": "Neck mount",
+      "layer": "structure",
+      "side": "center"
+    },
+    {
+      "label": "skull",
+      "name": "Skull frame",
+      "layer": "structure",
+      "side": "center"
+    },
+    {
+      "label": "eye_left",
+      "name": "Left eye (camera)",
+      "layer": "sensors",
+      "side": "left"
+    },
+    {
+      "label": "eye_right",
+      "name": "Right eye",
+      "layer": "sensors",
+      "side": "right"
+    },
+    {
+      "label": "pupil_left",
+      "name": "Left pupil (camera lens)",
+      "layer": "sensors",
+      "side": "left"
+    },
+    {
+      "label": "pupil_right",
+      "name": "Right pupil (camera lens)",
+      "layer": "sensors",
+      "side": "right"
+    },
+    {
+      "label": "eyelid_left",
+      "name": "Left upper eyelid",
+      "layer": "links",
+      "side": "left"
+    },
+    {
+      "label": "eyelid_right",
+      "name": "Right upper eyelid",
+      "layer": "links",
+      "side": "right"
+    },
+    {
+      "label": "brow_carrier_left",
+      "name": "Left brow carrier",
+      "layer": "structure",
+      "side": "left"
+    },
+    {
+      "label": "brow_carrier_right",
+      "name": "Right brow carrier",
+      "layer": "structure",
+      "side": "right"
+    },
+    {
+      "label": "brow_left",
+      "name": "Left brow",
+      "layer": "links",
+      "side": "left"
+    },
+    {
+      "label": "brow_right",
+      "name": "Right brow",
+      "layer": "links",
+      "side": "right"
+    },
+    {
+      "label": "nose",
+      "name": "Nose",
+      "layer": "skin",
+      "side": "center"
+    },
+    {
+      "label": "cheek_left",
+      "name": "Left cheek pad",
+      "layer": "skin",
+      "side": "left"
+    },
+    {
+      "label": "cheek_right",
+      "name": "Right cheek pad",
+      "layer": "skin",
+      "side": "right"
+    },
+    {
+      "label": "upper_lip",
+      "name": "Upper lip",
+      "layer": "skin",
+      "side": "center"
+    },
+    {
+      "label": "lip_corner_left",
+      "name": "Left lip corner",
+      "layer": "skin",
+      "side": "left"
+    },
+    {
+      "label": "lip_corner_right",
+      "name": "Right lip corner",
+      "layer": "skin",
+      "side": "right"
+    },
+    {
+      "label": "jaw",
+      "name": "Jaw",
+      "layer": "links",
+      "side": "center"
+    },
+    {
+      "label": "actuator_jaw_pitch",
+      "name": "Jaw pitch servo",
+      "layer": "actuators",
+      "side": "center",
+      "actuator": "servo-6kgcm",
+      "drives": "jaw_pitch",
+      "cad_fidelity": "proxy"
+    },
+    {
+      "label": "actuator_eye_yaw_left",
+      "name": "Eye yaw left servo",
+      "layer": "actuators",
+      "side": "left",
+      "actuator": "servo-6kgcm",
+      "drives": "eye_yaw_left",
+      "cad_fidelity": "proxy"
+    },
+    {
+      "label": "actuator_eyelid_left",
+      "name": "Eyelid left servo",
+      "layer": "actuators",
+      "side": "left",
+      "actuator": "servo-6kgcm",
+      "drives": "eyelid_left",
+      "cad_fidelity": "proxy"
+    },
+    {
+      "label": "actuator_eyelid_right",
+      "name": "Eyelid right servo",
+      "layer": "actuators",
+      "side": "right",
+      "actuator": "servo-6kgcm",
+      "drives": "eyelid_right",
+      "cad_fidelity": "proxy"
+    },
+    {
+      "label": "actuator_brow_raise_left",
+      "name": "Brow raise left servo",
+      "layer": "actuators",
+      "side": "left",
+      "actuator": "servo-6kgcm",
+      "drives": "brow_raise_left",
+      "cad_fidelity": "proxy"
+    },
+    {
+      "label": "actuator_brow_raise_right",
+      "name": "Brow raise right servo",
+      "layer": "actuators",
+      "side": "right",
+      "actuator": "servo-6kgcm",
+      "drives": "brow_raise_right",
+      "cad_fidelity": "proxy"
+    },
+    {
+      "label": "actuator_brow_tilt_left",
+      "name": "Brow tilt left servo",
+      "layer": "actuators",
+      "side": "left",
+      "actuator": "servo-6kgcm",
+      "drives": "brow_tilt_left",
+      "cad_fidelity": "proxy"
+    },
+    {
+      "label": "actuator_brow_tilt_right",
+      "name": "Brow tilt right servo",
+      "layer": "actuators",
+      "side": "right",
+      "actuator": "servo-6kgcm",
+      "drives": "brow_tilt_right",
+      "cad_fidelity": "proxy"
+    },
+    {
+      "label": "actuator_lip_corner_left",
+      "name": "Lip corner left servo",
+      "layer": "actuators",
+      "side": "left",
+      "actuator": "servo-6kgcm",
+      "drives": "lip_corner_left",
+      "cad_fidelity": "proxy"
+    },
+    {
+      "label": "actuator_lip_corner_right",
+      "name": "Lip corner right servo",
+      "layer": "actuators",
+      "side": "right",
+      "actuator": "servo-6kgcm",
+      "drives": "lip_corner_right",
+      "cad_fidelity": "proxy"
+    }
+  ],
+  "joints": [
+    {
+      "name": "neck_skull",
+      "type": "fixed",
+      "parent": "neck_mount",
+      "child": "skull",
+      "axis": [
+        0,
+        0,
+        1
+      ],
+      "origin_mm": [
+        -5.0,
+        0.0,
+        40.0
+      ]
+    },
+    {
+      "name": "eye_yaw_left",
+      "type": "revolute",
+      "parent": "skull",
+      "child": "eye_left",
+      "axis": [
+        0,
+        0,
+        1
+      ],
+      "origin_mm": [
+        62.0,
+        32.0,
+        135.0
+      ],
+      "limits_deg": [
+        -30,
+        30
+      ],
+      "actuator": "servo-6kgcm"
+    },
+    {
+      "name": "eye_yaw_right",
+      "type": "revolute",
+      "parent": "skull",
+      "child": "eye_right",
+      "axis": [
+        0,
+        0,
+        1
+      ],
+      "origin_mm": [
+        62.0,
+        -32.0,
+        135.0
+      ],
+      "limits_deg": [
+        -30,
+        30
+      ],
+      "mimic": {
+        "joint": "eye_yaw_left",
+        "ratio": 1.0
+      }
+    },
+    {
+      "name": "pupil_mount_left",
+      "type": "fixed",
+      "parent": "eye_left",
+      "child": "pupil_left",
+      "axis": [
+        0,
+        0,
+        1
+      ],
+      "origin_mm": [
+        62.0,
+        32.0,
+        135.0
+      ]
+    },
+    {
+      "name": "pupil_mount_right",
+      "type": "fixed",
+      "parent": "eye_right",
+      "child": "pupil_right",
+      "axis": [
+        0,
+        0,
+        1
+      ],
+      "origin_mm": [
+        62.0,
+        -32.0,
+        135.0
+      ]
+    },
+    {
+      "name": "eyelid_left",
+      "type": "revolute",
+      "parent": "skull",
+      "child": "eyelid_left",
+      "axis": [
+        0,
+        1,
+        0
+      ],
+      "origin_mm": [
+        62.0,
+        32.0,
+        135.0
+      ],
+      "limits_deg": [
+        -30,
+        60
+      ],
+      "actuator": "servo-6kgcm"
+    },
+    {
+      "name": "eyelid_right",
+      "type": "revolute",
+      "parent": "skull",
+      "child": "eyelid_right",
+      "axis": [
+        0,
+        1,
+        0
+      ],
+      "origin_mm": [
+        62.0,
+        -32.0,
+        135.0
+      ],
+      "limits_deg": [
+        -30,
+        60
+      ],
+      "actuator": "servo-6kgcm"
+    },
+    {
+      "name": "brow_raise_left",
+      "type": "prismatic",
+      "parent": "skull",
+      "child": "brow_carrier_left",
+      "axis": [
+        0,
+        0,
+        1
+      ],
+      "origin_mm": [
+        60.0,
+        34.0,
+        170.0
+      ],
+      "limits_mm": [
+        -8,
+        10
+      ],
+      "actuator": "servo-6kgcm"
+    },
+    {
+      "name": "brow_raise_right",
+      "type": "prismatic",
+      "parent": "skull",
+      "child": "brow_carrier_right",
+      "axis": [
+        0,
+        0,
+        1
+      ],
+      "origin_mm": [
+        60.0,
+        -34.0,
+        170.0
+      ],
+      "limits_mm": [
+        -8,
+        10
+      ],
+      "actuator": "servo-6kgcm"
+    },
+    {
+      "name": "brow_tilt_left",
+      "type": "revolute",
+      "parent": "brow_carrier_left",
+      "child": "brow_left",
+      "axis": [
+        1,
+        0,
+        0
+      ],
+      "origin_mm": [
+        66.0,
+        34.0,
+        170.0
+      ],
+      "limits_deg": [
+        -25,
+        25
+      ],
+      "actuator": "servo-6kgcm"
+    },
+    {
+      "name": "brow_tilt_right",
+      "type": "revolute",
+      "parent": "brow_carrier_right",
+      "child": "brow_right",
+      "axis": [
+        1,
+        0,
+        0
+      ],
+      "origin_mm": [
+        66.0,
+        -34.0,
+        170.0
+      ],
+      "limits_deg": [
+        -25,
+        25
+      ],
+      "actuator": "servo-6kgcm"
+    },
+    {
+      "name": "jaw_pitch",
+      "type": "revolute",
+      "parent": "skull",
+      "child": "jaw",
+      "axis": [
+        0,
+        1,
+        0
+      ],
+      "origin_mm": [
+        5.0,
+        0.0,
+        60.0
+      ],
+      "limits_deg": [
+        0,
+        25
+      ],
+      "actuator": "servo-6kgcm"
+    },
+    {
+      "name": "lip_corner_left",
+      "type": "prismatic",
+      "parent": "skull",
+      "child": "lip_corner_left",
+      "axis": [
+        0,
+        0,
+        1
+      ],
+      "origin_mm": [
+        65.0,
+        31.0,
+        80.0
+      ],
+      "limits_mm": [
+        -9,
+        10
+      ],
+      "actuator": "servo-6kgcm"
+    },
+    {
+      "name": "lip_corner_right",
+      "type": "prismatic",
+      "parent": "skull",
+      "child": "lip_corner_right",
+      "axis": [
+        0,
+        0,
+        1
+      ],
+      "origin_mm": [
+        65.0,
+        -31.0,
+        80.0
+      ],
+      "limits_mm": [
+        -9,
+        10
+      ],
+      "actuator": "servo-6kgcm"
+    },
+    {
+      "name": "nose_mount",
+      "type": "fixed",
+      "parent": "skull",
+      "child": "nose",
+      "axis": [
+        0,
+        0,
+        1
+      ],
+      "origin_mm": [
+        62.0,
+        0.0,
+        110.0
+      ]
+    },
+    {
+      "name": "cheek_mount_left",
+      "type": "fixed",
+      "parent": "skull",
+      "child": "cheek_left",
+      "axis": [
+        0,
+        0,
+        1
+      ],
+      "origin_mm": [
+        60.0,
+        50.0,
+        106.0
+      ]
+    },
+    {
+      "name": "cheek_mount_right",
+      "type": "fixed",
+      "parent": "skull",
+      "child": "cheek_right",
+      "axis": [
+        0,
+        0,
+        1
+      ],
+      "origin_mm": [
+        60.0,
+        -50.0,
+        106.0
+      ]
+    },
+    {
+      "name": "upper_lip_mount",
+      "type": "fixed",
+      "parent": "skull",
+      "child": "upper_lip",
+      "axis": [
+        0,
+        0,
+        1
+      ],
+      "origin_mm": [
+        60.0,
+        0.0,
+        84.0
+      ]
+    },
+    {
+      "name": "actuator_jaw_pitch_mount",
+      "type": "fixed",
+      "parent": "skull",
+      "child": "actuator_jaw_pitch",
+      "axis": [
+        0,
+        0,
+        1
+      ],
+      "origin_mm": [
+        0.0,
+        0.0,
+        70.0
+      ]
+    },
+    {
+      "name": "actuator_eye_yaw_left_mount",
+      "type": "fixed",
+      "parent": "skull",
+      "child": "actuator_eye_yaw_left",
+      "axis": [
+        0,
+        0,
+        1
+      ],
+      "origin_mm": [
+        25.0,
+        22.0,
+        140.0
+      ]
+    },
+    {
+      "name": "actuator_eyelid_left_mount",
+      "type": "fixed",
+      "parent": "skull",
+      "child": "actuator_eyelid_left",
+      "axis": [
+        0,
+        0,
+        1
+      ],
+      "origin_mm": [
+        25.0,
+        40.0,
+        158.0
+      ]
+    },
+    {
+      "name": "actuator_eyelid_right_mount",
+      "type": "fixed",
+      "parent": "skull",
+      "child": "actuator_eyelid_right",
+      "axis": [
+        0,
+        0,
+        1
+      ],
+      "origin_mm": [
+        25.0,
+        -40.0,
+        158.0
+      ]
+    },
+    {
+      "name": "actuator_brow_raise_left_mount",
+      "type": "fixed",
+      "parent": "skull",
+      "child": "actuator_brow_raise_left",
+      "axis": [
+        0,
+        0,
+        1
+      ],
+      "origin_mm": [
+        25.0,
+        34.0,
+        178.0
+      ]
+    },
+    {
+      "name": "actuator_brow_raise_right_mount",
+      "type": "fixed",
+      "parent": "skull",
+      "child": "actuator_brow_raise_right",
+      "axis": [
+        0,
+        0,
+        1
+      ],
+      "origin_mm": [
+        25.0,
+        -34.0,
+        178.0
+      ]
+    },
+    {
+      "name": "actuator_brow_tilt_left_mount",
+      "type": "fixed",
+      "parent": "skull",
+      "child": "actuator_brow_tilt_left",
+      "axis": [
+        0,
+        0,
+        1
+      ],
+      "origin_mm": [
+        40.0,
+        34.0,
+        182.0
+      ]
+    },
+    {
+      "name": "actuator_brow_tilt_right_mount",
+      "type": "fixed",
+      "parent": "skull",
+      "child": "actuator_brow_tilt_right",
+      "axis": [
+        0,
+        0,
+        1
+      ],
+      "origin_mm": [
+        40.0,
+        -34.0,
+        182.0
+      ]
+    },
+    {
+      "name": "actuator_lip_corner_left_mount",
+      "type": "fixed",
+      "parent": "skull",
+      "child": "actuator_lip_corner_left",
+      "axis": [
+        0,
+        0,
+        1
+      ],
+      "origin_mm": [
+        30.0,
+        30.0,
+        90.0
+      ]
+    },
+    {
+      "name": "actuator_lip_corner_right_mount",
+      "type": "fixed",
+      "parent": "skull",
+      "child": "actuator_lip_corner_right",
+      "axis": [
+        0,
+        0,
+        1
+      ],
+      "origin_mm": [
+        30.0,
+        -30.0,
+        90.0
+      ]
+    }
+  ],
+  "assets": {
+    "cad_module": "portal/scripts/make_head_fixture.py",
+    "glb": "portal/public/fixtures/expressive_head_fixture.glb"
+  },
+  "expressions": {
+    "action_units": [
+      {
+        "au": 1,
+        "name": "Inner brow raiser",
+        "drives": [
+          {
+            "joint": "brow_raise_left",
+            "at_full": 5
+          },
+          {
+            "joint": "brow_raise_right",
+            "at_full": 5
+          },
+          {
+            "joint": "brow_tilt_left",
+            "at_full": -14
+          },
+          {
+            "joint": "brow_tilt_right",
+            "at_full": 14
+          }
+        ]
+      },
+      {
+        "au": 2,
+        "name": "Outer brow raiser",
+        "drives": [
+          {
+            "joint": "brow_raise_left",
+            "at_full": 4
+          },
+          {
+            "joint": "brow_raise_right",
+            "at_full": 4
+          },
+          {
+            "joint": "brow_tilt_left",
+            "at_full": 9
+          },
+          {
+            "joint": "brow_tilt_right",
+            "at_full": -9
+          }
+        ]
+      },
+      {
+        "au": 4,
+        "name": "Brow lowerer",
+        "drives": [
+          {
+            "joint": "brow_raise_left",
+            "at_full": -6
+          },
+          {
+            "joint": "brow_raise_right",
+            "at_full": -6
+          },
+          {
+            "joint": "brow_tilt_left",
+            "at_full": 18
+          },
+          {
+            "joint": "brow_tilt_right",
+            "at_full": -18
+          }
+        ]
+      },
+      {
+        "au": 5,
+        "name": "Upper lid raiser",
+        "drives": [
+          {
+            "joint": "eyelid_left",
+            "at_full": -24
+          },
+          {
+            "joint": "eyelid_right",
+            "at_full": -24
+          }
+        ]
+      },
+      {
+        "au": 6,
+        "name": "Cheek raiser",
+        "drives": [
+          {
+            "joint": "eyelid_left",
+            "at_full": 14
+          },
+          {
+            "joint": "eyelid_right",
+            "at_full": 14
+          }
+        ]
+      },
+      {
+        "au": 7,
+        "name": "Lid tightener",
+        "drives": [
+          {
+            "joint": "eyelid_left",
+            "at_full": 22
+          },
+          {
+            "joint": "eyelid_right",
+            "at_full": 22
+          }
+        ]
+      },
+      {
+        "au": 12,
+        "name": "Lip corner puller",
+        "drives": [
+          {
+            "joint": "lip_corner_left",
+            "at_full": 8
+          },
+          {
+            "joint": "lip_corner_right",
+            "at_full": 8
+          }
+        ]
+      },
+      {
+        "au": 15,
+        "name": "Lip corner depressor",
+        "drives": [
+          {
+            "joint": "lip_corner_left",
+            "at_full": -7
+          },
+          {
+            "joint": "lip_corner_right",
+            "at_full": -7
+          }
+        ]
+      },
+      {
+        "au": 26,
+        "name": "Jaw drop",
+        "drives": [
+          {
+            "joint": "jaw_pitch",
+            "at_full": 20
+          }
+        ]
+      },
+      {
+        "au": 43,
+        "name": "Eyes closed",
+        "drives": [
+          {
+            "joint": "eyelid_left",
+            "at_full": 58
+          },
+          {
+            "joint": "eyelid_right",
+            "at_full": 58
+          }
+        ]
+      },
+      {
+        "au": 61,
+        "name": "Eyes turn left",
+        "drives": [
+          {
+            "joint": "eye_yaw_left",
+            "at_full": 25
+          }
+        ]
+      }
+    ],
+    "emotions": {
+      "neutral": {},
+      "happy": {
+        "6": 0.6,
+        "12": 1.0,
+        "26": 0.25
+      },
+      "sad": {
+        "1": 0.9,
+        "4": 0.35,
+        "15": 1.0,
+        "43": 0.25
+      },
+      "surprised": {
+        "1": 1.0,
+        "2": 1.0,
+        "5": 1.0,
+        "26": 0.9
+      },
+      "angry": {
+        "4": 1.0,
+        "7": 0.8,
+        "15": 0.4
+      },
+      "thinking": {
+        "4": 0.3,
+        "61": 0.8,
+        "15": 0.15
+      },
+      "sleepy": {
+        "43": 0.75,
+        "26": 0.15
+      }
+    }
+  }
+}

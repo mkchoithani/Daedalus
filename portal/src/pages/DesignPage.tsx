@@ -7,7 +7,7 @@ import { Slider } from '@/components/ui/slider'
 import { cn } from '@/lib/utils'
 import { HARDWARE_TOTAL, MARGIN_TARGET, marginColor } from '@/data/project'
 import { sizingFor, sizingMethodLine } from '@/data/sizing'
-import { actuatorRows, glbUrl, partName, ROBOTS, rowMargin, type Morphology, type RobotEntry, type RobotSpec } from '@/data/robots'
+import { actuatorRows, glbUrl, humanize, partName, ROBOTS, rowMargin, type Morphology, type RobotEntry, type RobotSpec } from '@/data/robots'
 import { Checkpoint, GlowPill, PageHeader, Panel, PanelTitle, Stat } from '@/components/kit'
 import { Page, Stagger } from '@/components/motion'
 import type { StageCommand } from '@/components/viewer/RobotStage'
@@ -27,7 +27,8 @@ function StageLoading() {
   )
 }
 import { InspectorOverlay, LayersOverlay } from '@/components/viewer/Overlays'
-import { EmotionPicker } from '@/components/viewer/EmotionPicker'
+import { ActionUnitSliders, EmotionPicker, glyphFor } from '@/components/viewer/EmotionPicker'
+import { actionUnits, auForEmotion, emotionNames, hasMechanicalFace, poseFromAus, type AuValues } from '@/data/expressions'
 import { faceHostFor, isEmotion, type Emotion } from '@/components/viewer/faceEmotions'
 import { initialLayerStates, layerDefsFor, type LayerId, type LayerStates } from '@/components/viewer/layers'
 
@@ -124,9 +125,10 @@ export default function DesignPage() {
   const [autoRotate, setAutoRotate] = useState(() => !params.get('part') && params.get('spin') !== '0')
   const [explode, setExplode] = useState(() => Math.min(Math.max(Number(params.get('explode')) || 0, 0), 1))
   // Screen face (robots with a display_face, or a preview on a humanoid's head): ?face=happy&gaze=0
-  const [emotion, setEmotion] = useState<Emotion>(() => { const f = params.get('face'); return isEmotion(f) ? f : 'neutral' })
+  const [emotion, setEmotionState] = useState<Emotion>(() => { const f = params.get('face'); return isEmotion(f) ? f : 'neutral' })
+  const setEmotion = (e: string) => { if (isEmotion(e)) setEmotionState(e) }
   const [gaze, setGaze] = useState(() => params.get('gaze') !== '0')
-  const [facePanel, setFacePanel] = useState(() => isEmotion(params.get('face')))
+  const [facePanel, setFacePanel] = useState(() => !!params.get('face'))
   const [command, setCommand] = useState<StageCommand>({ n: 0, kind: 'fitRobot' })
   const send = (kind: StageCommand['kind']) => setCommand(c => ({ n: c.n + 1, kind }))
   const update = (id: LayerId, p: Partial<LayerStates[LayerId]>) => setLayers(l => ({ ...l, [id]: { ...l[id], ...p } }))
@@ -148,6 +150,29 @@ export default function DesignPage() {
   }, [])
 
   const faceHost = useMemo(() => faceHostFor(spec), [spec])
+  // Mechanical face (FACS): an emotion sets every action unit; the sliders then fine-tune them.
+  const mech = hasMechanicalFace(spec)
+  const units = useMemo(() => (spec && mech ? actionUnits(spec) : []), [spec, mech])
+  const mechEmotions = useMemo(() => (spec && mech ? emotionNames(spec).map(id => ({ id, label: humanize(id), glyph: glyphFor(id) })) : []), [spec, mech])
+  const [mechEmotion, setMechEmotion] = useState<string | null>(null)
+  const [aus, setAus] = useState<AuValues>({})
+  useEffect(() => {
+    if (!spec || !mech) { setAus({}); setMechEmotion(null); return }
+    const f = params.get('face')
+    const start = f && spec.expressions?.emotions?.[f] ? f : spec.expressions?.emotions?.neutral ? 'neutral' : null
+    setMechEmotion(start)
+    setAus(start ? auForEmotion(spec, start) : {})
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [spec?.id, mech])
+  const pickMechEmotion = (e: string) => { if (spec) { setMechEmotion(e); setAus(auForEmotion(spec, e)) } }
+  const setAu = (au: string, v: number) => { setMechEmotion(null); setAus(a => ({ ...a, [au]: v })) }
+  const pose = useMemo(() => (spec && mech ? poseFromAus(spec, aus) : null), [spec, mech, aus])
+  const faceJointParts = useMemo(() => {
+    if (!spec || !mech) return new Set<string>()
+    const joints = new Set(units.flatMap(u => u.drives.map(d => d.joint)))
+    return new Set(spec.joints.filter(j => joints.has(j.name) || (j.mimic && joints.has(j.mimic.joint))).map(j => j.child))
+  }, [spec, mech, units])
+  const hasFace = !!faceHost || mech
   const rows = useMemo(() => (spec ? actuatorRows(spec) : []), [spec])
   const target = spec?.requirements.torque_margin_target ?? MARGIN_TARGET
   const margins = rows.map(rowMargin).filter((m): m is number => m !== null)
@@ -176,7 +201,7 @@ export default function DesignPage() {
         <RobotStage key={entry.morphology} spec={spec ?? PLACEHOLDER_SPEC} url={url ?? ''} status={status} onError={() => setLoadFailed(url)}
           layers={layers} selected={selected} onSelect={select} colorByMargin={colorByMargin} explode={explode}
           autoRotate={autoRotate && !selected} onInteract={() => setAutoRotate(false)} command={command}
-          face={faceHost && status === 'ready' ? { ...faceHost, emotion, gaze } : null} />
+          face={faceHost && status === 'ready' ? { ...faceHost, emotion, gaze } : null} pose={pose} />
         </Suspense>
 
         <div className="pointer-events-none absolute inset-4 flex items-start justify-between gap-4">
@@ -186,6 +211,11 @@ export default function DesignPage() {
               <div className="mt-4 border-t border-white/5 pt-3">
                 <p className="mb-2 font-display text-[10px] font-semibold uppercase tracking-[0.18em] text-teal">Face{faceHost.preview ? ' · preview' : ''}</p>
                 <EmotionPicker value={emotion} onChange={setEmotion} gaze={gaze} onGaze={setGaze} layoutId="emotion-pick-inspector" />
+              </div>
+            ) : mech && selected && faceJointParts.has(selected) ? (
+              <div className="mt-4 border-t border-white/5 pt-3">
+                <p className="mb-2 font-display text-[10px] font-semibold uppercase tracking-[0.18em] text-teal">Face expression</p>
+                <EmotionPicker value={mechEmotion} onChange={pickMechEmotion} options={mechEmotions} layoutId="emotion-pick-inspector" />
               </div>
             ) : undefined} />
         </div>
@@ -211,15 +241,33 @@ export default function DesignPage() {
         </AnimatePresence>
 
         <AnimatePresence>
-          {faceHost && status === 'ready' && facePanel && (
+          {hasFace && status === 'ready' && facePanel && (
             <motion.div initial={{ opacity: 0, y: 8, filter: 'blur(4px)' }} animate={{ opacity: 1, y: 0, filter: 'blur(0px)' }} exit={{ opacity: 0, y: 8 }}
-              className="glass absolute bottom-16 left-1/2 w-max max-w-[calc(100%-2rem)] -translate-x-1/2 rounded-2xl p-1.5">
-              <div className="flex items-center gap-2 px-2 pb-1 pt-0.5 text-[10px] text-muted-foreground">
-                <Smile className="size-3 text-teal" />
-                <span className="font-display font-semibold uppercase tracking-[0.18em] text-teal">Face</span>
-                {faceHost.preview && <span>preview on the head until the display_face part lands</span>}
-              </div>
-              <EmotionPicker value={emotion} onChange={setEmotion} gaze={gaze} onGaze={setGaze} />
+              className={cn('glass absolute max-h-[60%] overflow-y-auto rounded-2xl p-1.5',
+                mech && wide ? 'bottom-16 right-4 w-[27rem]' : 'bottom-16 left-1/2 w-max max-w-[calc(100%-2rem)] -translate-x-1/2')}>
+              {faceHost && (
+                <>
+                  <div className="flex items-center gap-2 px-2 pb-1 pt-0.5 text-[10px] text-muted-foreground">
+                    <Smile className="size-3 text-teal" />
+                    <span className="font-display font-semibold uppercase tracking-[0.18em] text-teal">Screen face</span>
+                    {faceHost.preview && <span>preview on the head until the display part lands</span>}
+                  </div>
+                  <EmotionPicker value={emotion} onChange={setEmotion} gaze={gaze} onGaze={setGaze} />
+                </>
+              )}
+              {mech && (
+                <>
+                  <div className="flex items-center gap-2 px-2 pb-1 pt-0.5 text-[10px] text-muted-foreground">
+                    <Smile className="size-3 text-teal" />
+                    <span className="font-display font-semibold uppercase tracking-[0.18em] text-teal">Mechanical face</span>
+                    <span>{units.length} action units · {mechEmotion ? humanize(mechEmotion) : 'custom mix'}</span>
+                  </div>
+                  <EmotionPicker value={mechEmotion} onChange={pickMechEmotion} options={mechEmotions} layoutId="emotion-pick-mech" />
+                  <div className="mt-2 border-t border-white/5 px-2 pb-1 pt-2">
+                    <ActionUnitSliders units={units} values={aus} onChange={setAu} />
+                  </div>
+                </>
+              )}
             </motion.div>
           )}
         </AnimatePresence>
@@ -241,7 +289,7 @@ export default function DesignPage() {
           <IconButton label="Fit part" onClick={() => send('fitPart')} disabled={!selected}><Focus className="size-3.5" /></IconButton>
           <IconButton label="Zoom out" onClick={() => send('zoomOut')} disabled={status !== 'ready'}><Minus className="size-3.5" /></IconButton>
           <IconButton label="Zoom in" onClick={() => send('zoomIn')} disabled={status !== 'ready'}><Plus className="size-3.5" /></IconButton>
-          {faceHost && status === 'ready' && (
+          {hasFace && status === 'ready' && (
             <>
               <span className="mx-1 h-4 w-px bg-white/10" />
               <Toggle compact={!wide} on={facePanel} onClick={() => setFacePanel(v => !v)} icon={Smile}>Face</Toggle>

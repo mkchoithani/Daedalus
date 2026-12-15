@@ -10,6 +10,7 @@ export const LAYER_COLORS: Record<ModelLayerId, string> = {
   electronics: '#7C8CF0',
   sensors: '#F08CC8',
   fasteners: '#9AA6AE',
+  skin: '#E8C9B8',
 }
 
 export type OverlayId = 'reach' | 'waypoints' | 'grid'
@@ -31,6 +32,7 @@ const MODEL_LAYERS: { id: ModelLayerId; name: string }[] = [
   { id: 'electronics', name: 'Electronics' },
   { id: 'sensors', name: 'Sensors' },
   { id: 'fasteners', name: 'Fasteners' },
+  { id: 'skin', name: 'Skin' },
 ]
 
 const OVERLAYS: (LayerDef & { arm?: boolean })[] = [

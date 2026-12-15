@@ -56,6 +56,11 @@ export interface FaceHost {
 
 export function faceHostFor(spec: RobotSpec | null): FaceHost | null {
   if (!spec) return null
+  // Wave 3 contract: expressions.screen names the part and its visible size.
+  const screen = spec.expressions?.screen
+  if (screen?.part && spec.parts.some(p => p.label === screen.part)) {
+    return { label: screen.part, preview: false, sizeMm: screen.width_mm && screen.height_mm ? [screen.width_mm, screen.height_mm] : null }
+  }
   const display = spec.parts.find(p => p.label === 'display_face')
   if (display) return { label: display.label, preview: false, sizeMm: displaySizeMm(display as unknown as Record<string, unknown>) }
   const head = spec.parts.find(p => p.label === 'head')
