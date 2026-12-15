@@ -2,14 +2,14 @@
   "spec_version": "0.2",
   "id": "humanoid",
   "name": "Daedalus humanoid",
-  "summary": "A 1.28 m humanoid: the biped legs plus a turning waist, torso, two arms with grippers and a camera head.",
+  "summary": "A 1.31 m humanoid: the biped legs plus a turning waist, torso, two arms with five-finger hands and a head whose screen face shows expressions.",
   "morphology": "humanoid",
-  "description": "Assembled in cad/templates/humanoid.py from the biped legs (imported from cad/templates/biped.py) plus a waist yaw, a torso shell with an electronics bay (battery, driver board, compute, IMU), two 5-joint arms (shoulder pitch, roll, yaw, elbow, wrist roll) with a 1-servo two-finger gripper, and a head with a depth camera on neck yaw and pitch: 27 actuated DoF. Built standing, arms hanging straight down, every joint at 0. Frame: +X forward, +Y left, +Z up, soles on z=0; joint origins and axes in that frame and pose. Signs (right-hand rule): pitch about +Y (shoulder - raises the arm forward, elbow - flexes, knee + flexes, neck + looks down); roll about +X (+ moves the hand/foot to +Y); yaw about +Z. The right side mirrors roll and yaw limits. gripper_mimic_<side> follows gripper_<side> (one servo, rack and pinion). Actuators are catalog-size proxy cylinders; electronics and camera are proxy boxes with assumed masses. Standing centre of mass (-41, -0, 581) mm; support box x -135..85, y -165..165 mm.",
+  "description": "Assembled in cad/templates/humanoid.py from the biped legs (imported from cad/templates/biped.py) plus a waist yaw, a torso shell with an electronics bay (battery, driver board, compute, IMU), two 5-joint arms (shoulder pitch, roll, yaw, elbow, wrist roll) with five-finger hands, and a head on neck yaw and pitch whose face is a display: 37 actuated DoF. Face display: 4.3-inch 800 x 480 IPS TFT module (outline 105.5 x 67.2 x 3.0 mm; common size class, confirm against the chosen vendor), RGB/MIPI panel driven by display_driver (HDMI or USB-C from compute), set behind face_bezel. display_face is its visible area, 95.04 mm wide x 53.86 mm high (Y x Z), a 0.8 mm slab whose front face is flat and points +X: map the animated face texture there (800 x 480 px, 15:9). The depth camera (camera_head) sits behind a slot in the bezel above the screen, at eye-brow height. Hands: underactuated five-finger hands on the wrist roll, palm 78 x 32 x 88 mm, middle finger 94 mm; 6 actuators per hand (one MCP flexion drive per finger, thumb rotation and thumb MCP), micro serial-bus servo proxies in the palm with no catalog id yet. Each finger's PIP and DIP and the thumb's IP follow their drive by a linkage/tendon (joint `mimic`: PIP 1.0, DIP 0.75, thumb IP 1.0 x the leader). Finger joint + flexes toward the palm; thumb_rotation + opposes; built pose is a relaxed half-curl (MCP 25, PIP 30, DIP 20 deg from straight), so 'open' is about -25 on each finger drive. Head module interface: the head mounts on the neck_pitch output (parent neck_bracket, axis +Y at the neck_pitch origin), straddling the STS3250 faces with a 47.2 mm inner yoke gap, so a screen head or an expressive head can be swapped there. Built standing, arms hanging straight down, every joint at 0. Frame: +X forward, +Y left, +Z up, soles on z=0; joint origins and axes in that frame and pose. Signs (right-hand rule): pitch about +Y (shoulder - raises the arm forward, elbow - flexes, knee + flexes, neck + looks down); roll about +X (+ moves the hand/foot to +Y); yaw about +Z. The right side mirrors roll and yaw limits. Arm and leg actuators are catalog-size proxy cylinders; electronics and camera are proxy boxes with assumed masses. Standing centre of mass (-56, 0, 586) mm; support box x -135..85, y -165..165 mm.",
   "requirements": {
-    "task": "Stand, walk, squat and pick up light objects with two grippers; full-body Wave 2 robot",
-    "payload_kg": 1.0,
-    "reach_mm": 592,
-    "height_mm": 1279,
+    "task": "Stand, walk, squat and pick up light objects with two five-finger hands; full-body Wave 2 robot",
+    "payload_kg": 0.5,
+    "reach_mm": 668,
+    "height_mm": 1309,
     "mass_budget_kg": 45,
     "torque_margin_target": 1.5
   },
@@ -37,13 +37,13 @@
       "side": "left",
       "printed": {
         "material": "PA12-CF",
-        "grams": 203,
-        "hours": 11.3
+        "grams": 261,
+        "hours": 14.5
       },
       "explode_dir": [
-        -0.6957,
-        0.2051,
-        -0.6885
+        -0.7467,
+        0.184,
+        -0.6393
       ]
     },
     {
@@ -53,13 +53,13 @@
       "side": "left",
       "printed": {
         "material": "PA12-CF",
-        "grams": 267,
-        "hours": 14.8
+        "grams": 252,
+        "hours": 14.0
       },
       "explode_dir": [
-        -0.4519,
-        0.168,
-        -0.8761
+        -0.4722,
+        0.1661,
+        -0.8657
       ]
     },
     {
@@ -85,12 +85,12 @@
       "side": "left",
       "printed": {
         "material": "PA12-CF",
-        "grams": 407,
-        "hours": 22.6
+        "grams": 395,
+        "hours": 21.9
       },
       "explode_dir": [
         0.0,
-        0.0656,
+        0.0661,
         -0.9978
       ]
     },
@@ -101,13 +101,13 @@
       "side": "left",
       "printed": {
         "material": "PA12-CF",
-        "grams": 156,
-        "hours": 8.7
+        "grams": 179,
+        "hours": 9.9
       },
       "explode_dir": [
         0.0,
-        0.0496,
-        -0.9988
+        0.0505,
+        -0.9987
       ]
     },
     {
@@ -117,13 +117,13 @@
       "side": "left",
       "printed": {
         "material": "PA12-CF",
-        "grams": 226,
-        "hours": 12.6
+        "grams": 248,
+        "hours": 13.8
       },
       "explode_dir": [
-        -0.0258,
-        0.0425,
-        -0.9988
+        -0.0227,
+        0.0411,
+        -0.9989
       ]
     },
     {
@@ -135,9 +135,9 @@
       "cad_fidelity": "proxy",
       "drives": "hip_yaw_left",
       "explode_dir": [
-        -0.6984,
-        0.3589,
-        -0.6192
+        -0.8158,
+        0.2901,
+        -0.5004
       ]
     },
     {
@@ -145,13 +145,13 @@
       "name": "Hip roll actuator (left)",
       "layer": "actuators",
       "side": "left",
-      "actuator": "myactuator-x10-200",
+      "actuator": "myactuator-rh-25",
       "cad_fidelity": "proxy",
       "drives": "hip_roll_left",
       "explode_dir": [
-        -0.5572,
-        0.1432,
-        -0.8179
+        -0.5979,
+        0.1382,
+        -0.7896
       ]
     },
     {
@@ -187,7 +187,7 @@
       "name": "Ankle pitch actuator (left)",
       "layer": "actuators",
       "side": "left",
-      "actuator": "myactuator-x8-120",
+      "actuator": "myactuator-x10-200",
       "cad_fidelity": "proxy",
       "drives": "ankle_pitch_left",
       "explode_dir": [
@@ -201,13 +201,13 @@
       "name": "Ankle roll actuator (left)",
       "layer": "actuators",
       "side": "left",
-      "actuator": "myactuator-x6-60",
+      "actuator": "myactuator-x8-120",
       "cad_fidelity": "proxy",
       "drives": "ankle_roll_left",
       "explode_dir": [
         0.0,
-        0.0448,
-        -0.999
+        0.0434,
+        -0.9991
       ]
     },
     {
@@ -217,13 +217,13 @@
       "side": "right",
       "printed": {
         "material": "PA12-CF",
-        "grams": 203,
-        "hours": 11.3
+        "grams": 261,
+        "hours": 14.5
       },
       "explode_dir": [
-        -0.6957,
-        -0.2051,
-        -0.6885
+        -0.7467,
+        -0.184,
+        -0.6393
       ]
     },
     {
@@ -233,13 +233,13 @@
       "side": "right",
       "printed": {
         "material": "PA12-CF",
-        "grams": 267,
-        "hours": 14.8
+        "grams": 252,
+        "hours": 14.0
       },
       "explode_dir": [
-        -0.4519,
-        -0.168,
-        -0.8761
+        -0.4722,
+        -0.1661,
+        -0.8657
       ]
     },
     {
@@ -265,12 +265,12 @@
       "side": "right",
       "printed": {
         "material": "PA12-CF",
-        "grams": 407,
-        "hours": 22.6
+        "grams": 395,
+        "hours": 21.9
       },
       "explode_dir": [
         0.0,
-        -0.0656,
+        -0.0661,
         -0.9978
       ]
     },
@@ -281,13 +281,13 @@
       "side": "right",
       "printed": {
         "material": "PA12-CF",
-        "grams": 156,
-        "hours": 8.7
+        "grams": 179,
+        "hours": 9.9
       },
       "explode_dir": [
         0.0,
-        -0.0496,
-        -0.9988
+        -0.0505,
+        -0.9987
       ]
     },
     {
@@ -297,13 +297,13 @@
       "side": "right",
       "printed": {
         "material": "PA12-CF",
-        "grams": 226,
-        "hours": 12.6
+        "grams": 248,
+        "hours": 13.8
       },
       "explode_dir": [
-        -0.0258,
-        -0.0425,
-        -0.9988
+        -0.0227,
+        -0.0411,
+        -0.9989
       ]
     },
     {
@@ -315,9 +315,9 @@
       "cad_fidelity": "proxy",
       "drives": "hip_yaw_right",
       "explode_dir": [
-        -0.6984,
-        -0.3589,
-        -0.6192
+        -0.8158,
+        -0.2901,
+        -0.5004
       ]
     },
     {
@@ -325,13 +325,13 @@
       "name": "Hip roll actuator (right)",
       "layer": "actuators",
       "side": "right",
-      "actuator": "myactuator-x10-200",
+      "actuator": "myactuator-rh-25",
       "cad_fidelity": "proxy",
       "drives": "hip_roll_right",
       "explode_dir": [
-        -0.5572,
-        -0.1432,
-        -0.8179
+        -0.5979,
+        -0.1382,
+        -0.7896
       ]
     },
     {
@@ -367,7 +367,7 @@
       "name": "Ankle pitch actuator (right)",
       "layer": "actuators",
       "side": "right",
-      "actuator": "myactuator-x8-120",
+      "actuator": "myactuator-x10-200",
       "cad_fidelity": "proxy",
       "drives": "ankle_pitch_right",
       "explode_dir": [
@@ -381,13 +381,13 @@
       "name": "Ankle roll actuator (right)",
       "layer": "actuators",
       "side": "right",
-      "actuator": "myactuator-x6-60",
+      "actuator": "myactuator-x8-120",
       "cad_fidelity": "proxy",
       "drives": "ankle_roll_right",
       "explode_dir": [
         0.0,
-        -0.0448,
-        -0.999
+        -0.0434,
+        -0.9991
       ]
     },
     {
@@ -589,13 +589,13 @@
       "side": "left",
       "printed": {
         "material": "PA12-CF",
-        "grams": 264,
-        "hours": 14.7
+        "grams": 193,
+        "hours": 10.7
       },
       "explode_dir": [
         0.0,
-        0.1016,
-        -0.9948
+        0.1075,
+        -0.9942
       ]
     },
     {
@@ -608,71 +608,370 @@
       "drives": "wrist_roll_left",
       "explode_dir": [
         0.0,
-        0.0809,
-        -0.9967
+        0.088,
+        -0.9961
       ]
     },
     {
-      "label": "gripper_palm_left",
-      "name": "Gripper palm (left)",
+      "label": "palm_left",
+      "name": "Palm (left)",
       "layer": "gripper",
       "side": "left",
       "printed": {
         "material": "PA12-CF",
-        "grams": 26,
-        "hours": 1.4
+        "grams": 36,
+        "hours": 2.0
       },
       "explode_dir": [
         0.0,
-        0.0761,
+        0.0767,
         -0.9971
       ]
     },
     {
-      "label": "actuator_gripper_left",
-      "name": "Gripper actuator (left)",
+      "label": "actuator_finger_index_mcp_left",
+      "name": "Finger index mcp actuator (left) (micro serial-bus servo, proxy; no catalog id yet)",
       "layer": "actuators",
       "side": "left",
-      "actuator": "servo-30kgcm",
+      "mass_kg": 0.0134,
       "cad_fidelity": "proxy",
-      "drives": "gripper_left",
+      "drives": "finger_index_mcp_left",
       "explode_dir": [
         0.0,
-        0.1529,
-        -0.9882
-      ]
+        1.0,
+        0.0
+      ],
+      "explode_mm": 70
     },
     {
-      "label": "finger_front_left",
-      "name": "Finger front (left)",
+      "label": "finger_index_proximal_left",
+      "name": "Finger index proximal (left)",
       "layer": "gripper",
       "side": "left",
       "printed": {
         "material": "PA12-CF",
-        "grams": 10,
-        "hours": 0.6
+        "grams": 5,
+        "hours": 0.3
       },
       "explode_dir": [
-        0.0195,
-        0.071,
-        -0.9973
-      ]
+        0.8102,
+        -0.1365,
+        -0.5701
+      ],
+      "explode_mm": 35
     },
     {
-      "label": "finger_back_left",
-      "name": "Finger back (left)",
+      "label": "finger_index_middle_left",
+      "name": "Finger index middle (left)",
       "layer": "gripper",
       "side": "left",
       "printed": {
         "material": "PA12-CF",
-        "grams": 10,
-        "hours": 0.6
+        "grams": 3,
+        "hours": 0.2
       },
       "explode_dir": [
-        -0.0195,
-        0.071,
-        -0.9973
-      ]
+        0.4874,
+        -0.3328,
+        -0.8073
+      ],
+      "explode_mm": 60
+    },
+    {
+      "label": "finger_index_distal_left",
+      "name": "Finger index distal (left)",
+      "layer": "gripper",
+      "side": "left",
+      "printed": {
+        "material": "PA12-CF",
+        "grams": 4,
+        "hours": 0.2
+      },
+      "explode_dir": [
+        0.3523,
+        -0.5534,
+        -0.7548
+      ],
+      "explode_mm": 85
+    },
+    {
+      "label": "actuator_finger_middle_mcp_left",
+      "name": "Finger middle mcp actuator (left) (micro serial-bus servo, proxy; no catalog id yet)",
+      "layer": "actuators",
+      "side": "left",
+      "mass_kg": 0.0134,
+      "cad_fidelity": "proxy",
+      "drives": "finger_middle_mcp_left",
+      "explode_dir": [
+        0.0,
+        1.0,
+        0.0
+      ],
+      "explode_mm": 70
+    },
+    {
+      "label": "finger_middle_proximal_left",
+      "name": "Finger middle proximal (left)",
+      "layer": "gripper",
+      "side": "left",
+      "printed": {
+        "material": "PA12-CF",
+        "grams": 6,
+        "hours": 0.3
+      },
+      "explode_dir": [
+        0.3944,
+        -0.2264,
+        -0.8906
+      ],
+      "explode_mm": 35
+    },
+    {
+      "label": "finger_middle_middle_left",
+      "name": "Finger middle middle (left)",
+      "layer": "gripper",
+      "side": "left",
+      "printed": {
+        "material": "PA12-CF",
+        "grams": 3,
+        "hours": 0.2
+      },
+      "explode_dir": [
+        0.1689,
+        -0.3916,
+        -0.9045
+      ],
+      "explode_mm": 60
+    },
+    {
+      "label": "finger_middle_distal_left",
+      "name": "Finger middle distal (left)",
+      "layer": "gripper",
+      "side": "left",
+      "printed": {
+        "material": "PA12-CF",
+        "grams": 5,
+        "hours": 0.3
+      },
+      "explode_dir": [
+        0.115,
+        -0.5943,
+        -0.796
+      ],
+      "explode_mm": 85
+    },
+    {
+      "label": "actuator_finger_ring_mcp_left",
+      "name": "Finger ring mcp actuator (left) (micro serial-bus servo, proxy; no catalog id yet)",
+      "layer": "actuators",
+      "side": "left",
+      "mass_kg": 0.0134,
+      "cad_fidelity": "proxy",
+      "drives": "finger_ring_mcp_left",
+      "explode_dir": [
+        0.0,
+        1.0,
+        0.0
+      ],
+      "explode_mm": 70
+    },
+    {
+      "label": "finger_ring_proximal_left",
+      "name": "Finger ring proximal (left)",
+      "layer": "gripper",
+      "side": "left",
+      "printed": {
+        "material": "PA12-CF",
+        "grams": 5,
+        "hours": 0.3
+      },
+      "explode_dir": [
+        -0.4184,
+        -0.2115,
+        -0.8833
+      ],
+      "explode_mm": 35
+    },
+    {
+      "label": "finger_ring_middle_left",
+      "name": "Finger ring middle (left)",
+      "layer": "gripper",
+      "side": "left",
+      "printed": {
+        "material": "PA12-CF",
+        "grams": 3,
+        "hours": 0.2
+      },
+      "explode_dir": [
+        -0.1814,
+        -0.3797,
+        -0.9071
+      ],
+      "explode_mm": 60
+    },
+    {
+      "label": "finger_ring_distal_left",
+      "name": "Finger ring distal (left)",
+      "layer": "gripper",
+      "side": "left",
+      "printed": {
+        "material": "PA12-CF",
+        "grams": 4,
+        "hours": 0.2
+      },
+      "explode_dir": [
+        -0.1229,
+        -0.5902,
+        -0.7978
+      ],
+      "explode_mm": 85
+    },
+    {
+      "label": "actuator_finger_little_mcp_left",
+      "name": "Finger little mcp actuator (left) (micro serial-bus servo, proxy; no catalog id yet)",
+      "layer": "actuators",
+      "side": "left",
+      "mass_kg": 0.0134,
+      "cad_fidelity": "proxy",
+      "drives": "finger_little_mcp_left",
+      "explode_dir": [
+        0.0,
+        1.0,
+        0.0
+      ],
+      "explode_mm": 70
+    },
+    {
+      "label": "finger_little_proximal_left",
+      "name": "Finger little proximal (left)",
+      "layer": "gripper",
+      "side": "left",
+      "printed": {
+        "material": "PA12-CF",
+        "grams": 3,
+        "hours": 0.2
+      },
+      "explode_dir": [
+        -0.8654,
+        -0.1049,
+        -0.49
+      ],
+      "explode_mm": 35
+    },
+    {
+      "label": "finger_little_middle_left",
+      "name": "Finger little middle (left)",
+      "layer": "gripper",
+      "side": "left",
+      "printed": {
+        "material": "PA12-CF",
+        "grams": 2,
+        "hours": 0.1
+      },
+      "explode_dir": [
+        -0.5712,
+        -0.3019,
+        -0.7633
+      ],
+      "explode_mm": 60
+    },
+    {
+      "label": "finger_little_distal_left",
+      "name": "Finger little distal (left)",
+      "layer": "gripper",
+      "side": "left",
+      "printed": {
+        "material": "PA12-CF",
+        "grams": 3,
+        "hours": 0.2
+      },
+      "explode_dir": [
+        -0.4169,
+        -0.5403,
+        -0.7309
+      ],
+      "explode_mm": 85
+    },
+    {
+      "label": "actuator_thumb_rotation_left",
+      "name": "Thumb rotation actuator (left) (micro serial-bus servo, proxy; no catalog id yet)",
+      "layer": "actuators",
+      "side": "left",
+      "mass_kg": 0.0134,
+      "cad_fidelity": "proxy",
+      "drives": "thumb_rotation_left",
+      "explode_dir": [
+        0.0,
+        1.0,
+        0.0
+      ],
+      "explode_mm": 70
+    },
+    {
+      "label": "actuator_thumb_mcp_left",
+      "name": "Thumb mcp actuator (left) (micro serial-bus servo, proxy; no catalog id yet)",
+      "layer": "actuators",
+      "side": "left",
+      "mass_kg": 0.0134,
+      "cad_fidelity": "proxy",
+      "drives": "thumb_mcp_left",
+      "explode_dir": [
+        0.0,
+        1.0,
+        0.0
+      ],
+      "explode_mm": 70
+    },
+    {
+      "label": "finger_thumb_metacarpal_left",
+      "name": "Finger thumb metacarpal (left)",
+      "layer": "gripper",
+      "side": "left",
+      "printed": {
+        "material": "PA12-CF",
+        "grams": 3,
+        "hours": 0.2
+      },
+      "explode_dir": [
+        0.7817,
+        -0.1642,
+        0.6016
+      ],
+      "explode_mm": 25
+    },
+    {
+      "label": "finger_thumb_proximal_left",
+      "name": "Finger thumb proximal (left)",
+      "layer": "gripper",
+      "side": "left",
+      "printed": {
+        "material": "PA12-CF",
+        "grams": 5,
+        "hours": 0.3
+      },
+      "explode_dir": [
+        0.8475,
+        -0.3413,
+        0.4065
+      ],
+      "explode_mm": 35
+    },
+    {
+      "label": "finger_thumb_distal_left",
+      "name": "Finger thumb distal (left)",
+      "layer": "gripper",
+      "side": "left",
+      "printed": {
+        "material": "PA12-CF",
+        "grams": 6,
+        "hours": 0.3
+      },
+      "explode_dir": [
+        0.8165,
+        -0.5756,
+        -0.0445
+      ],
+      "explode_mm": 85
     },
     {
       "label": "actuator_shoulder_pitch_right",
@@ -785,13 +1084,13 @@
       "side": "right",
       "printed": {
         "material": "PA12-CF",
-        "grams": 264,
-        "hours": 14.7
+        "grams": 193,
+        "hours": 10.7
       },
       "explode_dir": [
         0.0,
-        -0.1016,
-        -0.9948
+        -0.1075,
+        -0.9942
       ]
     },
     {
@@ -804,71 +1103,370 @@
       "drives": "wrist_roll_right",
       "explode_dir": [
         0.0,
-        -0.0809,
-        -0.9967
+        -0.088,
+        -0.9961
       ]
     },
     {
-      "label": "gripper_palm_right",
-      "name": "Gripper palm (right)",
+      "label": "palm_right",
+      "name": "Palm (right)",
       "layer": "gripper",
       "side": "right",
       "printed": {
         "material": "PA12-CF",
-        "grams": 26,
-        "hours": 1.4
+        "grams": 36,
+        "hours": 2.0
       },
       "explode_dir": [
         0.0,
-        -0.0761,
+        -0.0767,
         -0.9971
       ]
     },
     {
-      "label": "actuator_gripper_right",
-      "name": "Gripper actuator (right)",
+      "label": "actuator_finger_index_mcp_right",
+      "name": "Finger index mcp actuator (right) (micro serial-bus servo, proxy; no catalog id yet)",
       "layer": "actuators",
       "side": "right",
-      "actuator": "servo-30kgcm",
+      "mass_kg": 0.0134,
       "cad_fidelity": "proxy",
-      "drives": "gripper_right",
+      "drives": "finger_index_mcp_right",
       "explode_dir": [
         0.0,
-        -0.1529,
-        -0.9882
-      ]
+        -1.0,
+        0.0
+      ],
+      "explode_mm": 70
     },
     {
-      "label": "finger_front_right",
-      "name": "Finger front (right)",
+      "label": "finger_index_proximal_right",
+      "name": "Finger index proximal (right)",
       "layer": "gripper",
       "side": "right",
       "printed": {
         "material": "PA12-CF",
-        "grams": 10,
-        "hours": 0.6
+        "grams": 5,
+        "hours": 0.3
       },
       "explode_dir": [
-        0.0195,
-        -0.071,
-        -0.9973
-      ]
+        0.8102,
+        0.1365,
+        -0.5701
+      ],
+      "explode_mm": 35
     },
     {
-      "label": "finger_back_right",
-      "name": "Finger back (right)",
+      "label": "finger_index_middle_right",
+      "name": "Finger index middle (right)",
       "layer": "gripper",
       "side": "right",
       "printed": {
         "material": "PA12-CF",
-        "grams": 10,
-        "hours": 0.6
+        "grams": 3,
+        "hours": 0.2
       },
       "explode_dir": [
-        -0.0195,
-        -0.071,
-        -0.9973
-      ]
+        0.4874,
+        0.3328,
+        -0.8073
+      ],
+      "explode_mm": 60
+    },
+    {
+      "label": "finger_index_distal_right",
+      "name": "Finger index distal (right)",
+      "layer": "gripper",
+      "side": "right",
+      "printed": {
+        "material": "PA12-CF",
+        "grams": 4,
+        "hours": 0.2
+      },
+      "explode_dir": [
+        0.3523,
+        0.5534,
+        -0.7548
+      ],
+      "explode_mm": 85
+    },
+    {
+      "label": "actuator_finger_middle_mcp_right",
+      "name": "Finger middle mcp actuator (right) (micro serial-bus servo, proxy; no catalog id yet)",
+      "layer": "actuators",
+      "side": "right",
+      "mass_kg": 0.0134,
+      "cad_fidelity": "proxy",
+      "drives": "finger_middle_mcp_right",
+      "explode_dir": [
+        0.0,
+        -1.0,
+        0.0
+      ],
+      "explode_mm": 70
+    },
+    {
+      "label": "finger_middle_proximal_right",
+      "name": "Finger middle proximal (right)",
+      "layer": "gripper",
+      "side": "right",
+      "printed": {
+        "material": "PA12-CF",
+        "grams": 6,
+        "hours": 0.3
+      },
+      "explode_dir": [
+        0.3944,
+        0.2264,
+        -0.8906
+      ],
+      "explode_mm": 35
+    },
+    {
+      "label": "finger_middle_middle_right",
+      "name": "Finger middle middle (right)",
+      "layer": "gripper",
+      "side": "right",
+      "printed": {
+        "material": "PA12-CF",
+        "grams": 3,
+        "hours": 0.2
+      },
+      "explode_dir": [
+        0.1689,
+        0.3916,
+        -0.9045
+      ],
+      "explode_mm": 60
+    },
+    {
+      "label": "finger_middle_distal_right",
+      "name": "Finger middle distal (right)",
+      "layer": "gripper",
+      "side": "right",
+      "printed": {
+        "material": "PA12-CF",
+        "grams": 5,
+        "hours": 0.3
+      },
+      "explode_dir": [
+        0.115,
+        0.5943,
+        -0.796
+      ],
+      "explode_mm": 85
+    },
+    {
+      "label": "actuator_finger_ring_mcp_right",
+      "name": "Finger ring mcp actuator (right) (micro serial-bus servo, proxy; no catalog id yet)",
+      "layer": "actuators",
+      "side": "right",
+      "mass_kg": 0.0134,
+      "cad_fidelity": "proxy",
+      "drives": "finger_ring_mcp_right",
+      "explode_dir": [
+        0.0,
+        -1.0,
+        0.0
+      ],
+      "explode_mm": 70
+    },
+    {
+      "label": "finger_ring_proximal_right",
+      "name": "Finger ring proximal (right)",
+      "layer": "gripper",
+      "side": "right",
+      "printed": {
+        "material": "PA12-CF",
+        "grams": 5,
+        "hours": 0.3
+      },
+      "explode_dir": [
+        -0.4184,
+        0.2115,
+        -0.8833
+      ],
+      "explode_mm": 35
+    },
+    {
+      "label": "finger_ring_middle_right",
+      "name": "Finger ring middle (right)",
+      "layer": "gripper",
+      "side": "right",
+      "printed": {
+        "material": "PA12-CF",
+        "grams": 3,
+        "hours": 0.2
+      },
+      "explode_dir": [
+        -0.1814,
+        0.3797,
+        -0.9071
+      ],
+      "explode_mm": 60
+    },
+    {
+      "label": "finger_ring_distal_right",
+      "name": "Finger ring distal (right)",
+      "layer": "gripper",
+      "side": "right",
+      "printed": {
+        "material": "PA12-CF",
+        "grams": 4,
+        "hours": 0.2
+      },
+      "explode_dir": [
+        -0.1229,
+        0.5902,
+        -0.7978
+      ],
+      "explode_mm": 85
+    },
+    {
+      "label": "actuator_finger_little_mcp_right",
+      "name": "Finger little mcp actuator (right) (micro serial-bus servo, proxy; no catalog id yet)",
+      "layer": "actuators",
+      "side": "right",
+      "mass_kg": 0.0134,
+      "cad_fidelity": "proxy",
+      "drives": "finger_little_mcp_right",
+      "explode_dir": [
+        0.0,
+        -1.0,
+        0.0
+      ],
+      "explode_mm": 70
+    },
+    {
+      "label": "finger_little_proximal_right",
+      "name": "Finger little proximal (right)",
+      "layer": "gripper",
+      "side": "right",
+      "printed": {
+        "material": "PA12-CF",
+        "grams": 3,
+        "hours": 0.2
+      },
+      "explode_dir": [
+        -0.8654,
+        0.1049,
+        -0.49
+      ],
+      "explode_mm": 35
+    },
+    {
+      "label": "finger_little_middle_right",
+      "name": "Finger little middle (right)",
+      "layer": "gripper",
+      "side": "right",
+      "printed": {
+        "material": "PA12-CF",
+        "grams": 2,
+        "hours": 0.1
+      },
+      "explode_dir": [
+        -0.5712,
+        0.3019,
+        -0.7633
+      ],
+      "explode_mm": 60
+    },
+    {
+      "label": "finger_little_distal_right",
+      "name": "Finger little distal (right)",
+      "layer": "gripper",
+      "side": "right",
+      "printed": {
+        "material": "PA12-CF",
+        "grams": 3,
+        "hours": 0.2
+      },
+      "explode_dir": [
+        -0.4169,
+        0.5403,
+        -0.7309
+      ],
+      "explode_mm": 85
+    },
+    {
+      "label": "actuator_thumb_rotation_right",
+      "name": "Thumb rotation actuator (right) (micro serial-bus servo, proxy; no catalog id yet)",
+      "layer": "actuators",
+      "side": "right",
+      "mass_kg": 0.0134,
+      "cad_fidelity": "proxy",
+      "drives": "thumb_rotation_right",
+      "explode_dir": [
+        0.0,
+        -1.0,
+        0.0
+      ],
+      "explode_mm": 70
+    },
+    {
+      "label": "actuator_thumb_mcp_right",
+      "name": "Thumb mcp actuator (right) (micro serial-bus servo, proxy; no catalog id yet)",
+      "layer": "actuators",
+      "side": "right",
+      "mass_kg": 0.0134,
+      "cad_fidelity": "proxy",
+      "drives": "thumb_mcp_right",
+      "explode_dir": [
+        0.0,
+        -1.0,
+        0.0
+      ],
+      "explode_mm": 70
+    },
+    {
+      "label": "finger_thumb_metacarpal_right",
+      "name": "Finger thumb metacarpal (right)",
+      "layer": "gripper",
+      "side": "right",
+      "printed": {
+        "material": "PA12-CF",
+        "grams": 3,
+        "hours": 0.2
+      },
+      "explode_dir": [
+        0.7817,
+        0.1642,
+        0.6016
+      ],
+      "explode_mm": 25
+    },
+    {
+      "label": "finger_thumb_proximal_right",
+      "name": "Finger thumb proximal (right)",
+      "layer": "gripper",
+      "side": "right",
+      "printed": {
+        "material": "PA12-CF",
+        "grams": 5,
+        "hours": 0.3
+      },
+      "explode_dir": [
+        0.8475,
+        0.3413,
+        0.4065
+      ],
+      "explode_mm": 35
+    },
+    {
+      "label": "finger_thumb_distal_right",
+      "name": "Finger thumb distal (right)",
+      "layer": "gripper",
+      "side": "right",
+      "printed": {
+        "material": "PA12-CF",
+        "grams": 6,
+        "hours": 0.3
+      },
+      "explode_dir": [
+        0.8165,
+        0.5756,
+        -0.0445
+      ],
+      "explode_mm": 85
     },
     {
       "label": "actuator_neck_yaw",
@@ -924,8 +1522,8 @@
       "side": "center",
       "printed": {
         "material": "PA12-CF",
-        "grams": 157,
-        "hours": 8.7
+        "grams": 149,
+        "hours": 8.3
       },
       "explode_dir": [
         0.0,
@@ -935,8 +1533,67 @@
       "explode_mm": 300
     },
     {
+      "label": "face_bezel",
+      "name": "Face bezel",
+      "layer": "structure",
+      "side": "center",
+      "printed": {
+        "material": "PA12-CF",
+        "grams": 10,
+        "hours": 0.6
+      },
+      "explode_dir": [
+        1.0,
+        0.0,
+        0.0
+      ],
+      "explode_mm": 80
+    },
+    {
+      "label": "display_panel",
+      "name": "Face display module, 4.3 in 800 x 480 IPS TFT, 105.5 x 67.2 x 3 mm",
+      "layer": "electronics",
+      "side": "center",
+      "cad_fidelity": "proxy",
+      "mass_kg": 0.055,
+      "explode_dir": [
+        1.0,
+        0.0,
+        0.0
+      ],
+      "explode_mm": 140
+    },
+    {
+      "label": "display_face",
+      "name": "Face display visible area, 95.0 x 53.9 mm (800 x 480 px), front face +X",
+      "layer": "electronics",
+      "side": "center",
+      "cad_fidelity": "proxy",
+      "mass_kg": 0.005,
+      "explode_dir": [
+        1.0,
+        0.0,
+        0.0
+      ],
+      "explode_mm": 200
+    },
+    {
+      "label": "display_driver",
+      "name": "Display driver board (RGB/MIPI to HDMI or USB-C), in the head",
+      "layer": "electronics",
+      "side": "center",
+      "cad_fidelity": "proxy",
+      "mass_kg": 0.03,
+      "explode_dir": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "explode_mm": 380
+    },
+    {
       "label": "camera_head",
-      "name": "Head camera (depth)",
+      "name": "Head camera (depth), brow above the face display",
       "layer": "sensors",
       "side": "center",
       "cad_fidelity": "proxy",
@@ -961,9 +1618,9 @@
         1.0
       ],
       "origin_mm": [
-        -58.4,
+        -84.4,
         110.0,
-        672.6
+        702.6
       ]
     },
     {
@@ -977,9 +1634,9 @@
         1.0
       ],
       "origin_mm": [
-        -58.4,
+        -84.4,
         110.0,
-        672.6
+        702.6
       ],
       "limits_deg": [
         -30.0,
@@ -998,9 +1655,9 @@
         1.0
       ],
       "origin_mm": [
-        -58.4,
+        -84.4,
         -110.0,
-        672.6
+        702.6
       ]
     },
     {
@@ -1014,9 +1671,9 @@
         1.0
       ],
       "origin_mm": [
-        -58.4,
+        -84.4,
         -110.0,
-        672.6
+        702.6
       ],
       "limits_deg": [
         -30.0,
@@ -1035,9 +1692,9 @@
         0.0
       ],
       "origin_mm": [
-        -116.8,
+        -129.8,
         110.0,
-        553.0
+        583.0
       ]
     },
     {
@@ -1051,15 +1708,15 @@
         0.0
       ],
       "origin_mm": [
-        -116.8,
+        -129.8,
         110.0,
-        553.0
+        583.0
       ],
       "limits_deg": [
         -25.0,
         45.0
       ],
-      "actuator": "myactuator-x10-200"
+      "actuator": "myactuator-rh-25"
     },
     {
       "name": "hip_pitch_left_mount",
@@ -1074,7 +1731,7 @@
       "origin_mm": [
         0.0,
         110.0,
-        553.0
+        583.0
       ]
     },
     {
@@ -1090,7 +1747,7 @@
       "origin_mm": [
         0.0,
         110.0,
-        553.0
+        583.0
       ],
       "limits_deg": [
         -110.0,
@@ -1111,7 +1768,7 @@
       "origin_mm": [
         0.0,
         110.0,
-        353.0
+        383.0
       ]
     },
     {
@@ -1127,7 +1784,7 @@
       "origin_mm": [
         0.0,
         110.0,
-        353.0
+        383.0
       ],
       "limits_deg": [
         0.0,
@@ -1148,7 +1805,7 @@
       "origin_mm": [
         0.0,
         110.0,
-        153.0
+        183.0
       ]
     },
     {
@@ -1164,13 +1821,13 @@
       "origin_mm": [
         0.0,
         110.0,
-        153.0
+        183.0
       ],
       "limits_deg": [
         -40.0,
         40.0
       ],
-      "actuator": "myactuator-x8-120"
+      "actuator": "myactuator-x10-200"
     },
     {
       "name": "ankle_roll_left_mount",
@@ -1185,7 +1842,7 @@
       "origin_mm": [
         0.0,
         110.0,
-        55.0
+        63.0
       ]
     },
     {
@@ -1201,13 +1858,13 @@
       "origin_mm": [
         0.0,
         110.0,
-        55.0
+        63.0
       ],
       "limits_deg": [
         -25.0,
         25.0
       ],
-      "actuator": "myactuator-x6-60"
+      "actuator": "myactuator-x8-120"
     },
     {
       "name": "hip_roll_right_mount",
@@ -1220,9 +1877,9 @@
         0.0
       ],
       "origin_mm": [
-        -116.8,
+        -129.8,
         -110.0,
-        553.0
+        583.0
       ]
     },
     {
@@ -1236,15 +1893,15 @@
         0.0
       ],
       "origin_mm": [
-        -116.8,
+        -129.8,
         -110.0,
-        553.0
+        583.0
       ],
       "limits_deg": [
         -45.0,
         25.0
       ],
-      "actuator": "myactuator-x10-200"
+      "actuator": "myactuator-rh-25"
     },
     {
       "name": "hip_pitch_right_mount",
@@ -1259,7 +1916,7 @@
       "origin_mm": [
         0.0,
         -110.0,
-        553.0
+        583.0
       ]
     },
     {
@@ -1275,7 +1932,7 @@
       "origin_mm": [
         0.0,
         -110.0,
-        553.0
+        583.0
       ],
       "limits_deg": [
         -110.0,
@@ -1296,7 +1953,7 @@
       "origin_mm": [
         0.0,
         -110.0,
-        353.0
+        383.0
       ]
     },
     {
@@ -1312,7 +1969,7 @@
       "origin_mm": [
         0.0,
         -110.0,
-        353.0
+        383.0
       ],
       "limits_deg": [
         0.0,
@@ -1333,7 +1990,7 @@
       "origin_mm": [
         0.0,
         -110.0,
-        153.0
+        183.0
       ]
     },
     {
@@ -1349,13 +2006,13 @@
       "origin_mm": [
         0.0,
         -110.0,
-        153.0
+        183.0
       ],
       "limits_deg": [
         -40.0,
         40.0
       ],
-      "actuator": "myactuator-x8-120"
+      "actuator": "myactuator-x10-200"
     },
     {
       "name": "ankle_roll_right_mount",
@@ -1370,7 +2027,7 @@
       "origin_mm": [
         0.0,
         -110.0,
-        55.0
+        63.0
       ]
     },
     {
@@ -1386,13 +2043,13 @@
       "origin_mm": [
         0.0,
         -110.0,
-        55.0
+        63.0
       ],
       "limits_deg": [
         -25.0,
         25.0
       ],
-      "actuator": "myactuator-x6-60"
+      "actuator": "myactuator-x8-120"
     },
     {
       "name": "waist_yaw_mount",
@@ -1405,9 +2062,9 @@
         1.0
       ],
       "origin_mm": [
-        -58.4,
+        -84.4,
         0.0,
-        758.1
+        788.1
       ]
     },
     {
@@ -1421,9 +2078,9 @@
         1.0
       ],
       "origin_mm": [
-        -58.4,
+        -84.4,
         0.0,
-        791.9
+        821.9
       ],
       "limits_deg": [
         -90.0,
@@ -1442,9 +2099,9 @@
         1.0
       ],
       "origin_mm": [
-        -58.4,
+        -84.4,
         0.0,
-        827.9
+        857.9
       ]
     },
     {
@@ -1458,9 +2115,9 @@
         1.0
       ],
       "origin_mm": [
-        -58.4,
+        -84.4,
         0.0,
-        880.4
+        910.4
       ]
     },
     {
@@ -1474,9 +2131,9 @@
         1.0
       ],
       "origin_mm": [
-        -58.4,
+        -84.4,
         0.0,
-        920.4
+        950.4
       ]
     },
     {
@@ -1490,9 +2147,9 @@
         1.0
       ],
       "origin_mm": [
-        -58.4,
+        -84.4,
         0.0,
-        952.9
+        982.9
       ]
     },
     {
@@ -1506,9 +2163,9 @@
         0.0
       ],
       "origin_mm": [
-        -58.4,
+        -84.4,
         241.5,
-        1047.9
+        1077.9
       ]
     },
     {
@@ -1522,9 +2179,9 @@
         0.0
       ],
       "origin_mm": [
-        -58.4,
+        -84.4,
         241.5,
-        1047.9
+        1077.9
       ],
       "limits_deg": [
         -180.0,
@@ -1543,9 +2200,9 @@
         0.0
       ],
       "origin_mm": [
-        -58.4,
+        -84.4,
         241.5,
-        958.9
+        988.9
       ]
     },
     {
@@ -1559,9 +2216,9 @@
         0.0
       ],
       "origin_mm": [
-        -58.4,
+        -84.4,
         241.5,
-        958.9
+        988.9
       ],
       "limits_deg": [
         0.0,
@@ -1580,9 +2237,9 @@
         1.0
       ],
       "origin_mm": [
-        -58.4,
+        -84.4,
         241.5,
-        832.9
+        862.9
       ]
     },
     {
@@ -1596,9 +2253,9 @@
         1.0
       ],
       "origin_mm": [
-        -58.4,
+        -84.4,
         241.5,
-        802.4
+        832.4
       ],
       "limits_deg": [
         -90.0,
@@ -1617,9 +2274,9 @@
         0.0
       ],
       "origin_mm": [
-        -58.4,
+        -84.4,
         241.5,
-        757.9
+        787.9
       ]
     },
     {
@@ -1633,9 +2290,9 @@
         0.0
       ],
       "origin_mm": [
-        -58.4,
+        -84.4,
         241.5,
-        757.9
+        787.9
       ],
       "limits_deg": [
         -120.0,
@@ -1654,25 +2311,25 @@
         1.0
       ],
       "origin_mm": [
-        -58.4,
+        -84.4,
         241.5,
-        555.3
+        625.3
       ]
     },
     {
       "name": "wrist_roll_left",
       "type": "revolute",
       "parent": "link_forearm_left",
-      "child": "gripper_palm_left",
+      "child": "palm_left",
       "axis": [
         0.0,
         0.0,
         1.0
       ],
       "origin_mm": [
-        -58.4,
+        -84.4,
         241.5,
-        532.7
+        602.7
       ],
       "limits_deg": [
         -150.0,
@@ -1681,61 +2338,445 @@
       "actuator": "feetech-sts3250"
     },
     {
-      "name": "gripper_left_mount",
+      "name": "finger_index_mcp_left_mount",
       "type": "fixed",
-      "parent": "gripper_palm_left",
-      "child": "actuator_gripper_left",
+      "parent": "palm_left",
+      "child": "actuator_finger_index_mcp_left",
       "axis": [
         0.0,
-        1.0,
-        0.0
+        0.0,
+        1.0
       ],
       "origin_mm": [
-        -58.4,
-        284.1,
-        514.2
+        -56.6,
+        241.5,
+        530.3
       ]
     },
     {
-      "name": "gripper_left",
-      "type": "prismatic",
-      "parent": "gripper_palm_left",
-      "child": "finger_front_left",
-      "axis": [
-        1.0,
-        0.0,
-        0.0
-      ],
-      "origin_mm": [
-        -47.4,
-        241.5,
-        515.7
-      ],
-      "limits_mm": [
-        0.0,
-        20.0
-      ],
-      "actuator": "servo-30kgcm"
-    },
-    {
-      "name": "gripper_mimic_left",
-      "type": "prismatic",
-      "parent": "gripper_palm_left",
-      "child": "finger_back_left",
+      "name": "finger_index_mcp_left",
+      "type": "revolute",
+      "parent": "palm_left",
+      "child": "finger_index_proximal_left",
       "axis": [
         -1.0,
         0.0,
         0.0
       ],
       "origin_mm": [
-        -69.4,
+        -56.6,
         241.5,
-        515.7
+        504.2
       ],
-      "limits_mm": [
-        0.0,
-        20.0
+      "limits_deg": [
+        -35.0,
+        60.0
       ]
+    },
+    {
+      "name": "finger_index_pip_left",
+      "type": "revolute",
+      "parent": "finger_index_proximal_left",
+      "child": "finger_index_middle_left",
+      "axis": [
+        -1.0,
+        0.0,
+        0.0
+      ],
+      "origin_mm": [
+        -56.6,
+        225.4,
+        469.7
+      ],
+      "limits_deg": [
+        -30.0,
+        60.0
+      ],
+      "mimic": {
+        "joint": "finger_index_mcp_left",
+        "ratio": 1.0,
+        "offset": 0
+      }
+    },
+    {
+      "name": "finger_index_dip_left",
+      "type": "revolute",
+      "parent": "finger_index_middle_left",
+      "child": "finger_index_distal_left",
+      "axis": [
+        -1.0,
+        0.0,
+        0.0
+      ],
+      "origin_mm": [
+        -56.6,
+        206.6,
+        456.5
+      ],
+      "limits_deg": [
+        -20.0,
+        60.0
+      ],
+      "mimic": {
+        "joint": "finger_index_mcp_left",
+        "ratio": 0.75,
+        "offset": 0
+      }
+    },
+    {
+      "name": "finger_middle_mcp_left_mount",
+      "type": "fixed",
+      "parent": "palm_left",
+      "child": "actuator_finger_middle_mcp_left",
+      "axis": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "origin_mm": [
+        -75.1,
+        241.5,
+        530.3
+      ]
+    },
+    {
+      "name": "finger_middle_mcp_left",
+      "type": "revolute",
+      "parent": "palm_left",
+      "child": "finger_middle_proximal_left",
+      "axis": [
+        -1.0,
+        0.0,
+        0.0
+      ],
+      "origin_mm": [
+        -75.1,
+        241.5,
+        504.2
+      ],
+      "limits_deg": [
+        -35.0,
+        60.0
+      ]
+    },
+    {
+      "name": "finger_middle_pip_left",
+      "type": "revolute",
+      "parent": "finger_middle_proximal_left",
+      "child": "finger_middle_middle_left",
+      "axis": [
+        -1.0,
+        0.0,
+        0.0
+      ],
+      "origin_mm": [
+        -75.1,
+        224.1,
+        467.0
+      ],
+      "limits_deg": [
+        -30.0,
+        60.0
+      ],
+      "mimic": {
+        "joint": "finger_middle_mcp_left",
+        "ratio": 1.0,
+        "offset": 0
+      }
+    },
+    {
+      "name": "finger_middle_dip_left",
+      "type": "revolute",
+      "parent": "finger_middle_middle_left",
+      "child": "finger_middle_distal_left",
+      "axis": [
+        -1.0,
+        0.0,
+        0.0
+      ],
+      "origin_mm": [
+        -75.1,
+        202.8,
+        452.1
+      ],
+      "limits_deg": [
+        -20.0,
+        60.0
+      ],
+      "mimic": {
+        "joint": "finger_middle_mcp_left",
+        "ratio": 0.75,
+        "offset": 0
+      }
+    },
+    {
+      "name": "finger_ring_mcp_left_mount",
+      "type": "fixed",
+      "parent": "palm_left",
+      "child": "actuator_finger_ring_mcp_left",
+      "axis": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "origin_mm": [
+        -93.6,
+        241.5,
+        530.3
+      ]
+    },
+    {
+      "name": "finger_ring_mcp_left",
+      "type": "revolute",
+      "parent": "palm_left",
+      "child": "finger_ring_proximal_left",
+      "axis": [
+        -1.0,
+        0.0,
+        0.0
+      ],
+      "origin_mm": [
+        -93.6,
+        241.5,
+        504.2
+      ],
+      "limits_deg": [
+        -35.0,
+        60.0
+      ]
+    },
+    {
+      "name": "finger_ring_pip_left",
+      "type": "revolute",
+      "parent": "finger_ring_proximal_left",
+      "child": "finger_ring_middle_left",
+      "axis": [
+        -1.0,
+        0.0,
+        0.0
+      ],
+      "origin_mm": [
+        -93.6,
+        225.4,
+        469.7
+      ],
+      "limits_deg": [
+        -30.0,
+        60.0
+      ],
+      "mimic": {
+        "joint": "finger_ring_mcp_left",
+        "ratio": 1.0,
+        "offset": 0
+      }
+    },
+    {
+      "name": "finger_ring_dip_left",
+      "type": "revolute",
+      "parent": "finger_ring_middle_left",
+      "child": "finger_ring_distal_left",
+      "axis": [
+        -1.0,
+        0.0,
+        0.0
+      ],
+      "origin_mm": [
+        -93.6,
+        205.7,
+        456.0
+      ],
+      "limits_deg": [
+        -20.0,
+        60.0
+      ],
+      "mimic": {
+        "joint": "finger_ring_mcp_left",
+        "ratio": 0.75,
+        "offset": 0
+      }
+    },
+    {
+      "name": "finger_little_mcp_left_mount",
+      "type": "fixed",
+      "parent": "palm_left",
+      "child": "actuator_finger_little_mcp_left",
+      "axis": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "origin_mm": [
+        -112.1,
+        241.5,
+        530.3
+      ]
+    },
+    {
+      "name": "finger_little_mcp_left",
+      "type": "revolute",
+      "parent": "palm_left",
+      "child": "finger_little_proximal_left",
+      "axis": [
+        -1.0,
+        0.0,
+        0.0
+      ],
+      "origin_mm": [
+        -112.1,
+        241.5,
+        505.2
+      ],
+      "limits_deg": [
+        -35.0,
+        45.0
+      ]
+    },
+    {
+      "name": "finger_little_pip_left",
+      "type": "revolute",
+      "parent": "finger_little_proximal_left",
+      "child": "finger_little_middle_left",
+      "axis": [
+        -1.0,
+        0.0,
+        0.0
+      ],
+      "origin_mm": [
+        -112.1,
+        228.8,
+        478.0
+      ],
+      "limits_deg": [
+        -30.0,
+        60.0
+      ],
+      "mimic": {
+        "joint": "finger_little_mcp_left",
+        "ratio": 1.0,
+        "offset": 0
+      }
+    },
+    {
+      "name": "finger_little_dip_left",
+      "type": "revolute",
+      "parent": "finger_little_middle_left",
+      "child": "finger_little_distal_left",
+      "axis": [
+        -1.0,
+        0.0,
+        0.0
+      ],
+      "origin_mm": [
+        -112.1,
+        213.2,
+        467.1
+      ],
+      "limits_deg": [
+        -20.0,
+        60.0
+      ],
+      "mimic": {
+        "joint": "finger_little_mcp_left",
+        "ratio": 0.75,
+        "offset": 0
+      }
+    },
+    {
+      "name": "thumb_rotation_left_mount",
+      "type": "fixed",
+      "parent": "palm_left",
+      "child": "actuator_thumb_rotation_left",
+      "axis": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "origin_mm": [
+        -56.6,
+        241.5,
+        559.5
+      ]
+    },
+    {
+      "name": "thumb_mcp_left_mount",
+      "type": "fixed",
+      "parent": "palm_left",
+      "child": "actuator_thumb_mcp_left",
+      "axis": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "origin_mm": [
+        -75.1,
+        241.5,
+        559.5
+      ]
+    },
+    {
+      "name": "thumb_rotation_left",
+      "type": "revolute",
+      "parent": "palm_left",
+      "child": "finger_thumb_metacarpal_left",
+      "axis": [
+        0.0,
+        0.0,
+        -1.0
+      ],
+      "origin_mm": [
+        -35.9,
+        233.5,
+        553.7
+      ],
+      "limits_deg": [
+        -40.0,
+        50.0
+      ]
+    },
+    {
+      "name": "thumb_mcp_left",
+      "type": "revolute",
+      "parent": "finger_thumb_metacarpal_left",
+      "child": "finger_thumb_proximal_left",
+      "axis": [
+        -0.766,
+        0.6428,
+        0.0
+      ],
+      "origin_mm": [
+        -16.7,
+        217.4,
+        553.7
+      ],
+      "limits_deg": [
+        -20.0,
+        50.0
+      ]
+    },
+    {
+      "name": "thumb_ip_left",
+      "type": "revolute",
+      "parent": "finger_thumb_proximal_left",
+      "child": "finger_thumb_distal_left",
+      "axis": [
+        -0.766,
+        0.6428,
+        0.0
+      ],
+      "origin_mm": [
+        -24.2,
+        208.5,
+        521.7
+      ],
+      "limits_deg": [
+        -15.0,
+        50.0
+      ],
+      "mimic": {
+        "joint": "thumb_mcp_left",
+        "ratio": 1.0,
+        "offset": 0
+      }
     },
     {
       "name": "shoulder_pitch_right_mount",
@@ -1748,9 +2789,9 @@
         0.0
       ],
       "origin_mm": [
-        -58.4,
+        -84.4,
         -241.5,
-        1047.9
+        1077.9
       ]
     },
     {
@@ -1764,9 +2805,9 @@
         0.0
       ],
       "origin_mm": [
-        -58.4,
+        -84.4,
         -241.5,
-        1047.9
+        1077.9
       ],
       "limits_deg": [
         -180.0,
@@ -1785,9 +2826,9 @@
         0.0
       ],
       "origin_mm": [
-        -58.4,
+        -84.4,
         -241.5,
-        958.9
+        988.9
       ]
     },
     {
@@ -1801,9 +2842,9 @@
         0.0
       ],
       "origin_mm": [
-        -58.4,
+        -84.4,
         -241.5,
-        958.9
+        988.9
       ],
       "limits_deg": [
         -90.0,
@@ -1822,9 +2863,9 @@
         1.0
       ],
       "origin_mm": [
-        -58.4,
+        -84.4,
         -241.5,
-        832.9
+        862.9
       ]
     },
     {
@@ -1838,9 +2879,9 @@
         1.0
       ],
       "origin_mm": [
-        -58.4,
+        -84.4,
         -241.5,
-        802.4
+        832.4
       ],
       "limits_deg": [
         -90.0,
@@ -1859,9 +2900,9 @@
         0.0
       ],
       "origin_mm": [
-        -58.4,
+        -84.4,
         -241.5,
-        757.9
+        787.9
       ]
     },
     {
@@ -1875,9 +2916,9 @@
         0.0
       ],
       "origin_mm": [
-        -58.4,
+        -84.4,
         -241.5,
-        757.9
+        787.9
       ],
       "limits_deg": [
         -120.0,
@@ -1896,25 +2937,25 @@
         1.0
       ],
       "origin_mm": [
-        -58.4,
+        -84.4,
         -241.5,
-        555.3
+        625.3
       ]
     },
     {
       "name": "wrist_roll_right",
       "type": "revolute",
       "parent": "link_forearm_right",
-      "child": "gripper_palm_right",
+      "child": "palm_right",
       "axis": [
         0.0,
         0.0,
         1.0
       ],
       "origin_mm": [
-        -58.4,
+        -84.4,
         -241.5,
-        532.7
+        602.7
       ],
       "limits_deg": [
         -150.0,
@@ -1923,61 +2964,445 @@
       "actuator": "feetech-sts3250"
     },
     {
-      "name": "gripper_right_mount",
+      "name": "finger_index_mcp_right_mount",
       "type": "fixed",
-      "parent": "gripper_palm_right",
-      "child": "actuator_gripper_right",
+      "parent": "palm_right",
+      "child": "actuator_finger_index_mcp_right",
       "axis": [
         0.0,
-        1.0,
-        0.0
+        0.0,
+        1.0
       ],
       "origin_mm": [
-        -58.4,
-        -284.1,
-        514.2
+        -56.6,
+        -241.5,
+        530.3
       ]
     },
     {
-      "name": "gripper_right",
-      "type": "prismatic",
-      "parent": "gripper_palm_right",
-      "child": "finger_front_right",
+      "name": "finger_index_mcp_right",
+      "type": "revolute",
+      "parent": "palm_right",
+      "child": "finger_index_proximal_right",
       "axis": [
         1.0,
         0.0,
         0.0
       ],
       "origin_mm": [
-        -47.4,
+        -56.6,
         -241.5,
-        515.7
+        504.2
       ],
-      "limits_mm": [
-        0.0,
-        20.0
-      ],
-      "actuator": "servo-30kgcm"
+      "limits_deg": [
+        -35.0,
+        60.0
+      ]
     },
     {
-      "name": "gripper_mimic_right",
-      "type": "prismatic",
-      "parent": "gripper_palm_right",
-      "child": "finger_back_right",
+      "name": "finger_index_pip_right",
+      "type": "revolute",
+      "parent": "finger_index_proximal_right",
+      "child": "finger_index_middle_right",
       "axis": [
-        -1.0,
+        1.0,
         0.0,
         0.0
       ],
       "origin_mm": [
-        -69.4,
-        -241.5,
-        515.7
+        -56.6,
+        -225.4,
+        469.7
       ],
-      "limits_mm": [
+      "limits_deg": [
+        -30.0,
+        60.0
+      ],
+      "mimic": {
+        "joint": "finger_index_mcp_right",
+        "ratio": 1.0,
+        "offset": 0
+      }
+    },
+    {
+      "name": "finger_index_dip_right",
+      "type": "revolute",
+      "parent": "finger_index_middle_right",
+      "child": "finger_index_distal_right",
+      "axis": [
+        1.0,
         0.0,
-        20.0
+        0.0
+      ],
+      "origin_mm": [
+        -56.6,
+        -206.6,
+        456.5
+      ],
+      "limits_deg": [
+        -20.0,
+        60.0
+      ],
+      "mimic": {
+        "joint": "finger_index_mcp_right",
+        "ratio": 0.75,
+        "offset": 0
+      }
+    },
+    {
+      "name": "finger_middle_mcp_right_mount",
+      "type": "fixed",
+      "parent": "palm_right",
+      "child": "actuator_finger_middle_mcp_right",
+      "axis": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "origin_mm": [
+        -75.1,
+        -241.5,
+        530.3
       ]
+    },
+    {
+      "name": "finger_middle_mcp_right",
+      "type": "revolute",
+      "parent": "palm_right",
+      "child": "finger_middle_proximal_right",
+      "axis": [
+        1.0,
+        0.0,
+        0.0
+      ],
+      "origin_mm": [
+        -75.1,
+        -241.5,
+        504.2
+      ],
+      "limits_deg": [
+        -35.0,
+        60.0
+      ]
+    },
+    {
+      "name": "finger_middle_pip_right",
+      "type": "revolute",
+      "parent": "finger_middle_proximal_right",
+      "child": "finger_middle_middle_right",
+      "axis": [
+        1.0,
+        0.0,
+        0.0
+      ],
+      "origin_mm": [
+        -75.1,
+        -224.1,
+        467.0
+      ],
+      "limits_deg": [
+        -30.0,
+        60.0
+      ],
+      "mimic": {
+        "joint": "finger_middle_mcp_right",
+        "ratio": 1.0,
+        "offset": 0
+      }
+    },
+    {
+      "name": "finger_middle_dip_right",
+      "type": "revolute",
+      "parent": "finger_middle_middle_right",
+      "child": "finger_middle_distal_right",
+      "axis": [
+        1.0,
+        0.0,
+        0.0
+      ],
+      "origin_mm": [
+        -75.1,
+        -202.8,
+        452.1
+      ],
+      "limits_deg": [
+        -20.0,
+        60.0
+      ],
+      "mimic": {
+        "joint": "finger_middle_mcp_right",
+        "ratio": 0.75,
+        "offset": 0
+      }
+    },
+    {
+      "name": "finger_ring_mcp_right_mount",
+      "type": "fixed",
+      "parent": "palm_right",
+      "child": "actuator_finger_ring_mcp_right",
+      "axis": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "origin_mm": [
+        -93.6,
+        -241.5,
+        530.3
+      ]
+    },
+    {
+      "name": "finger_ring_mcp_right",
+      "type": "revolute",
+      "parent": "palm_right",
+      "child": "finger_ring_proximal_right",
+      "axis": [
+        1.0,
+        0.0,
+        0.0
+      ],
+      "origin_mm": [
+        -93.6,
+        -241.5,
+        504.2
+      ],
+      "limits_deg": [
+        -35.0,
+        60.0
+      ]
+    },
+    {
+      "name": "finger_ring_pip_right",
+      "type": "revolute",
+      "parent": "finger_ring_proximal_right",
+      "child": "finger_ring_middle_right",
+      "axis": [
+        1.0,
+        0.0,
+        0.0
+      ],
+      "origin_mm": [
+        -93.6,
+        -225.4,
+        469.7
+      ],
+      "limits_deg": [
+        -30.0,
+        60.0
+      ],
+      "mimic": {
+        "joint": "finger_ring_mcp_right",
+        "ratio": 1.0,
+        "offset": 0
+      }
+    },
+    {
+      "name": "finger_ring_dip_right",
+      "type": "revolute",
+      "parent": "finger_ring_middle_right",
+      "child": "finger_ring_distal_right",
+      "axis": [
+        1.0,
+        0.0,
+        0.0
+      ],
+      "origin_mm": [
+        -93.6,
+        -205.7,
+        456.0
+      ],
+      "limits_deg": [
+        -20.0,
+        60.0
+      ],
+      "mimic": {
+        "joint": "finger_ring_mcp_right",
+        "ratio": 0.75,
+        "offset": 0
+      }
+    },
+    {
+      "name": "finger_little_mcp_right_mount",
+      "type": "fixed",
+      "parent": "palm_right",
+      "child": "actuator_finger_little_mcp_right",
+      "axis": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "origin_mm": [
+        -112.1,
+        -241.5,
+        530.3
+      ]
+    },
+    {
+      "name": "finger_little_mcp_right",
+      "type": "revolute",
+      "parent": "palm_right",
+      "child": "finger_little_proximal_right",
+      "axis": [
+        1.0,
+        0.0,
+        0.0
+      ],
+      "origin_mm": [
+        -112.1,
+        -241.5,
+        505.2
+      ],
+      "limits_deg": [
+        -35.0,
+        45.0
+      ]
+    },
+    {
+      "name": "finger_little_pip_right",
+      "type": "revolute",
+      "parent": "finger_little_proximal_right",
+      "child": "finger_little_middle_right",
+      "axis": [
+        1.0,
+        0.0,
+        0.0
+      ],
+      "origin_mm": [
+        -112.1,
+        -228.8,
+        478.0
+      ],
+      "limits_deg": [
+        -30.0,
+        60.0
+      ],
+      "mimic": {
+        "joint": "finger_little_mcp_right",
+        "ratio": 1.0,
+        "offset": 0
+      }
+    },
+    {
+      "name": "finger_little_dip_right",
+      "type": "revolute",
+      "parent": "finger_little_middle_right",
+      "child": "finger_little_distal_right",
+      "axis": [
+        1.0,
+        0.0,
+        0.0
+      ],
+      "origin_mm": [
+        -112.1,
+        -213.2,
+        467.1
+      ],
+      "limits_deg": [
+        -20.0,
+        60.0
+      ],
+      "mimic": {
+        "joint": "finger_little_mcp_right",
+        "ratio": 0.75,
+        "offset": 0
+      }
+    },
+    {
+      "name": "thumb_rotation_right_mount",
+      "type": "fixed",
+      "parent": "palm_right",
+      "child": "actuator_thumb_rotation_right",
+      "axis": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "origin_mm": [
+        -56.6,
+        -241.5,
+        559.5
+      ]
+    },
+    {
+      "name": "thumb_mcp_right_mount",
+      "type": "fixed",
+      "parent": "palm_right",
+      "child": "actuator_thumb_mcp_right",
+      "axis": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "origin_mm": [
+        -75.1,
+        -241.5,
+        559.5
+      ]
+    },
+    {
+      "name": "thumb_rotation_right",
+      "type": "revolute",
+      "parent": "palm_right",
+      "child": "finger_thumb_metacarpal_right",
+      "axis": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "origin_mm": [
+        -35.9,
+        -233.5,
+        553.7
+      ],
+      "limits_deg": [
+        -40.0,
+        50.0
+      ]
+    },
+    {
+      "name": "thumb_mcp_right",
+      "type": "revolute",
+      "parent": "finger_thumb_metacarpal_right",
+      "child": "finger_thumb_proximal_right",
+      "axis": [
+        0.766,
+        0.6428,
+        0.0
+      ],
+      "origin_mm": [
+        -16.7,
+        -217.4,
+        553.7
+      ],
+      "limits_deg": [
+        -20.0,
+        50.0
+      ]
+    },
+    {
+      "name": "thumb_ip_right",
+      "type": "revolute",
+      "parent": "finger_thumb_proximal_right",
+      "child": "finger_thumb_distal_right",
+      "axis": [
+        0.766,
+        0.6428,
+        0.0
+      ],
+      "origin_mm": [
+        -24.2,
+        -208.5,
+        521.7
+      ],
+      "limits_deg": [
+        -15.0,
+        50.0
+      ],
+      "mimic": {
+        "joint": "thumb_mcp_right",
+        "ratio": 1.0,
+        "offset": 0
+      }
     },
     {
       "name": "neck_yaw_mount",
@@ -1990,9 +3415,9 @@
         1.0
       ],
       "origin_mm": [
-        -58.4,
+        -84.4,
         0.0,
-        1066.3
+        1096.3
       ]
     },
     {
@@ -2006,9 +3431,9 @@
         1.0
       ],
       "origin_mm": [
-        -58.4,
+        -84.4,
         0.0,
-        1089.9
+        1119.9
       ],
       "limits_deg": [
         -80.0,
@@ -2027,9 +3452,9 @@
         0.0
       ],
       "origin_mm": [
-        -58.4,
+        -84.4,
         0.0,
-        1127.4
+        1157.4
       ]
     },
     {
@@ -2043,15 +3468,79 @@
         0.0
       ],
       "origin_mm": [
-        -58.4,
+        -84.4,
         0.0,
-        1127.4
+        1157.4
       ],
       "limits_deg": [
         -30.0,
         30.0
       ],
       "actuator": "feetech-sts3250"
+    },
+    {
+      "name": "face_bezel_mount",
+      "type": "fixed",
+      "parent": "head",
+      "child": "face_bezel",
+      "axis": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "origin_mm": [
+        -20.9,
+        0.0,
+        1249.1
+      ]
+    },
+    {
+      "name": "display_panel_mount",
+      "type": "fixed",
+      "parent": "head",
+      "child": "display_panel",
+      "axis": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "origin_mm": [
+        -23.9,
+        0.0,
+        1230.9
+      ]
+    },
+    {
+      "name": "display_face_mount",
+      "type": "fixed",
+      "parent": "display_panel",
+      "child": "display_face",
+      "axis": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "origin_mm": [
+        -22.0,
+        0.0,
+        1230.9
+      ]
+    },
+    {
+      "name": "display_driver_mount",
+      "type": "fixed",
+      "parent": "head",
+      "child": "display_driver",
+      "axis": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "origin_mm": [
+        -46.4,
+        0.0,
+        1230.9
+      ]
     },
     {
       "name": "camera_head_mount",
@@ -2064,9 +3553,9 @@
         1.0
       ],
       "origin_mm": [
-        19.1,
+        -34.9,
         0.0,
-        1220.4
+        1283.0
       ]
     }
   ],
@@ -2074,9 +3563,20 @@
     "cad_module": "cad/templates/humanoid.py",
     "glb": "portal/public/models/humanoid.glb"
   },
+  "expressions": {
+    "screen": {
+      "part": "display_face",
+      "width_mm": 95.04,
+      "height_mm": 53.86,
+      "resolution_px": [
+        800,
+        480
+      ]
+    }
+  },
   "estimates": {
-    "total_mass_kg": 36.1,
-    "actuator_mass_kg": 23.51,
-    "notes": "Catalog actuator masses (23.51 kg) + PA12-CF printed parts at 0.575 g/cm3 of modelled volume (7.25 kg) + electronics and sensors as assumed (2.10 kg), +10% for fasteners, bearings and wiring. Computed by `cad run cad/templates/humanoid.py --mass`."
+    "total_mass_kg": 39.9,
+    "actuator_mass_kg": 26.76,
+    "notes": "Catalog actuator masses (26.76 kg) + PA12-CF printed parts at 0.575 g/cm3 of modelled volume (7.36 kg) + electronics and sensors as assumed (2.19 kg), +10% for fasteners, bearings and wiring. Computed by `cad run cad/templates/humanoid.py --mass`."
   }
 }
