@@ -98,6 +98,10 @@ export const ratedTorque = (a: CatalogActuator) => a.rated_torque_nm ?? a.peak_t
 
 /** The four robots the picker offers, in order. A robot is available once its spec exists. */
 export interface RobotEntry {
+  /** Spec id, when it differs from the morphology (a variant of that morphology). */
+  id?: string
+  /** Spec id, when it differs from the morphology (a variant of that morphology). */
+  id?: string
   morphology: Morphology
   label: string
   blurb: string
@@ -113,13 +117,15 @@ const ENTRIES: Omit<RobotEntry, 'spec'>[] = [
   { morphology: 'bimanual', label: 'Two arms', blurb: 'Mirrored arms on a torso mount', pending: 'being built' },
   { morphology: 'biped', label: 'Legs', blurb: 'Pelvis and two 6-joint legs', pending: 'being built' },
   { morphology: 'humanoid', label: 'Humanoid', blurb: 'Legs, torso, two arms and a head', pending: 'coming next' },
+  { morphology: 'humanoid', id: 'humanoid_expressive', label: 'Humanoid · expressive face', blurb: 'The humanoid with a lifelike face instead of a screen', pending: 'coming next' },
+  { morphology: 'humanoid', id: 'humanoid_expressive', label: 'Humanoid · expressive face', blurb: 'The humanoid with a lifelike face instead of a screen', pending: 'coming next' },
   { morphology: 'head', label: 'Head', blurb: 'Expressive head module', pending: 'coming next' },
 ]
 
 const FIXTURES: RobotSpec[] = Object.values(fixtureModules)
 
 export const ROBOTS: RobotEntry[] = ENTRIES.map(e => {
-  const real = SPECS.find(s => s.morphology === e.morphology && s.id === e.morphology) ?? SPECS.find(s => s.morphology === e.morphology)
+  const real = e.id ? SPECS.find(s => s.id === e.id) : (SPECS.find(s => s.morphology === e.morphology && s.id === e.morphology) ?? SPECS.find(s => s.morphology === e.morphology))
   const fixture = real ? undefined : FIXTURES.find(s => s.morphology === e.morphology)
   return { ...e, spec: real ?? fixture ?? null, fixture: !!fixture }
 })

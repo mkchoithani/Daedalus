@@ -48,7 +48,7 @@ import numpy as np
 
 REPO = Path(__file__).resolve().parents[1]
 SIM = REPO / "sim"
-ROBOTS = ("arm", "bimanual", "biped", "humanoid")
+ROBOTS = ("arm", "bimanual", "biped", "humanoid", "humanoid_expressive")
 FLOATING = {"biped", "biped_arms", "humanoid"}          # morphologies that are not bolted to the world
 
 # ---- Modelling constants (documented in sim/README.md) ---------------------------------------
