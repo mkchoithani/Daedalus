@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react'
+import { useEffect, useState, type ReactNode } from 'react'
 import { AnimatePresence, motion } from 'motion/react'
 import { Boxes, Eye, EyeOff, Layers3, MousePointerClick, ScanSearch, X } from 'lucide-react'
 import { Slider } from '@/components/ui/slider'
@@ -115,13 +115,14 @@ export function LayersOverlay({ spec, defs, layers, onChange, selected, onSelect
   )
 }
 
-export function InspectorOverlay({ spec, part, onClose, hint = true }: { spec: RobotSpec | null; part: string | null; onClose: () => void; hint?: boolean }) {
+export function InspectorOverlay({ spec, part, onClose, hint = true, extra }: { spec: RobotSpec | null; part: string | null; onClose: () => void; hint?: boolean; extra?: ReactNode }) {
   return (
     <AnimatePresence mode="wait">
       {spec && part ? (
         <motion.aside key={part} initial={{ opacity: 0, x: 16, filter: 'blur(6px)' }} animate={{ opacity: 1, x: 0, filter: 'blur(0px)' }} exit={{ opacity: 0, x: 12 }}
           transition={{ duration: 0.35 }} className="glass pointer-events-auto max-h-full w-[min(18rem,calc(100vw-7rem))] overflow-y-auto rounded-2xl p-4">
           <InspectorBody spec={spec} label={part} onClose={onClose} />
+          {extra}
         </motion.aside>
       ) : hint ? (
         <motion.div key="hint" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }}

@@ -3,7 +3,7 @@
 
 import { sizingFor } from './sizing'
 
-export type ModelLayerId = 'structure' | 'links' | 'actuators' | 'gripper' | 'electronics' | 'sensors' | 'fasteners'
+export type ModelLayerId = 'structure' | 'links' | 'actuators' | 'gripper' | 'electronics' | 'sensors' | 'fasteners' | 'skin'
 export type Vec3 = [number, number, number]
 
 export interface SpecPart {
@@ -20,6 +20,8 @@ export interface SpecPart {
   /** For actuator parts: the joint this actuator drives (spec 0.2). */
   drives?: string
   mass_kg?: number
+  /** Imported parts: where the part came from (Wave 3). */
+  source?: { file?: string; original_label?: string }
 }
 
 export interface SpecJoint {
@@ -33,6 +35,27 @@ export interface SpecJoint {
   limits_mm?: [number, number]
   actuator?: string
   required_torque_nm?: number
+  /** Coupled joint: position = ratio × leader + offset (Wave 3). */
+  mimic?: { joint: string; ratio: number; offset?: number }
+}
+
+/** Facial expressions (Wave 3, FACS): action units drive joints; emotions mix action units; or a screen part. */
+export interface SpecExpressions {
+  action_units?: { au: number; name: string; drives: { joint: string; at_full: number }[] }[]
+  /** Emotion name → { AU number as string → intensity 0..1 }. */
+  emotions?: Record<string, Record<string, number>>
+  screen?: { part?: string; width_mm?: number; height_mm?: number; resolution_px?: [number, number] }
+}
+
+export interface SpecProvenance {
+  source_url: string
+  commit?: string
+  license: string
+  license_compat?: 'compatible' | 'copyleft_local_only' | 'unknown' | 'incompatible'
+  attribution?: string
+  imported_at?: string
+  files?: { path: string; kind?: string; sha256?: string }[]
+  corrections?: string
 }
 
 export interface RobotSpec {
@@ -50,6 +73,8 @@ export interface RobotSpec {
   parts: SpecPart[]
   joints: SpecJoint[]
   assets: { cad_module: string; glb?: string; urdf?: string; mjcf?: string }
+  expressions?: SpecExpressions
+  provenance?: SpecProvenance
 }
 
 export interface CatalogActuator {
@@ -58,9 +83,11 @@ export interface CatalogActuator {
   verified: boolean
 }
 
-export type Morphology = 'arm' | 'bimanual' | 'biped' | 'humanoid'
+export type Morphology = 'arm' | 'bimanual' | 'biped' | 'humanoid' | 'head'
 
 const specModules = import.meta.glob<RobotSpec>('../../../spec/examples/*.robot.json', { eager: true, import: 'default' })
+// Portal-owned stand-ins, used only until the real spec for that morphology lands (see src/fixtures/README.md).
+const fixtureModules = import.meta.glob<RobotSpec>('../fixtures/robots/*.robot.json', { eager: true, import: 'default' })
 const catalogModules = import.meta.glob<{ actuators: CatalogActuator[] }>('../../../actuators/catalog.json', { eager: true, import: 'default' })
 
 export const SPECS: RobotSpec[] = Object.values(specModules)
@@ -77,6 +104,8 @@ export interface RobotEntry {
   spec: RobotSpec | null
   /** Shown until the spec lands, e.g. "coming next". */
   pending: string
+  /** True when the spec is a portal fixture standing in for a workstream's spec. */
+  fixture?: boolean
 }
 
 const ENTRIES: Omit<RobotEntry, 'spec'>[] = [
@@ -84,12 +113,16 @@ const ENTRIES: Omit<RobotEntry, 'spec'>[] = [
   { morphology: 'bimanual', label: 'Two arms', blurb: 'Mirrored arms on a torso mount', pending: 'being built' },
   { morphology: 'biped', label: 'Legs', blurb: 'Pelvis and two 6-joint legs', pending: 'being built' },
   { morphology: 'humanoid', label: 'Humanoid', blurb: 'Legs, torso, two arms and a head', pending: 'coming next' },
+  { morphology: 'head', label: 'Head', blurb: 'Expressive head module', pending: 'coming next' },
 ]
 
-export const ROBOTS: RobotEntry[] = ENTRIES.map(e => ({
-  ...e,
-  spec: SPECS.find(s => s.morphology === e.morphology && s.id === e.morphology) ?? SPECS.find(s => s.morphology === e.morphology) ?? null,
-}))
+const FIXTURES: RobotSpec[] = Object.values(fixtureModules)
+
+export const ROBOTS: RobotEntry[] = ENTRIES.map(e => {
+  const real = SPECS.find(s => s.morphology === e.morphology && s.id === e.morphology) ?? SPECS.find(s => s.morphology === e.morphology)
+  const fixture = real ? undefined : FIXTURES.find(s => s.morphology === e.morphology)
+  return { ...e, spec: real ?? fixture ?? null, fixture: !!fixture }
+})
 
 /** Public URL of a spec's GLB: `portal/public/models/x.glb` → `/models/x.glb`; falls back to the id. */
 export function glbUrl(spec: RobotSpec): string {

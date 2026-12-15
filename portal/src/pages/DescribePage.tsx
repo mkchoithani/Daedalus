@@ -8,6 +8,8 @@ import { ASSISTANT_FOLLOWUPS } from '@/data/project'
 import { useProject } from '@/data/ProjectContext'
 import { Checkpoint, PageHeader, Panel, PanelTitle } from '@/components/kit'
 import { Page, Stagger, StaggerItem } from '@/components/motion'
+import { ImportFlow } from '@/components/ImportFlow'
+import { useSearchParams } from 'react-router-dom'
 
 function Chat() {
   const { chat, setChat } = useProject()
@@ -121,18 +123,41 @@ function VideoDrop() {
 }
 
 export default function DescribePage() {
+  // ?mode=import&source=<url> opens "Start from an existing design" (and reads that source).
+  const [params, setParams] = useSearchParams()
+  const mode = params.get('mode') === 'import' ? 'import' : 'new'
+  const setMode = (m: 'new' | 'import') => setParams(m === 'import' ? { mode: 'import' } : {}, { replace: true })
   return (
     <Page>
-      <PageHeader eyebrow="01 · Understand" title="Tell it what you need"
-        subtitle="Describe the job in your own words and show it once on video. Daedalus turns that into a precise spec, with no engineering terms needed." />
-      <div className="grid gap-6 lg:grid-cols-[1.35fr_1fr]">
-        <Chat />
-        <div className="flex flex-col gap-6">
-          <SpecSheet />
-          <VideoDrop />
-        </div>
-      </div>
-      <Checkpoint group="understand" detail="Check the spec and the video, then confirm to start the design." />
+      <PageHeader eyebrow="01 · Understand" title={mode === 'import' ? 'Start from an existing design' : 'Tell it what you need'}
+        subtitle={mode === 'import'
+          ? 'Bring an open-source robot or your own files. Daedalus reads them, checks them with the same tools it uses for its own robots, and shows every correction next to the original.'
+          : 'Describe the job in your own words and show it once on video. Daedalus turns that into a precise spec, with no engineering terms needed.'}
+        right={
+          <div role="radiogroup" aria-label="How to start" className="glass flex items-center gap-1 rounded-full p-1">
+            {([['new', 'Describe a new robot'], ['import', 'Start from an existing design']] as const).map(([id, label]) => (
+              <button key={id} role="radio" aria-checked={mode === id} onClick={() => setMode(id)}
+                className={cn('relative rounded-full px-3.5 py-1.5 text-xs font-medium transition', mode === id ? 'text-ink' : 'text-muted-foreground hover:text-foreground')}>
+                {mode === id && <motion.span layoutId="describe-mode" className="absolute inset-0 rounded-full bg-gradient-to-r from-teal-deep to-teal shadow-[0_0_18px_rgba(63,180,198,0.45)]" transition={{ type: 'spring', bounce: 0.18, duration: 0.5 }} />}
+                <span className="relative">{label}</span>
+              </button>
+            ))}
+          </div>
+        } />
+      {mode === 'import' ? (
+        <ImportFlow key="import" initialSource={params.get('source') ?? ''} />
+      ) : (
+        <>
+          <div className="grid gap-6 lg:grid-cols-[1.35fr_1fr]">
+            <Chat />
+            <div className="flex flex-col gap-6">
+              <SpecSheet />
+              <VideoDrop />
+            </div>
+          </div>
+          <Checkpoint group="understand" detail="Check the spec and the video, then confirm to start the design." />
+        </>
+      )}
     </Page>
   )
 }
