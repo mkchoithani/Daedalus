@@ -63,18 +63,32 @@ POSE_WRIST = 90.0     # wrist (and gripper) pointing straight down
 ARM_LIMITS = {
     "shoulder_yaw": (-90, 90),        # bimanual's range
     "shoulder_pitch": (-140, 90),     # upper arm from 50 deg above horizontal (forward) to horizontal backward
-    "elbow_pitch": (-75, 90),         # forearm from 135 deg folded forward to 30 deg back of the upper arm's line
-    "wrist_pitch": (-180, 60),        # wrist +-120 deg about the forearm's line (bimanual's range)
+    "elbow_pitch": (-55, 175),        # the forearm meets the upper arm at -57 and +177 (cad model ranges)
+    "wrist_pitch": (-165, 45),        # the wrist link meets the forearm at -169 and +49 (cad model ranges)
     "wrist_roll": (-180, 180),
     "gripper": (-10, 15),             # per finger: closes to an 8 mm gap, opens to 58 mm
 }
 ARM_MIRRORED = ("shoulder_yaw",)      # the right arm mirrors these
 
+# ---- Arm actuators that differ from bimanual's (catalog id, diameter, length) ---------------------
+# Sizing with 0.2 kg per hand (engine/sizing, poses/biped_arms.realistic.json): the STS3250 shoulder pitch held
+# arms straight out at margin 1.28 and the STS3215 elbow 1.48 (target 1.5). The elbow takes the STS3250 (same body);
+# the shoulder pitch takes the MyActuator X4-36-L, the lightest catalog actuator that passes (the legs already
+# carry its 48 V CAN bus).
+ARM_ACT = {
+    "shoulder_pitch": ("myactuator-x4-36-l", 55.0, 61.0),
+    "elbow_pitch": ("feetech-sts3250", 35.0, 45.2),
+}
+
+
+def act(joint):
+    return ARM_ACT.get(joint, arms.ACT[joint])
+
 # ---- Reach targets --------------------------------------------------------------------------------
 TABLE_Z = 450.0       # low table top
 TABLE_EDGE_X = 150.0  # near edge of the table (toes at x = 85): elbow and wrist servo stay above the top beyond it
 HAND_TILTS = (90, 75, 60, 45, 30, 15, 0)   # hand pitch below horizontal tried in turn (90 = straight down)
-SERVO_R = arms.ACT["elbow_pitch"][1] / 2
+SERVO_R = ARM_ACT["elbow_pitch"][1] / 2
 GRASP_ABOVE = 30.0    # grasp point above the surface (middle of a ~60 mm object)
 FLOOR_SQUAT = dict(legs.SQUAT)   # biped's squat: hip -95, knee 130, ankle -35 (pelvis level, feet flat)
 
@@ -138,13 +152,17 @@ def _arm_pose():
     (POSE_UPPER, POSE_FOREARM, POSE_WRIST).
     """
     keep = {k: getattr(arms, k) for k in ("PITCH_UPPER", "PITCH_FOREARM", "PITCH_WRIST", "ROLL", "FINGER_OPEN")}
+    keep_act = dict(arms.ACT)
     arms.PITCH_UPPER, arms.PITCH_FOREARM, arms.PITCH_WRIST = POSE_UPPER, POSE_FOREARM, POSE_WRIST
     arms.ROLL, arms.FINGER_OPEN = 0.0, 0.0
+    arms.ACT.update(ARM_ACT)
     try:
         yield arms.arm_frames()
     finally:
         for k, v in keep.items():
             setattr(arms, k, v)
+        arms.ACT.clear()
+        arms.ACT.update(keep_act)
 
 
 def frames_world(s):
@@ -217,7 +235,7 @@ def arm_joint_table(side, s):
 
     def rev(joint, parent, child, origin, axis):
         J.append(dict(name=f"{joint}_{side}", type="revolute", parent=parent, child=child, axis=list(axis),
-                      origin_mm=list(origin), limits_deg=list(arm_limits(joint, side)), actuator=arms.ACT[joint][0]))
+                      origin_mm=list(origin), limits_deg=list(arm_limits(joint, side)), actuator=act(joint)[0]))
 
     with _arm_pose() as f:
         palm = f["palm"]
@@ -425,7 +443,7 @@ def pick_poses():
     return {k: {j: v for j, v in q.items() if j != "hand_below_deg"} for k, q in out.items()}
 
 
-ARMS_DOWN = {"elbow_pitch": 60.0}   # forearm straight down too: hands hanging under the shoulders
+ARMS_DOWN = {"elbow_pitch": 60.0, "wrist_pitch": -60.0}   # forearm and hand straight down under the shoulders
 
 
 @model
