@@ -42,6 +42,30 @@ Supersedes the numbers below where they differ.
   geometry (top z = 724, centre x = `X_HIP_YAW`, 160 × 368 mm). Keep both stable; note any change here and tell integration.
 
 
+### Revision 3 (integration, 2026-12-14): per-joint actuator overrides for the humanoid
+- **API:** `biped_parts(actuators=None)` takes joint → catalog id overrides, e.g.
+  `biped_parts(actuators=HUMANOID_ACTUATORS)`; joints not named keep `ACTUATOR`. `actuators_for(overrides)` returns the
+  full joint → id map (use it for spec `actuator` ids instead of `ACTUATOR`). `geometry(overrides)` returns every derived
+  height/offset (`Z_ANKLE_ROLL`, `Z_ANKLE`, `Z_KNEE`, `Z_HIP`, `X_HIP_ROLL`, `Z_YAW_ARM`, `Z_HIP_YAW`, `X_HIP_YAW`,
+  `PELVIS_TOP`, `r(joint)`, `len(joint)`); `leg(side, g)` and `pelvis_part(cuts, g)` take it. `biped_assembly(overrides)`
+  builds the posed assembly. New: `HUMANOID_ACTUATORS` = hip roll RH-25, ankle pitch X10-200, ankle roll X8-120, and a
+  check model `biped_humanoid_legs` (no spec or GLB of its own). Module constants (`Z_HIP`, `PELVIS_TOP`, ...) still
+  describe the default legs only. No labels or joint names changed.
+- **Catalog read from file:** `CATALOG` now loads diameter and length for every entry of `actuators/catalog.json`, so
+  any catalog id works.
+- **Yaw axis rule:** a hip roll actuator longer than the default moves the yaw axis back by 1.5× the extra half-length,
+  so the rear overhang (and toes-out clearance) stays as built. With the default actuators the shift is 0.
+- **Default legs unchanged:** the re-exported `biped.glb` is byte-identical to the committed one; spec unchanged.
+- **Humanoid legs** (`biped_humanoid_legs`): ankle roll axis 63, ankle pitch 183, knee 383, hip 583, hip yaw 702.6,
+  pelvis top **754.4 mm** (+30 mm: the bigger ankle actuators raise the leg; thigh and shank lengths are fixed).
+  `X_HIP_ROLL` −129.75, `X_HIP_YAW` (pelvis centre) **−84.4** (was −58.4). Pelvis width unchanged (368 mm; yaw actuator
+  unchanged). Leg actuators 20.76 kg (+3.2 kg over the default 17.56 kg).
+- **Checks (humanoid legs):** interference clean at standing, squat, swing, splay, toes out 30° on both legs, one foot
+  in 30°, both hips extended +30°, and ankles at ±40° pitch with ±25° roll. Before the yaw-axis rule, toes out 30° on both
+  legs grazed the two rear roll brackets (3 mm³).
+- **Joint stops (humanoid legs):** hip pitch −111/+35, knee −74/+137, ankle pitch ±74, ankle roll ±99, hip roll ±94, yaw
+  clear: every limit lies inside. Torque sizing of the humanoid is workstream C's.
+
 ### What changed
 - **Spherical hip.** The hip roll actuator (axis X) now sits *behind* the hip pitch actuator at the pitch axis's height
   (`X_HIP_ROLL` = −115 mm), so the roll and pitch axes cross at (0, ±100, 553). The roll bracket is a yoke fore and aft of
