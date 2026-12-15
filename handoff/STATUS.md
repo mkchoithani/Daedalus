@@ -1,25 +1,18 @@
-# Status (snapshot 2026-12-14 ~21:30 EST)
+# Status
 
-## Integration branch `feat/portal-ui` (b660b70)
-Merged: Wave 0 contracts; Wave 1 (arm, two arms, legs, actuators + sizing, portal 3D views, locomotion pipeline); Wave 2 (revised legs, sizing with realistic poses, URDF/MJCF export, portal polish, locomotion GPU plumbing, humanoid); Wave 3 contract. Specs validate, sizing tests (22) and sim tests (12) pass, portal builds and shows arm, two arms, legs and humanoid.
+## Integration branch `feat/portal-ui`
+Snapshot 2026-12-14 late evening EST. Everything from Waves 0–3 is merged: arm, two arms, legs (swappable actuators), legs with arms (`biped_arms`), humanoid (screen face, five-finger hands, upgraded leg actuators: hip roll RH-25, ankle pitch X10-200, ankle roll X8-120; 1.31 m, ~39.9 kg), expressive head module (Eva-style, 19 actuators), sizing (24 tests), sim export for all robots (23 tests, humanoid regenerated after the leg upgrade and stands in MuJoCo), importer (30 tests), corrections engine (9 tests), portal (faces, import flow, corrections panel), locomotion run-2 code. 7 robot specs validate; the portal builds.
 
-## Workstream branches with work not yet merged
-| Branch | Tip | What's there / next |
-|---|---|---|
-| `wave2/humanoid` | 766a2fc | Screen face (4.3" 800×480 display, `display_face` node, camera moved); five-finger hands next (6 actuators per hand, coupled joints via `mimic`) |
-| `wave2/portal` | 6af170f | Animated emotion face on `display_face`; next: mechanical-face controls, "Start from an existing design" path, Corrections panel |
-| `wave2/sizing` | ec56dfc | MuJoCo cross-check, humanoid groundwork; next: hand/face micro-actuators in the catalog, humanoid sizing |
-| `wave2/sim-export` | 7159501 | Humanoid export added, contract `mimic` supported, all robots rebuilt from the merged specs |
-| `wave2/locomotion` | 68cedc4 | GPU run done (see costs below); results not read yet |
-| `wave3/biped-arms` | 9f9041c | Legs + arms on a forward shoulder beam; checks and sizing in progress |
-| `wave3/importer` | b109896 | Just started: import existing designs (URDF/MJCF/STEP/BOM/KiCad), licence detection, RP1 local pilot |
-| `wave3/expressive-head` | (not pushed yet) | Eva-style FACS head module; work so far is uncommitted in the original machine's worktree, so a new account starts this one fresh |
-| `wave3/corrections` | (not pushed yet) | Checks → corrections.json → corrected spec → upstream report; not pushed yet, so a new account starts this one fresh |
+## Workstreams
+All Wave 1–3 branches are merged; no unmerged work as of this snapshot. Sessions on the original account stopped at the account's monthly spend limit.
 
-Older Wave 1 branches (`wave1/*`) are merged; some have later commits that were superseded by Wave 2 branches.
-
-## Paused
-All workstream sessions on the original account hit the usage limit at ~21:30 EST (resets 01:40 EST). Their pushed branches above are the safe state.
+## Follow-ups
+- **Walking training run 2** (fixed reward, RTX 4090 EU-RO-1 $0.89/h, ~$0.52, 3 h cap): code ready on `training/locomotion`, not started; needs the user's go in the session that runs it.
+- **Humanoid waist:** with arms hanging the waist turns only ±27° before fingers hit the shins; move the waist actuator and torso forward to the pelvis front edge (x ≈ −44 mm).
+- **Legs with arms:** add `biped_arms` to `FLOATING` and `ROBOTS` in `sim/build.py` for a standing test; its shoulder X4-36-L is on CAN while the rest of the arm is on a servo bus (wiring decision).
+- **Importer/corrections:** `assets.cad_module` optional for imports; `spec/validate.py` to accept a path; a schema for `import_report.json`; `sim/build.py` to build from an arbitrary spec; corrections for moved/resized parts (transform field).
+- **Expressive head:** mask is rigid in CAD (skin motion not shown); neck roll servo; jaw servos to re-check against real skin stiffness; add `servo-mg90s` etc. are now in the catalog (`towerpro-mg90s`, `kst-x08h-plus`, `savox-sh-0257mg-plus`).
+- **RP1 licence:** `rp1_description` has no LICENSE file; treated as GPL-3.0 from RoboParty's other repo. Ask RoboParty to confirm.
 
 ## Open decisions for the user
 - **Read training results:** a 2-vCPU CPU pod in EU-RO-1 at $0.06/h for a few minutes to read the network volume. Waiting for the user's go.

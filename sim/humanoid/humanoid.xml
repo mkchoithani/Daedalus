@@ -37,6 +37,7 @@
     <mesh name="hip_yaw_bracket_left_c3" file="hip_yaw_bracket_left_c3.stl"/>
     <mesh name="hip_yaw_bracket_left_c4" file="hip_yaw_bracket_left_c4.stl"/>
     <mesh name="hip_yaw_bracket_left_c5" file="hip_yaw_bracket_left_c5.stl"/>
+    <mesh name="hip_yaw_bracket_left_c6" file="hip_yaw_bracket_left_c6.stl"/>
     <mesh name="actuator_hip_roll_left" file="actuator_hip_roll_left.stl"/>
     <mesh name="actuator_hip_roll_left_hull" file="actuator_hip_roll_left_hull.stl"/>
     <mesh name="hip_roll_bracket_left" file="hip_roll_bracket_left.stl"/>
@@ -77,7 +78,6 @@
     <mesh name="link_shank_left_c8" file="link_shank_left_c8.stl"/>
     <mesh name="link_shank_left_c9" file="link_shank_left_c9.stl"/>
     <mesh name="link_shank_left_c10" file="link_shank_left_c10.stl"/>
-    <mesh name="link_shank_left_c11" file="link_shank_left_c11.stl"/>
     <mesh name="actuator_ankle_pitch_left" file="actuator_ankle_pitch_left.stl"/>
     <mesh name="actuator_ankle_pitch_left_hull" file="actuator_ankle_pitch_left_hull.stl"/>
     <mesh name="ankle_bracket_left" file="ankle_bracket_left.stl"/>
@@ -88,9 +88,6 @@
     <mesh name="ankle_bracket_left_c4" file="ankle_bracket_left_c4.stl"/>
     <mesh name="ankle_bracket_left_c5" file="ankle_bracket_left_c5.stl"/>
     <mesh name="ankle_bracket_left_c6" file="ankle_bracket_left_c6.stl"/>
-    <mesh name="ankle_bracket_left_c7" file="ankle_bracket_left_c7.stl"/>
-    <mesh name="ankle_bracket_left_c8" file="ankle_bracket_left_c8.stl"/>
-    <mesh name="ankle_bracket_left_c9" file="ankle_bracket_left_c9.stl"/>
     <mesh name="actuator_ankle_roll_left" file="actuator_ankle_roll_left.stl"/>
     <mesh name="actuator_ankle_roll_left_hull" file="actuator_ankle_roll_left_hull.stl"/>
     <mesh name="foot_left" file="foot_left.stl"/>
@@ -104,6 +101,7 @@
     <mesh name="hip_yaw_bracket_right_c3" file="hip_yaw_bracket_right_c3.stl"/>
     <mesh name="hip_yaw_bracket_right_c4" file="hip_yaw_bracket_right_c4.stl"/>
     <mesh name="hip_yaw_bracket_right_c5" file="hip_yaw_bracket_right_c5.stl"/>
+    <mesh name="hip_yaw_bracket_right_c6" file="hip_yaw_bracket_right_c6.stl"/>
     <mesh name="actuator_hip_roll_right" file="actuator_hip_roll_right.stl"/>
     <mesh name="actuator_hip_roll_right_hull" file="actuator_hip_roll_right_hull.stl"/>
     <mesh name="hip_roll_bracket_right" file="hip_roll_bracket_right.stl"/>
@@ -115,6 +113,8 @@
     <mesh name="hip_roll_bracket_right_c5" file="hip_roll_bracket_right_c5.stl"/>
     <mesh name="hip_roll_bracket_right_c6" file="hip_roll_bracket_right_c6.stl"/>
     <mesh name="hip_roll_bracket_right_c7" file="hip_roll_bracket_right_c7.stl"/>
+    <mesh name="hip_roll_bracket_right_c8" file="hip_roll_bracket_right_c8.stl"/>
+    <mesh name="hip_roll_bracket_right_c9" file="hip_roll_bracket_right_c9.stl"/>
     <mesh name="actuator_hip_pitch_right" file="actuator_hip_pitch_right.stl"/>
     <mesh name="actuator_hip_pitch_right_hull" file="actuator_hip_pitch_right_hull.stl"/>
     <mesh name="link_thigh_right" file="link_thigh_right.stl"/>
@@ -128,8 +128,6 @@
     <mesh name="link_thigh_right_c7" file="link_thigh_right_c7.stl"/>
     <mesh name="link_thigh_right_c8" file="link_thigh_right_c8.stl"/>
     <mesh name="link_thigh_right_c9" file="link_thigh_right_c9.stl"/>
-    <mesh name="link_thigh_right_c10" file="link_thigh_right_c10.stl"/>
-    <mesh name="link_thigh_right_c11" file="link_thigh_right_c11.stl"/>
     <mesh name="actuator_knee_right" file="actuator_knee_right.stl"/>
     <mesh name="actuator_knee_right_hull" file="actuator_knee_right_hull.stl"/>
     <mesh name="link_shank_right" file="link_shank_right.stl"/>
@@ -144,6 +142,7 @@
     <mesh name="link_shank_right_c8" file="link_shank_right_c8.stl"/>
     <mesh name="link_shank_right_c9" file="link_shank_right_c9.stl"/>
     <mesh name="link_shank_right_c10" file="link_shank_right_c10.stl"/>
+    <mesh name="link_shank_right_c11" file="link_shank_right_c11.stl"/>
     <mesh name="actuator_ankle_pitch_right" file="actuator_ankle_pitch_right.stl"/>
     <mesh name="actuator_ankle_pitch_right_hull" file="actuator_ankle_pitch_right_hull.stl"/>
     <mesh name="ankle_bracket_right" file="ankle_bracket_right.stl"/>
@@ -154,9 +153,6 @@
     <mesh name="ankle_bracket_right_c4" file="ankle_bracket_right_c4.stl"/>
     <mesh name="ankle_bracket_right_c5" file="ankle_bracket_right_c5.stl"/>
     <mesh name="ankle_bracket_right_c6" file="ankle_bracket_right_c6.stl"/>
-    <mesh name="ankle_bracket_right_c7" file="ankle_bracket_right_c7.stl"/>
-    <mesh name="ankle_bracket_right_c8" file="ankle_bracket_right_c8.stl"/>
-    <mesh name="ankle_bracket_right_c9" file="ankle_bracket_right_c9.stl"/>
     <mesh name="actuator_ankle_roll_right" file="actuator_ankle_roll_right.stl"/>
     <mesh name="actuator_ankle_roll_right_hull" file="actuator_ankle_roll_right_hull.stl"/>
     <mesh name="foot_right" file="foot_right.stl"/>
@@ -217,6 +213,7 @@
     <mesh name="link_upper_left_c2" file="link_upper_left_c2.stl"/>
     <mesh name="link_upper_left_c3" file="link_upper_left_c3.stl"/>
     <mesh name="link_upper_left_c4" file="link_upper_left_c4.stl"/>
+    <mesh name="link_upper_left_c5" file="link_upper_left_c5.stl"/>
     <mesh name="actuator_shoulder_yaw_left" file="actuator_shoulder_yaw_left.stl"/>
     <mesh name="actuator_shoulder_yaw_left_hull" file="actuator_shoulder_yaw_left_hull.stl"/>
     <mesh name="elbow_bracket_left" file="elbow_bracket_left.stl"/>
@@ -239,14 +236,61 @@
     <mesh name="link_forearm_left_c4" file="link_forearm_left_c4.stl"/>
     <mesh name="actuator_wrist_roll_left" file="actuator_wrist_roll_left.stl"/>
     <mesh name="actuator_wrist_roll_left_hull" file="actuator_wrist_roll_left_hull.stl"/>
-    <mesh name="gripper_palm_left" file="gripper_palm_left.stl"/>
-    <mesh name="gripper_palm_left_hull" file="gripper_palm_left_hull.stl"/>
-    <mesh name="actuator_gripper_left" file="actuator_gripper_left.stl"/>
-    <mesh name="actuator_gripper_left_hull" file="actuator_gripper_left_hull.stl"/>
-    <mesh name="finger_front_left" file="finger_front_left.stl"/>
-    <mesh name="finger_front_left_hull" file="finger_front_left_hull.stl"/>
-    <mesh name="finger_back_left" file="finger_back_left.stl"/>
-    <mesh name="finger_back_left_hull" file="finger_back_left_hull.stl"/>
+    <mesh name="palm_left" file="palm_left.stl"/>
+    <mesh name="palm_left_c0" file="palm_left_c0.stl"/>
+    <mesh name="palm_left_c1" file="palm_left_c1.stl"/>
+    <mesh name="palm_left_c2" file="palm_left_c2.stl"/>
+    <mesh name="palm_left_c3" file="palm_left_c3.stl"/>
+    <mesh name="palm_left_c4" file="palm_left_c4.stl"/>
+    <mesh name="palm_left_c5" file="palm_left_c5.stl"/>
+    <mesh name="palm_left_c6" file="palm_left_c6.stl"/>
+    <mesh name="palm_left_c7" file="palm_left_c7.stl"/>
+    <mesh name="palm_left_c8" file="palm_left_c8.stl"/>
+    <mesh name="palm_left_c9" file="palm_left_c9.stl"/>
+    <mesh name="palm_left_c10" file="palm_left_c10.stl"/>
+    <mesh name="palm_left_c11" file="palm_left_c11.stl"/>
+    <mesh name="actuator_finger_index_mcp_left" file="actuator_finger_index_mcp_left.stl"/>
+    <mesh name="actuator_finger_index_mcp_left_hull" file="actuator_finger_index_mcp_left_hull.stl"/>
+    <mesh name="actuator_finger_middle_mcp_left" file="actuator_finger_middle_mcp_left.stl"/>
+    <mesh name="actuator_finger_middle_mcp_left_hull" file="actuator_finger_middle_mcp_left_hull.stl"/>
+    <mesh name="actuator_finger_ring_mcp_left" file="actuator_finger_ring_mcp_left.stl"/>
+    <mesh name="actuator_finger_ring_mcp_left_hull" file="actuator_finger_ring_mcp_left_hull.stl"/>
+    <mesh name="actuator_finger_little_mcp_left" file="actuator_finger_little_mcp_left.stl"/>
+    <mesh name="actuator_finger_little_mcp_left_hull" file="actuator_finger_little_mcp_left_hull.stl"/>
+    <mesh name="actuator_thumb_rotation_left" file="actuator_thumb_rotation_left.stl"/>
+    <mesh name="actuator_thumb_rotation_left_hull" file="actuator_thumb_rotation_left_hull.stl"/>
+    <mesh name="actuator_thumb_mcp_left" file="actuator_thumb_mcp_left.stl"/>
+    <mesh name="actuator_thumb_mcp_left_hull" file="actuator_thumb_mcp_left_hull.stl"/>
+    <mesh name="finger_index_proximal_left" file="finger_index_proximal_left.stl"/>
+    <mesh name="finger_index_proximal_left_hull" file="finger_index_proximal_left_hull.stl"/>
+    <mesh name="finger_index_middle_left" file="finger_index_middle_left.stl"/>
+    <mesh name="finger_index_middle_left_hull" file="finger_index_middle_left_hull.stl"/>
+    <mesh name="finger_index_distal_left" file="finger_index_distal_left.stl"/>
+    <mesh name="finger_index_distal_left_hull" file="finger_index_distal_left_hull.stl"/>
+    <mesh name="finger_middle_proximal_left" file="finger_middle_proximal_left.stl"/>
+    <mesh name="finger_middle_proximal_left_hull" file="finger_middle_proximal_left_hull.stl"/>
+    <mesh name="finger_middle_middle_left" file="finger_middle_middle_left.stl"/>
+    <mesh name="finger_middle_middle_left_hull" file="finger_middle_middle_left_hull.stl"/>
+    <mesh name="finger_middle_distal_left" file="finger_middle_distal_left.stl"/>
+    <mesh name="finger_middle_distal_left_hull" file="finger_middle_distal_left_hull.stl"/>
+    <mesh name="finger_ring_proximal_left" file="finger_ring_proximal_left.stl"/>
+    <mesh name="finger_ring_proximal_left_hull" file="finger_ring_proximal_left_hull.stl"/>
+    <mesh name="finger_ring_middle_left" file="finger_ring_middle_left.stl"/>
+    <mesh name="finger_ring_middle_left_hull" file="finger_ring_middle_left_hull.stl"/>
+    <mesh name="finger_ring_distal_left" file="finger_ring_distal_left.stl"/>
+    <mesh name="finger_ring_distal_left_hull" file="finger_ring_distal_left_hull.stl"/>
+    <mesh name="finger_little_proximal_left" file="finger_little_proximal_left.stl"/>
+    <mesh name="finger_little_proximal_left_hull" file="finger_little_proximal_left_hull.stl"/>
+    <mesh name="finger_little_middle_left" file="finger_little_middle_left.stl"/>
+    <mesh name="finger_little_middle_left_hull" file="finger_little_middle_left_hull.stl"/>
+    <mesh name="finger_little_distal_left" file="finger_little_distal_left.stl"/>
+    <mesh name="finger_little_distal_left_hull" file="finger_little_distal_left_hull.stl"/>
+    <mesh name="finger_thumb_metacarpal_left" file="finger_thumb_metacarpal_left.stl"/>
+    <mesh name="finger_thumb_metacarpal_left_hull" file="finger_thumb_metacarpal_left_hull.stl"/>
+    <mesh name="finger_thumb_proximal_left" file="finger_thumb_proximal_left.stl"/>
+    <mesh name="finger_thumb_proximal_left_hull" file="finger_thumb_proximal_left_hull.stl"/>
+    <mesh name="finger_thumb_distal_left" file="finger_thumb_distal_left.stl"/>
+    <mesh name="finger_thumb_distal_left_hull" file="finger_thumb_distal_left_hull.stl"/>
     <mesh name="shoulder_bracket_right" file="shoulder_bracket_right.stl"/>
     <mesh name="shoulder_bracket_right_c0" file="shoulder_bracket_right_c0.stl"/>
     <mesh name="shoulder_bracket_right_c1" file="shoulder_bracket_right_c1.stl"/>
@@ -263,6 +307,7 @@
     <mesh name="link_upper_right_c3" file="link_upper_right_c3.stl"/>
     <mesh name="link_upper_right_c4" file="link_upper_right_c4.stl"/>
     <mesh name="link_upper_right_c5" file="link_upper_right_c5.stl"/>
+    <mesh name="link_upper_right_c6" file="link_upper_right_c6.stl"/>
     <mesh name="actuator_shoulder_yaw_right" file="actuator_shoulder_yaw_right.stl"/>
     <mesh name="actuator_shoulder_yaw_right_hull" file="actuator_shoulder_yaw_right_hull.stl"/>
     <mesh name="elbow_bracket_right" file="elbow_bracket_right.stl"/>
@@ -286,14 +331,61 @@
     <mesh name="link_forearm_right_c4" file="link_forearm_right_c4.stl"/>
     <mesh name="actuator_wrist_roll_right" file="actuator_wrist_roll_right.stl"/>
     <mesh name="actuator_wrist_roll_right_hull" file="actuator_wrist_roll_right_hull.stl"/>
-    <mesh name="gripper_palm_right" file="gripper_palm_right.stl"/>
-    <mesh name="gripper_palm_right_hull" file="gripper_palm_right_hull.stl"/>
-    <mesh name="actuator_gripper_right" file="actuator_gripper_right.stl"/>
-    <mesh name="actuator_gripper_right_hull" file="actuator_gripper_right_hull.stl"/>
-    <mesh name="finger_front_right" file="finger_front_right.stl"/>
-    <mesh name="finger_front_right_hull" file="finger_front_right_hull.stl"/>
-    <mesh name="finger_back_right" file="finger_back_right.stl"/>
-    <mesh name="finger_back_right_hull" file="finger_back_right_hull.stl"/>
+    <mesh name="palm_right" file="palm_right.stl"/>
+    <mesh name="palm_right_c0" file="palm_right_c0.stl"/>
+    <mesh name="palm_right_c1" file="palm_right_c1.stl"/>
+    <mesh name="palm_right_c2" file="palm_right_c2.stl"/>
+    <mesh name="palm_right_c3" file="palm_right_c3.stl"/>
+    <mesh name="palm_right_c4" file="palm_right_c4.stl"/>
+    <mesh name="palm_right_c5" file="palm_right_c5.stl"/>
+    <mesh name="palm_right_c6" file="palm_right_c6.stl"/>
+    <mesh name="palm_right_c7" file="palm_right_c7.stl"/>
+    <mesh name="palm_right_c8" file="palm_right_c8.stl"/>
+    <mesh name="palm_right_c9" file="palm_right_c9.stl"/>
+    <mesh name="palm_right_c10" file="palm_right_c10.stl"/>
+    <mesh name="palm_right_c11" file="palm_right_c11.stl"/>
+    <mesh name="actuator_finger_index_mcp_right" file="actuator_finger_index_mcp_right.stl"/>
+    <mesh name="actuator_finger_index_mcp_right_hull" file="actuator_finger_index_mcp_right_hull.stl"/>
+    <mesh name="actuator_finger_middle_mcp_right" file="actuator_finger_middle_mcp_right.stl"/>
+    <mesh name="actuator_finger_middle_mcp_right_hull" file="actuator_finger_middle_mcp_right_hull.stl"/>
+    <mesh name="actuator_finger_ring_mcp_right" file="actuator_finger_ring_mcp_right.stl"/>
+    <mesh name="actuator_finger_ring_mcp_right_hull" file="actuator_finger_ring_mcp_right_hull.stl"/>
+    <mesh name="actuator_finger_little_mcp_right" file="actuator_finger_little_mcp_right.stl"/>
+    <mesh name="actuator_finger_little_mcp_right_hull" file="actuator_finger_little_mcp_right_hull.stl"/>
+    <mesh name="actuator_thumb_rotation_right" file="actuator_thumb_rotation_right.stl"/>
+    <mesh name="actuator_thumb_rotation_right_hull" file="actuator_thumb_rotation_right_hull.stl"/>
+    <mesh name="actuator_thumb_mcp_right" file="actuator_thumb_mcp_right.stl"/>
+    <mesh name="actuator_thumb_mcp_right_hull" file="actuator_thumb_mcp_right_hull.stl"/>
+    <mesh name="finger_index_proximal_right" file="finger_index_proximal_right.stl"/>
+    <mesh name="finger_index_proximal_right_hull" file="finger_index_proximal_right_hull.stl"/>
+    <mesh name="finger_index_middle_right" file="finger_index_middle_right.stl"/>
+    <mesh name="finger_index_middle_right_hull" file="finger_index_middle_right_hull.stl"/>
+    <mesh name="finger_index_distal_right" file="finger_index_distal_right.stl"/>
+    <mesh name="finger_index_distal_right_hull" file="finger_index_distal_right_hull.stl"/>
+    <mesh name="finger_middle_proximal_right" file="finger_middle_proximal_right.stl"/>
+    <mesh name="finger_middle_proximal_right_hull" file="finger_middle_proximal_right_hull.stl"/>
+    <mesh name="finger_middle_middle_right" file="finger_middle_middle_right.stl"/>
+    <mesh name="finger_middle_middle_right_hull" file="finger_middle_middle_right_hull.stl"/>
+    <mesh name="finger_middle_distal_right" file="finger_middle_distal_right.stl"/>
+    <mesh name="finger_middle_distal_right_hull" file="finger_middle_distal_right_hull.stl"/>
+    <mesh name="finger_ring_proximal_right" file="finger_ring_proximal_right.stl"/>
+    <mesh name="finger_ring_proximal_right_hull" file="finger_ring_proximal_right_hull.stl"/>
+    <mesh name="finger_ring_middle_right" file="finger_ring_middle_right.stl"/>
+    <mesh name="finger_ring_middle_right_hull" file="finger_ring_middle_right_hull.stl"/>
+    <mesh name="finger_ring_distal_right" file="finger_ring_distal_right.stl"/>
+    <mesh name="finger_ring_distal_right_hull" file="finger_ring_distal_right_hull.stl"/>
+    <mesh name="finger_little_proximal_right" file="finger_little_proximal_right.stl"/>
+    <mesh name="finger_little_proximal_right_hull" file="finger_little_proximal_right_hull.stl"/>
+    <mesh name="finger_little_middle_right" file="finger_little_middle_right.stl"/>
+    <mesh name="finger_little_middle_right_hull" file="finger_little_middle_right_hull.stl"/>
+    <mesh name="finger_little_distal_right" file="finger_little_distal_right.stl"/>
+    <mesh name="finger_little_distal_right_hull" file="finger_little_distal_right_hull.stl"/>
+    <mesh name="finger_thumb_metacarpal_right" file="finger_thumb_metacarpal_right.stl"/>
+    <mesh name="finger_thumb_metacarpal_right_hull" file="finger_thumb_metacarpal_right_hull.stl"/>
+    <mesh name="finger_thumb_proximal_right" file="finger_thumb_proximal_right.stl"/>
+    <mesh name="finger_thumb_proximal_right_hull" file="finger_thumb_proximal_right_hull.stl"/>
+    <mesh name="finger_thumb_distal_right" file="finger_thumb_distal_right.stl"/>
+    <mesh name="finger_thumb_distal_right_hull" file="finger_thumb_distal_right_hull.stl"/>
     <mesh name="neck_bracket" file="neck_bracket.stl"/>
     <mesh name="neck_bracket_c0" file="neck_bracket_c0.stl"/>
     <mesh name="neck_bracket_c1" file="neck_bracket_c1.stl"/>
@@ -321,13 +413,27 @@
     <mesh name="head_c9" file="head_c9.stl"/>
     <mesh name="head_c10" file="head_c10.stl"/>
     <mesh name="head_c11" file="head_c11.stl"/>
+    <mesh name="face_bezel" file="face_bezel.stl"/>
+    <mesh name="face_bezel_c0" file="face_bezel_c0.stl"/>
+    <mesh name="face_bezel_c1" file="face_bezel_c1.stl"/>
+    <mesh name="face_bezel_c2" file="face_bezel_c2.stl"/>
+    <mesh name="face_bezel_c3" file="face_bezel_c3.stl"/>
+    <mesh name="face_bezel_c4" file="face_bezel_c4.stl"/>
+    <mesh name="face_bezel_c5" file="face_bezel_c5.stl"/>
+    <mesh name="face_bezel_c6" file="face_bezel_c6.stl"/>
+    <mesh name="display_panel" file="display_panel.stl"/>
+    <mesh name="display_panel_hull" file="display_panel_hull.stl"/>
+    <mesh name="display_face" file="display_face.stl"/>
+    <mesh name="display_face_hull" file="display_face_hull.stl"/>
+    <mesh name="display_driver" file="display_driver.stl"/>
+    <mesh name="display_driver_hull" file="display_driver_hull.stl"/>
     <mesh name="camera_head" file="camera_head.stl"/>
     <mesh name="camera_head_hull" file="camera_head_hull.stl"/>
   </asset>
   <worldbody>
-    <body name="pelvis" pos="-0.058375 0 0.683614" childclass="humanoid">
+    <body name="pelvis" pos="-0.084375 0 0.713614" childclass="humanoid">
       <freejoint name="root"/>
-      <inertial pos="-1.38778e-17 -4.83425e-18 0.00624831" mass="5.642" fullinertia="0.0694012 0.0152278 0.0703333 1.36262e-18 -3.84113e-17 -1.15815e-17"/>
+      <inertial pos="-1.38778e-17 8.52105e-20 0.00624831" mass="5.642" fullinertia="0.0694012 0.0152278 0.0703333 5.01054e-19 -1.16986e-17 6.0411e-18"/>
       <geom name="pelvis_visual" class="visual" mesh="pelvis"/>
       <geom name="actuator_hip_yaw_left_visual" class="visual" mesh="actuator_hip_yaw_left"/>
       <geom name="actuator_hip_yaw_right_visual" class="visual" mesh="actuator_hip_yaw_right"/>
@@ -349,7 +455,7 @@
       <geom name="actuator_waist_yaw" class="collision" mesh="actuator_waist_yaw_hull"/>
       <body name="hip_yaw_bracket_left" pos="-2.5e-05 0.11 -0.0110139">
         <joint name="hip_yaw_left" type="hinge" axis="0 0 1" range="-0.523599 0.523599" armature="0.04539" damping="1.29045" actuatorfrcrange="-200 200"/>
-        <inertial pos="-0.0567003 1.10467e-14 -0.111819" mass="1.843" fullinertia="0.00438469 0.00335407 0.00269955 5.01183e-16 -0.000231322 -3.71648e-16"/>
+        <inertial pos="-0.0445698 -2.53825e-14 -0.113064" mass="2.681" fullinertia="0.00507665 0.00486598 0.00403786 2.4719e-15 -0.000161743 1.16178e-15"/>
         <geom name="hip_yaw_bracket_left_visual" class="visual" mesh="hip_yaw_bracket_left"/>
         <geom name="actuator_hip_roll_left_visual" class="visual" mesh="actuator_hip_roll_left"/>
         <geom name="hip_yaw_bracket_left_c0" class="collision" mesh="hip_yaw_bracket_left_c0"/>
@@ -358,10 +464,11 @@
         <geom name="hip_yaw_bracket_left_c3" class="collision" mesh="hip_yaw_bracket_left_c3"/>
         <geom name="hip_yaw_bracket_left_c4" class="collision" mesh="hip_yaw_bracket_left_c4"/>
         <geom name="hip_yaw_bracket_left_c5" class="collision" mesh="hip_yaw_bracket_left_c5"/>
+        <geom name="hip_yaw_bracket_left_c6" class="collision" mesh="hip_yaw_bracket_left_c6"/>
         <geom name="actuator_hip_roll_left" class="collision" mesh="actuator_hip_roll_left_hull"/>
-        <body name="hip_roll_bracket_left" pos="-0.0584 0 -0.1196">
-          <joint name="hip_roll_left" type="hinge" axis="1 0 0" range="-0.436332 0.785398" armature="0.04539" damping="1.29045" actuatorfrcrange="-200 200"/>
-          <inertial pos="0.105503 -1.38778e-17 0.00209218" mass="1.907" fullinertia="0.00288773 0.00605973 0.00464901 -1.46198e-19 -0.000102643 6.46712e-18"/>
+        <body name="hip_roll_bracket_left" pos="-0.0454 0 -0.1196">
+          <joint name="hip_roll_left" type="hinge" axis="1 0 0" range="-0.436332 0.785398" armature="1.31769" damping="2.712" actuatorfrcrange="-142 142"/>
+          <inertial pos="0.11844 -1.38778e-17 0.00199676" mass="1.892" fullinertia="0.00280757 0.00633909 0.00491754 6.78905e-19 -0.00015614 -2.29595e-18"/>
           <geom name="hip_roll_bracket_left_visual" class="visual" mesh="hip_roll_bracket_left"/>
           <geom name="actuator_hip_pitch_left_visual" class="visual" mesh="actuator_hip_pitch_left"/>
           <geom name="hip_roll_bracket_left_c0" class="collision" mesh="hip_roll_bracket_left_c0"/>
@@ -375,9 +482,9 @@
           <geom name="hip_roll_bracket_left_c8" class="collision" mesh="hip_roll_bracket_left_c8"/>
           <geom name="hip_roll_bracket_left_c9" class="collision" mesh="hip_roll_bracket_left_c9"/>
           <geom name="actuator_hip_pitch_left" class="collision" mesh="actuator_hip_pitch_left_hull"/>
-          <body name="link_thigh_left" pos="0.1168 0 0">
+          <body name="link_thigh_left" pos="0.1298 0 0">
             <joint name="hip_pitch_left" type="hinge" axis="0 1 0" range="-1.91986 0.523599" armature="0.04539" damping="1.29045" actuatorfrcrange="-200 200"/>
-            <inertial pos="0.00128276 0 -0.177593" mass="1.986" fullinertia="0.00846465 0.00952019 0.00270944 -2.59582e-19 -6.26149e-05 -5.03713e-18"/>
+            <inertial pos="0.00128276 0 -0.177593" mass="1.986" fullinertia="0.00846465 0.00952019 0.00270944 -3.52277e-19 -6.26149e-05 2.72492e-18"/>
             <geom name="link_thigh_left_visual" class="visual" mesh="link_thigh_left"/>
             <geom name="actuator_knee_left_visual" class="visual" mesh="actuator_knee_left"/>
             <geom name="link_thigh_left_c0" class="collision" mesh="link_thigh_left_c0"/>
@@ -393,7 +500,7 @@
             <geom name="actuator_knee_left" class="collision" mesh="actuator_knee_left_hull"/>
             <body name="link_shank_left" pos="0 0 -0.2">
               <joint name="knee_left" type="hinge" axis="0 1 0" range="0 2.35619" armature="0.04539" damping="1.29045" actuatorfrcrange="-200 200"/>
-              <inertial pos="-1.04258e-17 -1.38778e-17 -0.174093" mass="1.807" fullinertia="0.00773208 0.00786097 0.00211024 -9.0011e-20 1.11813e-19 -7.20818e-18"/>
+              <inertial pos="-1.03027e-17 -2.77556e-17 -0.176975" mass="2.035" fullinertia="0.00851993 0.00969884 0.00286523 -2.81605e-19 9.09381e-19 -6.25806e-18"/>
               <geom name="link_shank_left_visual" class="visual" mesh="link_shank_left"/>
               <geom name="actuator_ankle_pitch_left_visual" class="visual" mesh="actuator_ankle_pitch_left"/>
               <geom name="link_shank_left_c0" class="collision" mesh="link_shank_left_c0"/>
@@ -407,11 +514,10 @@
               <geom name="link_shank_left_c8" class="collision" mesh="link_shank_left_c8"/>
               <geom name="link_shank_left_c9" class="collision" mesh="link_shank_left_c9"/>
               <geom name="link_shank_left_c10" class="collision" mesh="link_shank_left_c10"/>
-              <geom name="link_shank_left_c11" class="collision" mesh="link_shank_left_c11"/>
               <geom name="actuator_ankle_pitch_left" class="collision" mesh="actuator_ankle_pitch_left_hull"/>
               <body name="ankle_bracket_left" pos="0 0 -0.2">
-                <joint name="ankle_pitch_left" type="hinge" axis="0 1 0" range="-0.698132 0.698132" armature="0.0223274" damping="0.394754" actuatorfrcrange="-105 105"/>
-                <inertial pos="-1.77951e-17 -1.38778e-17 -0.0875013" mass="0.976" fullinertia="0.0016868 0.00151638 0.000957666 -1.70661e-20 4.38442e-19 -2.12061e-19"/>
+                <joint name="ankle_pitch_left" type="hinge" axis="0 1 0" range="-0.698132 0.698132" armature="0.04539" damping="1.29045" actuatorfrcrange="-200 200"/>
+                <inertial pos="-6.85976e-18 1.38778e-17 -0.108819" mass="1.579" fullinertia="0.00370414 0.00352238 0.00185583 -3.39017e-21 4.58205e-19 7.74735e-19"/>
                 <geom name="ankle_bracket_left_visual" class="visual" mesh="ankle_bracket_left"/>
                 <geom name="actuator_ankle_roll_left_visual" class="visual" mesh="actuator_ankle_roll_left"/>
                 <geom name="ankle_bracket_left_c0" class="collision" mesh="ankle_bracket_left_c0"/>
@@ -421,13 +527,10 @@
                 <geom name="ankle_bracket_left_c4" class="collision" mesh="ankle_bracket_left_c4"/>
                 <geom name="ankle_bracket_left_c5" class="collision" mesh="ankle_bracket_left_c5"/>
                 <geom name="ankle_bracket_left_c6" class="collision" mesh="ankle_bracket_left_c6"/>
-                <geom name="ankle_bracket_left_c7" class="collision" mesh="ankle_bracket_left_c7"/>
-                <geom name="ankle_bracket_left_c8" class="collision" mesh="ankle_bracket_left_c8"/>
-                <geom name="ankle_bracket_left_c9" class="collision" mesh="ankle_bracket_left_c9"/>
                 <geom name="actuator_ankle_roll_left" class="collision" mesh="actuator_ankle_roll_left_hull"/>
-                <body name="foot_left" pos="0 0 -0.098">
-                  <joint name="ankle_roll_left" type="hinge" axis="1 0 0" range="-0.436332 0.436332" armature="0.00908343" damping="0.187241" actuatorfrcrange="-60 60"/>
-                  <inertial pos="-0.0182439 -9.71445e-17 -0.0357139" mass="0.226" fullinertia="0.000336827 0.000909823 0.000963388 6.86763e-20 -5.47802e-05 -2.06029e-19"/>
+                <body name="foot_left" pos="0 0 -0.12">
+                  <joint name="ankle_roll_left" type="hinge" axis="1 0 0" range="-0.436332 0.436332" armature="0.0223274" damping="0.394754" actuatorfrcrange="-105 105"/>
+                  <inertial pos="-0.016561 -4.16334e-17 -0.0376727" mass="0.248" fullinertia="0.000467319 0.00107961 0.00105907 -1.36819e-19 -7.93795e-05 -2.73639e-19"/>
                   <geom name="foot_left_visual" class="visual" mesh="foot_left"/>
                   <geom name="foot_left_c0" class="collision" mesh="foot_left_c0"/>
                   <geom name="foot_left_c1" class="collision" mesh="foot_left_c1"/>
@@ -440,7 +543,7 @@
       </body>
       <body name="hip_yaw_bracket_right" pos="-2.5e-05 -0.11 -0.0110139">
         <joint name="hip_yaw_right" type="hinge" axis="0 0 1" range="-0.523599 0.523599" armature="0.04539" damping="1.29045" actuatorfrcrange="-200 200"/>
-        <inertial pos="-0.0567003 -3.747e-15 -0.111819" mass="1.843" fullinertia="0.00438469 0.00335407 0.00269955 -1.76015e-16 -0.000231322 1.26431e-16"/>
+        <inertial pos="-0.0445698 1.38778e-15 -0.113064" mass="2.681" fullinertia="0.00507665 0.00486598 0.00403786 4.80858e-15 -0.000161743 -5.77878e-17"/>
         <geom name="hip_yaw_bracket_right_visual" class="visual" mesh="hip_yaw_bracket_right"/>
         <geom name="actuator_hip_roll_right_visual" class="visual" mesh="actuator_hip_roll_right"/>
         <geom name="hip_yaw_bracket_right_c0" class="collision" mesh="hip_yaw_bracket_right_c0"/>
@@ -449,10 +552,11 @@
         <geom name="hip_yaw_bracket_right_c3" class="collision" mesh="hip_yaw_bracket_right_c3"/>
         <geom name="hip_yaw_bracket_right_c4" class="collision" mesh="hip_yaw_bracket_right_c4"/>
         <geom name="hip_yaw_bracket_right_c5" class="collision" mesh="hip_yaw_bracket_right_c5"/>
+        <geom name="hip_yaw_bracket_right_c6" class="collision" mesh="hip_yaw_bracket_right_c6"/>
         <geom name="actuator_hip_roll_right" class="collision" mesh="actuator_hip_roll_right_hull"/>
-        <body name="hip_roll_bracket_right" pos="-0.0584 0 -0.1196">
-          <joint name="hip_roll_right" type="hinge" axis="1 0 0" range="-0.785398 0.436332" armature="0.04539" damping="1.29045" actuatorfrcrange="-200 200"/>
-          <inertial pos="0.105503 1.38778e-17 0.00209218" mass="1.907" fullinertia="0.00288773 0.00605973 0.00464901 -8.81487e-19 -0.000102643 -6.47986e-18"/>
+        <body name="hip_roll_bracket_right" pos="-0.0454 0 -0.1196">
+          <joint name="hip_roll_right" type="hinge" axis="1 0 0" range="-0.785398 0.436332" armature="1.31769" damping="2.712" actuatorfrcrange="-142 142"/>
+          <inertial pos="0.11844 1.38778e-17 0.00199676" mass="1.892" fullinertia="0.00280757 0.00633909 0.00491754 -1.28055e-19 -0.00015614 -6.06352e-20"/>
           <geom name="hip_roll_bracket_right_visual" class="visual" mesh="hip_roll_bracket_right"/>
           <geom name="actuator_hip_pitch_right_visual" class="visual" mesh="actuator_hip_pitch_right"/>
           <geom name="hip_roll_bracket_right_c0" class="collision" mesh="hip_roll_bracket_right_c0"/>
@@ -463,10 +567,12 @@
           <geom name="hip_roll_bracket_right_c5" class="collision" mesh="hip_roll_bracket_right_c5"/>
           <geom name="hip_roll_bracket_right_c6" class="collision" mesh="hip_roll_bracket_right_c6"/>
           <geom name="hip_roll_bracket_right_c7" class="collision" mesh="hip_roll_bracket_right_c7"/>
+          <geom name="hip_roll_bracket_right_c8" class="collision" mesh="hip_roll_bracket_right_c8"/>
+          <geom name="hip_roll_bracket_right_c9" class="collision" mesh="hip_roll_bracket_right_c9"/>
           <geom name="actuator_hip_pitch_right" class="collision" mesh="actuator_hip_pitch_right_hull"/>
-          <body name="link_thigh_right" pos="0.1168 0 0">
+          <body name="link_thigh_right" pos="0.1298 0 0">
             <joint name="hip_pitch_right" type="hinge" axis="0 1 0" range="-1.91986 0.523599" armature="0.04539" damping="1.29045" actuatorfrcrange="-200 200"/>
-            <inertial pos="0.00128276 1.38778e-17 -0.177593" mass="1.986" fullinertia="0.00846465 0.00952019 0.00270944 -3.89859e-19 -6.26149e-05 1.62991e-18"/>
+            <inertial pos="0.00128276 1.38778e-17 -0.177593" mass="1.986" fullinertia="0.00846465 0.00952019 0.00270944 -3.31469e-19 -6.26149e-05 -1.05231e-17"/>
             <geom name="link_thigh_right_visual" class="visual" mesh="link_thigh_right"/>
             <geom name="actuator_knee_right_visual" class="visual" mesh="actuator_knee_right"/>
             <geom name="link_thigh_right_c0" class="collision" mesh="link_thigh_right_c0"/>
@@ -479,12 +585,10 @@
             <geom name="link_thigh_right_c7" class="collision" mesh="link_thigh_right_c7"/>
             <geom name="link_thigh_right_c8" class="collision" mesh="link_thigh_right_c8"/>
             <geom name="link_thigh_right_c9" class="collision" mesh="link_thigh_right_c9"/>
-            <geom name="link_thigh_right_c10" class="collision" mesh="link_thigh_right_c10"/>
-            <geom name="link_thigh_right_c11" class="collision" mesh="link_thigh_right_c11"/>
             <geom name="actuator_knee_right" class="collision" mesh="actuator_knee_right_hull"/>
             <body name="link_shank_right" pos="0 0 -0.2">
               <joint name="knee_right" type="hinge" axis="0 1 0" range="0 2.35619" armature="0.04539" damping="1.29045" actuatorfrcrange="-200 200"/>
-              <inertial pos="-1.05739e-17 2.77556e-17 -0.174093" mass="1.807" fullinertia="0.00773208 0.00786097 0.00211024 -5.14488e-20 -1.89252e-19 -1.28304e-18"/>
+              <inertial pos="-1.34922e-17 2.77556e-17 -0.176975" mass="2.035" fullinertia="0.00851993 0.00969884 0.00286523 -3.26218e-19 4.88628e-19 -3.99873e-18"/>
               <geom name="link_shank_right_visual" class="visual" mesh="link_shank_right"/>
               <geom name="actuator_ankle_pitch_right_visual" class="visual" mesh="actuator_ankle_pitch_right"/>
               <geom name="link_shank_right_c0" class="collision" mesh="link_shank_right_c0"/>
@@ -498,10 +602,11 @@
               <geom name="link_shank_right_c8" class="collision" mesh="link_shank_right_c8"/>
               <geom name="link_shank_right_c9" class="collision" mesh="link_shank_right_c9"/>
               <geom name="link_shank_right_c10" class="collision" mesh="link_shank_right_c10"/>
+              <geom name="link_shank_right_c11" class="collision" mesh="link_shank_right_c11"/>
               <geom name="actuator_ankle_pitch_right" class="collision" mesh="actuator_ankle_pitch_right_hull"/>
               <body name="ankle_bracket_right" pos="0 0 -0.2">
-                <joint name="ankle_pitch_right" type="hinge" axis="0 1 0" range="-0.698132 0.698132" armature="0.0223274" damping="0.394754" actuatorfrcrange="-105 105"/>
-                <inertial pos="-1.77247e-17 1.38778e-17 -0.0875013" mass="0.976" fullinertia="0.0016868 0.00151638 0.000957666 -2.64436e-21 4.46796e-19 -2.59702e-19"/>
+                <joint name="ankle_pitch_right" type="hinge" axis="0 1 0" range="-0.698132 0.698132" armature="0.04539" damping="1.29045" actuatorfrcrange="-200 200"/>
+                <inertial pos="-6.93174e-18 -1.38778e-17 -0.108819" mass="1.579" fullinertia="0.00370414 0.00352238 0.00185583 -4.53028e-20 4.96108e-19 2.09423e-19"/>
                 <geom name="ankle_bracket_right_visual" class="visual" mesh="ankle_bracket_right"/>
                 <geom name="actuator_ankle_roll_right_visual" class="visual" mesh="actuator_ankle_roll_right"/>
                 <geom name="ankle_bracket_right_c0" class="collision" mesh="ankle_bracket_right_c0"/>
@@ -511,13 +616,10 @@
                 <geom name="ankle_bracket_right_c4" class="collision" mesh="ankle_bracket_right_c4"/>
                 <geom name="ankle_bracket_right_c5" class="collision" mesh="ankle_bracket_right_c5"/>
                 <geom name="ankle_bracket_right_c6" class="collision" mesh="ankle_bracket_right_c6"/>
-                <geom name="ankle_bracket_right_c7" class="collision" mesh="ankle_bracket_right_c7"/>
-                <geom name="ankle_bracket_right_c8" class="collision" mesh="ankle_bracket_right_c8"/>
-                <geom name="ankle_bracket_right_c9" class="collision" mesh="ankle_bracket_right_c9"/>
                 <geom name="actuator_ankle_roll_right" class="collision" mesh="actuator_ankle_roll_right_hull"/>
-                <body name="foot_right" pos="0 0 -0.098">
-                  <joint name="ankle_roll_right" type="hinge" axis="1 0 0" range="-0.436332 0.436332" armature="0.00908343" damping="0.187241" actuatorfrcrange="-60 60"/>
-                  <inertial pos="-0.0182439 -2.77556e-17 -0.0357139" mass="0.226" fullinertia="0.000336827 0.000909823 0.000963388 -4.12058e-19 -5.47802e-05 2.06029e-19"/>
+                <body name="foot_right" pos="0 0 -0.12">
+                  <joint name="ankle_roll_right" type="hinge" axis="1 0 0" range="-0.436332 0.436332" armature="0.0223274" damping="0.394754" actuatorfrcrange="-105 105"/>
+                  <inertial pos="-0.016561 2.77556e-17 -0.0376727" mass="0.248" fullinertia="0.000467319 0.00107961 0.00105907 2.73639e-19 -7.93795e-05 1.36819e-19"/>
                   <geom name="foot_right_visual" class="visual" mesh="foot_right"/>
                   <geom name="foot_right_c0" class="collision" mesh="foot_right_c0"/>
                   <geom name="foot_right_c1" class="collision" mesh="foot_right_c1"/>
@@ -530,7 +632,7 @@
       </body>
       <body name="torso" pos="-2.5e-05 0 0.108286">
         <joint name="waist_yaw" type="hinge" axis="0 0 1" range="-1.5708 1.5708" armature="0.00908343" damping="0.187241" actuatorfrcrange="-60 60"/>
-        <inertial pos="2.5e-05 5.80577e-18 0.15149" mass="4.7825" fullinertia="0.170797 0.0579765 0.124935 -5.48083e-19 1.06601e-18 2.78073e-17"/>
+        <inertial pos="2.5e-05 5.80405e-18 0.15149" mass="4.7825" fullinertia="0.170797 0.0579765 0.124935 7.29613e-19 -2.75107e-17 -6.88616e-18"/>
         <geom name="torso_visual" class="visual" mesh="torso"/>
         <geom name="battery_visual" class="visual" mesh="battery"/>
         <geom name="driver_board_visual" class="visual" mesh="driver_board"/>
@@ -572,7 +674,7 @@
         <geom name="actuator_neck_yaw" class="collision" mesh="actuator_neck_yaw_hull"/>
         <body name="shoulder_bracket_left" pos="0 0.2415 0.256">
           <joint name="shoulder_pitch_left" type="hinge" axis="0 1 0" range="-3.14159 1.0472" armature="0.00908343" damping="0.187241" actuatorfrcrange="-60 60"/>
-          <inertial pos="2.5e-05 0.0018668 -0.0844101" mass="0.892" fullinertia="0.00100995 0.000950065 0.000741929 5.23174e-20 3.40494e-20 -0.000107183"/>
+          <inertial pos="2.5e-05 0.0018668 -0.0844101" mass="0.892" fullinertia="0.00100995 0.000950065 0.000741929 -3.47992e-20 -2.89323e-19 -0.000107183"/>
           <geom name="shoulder_bracket_left_visual" class="visual" mesh="shoulder_bracket_left"/>
           <geom name="actuator_shoulder_roll_left_visual" class="visual" mesh="actuator_shoulder_roll_left"/>
           <geom name="shoulder_bracket_left_c0" class="collision" mesh="shoulder_bracket_left_c0"/>
@@ -584,7 +686,7 @@
           <geom name="actuator_shoulder_roll_left" class="collision" mesh="actuator_shoulder_roll_left_hull"/>
           <body name="link_upper_left" pos="0 0 -0.089">
             <joint name="shoulder_roll_left" type="hinge" axis="1 0 0" range="0 1.5708" armature="0.00908343" damping="0.187241" actuatorfrcrange="-60 60"/>
-            <inertial pos="2.5e-05 -4.4298e-05 -0.0984107" mass="0.569" fullinertia="0.00126001 0.00136536 0.000387524 -1.85876e-19 -2.1469e-18 -9.84826e-22"/>
+            <inertial pos="2.5e-05 -4.4298e-05 -0.0984107" mass="0.569" fullinertia="0.00126001 0.00136536 0.000387524 -1.44804e-19 -2.48161e-18 1.6995e-17"/>
             <geom name="link_upper_left_visual" class="visual" mesh="link_upper_left"/>
             <geom name="actuator_shoulder_yaw_left_visual" class="visual" mesh="actuator_shoulder_yaw_left"/>
             <geom name="link_upper_left_c0" class="collision" mesh="link_upper_left_c0"/>
@@ -592,10 +694,11 @@
             <geom name="link_upper_left_c2" class="collision" mesh="link_upper_left_c2"/>
             <geom name="link_upper_left_c3" class="collision" mesh="link_upper_left_c3"/>
             <geom name="link_upper_left_c4" class="collision" mesh="link_upper_left_c4"/>
+            <geom name="link_upper_left_c5" class="collision" mesh="link_upper_left_c5"/>
             <geom name="actuator_shoulder_yaw_left" class="collision" mesh="actuator_shoulder_yaw_left_hull"/>
             <body name="elbow_bracket_left" pos="0 0 -0.1565">
               <joint name="shoulder_yaw_left" type="hinge" axis="0 0 1" range="-1.5708 1.5708" armature="0.00635105" damping="0.195588" actuatorfrcrange="-34 34"/>
-              <inertial pos="2.5e-05 -4.4298e-05 -0.0414107" mass="0.404" fullinertia="0.000227675 0.000189636 0.000208545 -7.96504e-20 2.95148e-20 -6.33051e-20"/>
+              <inertial pos="2.5e-05 -4.4298e-05 -0.0414107" mass="0.404" fullinertia="0.000227675 0.000189636 0.000208545 -1.19899e-19 -1.4566e-19 -2.25211e-18"/>
               <geom name="elbow_bracket_left_visual" class="visual" mesh="elbow_bracket_left"/>
               <geom name="actuator_elbow_left_visual" class="visual" mesh="actuator_elbow_left"/>
               <geom name="elbow_bracket_left_c0" class="collision" mesh="elbow_bracket_left_c0"/>
@@ -610,7 +713,7 @@
               <geom name="actuator_elbow_left" class="collision" mesh="actuator_elbow_left_hull"/>
               <body name="link_forearm_left" pos="0 0 -0.0445">
                 <joint name="elbow_left" type="hinge" axis="0 1 0" range="-2.0944 0" armature="0.00635105" damping="0.195588" actuatorfrcrange="-34 34"/>
-                <inertial pos="2.5e-05 -4.4298e-05 -0.123953" mass="0.3385" fullinertia="0.00146203 0.00133679 0.00021283 2.32869e-20 -4.6539e-20 -8.26926e-18"/>
+                <inertial pos="2.5e-05 -4.4298e-05 -0.102986" mass="0.2675" fullinertia="0.000858539 0.000760147 0.000167385 -2.62642e-20 5.64642e-20 -1.30697e-17"/>
                 <geom name="link_forearm_left_visual" class="visual" mesh="link_forearm_left"/>
                 <geom name="actuator_wrist_roll_left_visual" class="visual" mesh="actuator_wrist_roll_left"/>
                 <geom name="link_forearm_left_c0" class="collision" mesh="link_forearm_left_c0"/>
@@ -619,24 +722,123 @@
                 <geom name="link_forearm_left_c3" class="collision" mesh="link_forearm_left_c3"/>
                 <geom name="link_forearm_left_c4" class="collision" mesh="link_forearm_left_c4"/>
                 <geom name="actuator_wrist_roll_left" class="collision" mesh="actuator_wrist_roll_left_hull"/>
-                <body name="gripper_palm_left" pos="0 0 -0.2252">
+                <body name="palm_left" pos="0 0 -0.1852">
                   <joint name="wrist_roll_left" type="hinge" axis="0 0 1" range="-2.61799 2.61799" armature="0.0256676" damping="0.0311944" actuatorfrcrange="-4.9 4.9"/>
-                  <inertial pos="2.5e-05 0.0288816 -0.0154867" mass="0.081" fullinertia="5.11829e-05 2.10378e-05 5.95028e-05 -8.84745e-21 2.04973e-20 7.1447e-06"/>
-                  <geom name="gripper_palm_left_visual" class="visual" mesh="gripper_palm_left"/>
-                  <geom name="actuator_gripper_left_visual" class="visual" mesh="actuator_gripper_left"/>
-                  <geom name="gripper_palm_left" class="collision" mesh="gripper_palm_left_hull"/>
-                  <geom name="actuator_gripper_left" class="collision" mesh="actuator_gripper_left_hull"/>
-                  <body name="finger_front_left" pos="0.011 0 -0.017">
-                    <joint name="gripper_left" type="slide" axis="1 0 0" range="0 0.02" armature="189.492" damping="311.944" actuatorfrcrange="-294 294"/>
-                    <inertial pos="2.5e-05 -4.4298e-05 -0.0300361" mass="0.01" fullinertia="3.75e-06 3.08333e-06 8.33333e-07 -2.12003e-22 2.71376e-24 -2.91148e-23"/>
-                    <geom name="finger_front_left_visual" class="visual" mesh="finger_front_left"/>
-                    <geom name="finger_front_left" class="collision" mesh="finger_front_left_hull"/>
+                  <inertial pos="0.00428445 -4.4298e-05 -0.05721" mass="0.1164" fullinertia="6.69231e-05 0.000114564 6.56464e-05 5.31357e-21 -6.96548e-06 6.53219e-18"/>
+                  <geom name="palm_left_visual" class="visual" mesh="palm_left"/>
+                  <geom name="actuator_finger_index_mcp_left_visual" class="visual" mesh="actuator_finger_index_mcp_left"/>
+                  <geom name="actuator_finger_middle_mcp_left_visual" class="visual" mesh="actuator_finger_middle_mcp_left"/>
+                  <geom name="actuator_finger_ring_mcp_left_visual" class="visual" mesh="actuator_finger_ring_mcp_left"/>
+                  <geom name="actuator_finger_little_mcp_left_visual" class="visual" mesh="actuator_finger_little_mcp_left"/>
+                  <geom name="actuator_thumb_rotation_left_visual" class="visual" mesh="actuator_thumb_rotation_left"/>
+                  <geom name="actuator_thumb_mcp_left_visual" class="visual" mesh="actuator_thumb_mcp_left"/>
+                  <geom name="palm_left_c0" class="collision" mesh="palm_left_c0"/>
+                  <geom name="palm_left_c1" class="collision" mesh="palm_left_c1"/>
+                  <geom name="palm_left_c2" class="collision" mesh="palm_left_c2"/>
+                  <geom name="palm_left_c3" class="collision" mesh="palm_left_c3"/>
+                  <geom name="palm_left_c4" class="collision" mesh="palm_left_c4"/>
+                  <geom name="palm_left_c5" class="collision" mesh="palm_left_c5"/>
+                  <geom name="palm_left_c6" class="collision" mesh="palm_left_c6"/>
+                  <geom name="palm_left_c7" class="collision" mesh="palm_left_c7"/>
+                  <geom name="palm_left_c8" class="collision" mesh="palm_left_c8"/>
+                  <geom name="palm_left_c9" class="collision" mesh="palm_left_c9"/>
+                  <geom name="palm_left_c10" class="collision" mesh="palm_left_c10"/>
+                  <geom name="palm_left_c11" class="collision" mesh="palm_left_c11"/>
+                  <geom name="actuator_finger_index_mcp_left" class="collision" mesh="actuator_finger_index_mcp_left_hull"/>
+                  <geom name="actuator_finger_middle_mcp_left" class="collision" mesh="actuator_finger_middle_mcp_left_hull"/>
+                  <geom name="actuator_finger_ring_mcp_left" class="collision" mesh="actuator_finger_ring_mcp_left_hull"/>
+                  <geom name="actuator_finger_little_mcp_left" class="collision" mesh="actuator_finger_little_mcp_left_hull"/>
+                  <geom name="actuator_thumb_rotation_left" class="collision" mesh="actuator_thumb_rotation_left_hull"/>
+                  <geom name="actuator_thumb_mcp_left" class="collision" mesh="actuator_thumb_mcp_left_hull"/>
+                  <body name="finger_index_proximal_left" pos="0.0278 0 -0.0985">
+                    <joint name="finger_index_mcp_left" type="hinge" axis="-1 0 0" range="-0.610865 1.0472" armature="0.001" damping="0.01"/>
+                    <inertial pos="-2.5e-05 -0.00471955 -0.0100622" mass="0.005" fullinertia="6.13608e-07 5.45213e-07 2.81729e-07 8.36721e-21 8.36721e-21 -1.57004e-07"/>
+                    <geom name="finger_index_proximal_left_visual" class="visual" mesh="finger_index_proximal_left"/>
+                    <geom name="finger_index_proximal_left" class="collision" mesh="finger_index_proximal_left_hull"/>
+                    <body name="finger_index_middle_left" pos="0 -0.0161 -0.0345">
+                      <joint name="finger_index_pip_left" type="hinge" axis="-1 0 0" range="-0.523599 1.0472" armature="0.001" damping="0.01"/>
+                      <inertial pos="-2.5e-05 -0.00289362 -0.00199925" mass="0.003" fullinertia="1.61194e-07 1.37182e-07 1.52011e-07 2.20671e-21 0 -2.0371e-08"/>
+                      <geom name="finger_index_middle_left_visual" class="visual" mesh="finger_index_middle_left"/>
+                      <geom name="finger_index_middle_left" class="collision" mesh="finger_index_middle_left_hull"/>
+                      <body name="finger_index_distal_left" pos="0 -0.0188 -0.0132">
+                        <joint name="finger_index_dip_left" type="hinge" axis="-1 0 0" range="-0.349066 1.0472" armature="0.001" damping="0.01"/>
+                        <inertial pos="-2.5e-05 -0.00873762 -0.0022974" mass="0.004" fullinertia="4.00178e-07 1.78446e-07 3.92399e-07 3.80861e-21 -7.61722e-21 -6.17632e-08"/>
+                        <geom name="finger_index_distal_left_visual" class="visual" mesh="finger_index_distal_left"/>
+                        <geom name="finger_index_distal_left" class="collision" mesh="finger_index_distal_left_hull"/>
+                      </body>
+                    </body>
                   </body>
-                  <body name="finger_back_left" pos="-0.011 0 -0.017">
-                    <joint name="gripper_mimic_left" type="slide" axis="-1 0 0" range="0 0.02" armature="189.492" damping="311.944"/>
-                    <inertial pos="2.5e-05 -4.4298e-05 -0.0300361" mass="0.01" fullinertia="3.75e-06 3.08333e-06 8.33333e-07 -1.4397e-22 -2.24577e-25 -5.25565e-25"/>
-                    <geom name="finger_back_left_visual" class="visual" mesh="finger_back_left"/>
-                    <geom name="finger_back_left" class="collision" mesh="finger_back_left_hull"/>
+                  <body name="finger_middle_proximal_left" pos="0.0093 0 -0.0985">
+                    <joint name="finger_middle_mcp_left" type="hinge" axis="-1 0 0" range="-0.610865 1.0472" armature="0.001" damping="0.01"/>
+                    <inertial pos="-2.5e-05 -0.00535501 -0.0114249" mass="0.006" fullinertia="8.4567e-07 7.43772e-07 3.57898e-07 2.31086e-21 0 -2.29933e-07"/>
+                    <geom name="finger_middle_proximal_left_visual" class="visual" mesh="finger_middle_proximal_left"/>
+                    <geom name="finger_middle_proximal_left" class="collision" mesh="finger_middle_proximal_left_hull"/>
+                    <body name="finger_middle_middle_left" pos="0 -0.0174 -0.0372">
+                      <joint name="finger_middle_pip_left" type="hinge" axis="-1 0 0" range="-0.523599 1.0472" armature="0.001" damping="0.01"/>
+                      <inertial pos="-2.5e-05 -0.00409889 -0.00288463" mass="0.003" fullinertia="1.93836e-07 1.4815e-07 1.73686e-07 9.58069e-22 1.91614e-21 -3.50791e-08"/>
+                      <geom name="finger_middle_middle_left_visual" class="visual" mesh="finger_middle_middle_left"/>
+                      <geom name="finger_middle_middle_left" class="collision" mesh="finger_middle_middle_left_hull"/>
+                      <body name="finger_middle_distal_left" pos="0 -0.0213 -0.0149">
+                        <joint name="finger_middle_dip_left" type="hinge" axis="-1 0 0" range="-0.349066 1.0472" armature="0.001" damping="0.01"/>
+                        <inertial pos="-2.5e-05 -0.0091459 -0.00246647" mass="0.005" fullinertia="5.26482e-07 2.25117e-07 5.14698e-07 0 0 -8.3595e-08"/>
+                        <geom name="finger_middle_distal_left_visual" class="visual" mesh="finger_middle_distal_left"/>
+                        <geom name="finger_middle_distal_left" class="collision" mesh="finger_middle_distal_left_hull"/>
+                      </body>
+                    </body>
+                  </body>
+                  <body name="finger_ring_proximal_left" pos="-0.0092 0 -0.0985">
+                    <joint name="finger_ring_mcp_left" type="hinge" axis="-1 0 0" range="-0.610865 1.0472" armature="0.001" damping="0.01"/>
+                    <inertial pos="-2.5e-05 -0.00471955 -0.0100622" mass="0.005" fullinertia="6.13608e-07 5.45213e-07 2.81729e-07 -4.18361e-21 -4.18361e-21 -1.57004e-07"/>
+                    <geom name="finger_ring_proximal_left_visual" class="visual" mesh="finger_ring_proximal_left"/>
+                    <geom name="finger_ring_proximal_left" class="collision" mesh="finger_ring_proximal_left_hull"/>
+                    <body name="finger_ring_middle_left" pos="0 -0.0161 -0.0345">
+                      <joint name="finger_ring_pip_left" type="hinge" axis="-1 0 0" range="-0.523599 1.0472" armature="0.001" damping="0.01"/>
+                      <inertial pos="-2.5e-05 -0.00330637 -0.00228826" mass="0.003" fullinertia="1.71597e-07 1.40689e-07 1.58909e-07 0 -4.20106e-21 -2.50295e-08"/>
+                      <geom name="finger_ring_middle_left_visual" class="visual" mesh="finger_ring_middle_left"/>
+                      <geom name="finger_ring_middle_left" class="collision" mesh="finger_ring_middle_left_hull"/>
+                      <body name="finger_ring_distal_left" pos="0 -0.0197 -0.0137">
+                        <joint name="finger_ring_dip_left" type="hinge" axis="-1 0 0" range="-0.349066 1.0472" armature="0.001" damping="0.01"/>
+                        <inertial pos="-2.5e-05 -0.00865677 -0.00237098" mass="0.004" fullinertia="4.00178e-07 1.78446e-07 3.92399e-07 3.80861e-21 9.52152e-21 -6.17632e-08"/>
+                        <geom name="finger_ring_distal_left_visual" class="visual" mesh="finger_ring_distal_left"/>
+                        <geom name="finger_ring_distal_left" class="collision" mesh="finger_ring_distal_left_hull"/>
+                      </body>
+                    </body>
+                  </body>
+                  <body name="finger_little_proximal_left" pos="-0.0277 0 -0.0975">
+                    <joint name="finger_little_mcp_left" type="hinge" axis="-1 0 0" range="-0.610865 0.785398" armature="0.001" damping="0.01"/>
+                    <inertial pos="-2.5e-05 -0.00340661 -0.00724657" mass="0.003" fullinertia="2.32218e-07 2.0985e-07 1.20369e-07 -1.26721e-20 -1.68961e-20 -5.33195e-08"/>
+                    <geom name="finger_little_proximal_left_visual" class="visual" mesh="finger_little_proximal_left"/>
+                    <geom name="finger_little_proximal_left" class="collision" mesh="finger_little_proximal_left_hull"/>
+                    <body name="finger_little_middle_left" pos="0 -0.0127 -0.0272">
+                      <joint name="finger_little_pip_left" type="hinge" axis="-1 0 0" range="-0.523599 1.0472" armature="0.001" damping="0.01"/>
+                      <inertial pos="-2.5e-05 -0.00200914 -0.00141613" mass="0.002" fullinertia="7.47614e-08 6.74752e-08 7.26195e-08 -2.37615e-21 0 -7.06702e-09"/>
+                      <geom name="finger_little_middle_left_visual" class="visual" mesh="finger_little_middle_left"/>
+                      <geom name="finger_little_middle_left" class="collision" mesh="finger_little_middle_left_hull"/>
+                      <body name="finger_little_distal_left" pos="0 -0.0156 -0.0109">
+                        <joint name="finger_little_dip_left" type="hinge" axis="-1 0 0" range="-0.349066 1.0472" armature="0.001" damping="0.01"/>
+                        <inertial pos="-2.5e-05 -0.00771414 -0.00209382" mass="0.003" fullinertia="2.33198e-07 1.02735e-07 2.28463e-07 6.33657e-21 8.44876e-21 -3.62944e-08"/>
+                        <geom name="finger_little_distal_left_visual" class="visual" mesh="finger_little_distal_left"/>
+                        <geom name="finger_little_distal_left" class="collision" mesh="finger_little_distal_left_hull"/>
+                      </body>
+                    </body>
+                  </body>
+                  <body name="finger_thumb_metacarpal_left" pos="0.0485 -0.008 -0.049">
+                    <joint name="thumb_rotation_left" type="hinge" axis="0 0 -1" range="-0.698132 0.872665" armature="0.001" damping="0.01"/>
+                    <inertial pos="0.00349918 -0.00295949 -3.6078e-05" mass="0.003" fullinertia="1.49707e-07 1.6077e-07 1.82477e-07 3.13697e-08 0 -1.28263e-19"/>
+                    <geom name="finger_thumb_metacarpal_left_visual" class="visual" mesh="finger_thumb_metacarpal_left"/>
+                    <geom name="finger_thumb_metacarpal_left" class="collision" mesh="finger_thumb_metacarpal_left_hull"/>
+                    <body name="finger_thumb_proximal_left" pos="0.0192 -0.0161 0">
+                      <joint name="thumb_mcp_left" type="hinge" axis="-0.766 0.6428 0" range="-0.349066 0.872665" armature="0.001" damping="0.01"/>
+                      <inertial pos="-0.00201495 -0.00238685 -0.00854652" mass="0.005" fullinertia="4.91352e-07 4.86178e-07 2.43126e-07 -1.46699e-08 -6.22272e-08 -7.41594e-08"/>
+                      <geom name="finger_thumb_proximal_left_visual" class="visual" mesh="finger_thumb_proximal_left"/>
+                      <geom name="finger_thumb_proximal_left" class="collision" mesh="finger_thumb_proximal_left_hull"/>
+                      <body name="finger_thumb_distal_left" pos="-0.0075 -0.0089 -0.032">
+                        <joint name="thumb_ip_left" type="hinge" axis="-0.766 0.6428 0" range="-0.261799 0.872665" armature="0.001" damping="0.01"/>
+                        <inertial pos="-0.00497595 -0.00595378 -0.0110442" mass="0.006" fullinertia="8.30359e-07 7.93084e-07 4.70662e-07 -1.057e-07 -2.06388e-07 -2.45964e-07"/>
+                        <geom name="finger_thumb_distal_left_visual" class="visual" mesh="finger_thumb_distal_left"/>
+                        <geom name="finger_thumb_distal_left" class="collision" mesh="finger_thumb_distal_left_hull"/>
+                      </body>
+                    </body>
                   </body>
                 </body>
               </body>
@@ -645,7 +847,7 @@
         </body>
         <body name="shoulder_bracket_right" pos="0 -0.2415 0.256">
           <joint name="shoulder_pitch_right" type="hinge" axis="0 1 0" range="-3.14159 1.0472" armature="0.00908343" damping="0.187241" actuatorfrcrange="-60 60"/>
-          <inertial pos="2.5e-05 -0.0018668 -0.0844101" mass="0.892" fullinertia="0.00100995 0.000950065 0.000741929 -3.78707e-20 1.49176e-19 0.000107183"/>
+          <inertial pos="2.5e-05 -0.0018668 -0.0844101" mass="0.892" fullinertia="0.00100995 0.000950065 0.000741929 6.55622e-20 -2.96212e-19 0.000107183"/>
           <geom name="shoulder_bracket_right_visual" class="visual" mesh="shoulder_bracket_right"/>
           <geom name="actuator_shoulder_roll_right_visual" class="visual" mesh="actuator_shoulder_roll_right"/>
           <geom name="shoulder_bracket_right_c0" class="collision" mesh="shoulder_bracket_right_c0"/>
@@ -657,7 +859,7 @@
           <geom name="actuator_shoulder_roll_right" class="collision" mesh="actuator_shoulder_roll_right_hull"/>
           <body name="link_upper_right" pos="0 0 -0.089">
             <joint name="shoulder_roll_right" type="hinge" axis="1 0 0" range="-1.5708 0" armature="0.00908343" damping="0.187241" actuatorfrcrange="-60 60"/>
-            <inertial pos="2.5e-05 4.4298e-05 -0.0984107" mass="0.569" fullinertia="0.00126001 0.00136536 0.000387524 3.40682e-20 -8.01427e-19 1.4797e-22"/>
+            <inertial pos="2.5e-05 4.4298e-05 -0.0984107" mass="0.569" fullinertia="0.00126001 0.00136536 0.000387524 4.81865e-20 -1.53487e-18 5.52215e-19"/>
             <geom name="link_upper_right_visual" class="visual" mesh="link_upper_right"/>
             <geom name="actuator_shoulder_yaw_right_visual" class="visual" mesh="actuator_shoulder_yaw_right"/>
             <geom name="link_upper_right_c0" class="collision" mesh="link_upper_right_c0"/>
@@ -666,10 +868,11 @@
             <geom name="link_upper_right_c3" class="collision" mesh="link_upper_right_c3"/>
             <geom name="link_upper_right_c4" class="collision" mesh="link_upper_right_c4"/>
             <geom name="link_upper_right_c5" class="collision" mesh="link_upper_right_c5"/>
+            <geom name="link_upper_right_c6" class="collision" mesh="link_upper_right_c6"/>
             <geom name="actuator_shoulder_yaw_right" class="collision" mesh="actuator_shoulder_yaw_right_hull"/>
             <body name="elbow_bracket_right" pos="0 0 -0.1565">
               <joint name="shoulder_yaw_right" type="hinge" axis="0 0 1" range="-1.5708 1.5708" armature="0.00635105" damping="0.195588" actuatorfrcrange="-34 34"/>
-              <inertial pos="2.5e-05 4.4298e-05 -0.0414107" mass="0.404" fullinertia="0.000227675 0.000189636 0.000208545 5.91478e-20 -1.94629e-21 -2.06519e-18"/>
+              <inertial pos="2.5e-05 4.4298e-05 -0.0414107" mass="0.404" fullinertia="0.000227675 0.000189636 0.000208545 9.13137e-20 -9.49357e-20 -2.06519e-18"/>
               <geom name="elbow_bracket_right_visual" class="visual" mesh="elbow_bracket_right"/>
               <geom name="actuator_elbow_right_visual" class="visual" mesh="actuator_elbow_right"/>
               <geom name="elbow_bracket_right_c0" class="collision" mesh="elbow_bracket_right_c0"/>
@@ -685,7 +888,7 @@
               <geom name="actuator_elbow_right" class="collision" mesh="actuator_elbow_right_hull"/>
               <body name="link_forearm_right" pos="0 0 -0.0445">
                 <joint name="elbow_right" type="hinge" axis="0 1 0" range="-2.0944 0" armature="0.00635105" damping="0.195588" actuatorfrcrange="-34 34"/>
-                <inertial pos="2.5e-05 4.4298e-05 -0.123953" mass="0.3385" fullinertia="0.00146203 0.00133679 0.00021283 -5.62397e-20 2.04646e-19 -8.75735e-18"/>
+                <inertial pos="2.5e-05 4.4298e-05 -0.102986" mass="0.2675" fullinertia="0.000858539 0.000760147 0.000167385 4.17528e-20 2.46569e-20 -8.79537e-18"/>
                 <geom name="link_forearm_right_visual" class="visual" mesh="link_forearm_right"/>
                 <geom name="actuator_wrist_roll_right_visual" class="visual" mesh="actuator_wrist_roll_right"/>
                 <geom name="link_forearm_right_c0" class="collision" mesh="link_forearm_right_c0"/>
@@ -694,24 +897,123 @@
                 <geom name="link_forearm_right_c3" class="collision" mesh="link_forearm_right_c3"/>
                 <geom name="link_forearm_right_c4" class="collision" mesh="link_forearm_right_c4"/>
                 <geom name="actuator_wrist_roll_right" class="collision" mesh="actuator_wrist_roll_right_hull"/>
-                <body name="gripper_palm_right" pos="0 0 -0.2252">
+                <body name="palm_right" pos="0 0 -0.1852">
                   <joint name="wrist_roll_right" type="hinge" axis="0 0 1" range="-2.61799 2.61799" armature="0.0256676" damping="0.0311944" actuatorfrcrange="-4.9 4.9"/>
-                  <inertial pos="2.5e-05 -0.0288816 -0.0154867" mass="0.081" fullinertia="5.11829e-05 2.10378e-05 5.95028e-05 1.83962e-21 3.31412e-20 -7.1447e-06"/>
-                  <geom name="gripper_palm_right_visual" class="visual" mesh="gripper_palm_right"/>
-                  <geom name="actuator_gripper_right_visual" class="visual" mesh="actuator_gripper_right"/>
-                  <geom name="gripper_palm_right" class="collision" mesh="gripper_palm_right_hull"/>
-                  <geom name="actuator_gripper_right" class="collision" mesh="actuator_gripper_right_hull"/>
-                  <body name="finger_front_right" pos="0.011 0 -0.017">
-                    <joint name="gripper_right" type="slide" axis="1 0 0" range="0 0.02" armature="189.492" damping="311.944" actuatorfrcrange="-294 294"/>
-                    <inertial pos="2.5e-05 4.4298e-05 -0.0300361" mass="0.01" fullinertia="3.75e-06 3.08333e-06 8.33333e-07 -2.10065e-22 2.36362e-25 1.24916e-23"/>
-                    <geom name="finger_front_right_visual" class="visual" mesh="finger_front_right"/>
-                    <geom name="finger_front_right" class="collision" mesh="finger_front_right_hull"/>
+                  <inertial pos="0.00428445 4.4298e-05 -0.05721" mass="0.1164" fullinertia="6.69231e-05 0.000114564 6.56464e-05 -7.51159e-20 -6.96548e-06 -5.88138e-18"/>
+                  <geom name="palm_right_visual" class="visual" mesh="palm_right"/>
+                  <geom name="actuator_finger_index_mcp_right_visual" class="visual" mesh="actuator_finger_index_mcp_right"/>
+                  <geom name="actuator_finger_middle_mcp_right_visual" class="visual" mesh="actuator_finger_middle_mcp_right"/>
+                  <geom name="actuator_finger_ring_mcp_right_visual" class="visual" mesh="actuator_finger_ring_mcp_right"/>
+                  <geom name="actuator_finger_little_mcp_right_visual" class="visual" mesh="actuator_finger_little_mcp_right"/>
+                  <geom name="actuator_thumb_rotation_right_visual" class="visual" mesh="actuator_thumb_rotation_right"/>
+                  <geom name="actuator_thumb_mcp_right_visual" class="visual" mesh="actuator_thumb_mcp_right"/>
+                  <geom name="palm_right_c0" class="collision" mesh="palm_right_c0"/>
+                  <geom name="palm_right_c1" class="collision" mesh="palm_right_c1"/>
+                  <geom name="palm_right_c2" class="collision" mesh="palm_right_c2"/>
+                  <geom name="palm_right_c3" class="collision" mesh="palm_right_c3"/>
+                  <geom name="palm_right_c4" class="collision" mesh="palm_right_c4"/>
+                  <geom name="palm_right_c5" class="collision" mesh="palm_right_c5"/>
+                  <geom name="palm_right_c6" class="collision" mesh="palm_right_c6"/>
+                  <geom name="palm_right_c7" class="collision" mesh="palm_right_c7"/>
+                  <geom name="palm_right_c8" class="collision" mesh="palm_right_c8"/>
+                  <geom name="palm_right_c9" class="collision" mesh="palm_right_c9"/>
+                  <geom name="palm_right_c10" class="collision" mesh="palm_right_c10"/>
+                  <geom name="palm_right_c11" class="collision" mesh="palm_right_c11"/>
+                  <geom name="actuator_finger_index_mcp_right" class="collision" mesh="actuator_finger_index_mcp_right_hull"/>
+                  <geom name="actuator_finger_middle_mcp_right" class="collision" mesh="actuator_finger_middle_mcp_right_hull"/>
+                  <geom name="actuator_finger_ring_mcp_right" class="collision" mesh="actuator_finger_ring_mcp_right_hull"/>
+                  <geom name="actuator_finger_little_mcp_right" class="collision" mesh="actuator_finger_little_mcp_right_hull"/>
+                  <geom name="actuator_thumb_rotation_right" class="collision" mesh="actuator_thumb_rotation_right_hull"/>
+                  <geom name="actuator_thumb_mcp_right" class="collision" mesh="actuator_thumb_mcp_right_hull"/>
+                  <body name="finger_index_proximal_right" pos="0.0278 0 -0.0985">
+                    <joint name="finger_index_mcp_right" type="hinge" axis="1 0 0" range="-0.610865 1.0472" armature="0.001" damping="0.01"/>
+                    <inertial pos="-2.5e-05 0.00471955 -0.0100622" mass="0.005" fullinertia="6.13608e-07 5.45213e-07 2.81729e-07 -1.25508e-20 1.67344e-20 1.57004e-07"/>
+                    <geom name="finger_index_proximal_right_visual" class="visual" mesh="finger_index_proximal_right"/>
+                    <geom name="finger_index_proximal_right" class="collision" mesh="finger_index_proximal_right_hull"/>
+                    <body name="finger_index_middle_right" pos="0 0.0161 -0.0345">
+                      <joint name="finger_index_pip_right" type="hinge" axis="1 0 0" range="-0.523599 1.0472" armature="0.001" damping="0.01"/>
+                      <inertial pos="-2.5e-05 0.00289362 -0.00199925" mass="0.003" fullinertia="1.61194e-07 1.37182e-07 1.52011e-07 0 -4.41342e-21 2.0371e-08"/>
+                      <geom name="finger_index_middle_right_visual" class="visual" mesh="finger_index_middle_right"/>
+                      <geom name="finger_index_middle_right" class="collision" mesh="finger_index_middle_right_hull"/>
+                      <body name="finger_index_distal_right" pos="0 0.0188 -0.0132">
+                        <joint name="finger_index_dip_right" type="hinge" axis="1 0 0" range="-0.349066 1.0472" armature="0.001" damping="0.01"/>
+                        <inertial pos="-2.5e-05 0.00873762 -0.0022974" mass="0.004" fullinertia="4.00178e-07 1.78446e-07 3.92399e-07 3.80861e-21 0 6.17632e-08"/>
+                        <geom name="finger_index_distal_right_visual" class="visual" mesh="finger_index_distal_right"/>
+                        <geom name="finger_index_distal_right" class="collision" mesh="finger_index_distal_right_hull"/>
+                      </body>
+                    </body>
                   </body>
-                  <body name="finger_back_right" pos="-0.011 0 -0.017">
-                    <joint name="gripper_mimic_right" type="slide" axis="-1 0 0" range="0 0.02" armature="189.492" damping="311.944"/>
-                    <inertial pos="2.5e-05 4.4298e-05 -0.0300361" mass="0.01" fullinertia="3.75e-06 3.08333e-06 8.33333e-07 -1.43396e-22 1.94382e-24 9.6916e-24"/>
-                    <geom name="finger_back_right_visual" class="visual" mesh="finger_back_right"/>
-                    <geom name="finger_back_right" class="collision" mesh="finger_back_right_hull"/>
+                  <body name="finger_middle_proximal_right" pos="0.0093 0 -0.0985">
+                    <joint name="finger_middle_mcp_right" type="hinge" axis="1 0 0" range="-0.610865 1.0472" armature="0.001" damping="0.01"/>
+                    <inertial pos="-2.5e-05 0.00535501 -0.0114249" mass="0.006" fullinertia="8.4567e-07 7.43772e-07 3.57898e-07 4.62171e-21 -4.62171e-21 2.29933e-07"/>
+                    <geom name="finger_middle_proximal_right_visual" class="visual" mesh="finger_middle_proximal_right"/>
+                    <geom name="finger_middle_proximal_right" class="collision" mesh="finger_middle_proximal_right_hull"/>
+                    <body name="finger_middle_middle_right" pos="0 0.0174 -0.0372">
+                      <joint name="finger_middle_pip_right" type="hinge" axis="1 0 0" range="-0.523599 1.0472" armature="0.001" damping="0.01"/>
+                      <inertial pos="-2.5e-05 0.00409889 -0.00288463" mass="0.003" fullinertia="1.93836e-07 1.4815e-07 1.73686e-07 -1.91614e-21 3.83228e-21 3.50791e-08"/>
+                      <geom name="finger_middle_middle_right_visual" class="visual" mesh="finger_middle_middle_right"/>
+                      <geom name="finger_middle_middle_right" class="collision" mesh="finger_middle_middle_right_hull"/>
+                      <body name="finger_middle_distal_right" pos="0 0.0213 -0.0149">
+                        <joint name="finger_middle_dip_right" type="hinge" axis="1 0 0" range="-0.349066 1.0472" armature="0.001" damping="0.01"/>
+                        <inertial pos="-2.5e-05 0.0091459 -0.00246647" mass="0.005" fullinertia="5.26482e-07 2.25117e-07 5.14698e-07 -1.15249e-21 0 8.3595e-08"/>
+                        <geom name="finger_middle_distal_right_visual" class="visual" mesh="finger_middle_distal_right"/>
+                        <geom name="finger_middle_distal_right" class="collision" mesh="finger_middle_distal_right_hull"/>
+                      </body>
+                    </body>
+                  </body>
+                  <body name="finger_ring_proximal_right" pos="-0.0092 0 -0.0985">
+                    <joint name="finger_ring_mcp_right" type="hinge" axis="1 0 0" range="-0.610865 1.0472" armature="0.001" damping="0.01"/>
+                    <inertial pos="-2.5e-05 0.00471955 -0.0100622" mass="0.005" fullinertia="6.13608e-07 5.45213e-07 2.81729e-07 0 0 1.57004e-07"/>
+                    <geom name="finger_ring_proximal_right_visual" class="visual" mesh="finger_ring_proximal_right"/>
+                    <geom name="finger_ring_proximal_right" class="collision" mesh="finger_ring_proximal_right_hull"/>
+                    <body name="finger_ring_middle_right" pos="0 0.0161 -0.0345">
+                      <joint name="finger_ring_pip_right" type="hinge" axis="1 0 0" range="-0.523599 1.0472" armature="0.001" damping="0.01"/>
+                      <inertial pos="-2.5e-05 0.00330637 -0.00228826" mass="0.003" fullinertia="1.71597e-07 1.40689e-07 1.58909e-07 1.05027e-21 4.20106e-21 2.50295e-08"/>
+                      <geom name="finger_ring_middle_right_visual" class="visual" mesh="finger_ring_middle_right"/>
+                      <geom name="finger_ring_middle_right" class="collision" mesh="finger_ring_middle_right_hull"/>
+                      <body name="finger_ring_distal_right" pos="0 0.0197 -0.0137">
+                        <joint name="finger_ring_dip_right" type="hinge" axis="1 0 0" range="-0.349066 1.0472" armature="0.001" damping="0.01"/>
+                        <inertial pos="-2.5e-05 0.00865677 -0.00237098" mass="0.004" fullinertia="4.00178e-07 1.78446e-07 3.92399e-07 0 0 6.17632e-08"/>
+                        <geom name="finger_ring_distal_right_visual" class="visual" mesh="finger_ring_distal_right"/>
+                        <geom name="finger_ring_distal_right" class="collision" mesh="finger_ring_distal_right_hull"/>
+                      </body>
+                    </body>
+                  </body>
+                  <body name="finger_little_proximal_right" pos="-0.0277 0 -0.0975">
+                    <joint name="finger_little_mcp_right" type="hinge" axis="1 0 0" range="-0.610865 0.785398" armature="0.001" damping="0.01"/>
+                    <inertial pos="-2.5e-05 0.00340661 -0.00724657" mass="0.003" fullinertia="2.32218e-07 2.0985e-07 1.20369e-07 -4.22403e-21 1.68961e-20 5.33195e-08"/>
+                    <geom name="finger_little_proximal_right_visual" class="visual" mesh="finger_little_proximal_right"/>
+                    <geom name="finger_little_proximal_right" class="collision" mesh="finger_little_proximal_right_hull"/>
+                    <body name="finger_little_middle_right" pos="0 0.0127 -0.0272">
+                      <joint name="finger_little_pip_right" type="hinge" axis="1 0 0" range="-0.523599 1.0472" armature="0.001" damping="0.01"/>
+                      <inertial pos="-2.5e-05 0.00200914 -0.00141613" mass="0.002" fullinertia="7.47614e-08 6.74752e-08 7.26195e-08 0 -9.50461e-21 7.06702e-09"/>
+                      <geom name="finger_little_middle_right_visual" class="visual" mesh="finger_little_middle_right"/>
+                      <geom name="finger_little_middle_right" class="collision" mesh="finger_little_middle_right_hull"/>
+                      <body name="finger_little_distal_right" pos="0 0.0156 -0.0109">
+                        <joint name="finger_little_dip_right" type="hinge" axis="1 0 0" range="-0.349066 1.0472" armature="0.001" damping="0.01"/>
+                        <inertial pos="-2.5e-05 0.00771414 -0.00209382" mass="0.003" fullinertia="2.33198e-07 1.02735e-07 2.28463e-07 -2.11219e-21 8.44876e-21 3.62944e-08"/>
+                        <geom name="finger_little_distal_right_visual" class="visual" mesh="finger_little_distal_right"/>
+                        <geom name="finger_little_distal_right" class="collision" mesh="finger_little_distal_right_hull"/>
+                      </body>
+                    </body>
+                  </body>
+                  <body name="finger_thumb_metacarpal_right" pos="0.0485 0.008 -0.049">
+                    <joint name="thumb_rotation_right" type="hinge" axis="0 0 1" range="-0.698132 0.872665" armature="0.001" damping="0.01"/>
+                    <inertial pos="0.00349918 0.00295949 -3.6078e-05" mass="0.003" fullinertia="1.49707e-07 1.6077e-07 1.82477e-07 -3.13697e-08 0 0"/>
+                    <geom name="finger_thumb_metacarpal_right_visual" class="visual" mesh="finger_thumb_metacarpal_right"/>
+                    <geom name="finger_thumb_metacarpal_right" class="collision" mesh="finger_thumb_metacarpal_right_hull"/>
+                    <body name="finger_thumb_proximal_right" pos="0.0192 0.0161 0">
+                      <joint name="thumb_mcp_right" type="hinge" axis="0.766 0.6428 0" range="-0.349066 0.872665" armature="0.001" damping="0.01"/>
+                      <inertial pos="-0.00201495 0.00238685 -0.00854652" mass="0.005" fullinertia="4.91352e-07 4.86178e-07 2.43126e-07 1.46699e-08 -6.22272e-08 7.41594e-08"/>
+                      <geom name="finger_thumb_proximal_right_visual" class="visual" mesh="finger_thumb_proximal_right"/>
+                      <geom name="finger_thumb_proximal_right" class="collision" mesh="finger_thumb_proximal_right_hull"/>
+                      <body name="finger_thumb_distal_right" pos="-0.0075 0.0089 -0.032">
+                        <joint name="thumb_ip_right" type="hinge" axis="0.766 0.6428 0" range="-0.261799 0.872665" armature="0.001" damping="0.01"/>
+                        <inertial pos="-0.00497595 0.00595378 -0.0110442" mass="0.006" fullinertia="8.30359e-07 7.93084e-07 4.70662e-07 1.057e-07 -2.06388e-07 2.45964e-07"/>
+                        <geom name="finger_thumb_distal_right_visual" class="visual" mesh="finger_thumb_distal_right"/>
+                        <geom name="finger_thumb_distal_right" class="collision" mesh="finger_thumb_distal_right_hull"/>
+                      </body>
+                    </body>
                   </body>
                 </body>
               </body>
@@ -720,7 +1022,7 @@
         </body>
         <body name="neck_bracket" pos="0 0 0.298">
           <joint name="neck_yaw" type="hinge" axis="0 0 1" range="-1.39626 1.39626" armature="0.0256676" damping="0.0311944" actuatorfrcrange="-4.9 4.9"/>
-          <inertial pos="2.5e-05 -3.07965e-19 0.0319866" mass="0.0985" fullinertia="3.27385e-05 2.63063e-05 2.62234e-05 2.13884e-24 -8.08898e-21 5.33077e-21"/>
+          <inertial pos="2.5e-05 -3.14295e-19 0.0319866" mass="0.0985" fullinertia="3.27385e-05 2.63063e-05 2.62234e-05 1.08468e-21 1.62119e-20 5.53901e-21"/>
           <geom name="neck_bracket_visual" class="visual" mesh="neck_bracket"/>
           <geom name="actuator_neck_pitch_visual" class="visual" mesh="actuator_neck_pitch"/>
           <geom name="neck_bracket_c0" class="collision" mesh="neck_bracket_c0"/>
@@ -737,8 +1039,12 @@
           <geom name="actuator_neck_pitch" class="collision" mesh="actuator_neck_pitch_hull"/>
           <body name="head" pos="0 0 0.0375">
             <joint name="neck_pitch" type="hinge" axis="0 1 0" range="-0.523599 0.523599" armature="0.0256676" damping="0.0311944" actuatorfrcrange="-4.9 4.9"/>
-            <inertial pos="0.0281439 -1.36471e-18 0.0831602" mass="0.232" fullinertia="0.000750547 0.000964972 0.000857636 -1.40315e-20 -5.93334e-05 4.49762e-19"/>
+            <inertial pos="0.0264887 3.83408e-18 0.0881984" mass="0.324" fullinertia="0.00107371 0.00109505 0.000945149 4.05335e-20 -7.15019e-05 2.49222e-18"/>
             <geom name="head_visual" class="visual" mesh="head"/>
+            <geom name="face_bezel_visual" class="visual" mesh="face_bezel"/>
+            <geom name="display_panel_visual" class="visual" mesh="display_panel"/>
+            <geom name="display_face_visual" class="visual" mesh="display_face"/>
+            <geom name="display_driver_visual" class="visual" mesh="display_driver"/>
             <geom name="camera_head_visual" class="visual" mesh="camera_head"/>
             <geom name="head_c0" class="collision" mesh="head_c0"/>
             <geom name="head_c1" class="collision" mesh="head_c1"/>
@@ -752,6 +1058,16 @@
             <geom name="head_c9" class="collision" mesh="head_c9"/>
             <geom name="head_c10" class="collision" mesh="head_c10"/>
             <geom name="head_c11" class="collision" mesh="head_c11"/>
+            <geom name="face_bezel_c0" class="collision" mesh="face_bezel_c0"/>
+            <geom name="face_bezel_c1" class="collision" mesh="face_bezel_c1"/>
+            <geom name="face_bezel_c2" class="collision" mesh="face_bezel_c2"/>
+            <geom name="face_bezel_c3" class="collision" mesh="face_bezel_c3"/>
+            <geom name="face_bezel_c4" class="collision" mesh="face_bezel_c4"/>
+            <geom name="face_bezel_c5" class="collision" mesh="face_bezel_c5"/>
+            <geom name="face_bezel_c6" class="collision" mesh="face_bezel_c6"/>
+            <geom name="display_panel" class="collision" mesh="display_panel_hull"/>
+            <geom name="display_face" class="collision" mesh="display_face_hull"/>
+            <geom name="display_driver" class="collision" mesh="display_driver_hull"/>
             <geom name="camera_head" class="collision" mesh="camera_head_hull"/>
           </body>
         </body>
@@ -759,37 +1075,51 @@
     </body>
   </worldbody>
   <equality>
-    <joint joint1="gripper_mimic_left" joint2="gripper_left" polycoef="0 1 0 0 0"/>
-    <joint joint1="gripper_mimic_right" joint2="gripper_right" polycoef="0 1 0 0 0"/>
+    <joint joint1="finger_index_pip_left" joint2="finger_index_mcp_left" polycoef="0 1 0 0 0"/>
+    <joint joint1="finger_index_dip_left" joint2="finger_index_mcp_left" polycoef="0 0.75 0 0 0"/>
+    <joint joint1="finger_middle_pip_left" joint2="finger_middle_mcp_left" polycoef="0 1 0 0 0"/>
+    <joint joint1="finger_middle_dip_left" joint2="finger_middle_mcp_left" polycoef="0 0.75 0 0 0"/>
+    <joint joint1="finger_ring_pip_left" joint2="finger_ring_mcp_left" polycoef="0 1 0 0 0"/>
+    <joint joint1="finger_ring_dip_left" joint2="finger_ring_mcp_left" polycoef="0 0.75 0 0 0"/>
+    <joint joint1="finger_little_pip_left" joint2="finger_little_mcp_left" polycoef="0 1 0 0 0"/>
+    <joint joint1="finger_little_dip_left" joint2="finger_little_mcp_left" polycoef="0 0.75 0 0 0"/>
+    <joint joint1="thumb_ip_left" joint2="thumb_mcp_left" polycoef="0 1 0 0 0"/>
+    <joint joint1="finger_index_pip_right" joint2="finger_index_mcp_right" polycoef="0 1 0 0 0"/>
+    <joint joint1="finger_index_dip_right" joint2="finger_index_mcp_right" polycoef="0 0.75 0 0 0"/>
+    <joint joint1="finger_middle_pip_right" joint2="finger_middle_mcp_right" polycoef="0 1 0 0 0"/>
+    <joint joint1="finger_middle_dip_right" joint2="finger_middle_mcp_right" polycoef="0 0.75 0 0 0"/>
+    <joint joint1="finger_ring_pip_right" joint2="finger_ring_mcp_right" polycoef="0 1 0 0 0"/>
+    <joint joint1="finger_ring_dip_right" joint2="finger_ring_mcp_right" polycoef="0 0.75 0 0 0"/>
+    <joint joint1="finger_little_pip_right" joint2="finger_little_mcp_right" polycoef="0 1 0 0 0"/>
+    <joint joint1="finger_little_dip_right" joint2="finger_little_mcp_right" polycoef="0 0.75 0 0 0"/>
+    <joint joint1="thumb_ip_right" joint2="thumb_mcp_right" polycoef="0 1 0 0 0"/>
   </equality>
   <actuator>
     <position name="hip_yaw_left" joint="hip_yaw_left" kp="2000" dampratio="1" ctrlrange="-0.523599 0.523599" forcerange="-200 200"/>
-    <position name="hip_roll_left" joint="hip_roll_left" kp="2000" dampratio="1" ctrlrange="-0.436332 0.785398" forcerange="-200 200"/>
+    <position name="hip_roll_left" joint="hip_roll_left" kp="1420" dampratio="1" ctrlrange="-0.436332 0.785398" forcerange="-142 142"/>
     <position name="hip_pitch_left" joint="hip_pitch_left" kp="2000" dampratio="1" ctrlrange="-1.91986 0.523599" forcerange="-200 200"/>
     <position name="knee_left" joint="knee_left" kp="2000" dampratio="1" ctrlrange="0 2.35619" forcerange="-200 200"/>
-    <position name="ankle_pitch_left" joint="ankle_pitch_left" kp="1050" dampratio="1" ctrlrange="-0.698132 0.698132" forcerange="-105 105"/>
-    <position name="ankle_roll_left" joint="ankle_roll_left" kp="600" dampratio="1" ctrlrange="-0.436332 0.436332" forcerange="-60 60"/>
+    <position name="ankle_pitch_left" joint="ankle_pitch_left" kp="2000" dampratio="1" ctrlrange="-0.698132 0.698132" forcerange="-200 200"/>
+    <position name="ankle_roll_left" joint="ankle_roll_left" kp="1050" dampratio="1" ctrlrange="-0.436332 0.436332" forcerange="-105 105"/>
     <position name="hip_yaw_right" joint="hip_yaw_right" kp="2000" dampratio="1" ctrlrange="-0.523599 0.523599" forcerange="-200 200"/>
-    <position name="hip_roll_right" joint="hip_roll_right" kp="2000" dampratio="1" ctrlrange="-0.785398 0.436332" forcerange="-200 200"/>
+    <position name="hip_roll_right" joint="hip_roll_right" kp="1420" dampratio="1" ctrlrange="-0.785398 0.436332" forcerange="-142 142"/>
     <position name="hip_pitch_right" joint="hip_pitch_right" kp="2000" dampratio="1" ctrlrange="-1.91986 0.523599" forcerange="-200 200"/>
     <position name="knee_right" joint="knee_right" kp="2000" dampratio="1" ctrlrange="0 2.35619" forcerange="-200 200"/>
-    <position name="ankle_pitch_right" joint="ankle_pitch_right" kp="1050" dampratio="1" ctrlrange="-0.698132 0.698132" forcerange="-105 105"/>
-    <position name="ankle_roll_right" joint="ankle_roll_right" kp="600" dampratio="1" ctrlrange="-0.436332 0.436332" forcerange="-60 60"/>
+    <position name="ankle_pitch_right" joint="ankle_pitch_right" kp="2000" dampratio="1" ctrlrange="-0.698132 0.698132" forcerange="-200 200"/>
+    <position name="ankle_roll_right" joint="ankle_roll_right" kp="1050" dampratio="1" ctrlrange="-0.436332 0.436332" forcerange="-105 105"/>
     <position name="waist_yaw" joint="waist_yaw" kp="600" dampratio="1" ctrlrange="-1.5708 1.5708" forcerange="-60 60"/>
     <position name="shoulder_pitch_left" joint="shoulder_pitch_left" kp="600" dampratio="1" ctrlrange="-3.14159 1.0472" forcerange="-60 60"/>
     <position name="shoulder_roll_left" joint="shoulder_roll_left" kp="600" dampratio="1" ctrlrange="0 1.5708" forcerange="-60 60"/>
     <position name="shoulder_yaw_left" joint="shoulder_yaw_left" kp="340" dampratio="1" ctrlrange="-1.5708 1.5708" forcerange="-34 34"/>
     <position name="elbow_left" joint="elbow_left" kp="340" dampratio="1" ctrlrange="-2.0944 0" forcerange="-34 34"/>
     <position name="wrist_roll_left" joint="wrist_roll_left" kp="49" dampratio="1" ctrlrange="-2.61799 2.61799" forcerange="-4.9 4.9"/>
-    <position name="gripper_left" joint="gripper_left" kp="58800" dampratio="1" ctrlrange="0 0.02" forcerange="-294 294"/>
     <position name="shoulder_pitch_right" joint="shoulder_pitch_right" kp="600" dampratio="1" ctrlrange="-3.14159 1.0472" forcerange="-60 60"/>
     <position name="shoulder_roll_right" joint="shoulder_roll_right" kp="600" dampratio="1" ctrlrange="-1.5708 0" forcerange="-60 60"/>
     <position name="shoulder_yaw_right" joint="shoulder_yaw_right" kp="340" dampratio="1" ctrlrange="-1.5708 1.5708" forcerange="-34 34"/>
     <position name="elbow_right" joint="elbow_right" kp="340" dampratio="1" ctrlrange="-2.0944 0" forcerange="-34 34"/>
     <position name="wrist_roll_right" joint="wrist_roll_right" kp="49" dampratio="1" ctrlrange="-2.61799 2.61799" forcerange="-4.9 4.9"/>
-    <position name="gripper_right" joint="gripper_right" kp="58800" dampratio="1" ctrlrange="0 0.02" forcerange="-294 294"/>
     <position name="neck_yaw" joint="neck_yaw" kp="49" dampratio="1" ctrlrange="-1.39626 1.39626" forcerange="-4.9 4.9"/>
     <position name="neck_pitch" joint="neck_pitch" kp="49" dampratio="1" ctrlrange="-0.523599 0.523599" forcerange="-4.9 4.9"/>
   </actuator>
-  <keyframe><key name="home" qpos="-0.058375 0 0.683614 1 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0"/></keyframe>
+  <keyframe><key name="home" qpos="-0.084375 0 0.713614 1 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0"/></keyframe>
 </mujoco>
