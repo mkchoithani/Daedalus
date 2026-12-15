@@ -1,0 +1,60 @@
+{
+  "corrections_version": "0.1",
+  "source_spec": "spec/examples/biped.robot.json",
+  "corrections": [
+    {
+      "id": "sim-limit-hip_roll_left",
+      "severity": "warning",
+      "category": "kinematics",
+      "target": {
+        "kind": "joint",
+        "ref": "hip_roll_left"
+      },
+      "field": "/joints/3/limits_deg",
+      "before": [
+        -25,
+        45
+      ],
+      "after": [
+        -15,
+        45
+      ],
+      "reason": "Joint 'hip_roll_left' can't reach its full range: in the simulator its parts run into each other before the minimum -25 deg (stops at -15.7). Either the range is wider than the parts allow, or the parts need reshaping. Narrowing the range to what the parts allow is safe.",
+      "evidence": {
+        "check": "sim_sweep",
+        "value": -15.7,
+        "limit": -25.0,
+        "unit": "deg",
+        "details": "range [-25.0, 45.0], reached [-15.7, 45.1] with gravity off and self-collision on"
+      },
+      "status": "proposed"
+    },
+    {
+      "id": "sim-limit-hip_roll_right",
+      "severity": "warning",
+      "category": "kinematics",
+      "target": {
+        "kind": "joint",
+        "ref": "hip_roll_right"
+      },
+      "field": "/joints/15/limits_deg",
+      "before": [
+        -45,
+        25
+      ],
+      "after": [
+        -45,
+        15
+      ],
+      "reason": "Joint 'hip_roll_right' can't reach its full range: in the simulator its parts run into each other before the maximum 25 deg (stops at 15.7). Either the range is wider than the parts allow, or the parts need reshaping. Narrowing the range to what the parts allow is safe.",
+      "evidence": {
+        "check": "sim_sweep",
+        "value": 15.7,
+        "limit": 25.0,
+        "unit": "deg",
+        "details": "range [-45.0, 25.0], reached [-45.1, 15.7] with gravity off and self-collision on"
+      },
+      "status": "proposed"
+    }
+  ]
+}
