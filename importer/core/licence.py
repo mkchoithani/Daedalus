@@ -191,7 +191,7 @@ def decide(findings: list[Finding], override: str | None = None) -> LicenceResul
     if override:
         spdx = spdx_from_name(override) or override
         compat = COMPAT.get(spdx, "unknown")
-        notes.append(f"licence set by the user (--license {override}); detection found "
+        notes.append(f"licence given with --license {override} (confirmed by the user); detection found "
                      f"{sorted({f.spdx or f.found for f in findings}) or 'nothing'}")
         return LicenceResult(spdx, compat, findings, notes)
     known = [f for f in findings if f.spdx]

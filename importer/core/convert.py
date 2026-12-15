@@ -291,7 +291,9 @@ def convert(model: Model, *, robot_id: str, name: str | None, src_root: Path, pr
         if jt in ("revolute", "prismatic") and not j.mimic:
             acts = act_by_joint.get(j.name, [])
             hints = [h for a in acts for h in a.hints]
-            eff = j.effort if j.effort is not None else next((a.effort for a in acts if a.effort), None)
+            eff = j.effort if j.effort else next((a.effort for a in acts if a.effort), None)
+            if j.effort == 0 and eff is None:
+                report["notes"].append(f"joint {sj['name']}: effort 0 in the source, read as 'not set'")
             # the catalog is rotary (N·m): a prismatic joint's force (N) is only matched by product name
             m = match_actuator(hints, eff if jt == "revolute" else None, j.velocity, catalog)
             entry = {"joint": sj["name"], "source_effort": eff, "source_velocity": j.velocity,
