@@ -1,0 +1,522 @@
+{
+  "corrections_version": "0.1",
+  "source_spec": "corrections/fixtures/broken_arm/broken_arm.imported.robot.json",
+  "corrections": [
+    {
+      "id": "sizing-elbow_pitch",
+      "severity": "error",
+      "category": "actuator",
+      "target": {
+        "kind": "joint",
+        "ref": "elbow_pitch"
+      },
+      "field": "/joints/6/actuator",
+      "before": "servo-20kgcm",
+      "after": "servo-30kgcm",
+      "reason": "The motor at joint 'elbow_pitch' (Feetech STS3215 7.4 V (ST-3215-C001)) is too weak: holding the robot in its hardest position within its joint ranges needs 0.57 N·m, and the motor gives 0.64 N·m continuously, a safety factor of 1.12 where 1.5 is needed. It would overheat or sag. Swap it for the Feetech STS3215 12 V (ST-3215-C018) (0.98 N·m).",
+      "evidence": {
+        "check": "sizing",
+        "value": 1.117,
+        "limit": 1.5,
+        "unit": "x (capacity / required)",
+        "details": "required from envelope pose sweep; capacity basis rated; recommendation: servo-20kgcm gives only 0.64 N·m rated (1.12x); needs 0.86 N·m rated at 1.5x; servo-30kgcm gives 0.98 N·m (1.71x), 0.055 kg (+0.00 kg); command: sized with the proposed mass fixes applied (mass-implausible-link_forearm); if you reject those, re-run the check; uv run engine/sizing/size.py corrections/fixtures/broken_arm/broken_arm.imported.robot.json"
+      },
+      "status": "proposed"
+    },
+    {
+      "id": "sizing-elbow_pitch-body",
+      "severity": "error",
+      "category": "actuator",
+      "target": {
+        "kind": "part",
+        "ref": "actuator_elbow_pitch"
+      },
+      "field": "/parts/6/actuator",
+      "before": "servo-20kgcm",
+      "after": "servo-30kgcm",
+      "reason": "The motor body 'actuator_elbow_pitch' must change with joint 'elbow_pitch': accept this together with the joint's correction so the 3D model and parts list match.",
+      "evidence": {
+        "check": "sizing",
+        "value": 1.117,
+        "limit": 1.5,
+        "unit": "x (capacity / required)",
+        "details": "required from envelope pose sweep; capacity basis rated; recommendation: servo-20kgcm gives only 0.64 N·m rated (1.12x); needs 0.86 N·m rated at 1.5x; servo-30kgcm gives 0.98 N·m (1.71x), 0.055 kg (+0.00 kg); command: sized with the proposed mass fixes applied (mass-implausible-link_forearm); if you reject those, re-run the check; uv run engine/sizing/size.py corrections/fixtures/broken_arm/broken_arm.imported.robot.json"
+      },
+      "status": "proposed"
+    },
+    {
+      "id": "sizing-shoulder_pitch",
+      "severity": "error",
+      "category": "actuator",
+      "target": {
+        "kind": "joint",
+        "ref": "shoulder_pitch"
+      },
+      "field": "/joints/4/actuator",
+      "before": "servo-6kgcm",
+      "after": "myactuator-x4-36-l",
+      "reason": "The motor at joint 'shoulder_pitch' (ROBOTIS Dynamixel XL330-M288-T) is too weak: holding the robot in its hardest position within its joint ranges needs 1.40 N·m, and the motor gives 0.52 N·m continuously, a safety factor of 0.37 where 1.5 is needed. It would overheat or sag. Swap it for the MyActuator RMD-X4-P36-36-E-L (V4.1) (10.5 N·m).",
+      "evidence": {
+        "check": "sizing",
+        "value": 0.371,
+        "limit": 1.5,
+        "unit": "x (capacity / required)",
+        "details": "required from envelope pose sweep; capacity basis peak; recommendation: servo-6kgcm gives only 0.52 N·m peak (0.37x); needs 2.10 N·m rated at 1.5x; myactuator-x4-36-l gives 10.5 N·m (7.49x), 0.36 kg (+0.34 kg); command: sized with the proposed mass fixes applied (mass-implausible-link_forearm); if you reject those, re-run the check; uv run engine/sizing/size.py corrections/fixtures/broken_arm/broken_arm.imported.robot.json"
+      },
+      "status": "proposed"
+    },
+    {
+      "id": "sizing-shoulder_pitch-body",
+      "severity": "error",
+      "category": "actuator",
+      "target": {
+        "kind": "part",
+        "ref": "actuator_shoulder_pitch"
+      },
+      "field": "/parts/4/actuator",
+      "before": "servo-6kgcm",
+      "after": "myactuator-x4-36-l",
+      "reason": "The motor body 'actuator_shoulder_pitch' must change with joint 'shoulder_pitch': accept this together with the joint's correction so the 3D model and parts list match.",
+      "evidence": {
+        "check": "sizing",
+        "value": 0.371,
+        "limit": 1.5,
+        "unit": "x (capacity / required)",
+        "details": "required from envelope pose sweep; capacity basis peak; recommendation: servo-6kgcm gives only 0.52 N·m peak (0.37x); needs 2.10 N·m rated at 1.5x; myactuator-x4-36-l gives 10.5 N·m (7.49x), 0.36 kg (+0.34 kg); command: sized with the proposed mass fixes applied (mass-implausible-link_forearm); if you reject those, re-run the check; uv run engine/sizing/size.py corrections/fixtures/broken_arm/broken_arm.imported.robot.json"
+      },
+      "status": "proposed"
+    },
+    {
+      "id": "kinematics-limits-reversed-base_yaw",
+      "severity": "error",
+      "category": "kinematics",
+      "target": {
+        "kind": "joint",
+        "ref": "base_yaw"
+      },
+      "field": "/joints/0/limits_deg",
+      "before": [
+        170,
+        -170
+      ],
+      "after": [
+        -170,
+        170
+      ],
+      "reason": "Joint 'base_yaw' has its range written backwards (minimum 170 is larger than maximum -170). Swapping the two keeps the same range.",
+      "evidence": {
+        "check": "kinematics"
+      },
+      "status": "proposed"
+    },
+    {
+      "id": "licence-compat-wrong",
+      "severity": "error",
+      "category": "licence",
+      "target": {
+        "kind": "spec",
+        "ref": "/provenance/license_compat"
+      },
+      "field": "/provenance/license_compat",
+      "before": "compatible",
+      "after": "copyleft_local_only",
+      "reason": "The design is marked 'compatible', but its licence GPL-3.0-only is copyleft local only. Treating it as more open than it is could publish files we may not share.",
+      "evidence": {
+        "check": "licence",
+        "details": "license 'GPL-3.0-only' → copyleft_local_only"
+      },
+      "status": "proposed"
+    },
+    {
+      "id": "licence-files-committed",
+      "severity": "error",
+      "category": "licence",
+      "target": {
+        "kind": "spec",
+        "ref": "/provenance/files"
+      },
+      "reason": "1 file(s) of this copyleft local only design are committed to the repository. They must stay only on your machine (git-ignored).",
+      "evidence": {
+        "check": "licence",
+        "value": 1.0,
+        "limit": 0.0,
+        "unit": "files",
+        "details": "corrections/fixtures/broken_arm/bom.csv"
+      },
+      "status": "proposed"
+    },
+    {
+      "id": "mass-implausible-link_forearm",
+      "severity": "error",
+      "category": "mass",
+      "target": {
+        "kind": "part",
+        "ref": "link_forearm"
+      },
+      "field": "/parts/7/mass_kg",
+      "before": 36,
+      "after": 0.036,
+      "reason": "Part 'link_forearm' is listed at 36 kg, heavier than a whole small robot. This looks like grams typed as kilograms; 0.036 kg is more likely.",
+      "evidence": {
+        "check": "mass",
+        "value": 36.0,
+        "limit": 20.0,
+        "unit": "kg",
+        "details": "likely unit mix-up (g entered as kg)"
+      },
+      "status": "proposed"
+    },
+    {
+      "id": "validate-joints-10-parent-58bd58",
+      "severity": "error",
+      "category": "naming",
+      "target": {
+        "kind": "joint",
+        "ref": "finger_left_slide"
+      },
+      "field": "/joints/10/parent",
+      "before": "Gripper_Palm",
+      "after": "gripper_palm",
+      "reason": "The name 'Gripper_Palm' does not follow the Daedalus naming rule (lower-case words joined by underscores, starting with a letter), so the 3D viewer, simulator and parts list can't match it up. Renaming it 'gripper_palm' (here and everywhere it is referred to) fixes that.",
+      "evidence": {
+        "check": "validate",
+        "details": "joints/10/parent: 'Gripper_Palm' does not match '^[a-z][a-z0-9_]*$'"
+      },
+      "status": "proposed"
+    },
+    {
+      "id": "validate-joints-11-parent-58bd58",
+      "severity": "error",
+      "category": "naming",
+      "target": {
+        "kind": "joint",
+        "ref": "finger_right_slide"
+      },
+      "field": "/joints/11/parent",
+      "before": "Gripper_Palm",
+      "after": "gripper_palm",
+      "reason": "The name 'Gripper_Palm' does not follow the Daedalus naming rule (lower-case words joined by underscores, starting with a letter), so the 3D viewer, simulator and parts list can't match it up. Renaming it 'gripper_palm' (here and everywhere it is referred to) fixes that.",
+      "evidence": {
+        "check": "validate",
+        "details": "joints/11/parent: 'Gripper_Palm' does not match '^[a-z][a-z0-9_]*$'"
+      },
+      "status": "proposed"
+    },
+    {
+      "id": "validate-joints-9-child-58bd58",
+      "severity": "error",
+      "category": "naming",
+      "target": {
+        "kind": "joint",
+        "ref": "wrist_palm"
+      },
+      "field": "/joints/9/child",
+      "before": "Gripper_Palm",
+      "after": "gripper_palm",
+      "reason": "The name 'Gripper_Palm' does not follow the Daedalus naming rule (lower-case words joined by underscores, starting with a letter), so the 3D viewer, simulator and parts list can't match it up. Renaming it 'gripper_palm' (here and everywhere it is referred to) fixes that.",
+      "evidence": {
+        "check": "validate",
+        "details": "joints/9/child: 'Gripper_Palm' does not match '^[a-z][a-z0-9_]*$'"
+      },
+      "status": "proposed"
+    },
+    {
+      "id": "validate-parts-10-label-58bd58",
+      "severity": "error",
+      "category": "naming",
+      "target": {
+        "kind": "part",
+        "ref": "Gripper_Palm"
+      },
+      "field": "/parts/10/label",
+      "before": "Gripper_Palm",
+      "after": "gripper_palm",
+      "reason": "The name 'Gripper_Palm' does not follow the Daedalus naming rule (lower-case words joined by underscores, starting with a letter), so the 3D viewer, simulator and parts list can't match it up. Renaming it 'gripper_palm' (here and everywhere it is referred to) fixes that.",
+      "evidence": {
+        "check": "validate",
+        "details": "parts/10/label: 'Gripper_Palm' does not match '^[a-z][a-z0-9_]*$'"
+      },
+      "status": "proposed"
+    },
+    {
+      "id": "bom-extra-led_ring",
+      "severity": "warning",
+      "category": "bom",
+      "target": {
+        "kind": "bom_item",
+        "ref": "line 12: LED ring"
+      },
+      "reason": "The parts list has 'LED ring' (× 1) but the design has no part like it. Either the design is missing a part or the parts list has a stale line.",
+      "evidence": {
+        "check": "bom_vs_spec",
+        "value": 1.0,
+        "limit": 0.0,
+        "unit": "pcs",
+        "details": "bom.csv line 12"
+      },
+      "status": "proposed"
+    },
+    {
+      "id": "bom-missing-shoulder_bracket",
+      "severity": "warning",
+      "category": "bom",
+      "target": {
+        "kind": "part",
+        "ref": "shoulder_bracket"
+      },
+      "reason": "The design has 1 × 'shoulder_bracket' (shoulder_bracket) but the parts list doesn't, so someone buying from the list would come up short.",
+      "evidence": {
+        "check": "bom_vs_spec",
+        "value": 0.0,
+        "limit": 1.0,
+        "unit": "pcs",
+        "details": "bom.csv"
+      },
+      "status": "proposed"
+    },
+    {
+      "id": "bom-qty-finger",
+      "severity": "warning",
+      "category": "bom",
+      "target": {
+        "kind": "bom_item",
+        "ref": "finger"
+      },
+      "reason": "The parts list says 3 × 'finger' but the design uses 2 (finger_left, finger_right).",
+      "evidence": {
+        "check": "bom_vs_spec",
+        "value": 3.0,
+        "limit": 2.0,
+        "unit": "pcs",
+        "details": "bom.csv"
+      },
+      "status": "proposed"
+    },
+    {
+      "id": "kinematics-axis-unit-wrist_pitch",
+      "severity": "warning",
+      "category": "kinematics",
+      "target": {
+        "kind": "joint",
+        "ref": "wrist_pitch"
+      },
+      "field": "/joints/8/axis",
+      "before": [
+        0,
+        2,
+        0
+      ],
+      "after": [
+        0.0,
+        1.0,
+        0.0
+      ],
+      "reason": "Joint 'wrist_pitch' has its direction written with length 2 instead of 1. The direction is clear, so it can be rescaled safely.",
+      "evidence": {
+        "check": "kinematics",
+        "value": 2.0,
+        "limit": 1.0
+      },
+      "status": "proposed"
+    },
+    {
+      "id": "licence-not-pinned",
+      "severity": "warning",
+      "category": "licence",
+      "target": {
+        "kind": "spec",
+        "ref": "/provenance/commit"
+      },
+      "reason": "The design isn't pinned to a version (commit, tag or archive), so the corrections can't be matched to the exact files they were made from.",
+      "evidence": {
+        "check": "licence"
+      },
+      "status": "proposed"
+    },
+    {
+      "id": "mass-actuator-vs-catalog-actuator_elbow_pitch",
+      "severity": "warning",
+      "category": "mass",
+      "target": {
+        "kind": "part",
+        "ref": "actuator_elbow_pitch"
+      },
+      "field": "/parts/6/mass_kg",
+      "before": 0.2,
+      "after": 0.055,
+      "reason": "Motor part 'actuator_elbow_pitch' is listed at 0.2 kg but the Feetech STS3215 7.4 V (ST-3215-C001) weighs 0.055 kg according to its datasheet.",
+      "evidence": {
+        "check": "mass",
+        "value": 0.2,
+        "limit": 0.055,
+        "unit": "kg",
+        "details": "catalog servo-20kgcm mass_kg; tolerance ±15%"
+      },
+      "status": "proposed"
+    },
+    {
+      "id": "mass-estimate-actuators",
+      "severity": "warning",
+      "category": "mass",
+      "target": {
+        "kind": "spec",
+        "ref": "/estimates/actuator_mass_kg"
+      },
+      "field": "/estimates/actuator_mass_kg",
+      "before": 1.0,
+      "after": 0.146,
+      "reason": "The design says its motors weigh 1 kg in total, but the 4 motors in it weigh 0.15 kg according to their datasheets.",
+      "evidence": {
+        "check": "mass",
+        "value": 1.0,
+        "limit": 0.146,
+        "unit": "kg",
+        "details": "sum of catalog mass_kg over actuator parts"
+      },
+      "status": "proposed"
+    },
+    {
+      "id": "mass-missing-link_upper",
+      "severity": "warning",
+      "category": "mass",
+      "target": {
+        "kind": "part",
+        "ref": "link_upper"
+      },
+      "field": "/parts/5/mass_kg",
+      "reason": "Part 'link_upper' has no weight. The torque check counts it as weightless, so the motors that carry it may be sized too small.",
+      "evidence": {
+        "check": "mass",
+        "details": "no mass_kg, no catalog actuator, no printed.grams"
+      },
+      "status": "proposed"
+    },
+    {
+      "id": "naming-side-finger_left",
+      "severity": "warning",
+      "category": "naming",
+      "target": {
+        "kind": "part",
+        "ref": "finger_left"
+      },
+      "field": "/parts/11/side",
+      "before": "right",
+      "reason": "Part 'finger_left' is named as a left-side part but is marked as on the right side. One of the two is wrong; check which side it really is on.",
+      "evidence": {
+        "check": "naming",
+        "details": "label suffix _left"
+      },
+      "status": "proposed"
+    },
+    {
+      "id": "assets-missing-cad_module",
+      "severity": "warning",
+      "category": "other",
+      "target": {
+        "kind": "spec",
+        "ref": "/assets/cad_module"
+      },
+      "field": "/assets/cad_module",
+      "before": "cad/does_not_exist.py",
+      "reason": "The design points to a cad module file 'cad/does_not_exist.py' that isn't there, so the checks that need it could not run.",
+      "evidence": {
+        "check": "assets"
+      },
+      "status": "proposed"
+    },
+    {
+      "id": "sizing-required-torque-elbow_pitch",
+      "severity": "info",
+      "category": "actuator",
+      "target": {
+        "kind": "joint",
+        "ref": "elbow_pitch"
+      },
+      "field": "/joints/6/required_torque_nm",
+      "before": 1.1,
+      "after": 0.573,
+      "reason": "The design records 1.1 N·m as the torque joint 'elbow_pitch' needs, but the sizing check finds 0.57 N·m. The recorded number is out of date.",
+      "evidence": {
+        "check": "sizing",
+        "value": 0.5731,
+        "limit": 1.1,
+        "unit": "N·m"
+      },
+      "status": "proposed"
+    },
+    {
+      "id": "sizing-required-torque-shoulder_pitch",
+      "severity": "info",
+      "category": "actuator",
+      "target": {
+        "kind": "joint",
+        "ref": "shoulder_pitch"
+      },
+      "field": "/joints/4/required_torque_nm",
+      "before": 2.13,
+      "after": 1.402,
+      "reason": "The design records 2.13 N·m as the torque joint 'shoulder_pitch' needs, but the sizing check finds 1.40 N·m. The recorded number is out of date.",
+      "evidence": {
+        "check": "sizing",
+        "value": 1.4023,
+        "limit": 2.13,
+        "unit": "N·m"
+      },
+      "status": "proposed"
+    },
+    {
+      "id": "sizing-required-torque-wrist_pitch",
+      "severity": "info",
+      "category": "actuator",
+      "target": {
+        "kind": "joint",
+        "ref": "wrist_pitch"
+      },
+      "field": "/joints/8/required_torque_nm",
+      "before": 0.35,
+      "after": 0.137,
+      "reason": "The design records 0.35 N·m as the torque joint 'wrist_pitch' needs, but the sizing check finds 0.14 N·m. The recorded number is out of date.",
+      "evidence": {
+        "check": "sizing",
+        "value": 0.1373,
+        "limit": 0.35,
+        "unit": "N·m"
+      },
+      "status": "proposed"
+    },
+    {
+      "id": "licence-files-unhashed",
+      "severity": "info",
+      "category": "licence",
+      "target": {
+        "kind": "spec",
+        "ref": "/provenance/files"
+      },
+      "reason": "1 of 1 source files have no checksum, so later changes to them can't be detected.",
+      "evidence": {
+        "check": "licence",
+        "value": 1.0,
+        "limit": 0.0,
+        "details": "bom.csv"
+      },
+      "status": "proposed"
+    },
+    {
+      "id": "mass-printed-vs-mass-link_forearm",
+      "severity": "info",
+      "category": "mass",
+      "target": {
+        "kind": "part",
+        "ref": "link_forearm"
+      },
+      "reason": "Part 'link_forearm' gives two different weights: 36 kg and 36 g of print. The listed 36 kg is used; if it includes inserts or hardware that is fine.",
+      "evidence": {
+        "check": "mass",
+        "value": 36.0,
+        "limit": 0.036,
+        "unit": "kg"
+      },
+      "status": "proposed"
+    }
+  ]
+}

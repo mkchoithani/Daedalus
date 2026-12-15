@@ -1,0 +1,258 @@
+{
+  "corrections_version": "0.1",
+  "source_spec": "spec/examples/humanoid.robot.json",
+  "corrections": [
+    {
+      "id": "sizing-ankle_pitch_left",
+      "severity": "error",
+      "category": "actuator",
+      "target": {
+        "kind": "joint",
+        "ref": "ankle_pitch_left"
+      },
+      "field": "/joints/11/actuator",
+      "before": "myactuator-x8-120",
+      "after": "myactuator-x10-200",
+      "reason": "The motor at joint 'ankle_pitch_left' (MyActuator RMD-X8-P20-120-E (V4)) is too weak: holding the robot in its hardest realistic pose needs 32.09 N·m, and the motor gives 43 N·m continuously, a safety factor of 1.34 where 1.5 is needed. It would overheat or sag. Swap it for the MyActuator RMD-X10-P20-200-E (V4.1) (60 N·m).",
+      "evidence": {
+        "check": "sizing",
+        "value": 1.34,
+        "limit": 1.5,
+        "unit": "x (capacity / required)",
+        "details": "required from realistic pose single_leg_left@cop_heel; capacity basis rated; recommendation: myactuator-x8-120 gives only 43 N·m rated (1.34x); needs 48.14 N·m rated at 1.5x; myactuator-x10-200 gives 60 N·m (1.87x), 1.64 kg (+0.24 kg); command: uv run engine/sizing/size.py spec/examples/humanoid.robot.json --pose-set engine/sizing/poses/biped.realistic.json"
+      },
+      "status": "proposed"
+    },
+    {
+      "id": "sizing-ankle_pitch_left-body",
+      "severity": "error",
+      "category": "actuator",
+      "target": {
+        "kind": "part",
+        "ref": "actuator_ankle_pitch_left"
+      },
+      "field": "/parts/11/actuator",
+      "before": "myactuator-x8-120",
+      "after": "myactuator-x10-200",
+      "reason": "The motor body 'actuator_ankle_pitch_left' must change with joint 'ankle_pitch_left': accept this together with the joint's correction so the 3D model and parts list match.",
+      "evidence": {
+        "check": "sizing",
+        "value": 1.34,
+        "limit": 1.5,
+        "unit": "x (capacity / required)",
+        "details": "required from realistic pose single_leg_left@cop_heel; capacity basis rated; recommendation: myactuator-x8-120 gives only 43 N·m rated (1.34x); needs 48.14 N·m rated at 1.5x; myactuator-x10-200 gives 60 N·m (1.87x), 1.64 kg (+0.24 kg); command: uv run engine/sizing/size.py spec/examples/humanoid.robot.json --pose-set engine/sizing/poses/biped.realistic.json"
+      },
+      "status": "proposed"
+    },
+    {
+      "id": "sizing-ankle_pitch_right",
+      "severity": "error",
+      "category": "actuator",
+      "target": {
+        "kind": "joint",
+        "ref": "ankle_pitch_right"
+      },
+      "field": "/joints/21/actuator",
+      "before": "myactuator-x8-120",
+      "after": "myactuator-x10-200",
+      "reason": "The motor at joint 'ankle_pitch_right' (MyActuator RMD-X8-P20-120-E (V4)) is too weak: holding the robot in its hardest realistic pose needs 32.09 N·m, and the motor gives 43 N·m continuously, a safety factor of 1.34 where 1.5 is needed. It would overheat or sag. Swap it for the MyActuator RMD-X10-P20-200-E (V4.1) (60 N·m).",
+      "evidence": {
+        "check": "sizing",
+        "value": 1.34,
+        "limit": 1.5,
+        "unit": "x (capacity / required)",
+        "details": "required from realistic pose single_leg_right@cop_heel; capacity basis rated; recommendation: myactuator-x8-120 gives only 43 N·m rated (1.34x); needs 48.14 N·m rated at 1.5x; myactuator-x10-200 gives 60 N·m (1.87x), 1.64 kg (+0.24 kg); command: uv run engine/sizing/size.py spec/examples/humanoid.robot.json --pose-set engine/sizing/poses/biped.realistic.json"
+      },
+      "status": "proposed"
+    },
+    {
+      "id": "sizing-ankle_pitch_right-body",
+      "severity": "error",
+      "category": "actuator",
+      "target": {
+        "kind": "part",
+        "ref": "actuator_ankle_pitch_right"
+      },
+      "field": "/parts/23/actuator",
+      "before": "myactuator-x8-120",
+      "after": "myactuator-x10-200",
+      "reason": "The motor body 'actuator_ankle_pitch_right' must change with joint 'ankle_pitch_right': accept this together with the joint's correction so the 3D model and parts list match.",
+      "evidence": {
+        "check": "sizing",
+        "value": 1.34,
+        "limit": 1.5,
+        "unit": "x (capacity / required)",
+        "details": "required from realistic pose single_leg_right@cop_heel; capacity basis rated; recommendation: myactuator-x8-120 gives only 43 N·m rated (1.34x); needs 48.14 N·m rated at 1.5x; myactuator-x10-200 gives 60 N·m (1.87x), 1.64 kg (+0.24 kg); command: uv run engine/sizing/size.py spec/examples/humanoid.robot.json --pose-set engine/sizing/poses/biped.realistic.json"
+      },
+      "status": "proposed"
+    },
+    {
+      "id": "sizing-ankle_roll_left",
+      "severity": "error",
+      "category": "actuator",
+      "target": {
+        "kind": "joint",
+        "ref": "ankle_roll_left"
+      },
+      "field": "/joints/13/actuator",
+      "before": "myactuator-x6-60",
+      "after": "myactuator-x8-120",
+      "reason": "The motor at joint 'ankle_roll_left' (MyActuator RMD-X6-P20-60-E (V4)) is too weak: holding the robot in its hardest realistic pose needs 20.91 N·m, and the motor gives 20 N·m continuously, a safety factor of 0.96 where 1.5 is needed. It would overheat or sag. Swap it for the MyActuator RMD-X8-P20-120-E (V4) (43 N·m).",
+      "evidence": {
+        "check": "sizing",
+        "value": 0.957,
+        "limit": 1.5,
+        "unit": "x (capacity / required)",
+        "details": "required from realistic pose single_leg_left@cop_right_edge; capacity basis rated; recommendation: myactuator-x6-60 gives only 20 N·m rated (0.96x); needs 31.36 N·m rated at 1.5x; myactuator-x8-120 gives 43 N·m (2.06x), 1.4 kg (+0.58 kg); command: uv run engine/sizing/size.py spec/examples/humanoid.robot.json --pose-set engine/sizing/poses/biped.realistic.json"
+      },
+      "status": "proposed"
+    },
+    {
+      "id": "sizing-ankle_roll_left-body",
+      "severity": "error",
+      "category": "actuator",
+      "target": {
+        "kind": "part",
+        "ref": "actuator_ankle_roll_left"
+      },
+      "field": "/parts/12/actuator",
+      "before": "myactuator-x6-60",
+      "after": "myactuator-x8-120",
+      "reason": "The motor body 'actuator_ankle_roll_left' must change with joint 'ankle_roll_left': accept this together with the joint's correction so the 3D model and parts list match.",
+      "evidence": {
+        "check": "sizing",
+        "value": 0.957,
+        "limit": 1.5,
+        "unit": "x (capacity / required)",
+        "details": "required from realistic pose single_leg_left@cop_right_edge; capacity basis rated; recommendation: myactuator-x6-60 gives only 20 N·m rated (0.96x); needs 31.36 N·m rated at 1.5x; myactuator-x8-120 gives 43 N·m (2.06x), 1.4 kg (+0.58 kg); command: uv run engine/sizing/size.py spec/examples/humanoid.robot.json --pose-set engine/sizing/poses/biped.realistic.json"
+      },
+      "status": "proposed"
+    },
+    {
+      "id": "sizing-ankle_roll_right",
+      "severity": "error",
+      "category": "actuator",
+      "target": {
+        "kind": "joint",
+        "ref": "ankle_roll_right"
+      },
+      "field": "/joints/23/actuator",
+      "before": "myactuator-x6-60",
+      "after": "myactuator-x8-120",
+      "reason": "The motor at joint 'ankle_roll_right' (MyActuator RMD-X6-P20-60-E (V4)) is too weak: holding the robot in its hardest realistic pose needs 20.91 N·m, and the motor gives 20 N·m continuously, a safety factor of 0.96 where 1.5 is needed. It would overheat or sag. Swap it for the MyActuator RMD-X8-P20-120-E (V4) (43 N·m).",
+      "evidence": {
+        "check": "sizing",
+        "value": 0.957,
+        "limit": 1.5,
+        "unit": "x (capacity / required)",
+        "details": "required from realistic pose single_leg_right@cop_left_edge; capacity basis rated; recommendation: myactuator-x6-60 gives only 20 N·m rated (0.96x); needs 31.36 N·m rated at 1.5x; myactuator-x8-120 gives 43 N·m (2.06x), 1.4 kg (+0.58 kg); command: uv run engine/sizing/size.py spec/examples/humanoid.robot.json --pose-set engine/sizing/poses/biped.realistic.json"
+      },
+      "status": "proposed"
+    },
+    {
+      "id": "sizing-ankle_roll_right-body",
+      "severity": "error",
+      "category": "actuator",
+      "target": {
+        "kind": "part",
+        "ref": "actuator_ankle_roll_right"
+      },
+      "field": "/parts/24/actuator",
+      "before": "myactuator-x6-60",
+      "after": "myactuator-x8-120",
+      "reason": "The motor body 'actuator_ankle_roll_right' must change with joint 'ankle_roll_right': accept this together with the joint's correction so the 3D model and parts list match.",
+      "evidence": {
+        "check": "sizing",
+        "value": 0.957,
+        "limit": 1.5,
+        "unit": "x (capacity / required)",
+        "details": "required from realistic pose single_leg_right@cop_left_edge; capacity basis rated; recommendation: myactuator-x6-60 gives only 20 N·m rated (0.96x); needs 31.36 N·m rated at 1.5x; myactuator-x8-120 gives 43 N·m (2.06x), 1.4 kg (+0.58 kg); command: uv run engine/sizing/size.py spec/examples/humanoid.robot.json --pose-set engine/sizing/poses/biped.realistic.json"
+      },
+      "status": "proposed"
+    },
+    {
+      "id": "sizing-hip_roll_left",
+      "severity": "error",
+      "category": "actuator",
+      "target": {
+        "kind": "joint",
+        "ref": "hip_roll_left"
+      },
+      "field": "/joints/5/actuator",
+      "before": "myactuator-x10-200",
+      "after": "myactuator-rh-25",
+      "reason": "The motor at joint 'hip_roll_left' (MyActuator RMD-X10-P20-200-E (V4.1)) is too weak: holding the robot in its hardest realistic pose needs 40.29 N·m, and the motor gives 60 N·m continuously, a safety factor of 1.49 where 1.5 is needed. It would overheat or sag. Swap it for the MyActuator EPS-RH-25-100-E-N-D (harmonic, no brake) (108 N·m).",
+      "evidence": {
+        "check": "sizing",
+        "value": 1.489,
+        "limit": 1.5,
+        "unit": "x (capacity / required)",
+        "details": "required from realistic pose gait_mid_stance_left@cop_right_edge; capacity basis rated; recommendation: myactuator-x10-200 gives only 60 N·m rated (1.49x); needs 60.44 N·m rated at 1.5x; myactuator-rh-25 gives 108 N·m (2.68x), 2.42 kg (+0.78 kg); command: uv run engine/sizing/size.py spec/examples/humanoid.robot.json --pose-set engine/sizing/poses/biped.realistic.json"
+      },
+      "status": "proposed"
+    },
+    {
+      "id": "sizing-hip_roll_left-body",
+      "severity": "error",
+      "category": "actuator",
+      "target": {
+        "kind": "part",
+        "ref": "actuator_hip_roll_left"
+      },
+      "field": "/parts/8/actuator",
+      "before": "myactuator-x10-200",
+      "after": "myactuator-rh-25",
+      "reason": "The motor body 'actuator_hip_roll_left' must change with joint 'hip_roll_left': accept this together with the joint's correction so the 3D model and parts list match.",
+      "evidence": {
+        "check": "sizing",
+        "value": 1.489,
+        "limit": 1.5,
+        "unit": "x (capacity / required)",
+        "details": "required from realistic pose gait_mid_stance_left@cop_right_edge; capacity basis rated; recommendation: myactuator-x10-200 gives only 60 N·m rated (1.49x); needs 60.44 N·m rated at 1.5x; myactuator-rh-25 gives 108 N·m (2.68x), 2.42 kg (+0.78 kg); command: uv run engine/sizing/size.py spec/examples/humanoid.robot.json --pose-set engine/sizing/poses/biped.realistic.json"
+      },
+      "status": "proposed"
+    },
+    {
+      "id": "sizing-hip_roll_right",
+      "severity": "error",
+      "category": "actuator",
+      "target": {
+        "kind": "joint",
+        "ref": "hip_roll_right"
+      },
+      "field": "/joints/15/actuator",
+      "before": "myactuator-x10-200",
+      "after": "myactuator-rh-25",
+      "reason": "The motor at joint 'hip_roll_right' (MyActuator RMD-X10-P20-200-E (V4.1)) is too weak: holding the robot in its hardest realistic pose needs 40.29 N·m, and the motor gives 60 N·m continuously, a safety factor of 1.49 where 1.5 is needed. It would overheat or sag. Swap it for the MyActuator EPS-RH-25-100-E-N-D (harmonic, no brake) (108 N·m).",
+      "evidence": {
+        "check": "sizing",
+        "value": 1.489,
+        "limit": 1.5,
+        "unit": "x (capacity / required)",
+        "details": "required from realistic pose gait_mid_stance_right@cop_left_edge; capacity basis rated; recommendation: myactuator-x10-200 gives only 60 N·m rated (1.49x); needs 60.44 N·m rated at 1.5x; myactuator-rh-25 gives 108 N·m (2.68x), 2.42 kg (+0.78 kg); command: uv run engine/sizing/size.py spec/examples/humanoid.robot.json --pose-set engine/sizing/poses/biped.realistic.json"
+      },
+      "status": "proposed"
+    },
+    {
+      "id": "sizing-hip_roll_right-body",
+      "severity": "error",
+      "category": "actuator",
+      "target": {
+        "kind": "part",
+        "ref": "actuator_hip_roll_right"
+      },
+      "field": "/parts/20/actuator",
+      "before": "myactuator-x10-200",
+      "after": "myactuator-rh-25",
+      "reason": "The motor body 'actuator_hip_roll_right' must change with joint 'hip_roll_right': accept this together with the joint's correction so the 3D model and parts list match.",
+      "evidence": {
+        "check": "sizing",
+        "value": 1.489,
+        "limit": 1.5,
+        "unit": "x (capacity / required)",
+        "details": "required from realistic pose gait_mid_stance_right@cop_left_edge; capacity basis rated; recommendation: myactuator-x10-200 gives only 60 N·m rated (1.49x); needs 60.44 N·m rated at 1.5x; myactuator-rh-25 gives 108 N·m (2.68x), 2.42 kg (+0.78 kg); command: uv run engine/sizing/size.py spec/examples/humanoid.robot.json --pose-set engine/sizing/poses/biped.realistic.json"
+      },
+      "status": "proposed"
+    }
+  ]
+}
