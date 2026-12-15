@@ -18,15 +18,18 @@ A reproducible pipeline that trains a velocity-tracking walking policy for a bip
 
 ## Next
 
-- [ ] **GPU run: QUEUED** (2026-12-14 20:30 UTC). User said go on L40S $1.09/h, 3 h cap; also allowed the creates.
-  - Queued pod `cmxnq8xun00b2z72a5vt6qj0j`: 1x **NVIDIA L40S**, Secure, **US-TX-3**, **$1.09/h**, image `runpod/pytorch:1.0.2-cu1281-torch280-ubuntu2404`, no ports. Runpod deploys it when an L40S frees up there; the queue **expires 2026-12-15 09:00 UTC** (nothing deploys after that).
-  - Network volume `zy8ijtdtk4` "daedalus-locomotion", 20 GB, US-TX-3, $0.09/GB/month (~$1.80/month) mounted at `/workspace`. **Bills until deleted.**
-  - On boot the container clones `wave2/locomotion` and runs `runpod/run_on_pod.sh` automatically (log: `/workspace/train.log`), so no session needs to be awake. A `/workspace/.run_started` flag stops a restarted container from training twice; delete it to run again.
-  - Billing stops by itself: training is under `timeout 3h`; the script stops the pod when it ends (any reason); a separate watchdog stops it at 3 h 20 min; the boot command stops it if the script exits. Tested: the pod's own key can `runpodctl stop pod` itself (not read it). A stopped pod with only a network volume bills nothing.
+- [x] **GPU run 1 done (2026-12-14): pipeline works on GPU, policy did not learn to walk.** 134,600 steps/s on an RTX 4090; 203M steps in 31 min; $0.52; pod stopped itself at the end. Reward peaked at 10M steps (0.06, 5.8 s episodes) then fell to -4.05 (3.2 s); scripted rollout falls after 2.5 s. Cause: per-step penalties cancel the positive terms, so staying upright earns nothing. Evidence and the fix plan: `training/locomotion/results/2026-12-14-rp1-rtx4090/README.md`. Results copied off the volume with `runpodctl send/receive` via CPU pod `fhi2it7r9c8l8f` (deleted). Ran from 2026-12-14 20:35 UTC
+  - Pod `8t3nwp2x0ojtdx` (deleted after it stopped itself): 1x **NVIDIA GeForce RTX 4090**, Secure, **EU-RO-1**, **$0.89/h** (below the approved $1.09), image `runpod/pytorch:1.0.2-cu1281-torch280-ubuntu2404`, no ports.
+  - Network volume `3urr8yky5o` "daedalus-locomotion", 20 GB, EU-RO-1, $0.09/GB/month (~$1.80/month) at `/workspace`. **Bills until deleted.**
+  - On boot the container clones `wave2/locomotion` and runs `runpod/run_on_pod.sh` (log: `/workspace/train.log`). A `/workspace/.run_started` flag stops a restarted container from training twice; delete it to run again.
+  - Billing stops by itself: `timeout 3h` on training; the script stops the pod when it ends; a watchdog stops it at 3 h 20 min (by 2026-12-14 ~23:56 UTC); the boot command stops it if the script exits. Tested: the pod's own key can `runpodctl stop pod` itself. A stopped pod with only a network volume bills nothing.
   - Results land in `/workspace/runs/rp1-gpu-*/` (curves.png, tracking.png, rollout.mp4, frames.png, eval.json, policy params, ckpt/).
-  - **To collect:** start any cheap pod (or CPU pod) in US-TX-3 with volume `zy8ijtdtk4` at /workspace, copy `/workspace/runs` and `train.log` out (runpodctl send / exec), then delete the stopped training pod and, when done, the volume.
-  - **To cancel before it deploys:** delete queued pod `cmxnq8xun00b2z72a5vt6qj0j` and volume `zy8ijtdtk4`.
+  - (Done) collect: used the user's go for for a CPU pod (cpu3c, 2 vCPU, EU-RO-1, $0.03/vCPU/h = $0.06/h) mounting volume `3urr8yky5o`; read `/workspace/train.log` and `/workspace/runs/`, copy results out, delete the CPU pod.
+  - **To collect:** start any cheap pod (or CPU pod) in EU-RO-1 with volume `3urr8yky5o` at /workspace, copy `/workspace/runs` and `train.log` out (runpodctl send / exec), then delete the stopped training pod and, when done, the volume.
+  - **To cancel:** stop/delete pod `8t3nwp2x0ojtdx`, then delete volume `3urr8yky5o` (after copying anything wanted).
   - History: an RTX 4090 pod (`aohcdc8kpbv493`, EU-RO-1, $0.89/h) ran ~3 min for the self-stop test, could not restart (host GPU taken) and was terminated. Two empty volumes (EU-RO-1 `kpilgqq39s`, US-IL-1 `pgl8lol5oe`) were created while chasing stock and deleted.
+- [x] Run 2 code (2026-12-15): per-step shaped reward clipped at 0 with the fall penalty added after the clip; alive 0.25 -> 1.5; torques -2e-5 -> -2e-6; curriculum for the first 50M env steps (no pushes, vx 0-0.5, vy +-0.2, wz +-0.5), Brax eval env always on the full task. **Bug fixed:** Brax's AutoResetWrapper restores only physics and obs, so run 1 carried per-episode info (last action, latency buffer, foot positions, air time, gait clock, command, motor strength) across falls, with a fake foot-slip spike after each reset; `env.py` now resets these when `info["steps"] == 0`. Checked: CPU smoke run passes; after a fall the next step has step=1, an empty action buffer, slip -0.0001, and the curriculum counter keeps counting.
+- [ ] Run 2 on GPU: one RTX 4090 Secure at $0.89/h, 3 h cap, watchdog + self-stop (needs the user's go in this session)
 - [ ] When `sim/biped/biped.xml` lands: `stand_test.py --robot robots/daedalus_biped.toml` until it passes (names, pose signs, gains)
 
 ## Wave 2 (E2 · Locomotion GPU run)
@@ -95,5 +98,6 @@ uv run stand_test.py --robot robots/daedalus_biped.toml  # exits 1 with 'MJCF no
 | Date | Resource | GPU | $/h | Hours | Cost |
 |---|---|---|---|---|---|
 | 2026-12-14 | pod aohcdc8kpbv493 (self-stop test) | RTX 4090 | 0.89 | ~0.05 | ~$0.05 |
-| 2026-12-14 | volume zy8ijtdtk4, 20 GB US-TX-3 | - | $1.80/month | until deleted | |
-| queued | pod cmxnq8xun00b2z72a5vt6qj0j | L40S | 1.09 | cap 3.3 | at most ~$3.63 |
+| 2026-12-14 | volume 3urr8yky5o, 20 GB EU-RO-1 | - | $1.80/month | until deleted | |
+| 2026-12-14 | pod 8t3nwp2x0ojtdx (training, stopped itself) | RTX 4090 | 0.89 | 0.58 | $0.52 |
+| 2026-12-15 | pod fhi2it7r9c8l8f (CPU, read results) | cpu3c x2 | 0.06 | ~0.05 | <$0.01 |
