@@ -18,6 +18,9 @@ Target 1.2–1.4 m standing, 24–30 DoF.
       over the set-back pelvis (x0 = −58.4), torso 300 mm, spec + GLB regenerated, interference, ranges, CoM redone
 - [x] Face display (request 2026-12-14): head redesigned round a 4.3" screen; `display_face`, `display_panel`,
       `display_driver`, `face_bezel`; camera moved behind a brow slot; interference at neck limits; spec + GLB regenerated
+- [x] Wave 3 contract merged (feat/portal-ui b660b70): `expressions.screen` for the face, `mimic` on coupled finger joints
+- [x] Five-finger hands (request 2026-12-14): 6 drives per hand, PIP/DIP/IP as `mimic`, couplings in the CAD, poses
+      hands_open / fist / pinch, interference, ranges, mass/CoM, spec + GLB; head split into a swappable module
 - [ ] If biped.py changes again: `cad run cad/templates/humanoid.py --spec`, re-export the GLB, re-run interference and
       `--mass` (the CAD follows the legs; the spec and GLB are generated files)
 
@@ -64,6 +67,36 @@ Target 1.2–1.4 m standing, 24–30 DoF.
   T-pose; neck pitch stops unchanged (head meets torso at −57/+49); `inspect display_face` gives 0.8 × 95.04 × 53.86 mm.
   Snapshots `head_front.png`, `head_xray.png`, `three_quarter_front.png` in the shared notes folder.
 
+- **Five-finger hands (both sides):** grippers replaced. Per hand: hollow printed palm 78 × 32 × 88 mm (width × thickness ×
+  length) on the wrist roll, palm side facing the body, index forward; four fingers (index 38/23/18, middle 41/26/19, ring
+  38/24/18, little 30/19/16 mm axis-to-axis, 16 × 16 mm section, little 14) and a thumb (metacarpal 25, proximal 34, distal 27)
+  on a vertical opposition axis just ahead of the index edge, 48 mm below the palm top. Hand length ≈ 190 mm (adult ≈ 190).
+  **6 actuators per hand**, all inside the palm: one MCP drive per finger (`actuator_finger_<f>_mcp_<side>`), thumb rotation
+  and thumb MCP; proxies of a micro serial-bus servo (SCS0009 class, 23.2 × 12.1 × 25.25 mm, 13.4 g, ≈ 0.23 N·m), no
+  catalog id (neither `feat/portal-ui` nor `wave2/sizing` has a hand actuator yet). 14 joints per hand: MCP/PIP/DIP × 4,
+  thumb rotation/MCP/IP; PIP (×1.0), DIP (×0.75) and thumb IP (×1.0) carry `mimic` to their drive and are `gear_pair`
+  couplings in the CAD (`curl_<finger>_<side>`, `curl_thumb_<side>`). Built pose = relaxed half-curl (MCP 25, PIP 30,
+  DIP 20 deg); + flexes / opposes. Limits (relative): MCP −35/+60 (little +45), PIP −30/+60, DIP −20/+60, thumb rotation
+  −40/+50, thumb MCP −20/+50, IP −15/+50. Labels: `palm_<side>`, `finger_<f>_{proximal,middle,distal}_<side>`,
+  `finger_thumb_{metacarpal,proximal,distal}_<side>` (layer `gripper`), hand servos on `actuators`.
+  **DoF:** 37 actuated (legs 12, waist 1, arms 2 × 5, hands 2 × 6, neck 2), 101 joints in the spec, 102 parts.
+  **Poses:** `hands_open` (curl −25, thumb −40/−15), `fist` (curl 60, little 45, thumb 0/45: thumb 4 mm over the fingers),
+  `pinch` (index 20, others 45, thumb 30/0: index and thumb tips 2.1 mm apart, measured); sequence `grasp_cycle`.
+  **Checks:** interference clean at standing, hands_open, fist, pinch, squat, arms_raised, t_pose, reach, waist ±89/60,
+  neck ±29/±79, elbows −120, shoulder yaw −90/+45 with wrist 150, hip yaw ±30. The little finger's tip met its palm at
+  curl 55 → its MCP limit is +45. `ranges`: index MCP stop +69 (distal meets palm at +60 alone), thumb rotation −134/+66.
+  Pose clashes left to the simulator: thumb at full opposition and curl with the index fully curled; and the hanging
+  hand vs the leg from hip roll 15° (10° clean), since the half-curled fingers point at the knee.
+  **Arm proportions:** `L_FOREARM` 180 → 140 so the longer hand hangs at a human-like height (elbow → palm 186 mm,
+  fingertips ≈ 380 mm above the floor); reach 668 mm; `payload_kg` 1.0 → 0.5 (four 0.23 N·m finger drives give
+  roughly 20 N of grip).
+  **Mass:** 36.2 kg (hands ≈ 176 g each: 96 g printed + 80 g servos, ≈ +75 g per hand over the gripper; the shorter
+  forearm takes about as much off). CoM (−41.3, 0, 583) mm, unchanged within 1 mm.
+  **Head module interface:** `screen_head()` is now its own function, called through `HEAD_MODULE`; `neck_interface(L)`
+  gives the mount (parent `neck_bracket`, joint `neck_pitch` axis +Y at (x0, 0, 1127), yoke gap 47.2 mm, keep above the
+  neck bracket disc). The expressive head (wave3/expressive-head) can mount there.
+  Snapshots `hand_standing/fist/pinch/hands_open.png`, `three_quarter_front.png` in the shared notes folder.
+
 ## Decisions
 - **Legs imported, not copied.** `import biped as legs; legs.biped_parts()` builds pelvis + legs with their joints; the upper body
   is placed from the pelvis *as built* (top and half-width measured from the part), so `wave2/biped-rev` flows through. Leg joint
@@ -100,8 +133,9 @@ Target 1.2–1.4 m standing, 24–30 DoF.
 - Torso is 391 mm wide (shoulders 613 mm) on a 1.28 m robot because the hanging arms clear the 368 mm rev-2 pelvis at any
   waist angle. Alternatives: a narrower/rounder pelvis in biped.py, or arms closer with a waist limit of about ±15° when
   the arms hang (integration's call).
-- Gripper mimic: the spec has no mimic field; `gripper_mimic_<side>` is a plain prismatic joint with no actuator (the description
-  says it follows `gripper_<side>`). The sim export (S) should couple them.
+- Hand actuators have no catalog id: add a micro serial-bus servo (SCS0009 class) or micro linear actuator to the catalog,
+  then set `HAND_SERVO["id"]` and regenerate the spec. The 0.23 N·m class is a guess for a light hand; size it in C.
+- `mimic` covers the coupled finger joints; the sim export should turn them into MJCF equality / URDF mimic.
 - No vendor STEP bodies; all actuators are proxies.
 - Display module dimensions are the common 4.3" 800 × 480 size class (active 95.04 × 53.86, outline 105.5 × 67.2 × 3 mm), not a
   specific vendor part: confirm against the chosen panel's datasheet (and its interface: 40-pin RGB, MIPI DSI or HDMI via the

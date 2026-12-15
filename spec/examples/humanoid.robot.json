@@ -4,11 +4,11 @@
   "name": "Daedalus humanoid",
   "summary": "A 1.28 m humanoid: the biped legs plus a turning waist, torso, two arms with five-finger hands and a head whose screen face shows expressions.",
   "morphology": "humanoid",
-  "description": "Assembled in cad/templates/humanoid.py from the biped legs (imported from cad/templates/biped.py) plus a waist yaw, a torso shell with an electronics bay (battery, driver board, compute, IMU), two 5-joint arms (shoulder pitch, roll, yaw, elbow, wrist roll) with five-finger hands, and a head on neck yaw and pitch whose face is a display: 37 actuated DoF. Face display: 4.3-inch 800 x 480 IPS TFT module (outline 105.5 x 67.2 x 3.0 mm; common size class, confirm against the chosen vendor), RGB/MIPI panel driven by display_driver (HDMI or USB-C from compute), set behind face_bezel. display_face is its visible area, 95.04 mm wide x 53.86 mm high (Y x Z), a 0.8 mm slab whose front face is flat and points +X: map the animated face texture there (800 x 480 px, 15:9). The depth camera (camera_head) sits behind a slot in the bezel above the screen, at eye-brow height. Hands: underactuated five-finger hands on the wrist roll, palm 78 x 32 x 88 mm, middle finger 94 mm; 6 actuators per hand (one MCP flexion drive per finger, thumb rotation and thumb MCP), micro serial-bus servo proxies in the palm with no catalog id yet. Each finger's PIP and DIP and the thumb's IP follow their drive by a linkage/tendon (joint `mimic`: PIP 1.0, DIP 0.75, thumb IP 1.0 x the leader). Finger joint + flexes toward the palm; thumb_rotation + opposes; built pose is a relaxed half-curl (MCP 25, PIP 30, DIP 20 deg from straight), so 'open' is about -25 on each finger drive. Head module interface: the head mounts on the neck_pitch output (parent neck_bracket, axis +Y at the neck_pitch origin), straddling the STS3250 faces with a 47.2 mm inner yoke gap, so a screen head or an expressive head can be swapped there. Built standing, arms hanging straight down, every joint at 0. Frame: +X forward, +Y left, +Z up, soles on z=0; joint origins and axes in that frame and pose. Signs (right-hand rule): pitch about +Y (shoulder - raises the arm forward, elbow - flexes, knee + flexes, neck + looks down); roll about +X (+ moves the hand/foot to +Y); yaw about +Z. The right side mirrors roll and yaw limits. Arm and leg actuators are catalog-size proxy cylinders; electronics and camera are proxy boxes with assumed masses. Standing centre of mass (-41, -0, 582) mm; support box x -135..85, y -165..165 mm.",
+  "description": "Assembled in cad/templates/humanoid.py from the biped legs (imported from cad/templates/biped.py) plus a waist yaw, a torso shell with an electronics bay (battery, driver board, compute, IMU), two 5-joint arms (shoulder pitch, roll, yaw, elbow, wrist roll) with five-finger hands, and a head on neck yaw and pitch whose face is a display: 37 actuated DoF. Face display: 4.3-inch 800 x 480 IPS TFT module (outline 105.5 x 67.2 x 3.0 mm; common size class, confirm against the chosen vendor), RGB/MIPI panel driven by display_driver (HDMI or USB-C from compute), set behind face_bezel. display_face is its visible area, 95.04 mm wide x 53.86 mm high (Y x Z), a 0.8 mm slab whose front face is flat and points +X: map the animated face texture there (800 x 480 px, 15:9). The depth camera (camera_head) sits behind a slot in the bezel above the screen, at eye-brow height. Hands: underactuated five-finger hands on the wrist roll, palm 78 x 32 x 88 mm, middle finger 94 mm; 6 actuators per hand (one MCP flexion drive per finger, thumb rotation and thumb MCP), micro serial-bus servo proxies in the palm with no catalog id yet. Each finger's PIP and DIP and the thumb's IP follow their drive by a linkage/tendon (joint `mimic`: PIP 1.0, DIP 0.75, thumb IP 1.0 x the leader). Finger joint + flexes toward the palm; thumb_rotation + opposes; built pose is a relaxed half-curl (MCP 25, PIP 30, DIP 20 deg from straight), so 'open' is about -25 on each finger drive. Head module interface: the head mounts on the neck_pitch output (parent neck_bracket, axis +Y at the neck_pitch origin), straddling the STS3250 faces with a 47.2 mm inner yoke gap, so a screen head or an expressive head can be swapped there. Built standing, arms hanging straight down, every joint at 0. Frame: +X forward, +Y left, +Z up, soles on z=0; joint origins and axes in that frame and pose. Signs (right-hand rule): pitch about +Y (shoulder - raises the arm forward, elbow - flexes, knee + flexes, neck + looks down); roll about +X (+ moves the hand/foot to +Y); yaw about +Z. The right side mirrors roll and yaw limits. Arm and leg actuators are catalog-size proxy cylinders; electronics and camera are proxy boxes with assumed masses. Standing centre of mass (-41, -0, 583) mm; support box x -135..85, y -165..165 mm.",
   "requirements": {
     "task": "Stand, walk, squat and pick up light objects with two five-finger hands; full-body Wave 2 robot",
     "payload_kg": 0.5,
-    "reach_mm": 708,
+    "reach_mm": 668,
     "height_mm": 1279,
     "mass_budget_kg": 45,
     "torque_margin_target": 1.5
@@ -589,13 +589,13 @@
       "side": "left",
       "printed": {
         "material": "PA12-CF",
-        "grams": 264,
-        "hours": 14.7
+        "grams": 193,
+        "hours": 10.7
       },
       "explode_dir": [
         0.0,
-        0.1016,
-        -0.9948
+        0.1075,
+        -0.9942
       ]
     },
     {
@@ -608,8 +608,8 @@
       "drives": "wrist_roll_left",
       "explode_dir": [
         0.0,
-        0.0809,
-        -0.9967
+        0.088,
+        -0.9961
       ]
     },
     {
@@ -624,8 +624,8 @@
       },
       "explode_dir": [
         0.0,
-        0.0712,
-        -0.9975
+        0.0767,
+        -0.9971
       ]
     },
     {
@@ -933,9 +933,9 @@
         "hours": 0.2
       },
       "explode_dir": [
-        0.6135,
-        -0.1288,
-        0.7791
+        0.7817,
+        -0.1642,
+        0.6016
       ],
       "explode_mm": 25
     },
@@ -946,13 +946,13 @@
       "side": "left",
       "printed": {
         "material": "PA12-CF",
-        "grams": 4,
-        "hours": 0.2
+        "grams": 5,
+        "hours": 0.3
       },
       "explode_dir": [
-        0.7142,
-        -0.28,
-        0.6415
+        0.8475,
+        -0.3413,
+        0.4065
       ],
       "explode_mm": 35
     },
@@ -963,13 +963,13 @@
       "side": "left",
       "printed": {
         "material": "PA12-CF",
-        "grams": 5,
+        "grams": 6,
         "hours": 0.3
       },
       "explode_dir": [
-        0.7725,
-        -0.5075,
-        0.3817
+        0.8165,
+        -0.5756,
+        -0.0445
       ],
       "explode_mm": 85
     },
@@ -1084,13 +1084,13 @@
       "side": "right",
       "printed": {
         "material": "PA12-CF",
-        "grams": 264,
-        "hours": 14.7
+        "grams": 193,
+        "hours": 10.7
       },
       "explode_dir": [
         0.0,
-        -0.1016,
-        -0.9948
+        -0.1075,
+        -0.9942
       ]
     },
     {
@@ -1103,8 +1103,8 @@
       "drives": "wrist_roll_right",
       "explode_dir": [
         0.0,
-        -0.0809,
-        -0.9967
+        -0.088,
+        -0.9961
       ]
     },
     {
@@ -1119,8 +1119,8 @@
       },
       "explode_dir": [
         0.0,
-        -0.0712,
-        -0.9975
+        -0.0767,
+        -0.9971
       ]
     },
     {
@@ -1428,9 +1428,9 @@
         "hours": 0.2
       },
       "explode_dir": [
-        0.6135,
-        0.1288,
-        0.7791
+        0.7817,
+        0.1642,
+        0.6016
       ],
       "explode_mm": 25
     },
@@ -1441,13 +1441,13 @@
       "side": "right",
       "printed": {
         "material": "PA12-CF",
-        "grams": 4,
-        "hours": 0.2
+        "grams": 5,
+        "hours": 0.3
       },
       "explode_dir": [
-        0.7142,
-        0.28,
-        0.6415
+        0.8475,
+        0.3413,
+        0.4065
       ],
       "explode_mm": 35
     },
@@ -1458,13 +1458,13 @@
       "side": "right",
       "printed": {
         "material": "PA12-CF",
-        "grams": 5,
+        "grams": 6,
         "hours": 0.3
       },
       "explode_dir": [
-        0.7725,
-        0.5075,
-        0.3817
+        0.8165,
+        0.5756,
+        -0.0445
       ],
       "explode_mm": 85
     },
@@ -2313,7 +2313,7 @@
       "origin_mm": [
         -58.4,
         241.5,
-        555.3
+        595.3
       ]
     },
     {
@@ -2329,7 +2329,7 @@
       "origin_mm": [
         -58.4,
         241.5,
-        532.7
+        572.7
       ],
       "limits_deg": [
         -150.0,
@@ -2350,7 +2350,7 @@
       "origin_mm": [
         -30.6,
         241.5,
-        460.3
+        500.3
       ]
     },
     {
@@ -2366,7 +2366,7 @@
       "origin_mm": [
         -30.6,
         241.5,
-        434.2
+        474.2
       ],
       "limits_deg": [
         -35.0,
@@ -2386,7 +2386,7 @@
       "origin_mm": [
         -30.6,
         225.4,
-        399.7
+        439.7
       ],
       "limits_deg": [
         -30.0,
@@ -2411,7 +2411,7 @@
       "origin_mm": [
         -30.6,
         206.6,
-        386.5
+        426.5
       ],
       "limits_deg": [
         -20.0,
@@ -2436,7 +2436,7 @@
       "origin_mm": [
         -49.1,
         241.5,
-        460.3
+        500.3
       ]
     },
     {
@@ -2452,7 +2452,7 @@
       "origin_mm": [
         -49.1,
         241.5,
-        434.2
+        474.2
       ],
       "limits_deg": [
         -35.0,
@@ -2472,7 +2472,7 @@
       "origin_mm": [
         -49.1,
         224.1,
-        397.0
+        437.0
       ],
       "limits_deg": [
         -30.0,
@@ -2497,7 +2497,7 @@
       "origin_mm": [
         -49.1,
         202.8,
-        382.1
+        422.1
       ],
       "limits_deg": [
         -20.0,
@@ -2522,7 +2522,7 @@
       "origin_mm": [
         -67.6,
         241.5,
-        460.3
+        500.3
       ]
     },
     {
@@ -2538,7 +2538,7 @@
       "origin_mm": [
         -67.6,
         241.5,
-        434.2
+        474.2
       ],
       "limits_deg": [
         -35.0,
@@ -2558,7 +2558,7 @@
       "origin_mm": [
         -67.6,
         225.4,
-        399.7
+        439.7
       ],
       "limits_deg": [
         -30.0,
@@ -2583,7 +2583,7 @@
       "origin_mm": [
         -67.6,
         205.7,
-        386.0
+        426.0
       ],
       "limits_deg": [
         -20.0,
@@ -2608,7 +2608,7 @@
       "origin_mm": [
         -86.1,
         241.5,
-        460.3
+        500.3
       ]
     },
     {
@@ -2624,7 +2624,7 @@
       "origin_mm": [
         -86.1,
         241.5,
-        435.2
+        475.2
       ],
       "limits_deg": [
         -35.0,
@@ -2644,7 +2644,7 @@
       "origin_mm": [
         -86.1,
         228.8,
-        408.0
+        448.0
       ],
       "limits_deg": [
         -30.0,
@@ -2669,7 +2669,7 @@
       "origin_mm": [
         -86.1,
         213.2,
-        397.1
+        437.1
       ],
       "limits_deg": [
         -20.0,
@@ -2694,7 +2694,7 @@
       "origin_mm": [
         -30.6,
         241.5,
-        489.5
+        529.5
       ]
     },
     {
@@ -2710,7 +2710,7 @@
       "origin_mm": [
         -49.1,
         241.5,
-        489.5
+        529.5
       ]
     },
     {
@@ -2726,7 +2726,7 @@
       "origin_mm": [
         -9.9,
         233.5,
-        509.7
+        523.7
       ],
       "limits_deg": [
         -40.0,
@@ -2746,7 +2746,7 @@
       "origin_mm": [
         9.3,
         217.4,
-        509.7
+        523.7
       ],
       "limits_deg": [
         -20.0,
@@ -2764,9 +2764,9 @@
         0.0
       ],
       "origin_mm": [
-        2.7,
-        209.5,
-        481.5
+        1.8,
+        208.5,
+        491.7
       ],
       "limits_deg": [
         -15.0,
@@ -2939,7 +2939,7 @@
       "origin_mm": [
         -58.4,
         -241.5,
-        555.3
+        595.3
       ]
     },
     {
@@ -2955,7 +2955,7 @@
       "origin_mm": [
         -58.4,
         -241.5,
-        532.7
+        572.7
       ],
       "limits_deg": [
         -150.0,
@@ -2976,7 +2976,7 @@
       "origin_mm": [
         -30.6,
         -241.5,
-        460.3
+        500.3
       ]
     },
     {
@@ -2992,7 +2992,7 @@
       "origin_mm": [
         -30.6,
         -241.5,
-        434.2
+        474.2
       ],
       "limits_deg": [
         -35.0,
@@ -3012,7 +3012,7 @@
       "origin_mm": [
         -30.6,
         -225.4,
-        399.7
+        439.7
       ],
       "limits_deg": [
         -30.0,
@@ -3037,7 +3037,7 @@
       "origin_mm": [
         -30.6,
         -206.6,
-        386.5
+        426.5
       ],
       "limits_deg": [
         -20.0,
@@ -3062,7 +3062,7 @@
       "origin_mm": [
         -49.1,
         -241.5,
-        460.3
+        500.3
       ]
     },
     {
@@ -3078,7 +3078,7 @@
       "origin_mm": [
         -49.1,
         -241.5,
-        434.2
+        474.2
       ],
       "limits_deg": [
         -35.0,
@@ -3098,7 +3098,7 @@
       "origin_mm": [
         -49.1,
         -224.1,
-        397.0
+        437.0
       ],
       "limits_deg": [
         -30.0,
@@ -3123,7 +3123,7 @@
       "origin_mm": [
         -49.1,
         -202.8,
-        382.1
+        422.1
       ],
       "limits_deg": [
         -20.0,
@@ -3148,7 +3148,7 @@
       "origin_mm": [
         -67.6,
         -241.5,
-        460.3
+        500.3
       ]
     },
     {
@@ -3164,7 +3164,7 @@
       "origin_mm": [
         -67.6,
         -241.5,
-        434.2
+        474.2
       ],
       "limits_deg": [
         -35.0,
@@ -3184,7 +3184,7 @@
       "origin_mm": [
         -67.6,
         -225.4,
-        399.7
+        439.7
       ],
       "limits_deg": [
         -30.0,
@@ -3209,7 +3209,7 @@
       "origin_mm": [
         -67.6,
         -205.7,
-        386.0
+        426.0
       ],
       "limits_deg": [
         -20.0,
@@ -3234,7 +3234,7 @@
       "origin_mm": [
         -86.1,
         -241.5,
-        460.3
+        500.3
       ]
     },
     {
@@ -3250,7 +3250,7 @@
       "origin_mm": [
         -86.1,
         -241.5,
-        435.2
+        475.2
       ],
       "limits_deg": [
         -35.0,
@@ -3270,7 +3270,7 @@
       "origin_mm": [
         -86.1,
         -228.8,
-        408.0
+        448.0
       ],
       "limits_deg": [
         -30.0,
@@ -3295,7 +3295,7 @@
       "origin_mm": [
         -86.1,
         -213.2,
-        397.1
+        437.1
       ],
       "limits_deg": [
         -20.0,
@@ -3320,7 +3320,7 @@
       "origin_mm": [
         -30.6,
         -241.5,
-        489.5
+        529.5
       ]
     },
     {
@@ -3336,7 +3336,7 @@
       "origin_mm": [
         -49.1,
         -241.5,
-        489.5
+        529.5
       ]
     },
     {
@@ -3352,7 +3352,7 @@
       "origin_mm": [
         -9.9,
         -233.5,
-        509.7
+        523.7
       ],
       "limits_deg": [
         -40.0,
@@ -3372,7 +3372,7 @@
       "origin_mm": [
         9.3,
         -217.4,
-        509.7
+        523.7
       ],
       "limits_deg": [
         -20.0,
@@ -3390,9 +3390,9 @@
         0.0
       ],
       "origin_mm": [
-        2.7,
-        -209.5,
-        481.5
+        1.8,
+        -208.5,
+        491.7
       ],
       "limits_deg": [
         -15.0,
@@ -3575,8 +3575,8 @@
     }
   },
   "estimates": {
-    "total_mass_kg": 36.4,
+    "total_mass_kg": 36.2,
     "actuator_mass_kg": 23.56,
-    "notes": "Catalog actuator masses (23.56 kg) + PA12-CF printed parts at 0.575 g/cm3 of modelled volume (7.35 kg) + electronics and sensors as assumed (2.19 kg), +10% for fasteners, bearings and wiring. Computed by `cad run cad/templates/humanoid.py --mass`."
+    "notes": "Catalog actuator masses (23.56 kg) + PA12-CF printed parts at 0.575 g/cm3 of modelled volume (7.21 kg) + electronics and sensors as assumed (2.19 kg), +10% for fasteners, bearings and wiring. Computed by `cad run cad/templates/humanoid.py --mass`."
   }
 }
