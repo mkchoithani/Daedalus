@@ -1,11 +1,12 @@
-import { lazy, Suspense, useCallback, useEffect, useMemo, useState } from 'react'
+import { Fragment, lazy, Suspense, useCallback, useEffect, useMemo, useState } from 'react'
 import { useSearchParams } from 'react-router-dom'
 import { AnimatePresence, motion } from 'motion/react'
-import { AlertTriangle, Expand, Focus, Gauge, Minus, Plus, RotateCw, Scan, Shrink, Sparkles, Undo2 } from 'lucide-react'
+import { AlertTriangle, Lightbulb, Expand, Focus, Gauge, Minus, Plus, RotateCw, Scan, Shrink, Sparkles, Undo2 } from 'lucide-react'
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@/components/ui/table'
 import { Slider } from '@/components/ui/slider'
 import { cn } from '@/lib/utils'
 import { HARDWARE_TOTAL, MARGIN_TARGET, marginColor } from '@/data/project'
+import { sizingFor, sizingMethodLine } from '@/data/sizing'
 import { actuatorRows, glbUrl, partName, ROBOTS, rowMargin, type Morphology, type RobotEntry, type RobotSpec } from '@/data/robots'
 import { Checkpoint, GlowPill, PageHeader, Panel, PanelTitle, Stat } from '@/components/kit'
 import { Page, Stagger } from '@/components/motion'
@@ -28,12 +29,27 @@ function StageLoading() {
 import { InspectorOverlay, LayersOverlay } from '@/components/viewer/Overlays'
 import { initialLayerStates, layerDefsFor, type LayerId, type LayerStates } from '@/components/viewer/layers'
 
-function Toggle({ on, onClick, icon: Icon, children }: { on: boolean; onClick: () => void; icon: typeof Gauge; children: string }) {
+function Toggle({ on, onClick, icon: Icon, children, compact }: { on: boolean; onClick: () => void; icon: typeof Gauge; children: string; compact?: boolean }) {
   return (
-    <button onClick={onClick} className={cn('flex items-center gap-2 rounded-full px-3.5 py-1.5 text-xs font-medium transition', on ? 'bg-teal/15 text-teal ring-1 ring-teal/40' : 'text-muted-foreground hover:text-foreground')}>
-      <Icon className="size-3.5" /> {children}
+    <button onClick={onClick} aria-label={children} title={children} aria-pressed={on}
+      className={cn('flex items-center gap-2 rounded-full py-1.5 text-xs font-medium transition', compact ? 'px-2' : 'px-3.5', on ? 'bg-teal/15 text-teal ring-1 ring-teal/40' : 'text-muted-foreground hover:text-foreground')}>
+      <Icon className="size-3.5" /> {!compact && children}
     </button>
   )
+}
+
+/** True when the viewport is at least `px` wide; follows resizes. */
+function useWide(px: number) {
+  const query = `(min-width: ${px}px)`
+  const [wide, setWide] = useState(() => typeof window === 'undefined' || window.matchMedia(query).matches)
+  useEffect(() => {
+    const mq = window.matchMedia(query)
+    const on = () => setWide(mq.matches)
+    on()
+    mq.addEventListener('change', on)
+    return () => mq.removeEventListener('change', on)
+  }, [query])
+  return wide
 }
 
 function IconButton({ label, onClick, disabled, children }: { label: string; onClick: () => void; disabled?: boolean; children: React.ReactNode }) {
@@ -101,6 +117,7 @@ export default function DesignPage() {
   })
   // Deep links: ?robot=biped&part=link_upper&explode=0.6&hide=structure,links
   const [selected, setSelected] = useState<string | null>(() => params.get('part'))
+  const wide = useWide(1024)
   const [colorByMargin, setColorByMargin] = useState(false)
   const [autoRotate, setAutoRotate] = useState(() => !params.get('part') && params.get('spin') !== '0')
   const [explode, setExplode] = useState(() => Math.min(Math.max(Number(params.get('explode')) || 0, 0), 1))
@@ -127,7 +144,9 @@ export default function DesignPage() {
   const target = spec?.requirements.torque_margin_target ?? MARGIN_TARGET
   const margins = rows.map(rowMargin).filter((m): m is number => m !== null)
   const worst = margins.length ? Math.min(...margins) : null
-  const failing = rows.filter(r => { const m = rowMargin(r); return m !== null && m < target })
+  const failing = rows.filter(r => { const m = rowMargin(r); return r.status ? r.status === 'fail' : m !== null && m < target })
+  const sizing = spec ? sizingFor(spec.id) : null
+  const stats = spec ? statsFor(spec, { worst, target, rows: rows.length, sizedMassKg: sizing?.totalMassKg ?? null }) : []
   const dof = spec ? spec.joints.filter(j => j.type !== 'fixed').length : 0
   const selectedPart = spec?.parts.find(p => p.label === selected)
 
@@ -138,14 +157,8 @@ export default function DesignPage() {
         right={<RobotPicker value={morph} onChange={pick} />} />
 
       {spec && (
-        <Stagger key={spec.id} className="grid grid-cols-2 gap-6 md:grid-cols-5" delay={0.15}>
-          {spec.requirements.height_mm ? <Stat value={spec.requirements.height_mm} unit="mm" label="Standing height" />
-            : <Stat value={spec.requirements.reach_mm ?? 0} unit="mm" label="Task reach" />}
-          <Stat value={spec.requirements.payload_kg ?? 0} decimals={2} unit="kg" label="Payload" />
-          <Stat value={dof} unit="DOF" label={`${spec.joints.filter(j => j.type === 'revolute').length} revolute · ${spec.joints.filter(j => j.type === 'prismatic').length} prismatic`} />
-          <Stat value={spec.parts.length} unit="parts" label={`${spec.parts.filter(p => p.printed).length} printed · ${spec.parts.filter(p => p.layer === 'actuators').length} actuators`} />
-          {worst !== null ? <Stat value={worst} decimals={2} unit="×" label={`Lowest torque margin · target ${target}×`} tone={marginColor(worst)} />
-            : <Stat value={spec.requirements.budget_usd ?? 0} prefix="$" label="Budget" />}
+        <Stagger key={spec.id} className={cn('grid grid-cols-2 gap-6', STAT_COLS[stats.length])} delay={0.15}>
+          {stats.map(st => <Stat key={st.label} {...st} />)}
         </Stagger>
       )}
 
@@ -158,7 +171,7 @@ export default function DesignPage() {
         </Suspense>
 
         <div className="pointer-events-none absolute inset-4 flex items-start justify-between gap-4">
-          <LayersOverlay spec={spec} defs={defs} layers={layers} onChange={update} selected={selected} onSelect={p => select(p === selected ? null : p)} />
+          <LayersOverlay spec={spec} defs={defs} layers={layers} onChange={update} selected={selected} onSelect={p => select(p === selected ? null : p)} compact={!wide} />
           <InspectorOverlay spec={spec} part={selected} onClose={() => setSelected(null)} hint={status === 'ready'} />
         </div>
 
@@ -171,7 +184,7 @@ export default function DesignPage() {
         <AnimatePresence>
           {selectedPart && (
             <motion.div initial={{ opacity: 0, y: -8 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -8 }}
-              className="glass absolute left-1/2 top-4 flex -translate-x-1/2 items-center gap-2 rounded-full py-1 pl-3.5 pr-1 text-xs">
+              className={cn('glass absolute left-1/2 flex -translate-x-1/2 items-center gap-2 whitespace-nowrap rounded-full py-1 pl-3.5 pr-1 text-xs', wide ? 'top-4' : 'bottom-16')}>
               <Focus className="size-3.5 text-teal" />
               <span className="text-muted-foreground">Isolated</span>
               <span className="font-medium">{partName(selectedPart)}</span>
@@ -183,15 +196,16 @@ export default function DesignPage() {
         </AnimatePresence>
 
         <div className="glass absolute bottom-4 left-1/2 flex -translate-x-1/2 items-center gap-1 rounded-full p-1">
-          <Toggle on={autoRotate && !selected} onClick={() => setAutoRotate(v => !v)} icon={RotateCw}>Turntable</Toggle>
-          {rows.length > 0 && <Toggle on={colorByMargin} onClick={() => setColorByMargin(v => !v)} icon={Gauge}>Torque margin</Toggle>}
+          <Toggle compact={!wide} on={autoRotate && !selected} onClick={() => setAutoRotate(v => !v)} icon={RotateCw}>Turntable</Toggle>
+          {margins.length > 0 && <Toggle compact={!wide} on={colorByMargin} onClick={() => setColorByMargin(v => !v)} icon={Gauge}>Torque margin</Toggle>}
           <span className="mx-1 h-4 w-px bg-white/10" />
           <button onClick={() => setExplode(e => (e > 0.5 ? 0 : 1))} disabled={status !== 'ready'}
-            className={cn('flex w-[6.5rem] items-center gap-2 rounded-full px-3.5 py-1.5 text-xs font-medium transition disabled:opacity-30',
+            aria-label={explode > 0.5 ? 'Assemble' : 'Explode'} title={explode > 0.5 ? 'Assemble' : 'Explode'}
+            className={cn('flex items-center gap-2 rounded-full py-1.5 text-xs font-medium transition disabled:opacity-30', wide ? 'w-[6.5rem] px-3.5' : 'px-2',
               explode > 0 ? 'bg-teal/15 text-teal ring-1 ring-teal/40' : 'text-muted-foreground hover:text-foreground')}>
-            {explode > 0.5 ? <Shrink className="size-3.5" /> : <Expand className="size-3.5" />} {explode > 0.5 ? 'Assemble' : 'Explode'}
+            {explode > 0.5 ? <Shrink className="size-3.5" /> : <Expand className="size-3.5" />} {wide && (explode > 0.5 ? 'Assemble' : 'Explode')}
           </button>
-          <Slider className="w-28 px-1" min={0} max={100} step={1} value={[Math.round(explode * 100)]} disabled={status !== 'ready'}
+          <Slider className={cn('px-1', wide ? 'w-28' : 'w-16')} min={0} max={100} step={1} value={[Math.round(explode * 100)]} disabled={status !== 'ready'}
             onValueChange={([v]) => setExplode(v / 100)} aria-label="Explode amount" />
           <span className="mx-1 h-4 w-px bg-white/10" />
           <IconButton label="Fit robot" onClick={() => send('fitRobot')} disabled={status !== 'ready'}><Scan className="size-3.5" /></IconButton>
@@ -203,11 +217,13 @@ export default function DesignPage() {
 
       {spec && rows.length > 0 && (
         <Panel className="p-6">
-          <PanelTitle hint={`Check: every motor needs ≥ ${target}× the torque the simulated motion demands`}>Actuators</PanelTitle>
+          <PanelTitle hint={sizing
+            ? `Sizing engine: ${sizingMethodLine(sizing)} · target ≥ ${target}×`
+            : `Spec values; not yet run through the sizing engine · target ≥ ${target}×`}>Actuators</PanelTitle>
           <Table>
             <TableHeader>
               <TableRow className="border-line hover:bg-transparent">
-                {['Joint', 'Motor', 'Needs (N·m)', 'Rated (N·m)', 'Margin'].map((h, i) => (
+                {['Joint', 'Motor', 'Needs (N·m)', sizing?.basis === 'peak' ? 'Peak (N·m)' : 'Rated (N·m)', 'Margin'].map((h, i) => (
                   <TableHead key={h} className={cn('font-display text-[11px] uppercase tracking-[0.12em]', i > 1 && 'text-right')}>{h}</TableHead>
                 ))}
               </TableRow>
@@ -216,11 +232,15 @@ export default function DesignPage() {
               {rows.map(a => {
                 const m = rowMargin(a)
                 return (
-                  <TableRow key={a.joint} data-state={a.part && a.part === selected ? 'selected' : undefined} onClick={() => a.part && select(a.part)}
+                  <Fragment key={a.joint}>
+                  <TableRow data-state={a.part && a.part === selected ? 'selected' : undefined} onClick={() => a.part && select(a.part)}
                     className={cn('border-line data-[state=selected]:bg-teal/10', a.part && 'cursor-pointer')}>
                     <TableCell className="font-medium">{a.jointLabel}</TableCell>
                     <TableCell className="text-muted-foreground">{a.motor}{!a.verified && <span className="ml-1.5 text-[10px] uppercase tracking-wider text-muted-foreground/60">unverified</span>}</TableCell>
-                    <TableCell className="text-right font-mono tabular-nums">{a.requiredNm?.toFixed(2) ?? '–'}</TableCell>
+                    <TableCell className="text-right font-mono tabular-nums"
+                      title={a.source ? `From ${a.source === 'realistic' ? 'realistic task poses' : a.source === 'envelope' ? 'the worst pose of the sweep' : a.source}${a.worstPose ? `: ${a.worstPose}` : ''}` : undefined}>
+                      {a.requiredNm?.toFixed(2) ?? '–'}
+                    </TableCell>
                     <TableCell className="text-right font-mono tabular-nums">{a.ratedNm?.toFixed(2) ?? '–'}</TableCell>
                     <TableCell className="text-right">
                       {m !== null ? (
@@ -228,11 +248,29 @@ export default function DesignPage() {
                           <div className="h-1 flex-1 overflow-hidden rounded-full bg-white/10">
                             <div className="h-full rounded-full" style={{ width: `${Math.min(m / 4, 1) * 100}%`, background: marginColor(m) }} />
                           </div>
-                          <span className="w-12 font-mono tabular-nums" style={{ color: marginColor(m) }}>{m.toFixed(2)}×</span>
+                          <span className="w-12 font-mono tabular-nums" style={{ color: marginColor(m) }} title={`${m.toFixed(2)}×`}>{m > 99 ? '>99×' : `${m.toFixed(2)}×`}</span>
                         </div>
-                      ) : <span className="text-muted-foreground">not sized</span>}
+                      ) : (
+                        <span className="text-muted-foreground" title={a.note ?? undefined}>
+                          {a.sized && a.status === 'pass' ? 'no gravity load' : a.status === 'no_actuator' ? 'no actuator' : 'not sized'}
+                        </span>
+                      )}
                     </TableCell>
                   </TableRow>
+                  {a.status === 'fail' && (a.reason || a.suggestion) && (
+                    <TableRow className="border-line hover:bg-transparent">
+                      <TableCell colSpan={5} className="pb-3 pt-0 whitespace-normal">
+                        <div className="flex items-start gap-2 pl-3 text-[12px] leading-relaxed text-muted-foreground">
+                          <Lightbulb className="mt-0.5 size-3.5 shrink-0 text-warn" />
+                          <span>
+                            {a.suggestion && <span className="font-medium text-foreground">Use {a.suggestion}. </span>}
+                            {a.reason}
+                          </span>
+                        </div>
+                      </TableCell>
+                    </TableRow>
+                  )}
+                  </Fragment>
                 )
               })}
             </TableBody>
@@ -242,9 +280,16 @@ export default function DesignPage() {
               <AlertTriangle className="mt-0.5 size-4 shrink-0 text-warn" />
               <p>
                 <span className="font-medium text-warn">{failing.map(a => a.jointLabel).join(', ')} below target. </span>
-                <span className="text-muted-foreground">{failing.map(a => `${a.jointLabel}: ${rowMargin(a)!.toFixed(2)}× vs ${target}×.`).join(' ')}{spec.morphology === 'arm' && ' Suggested fix: a 35 kg·cm servo on the shoulder (+$6).'}</span>
+                <span className="text-muted-foreground">
+                  {failing.map(a => `${a.jointLabel}: ${rowMargin(a)!.toFixed(2)}×`).join(' · ')} vs {target}×. Each failing joint lists the sizing engine's recommendation above.
+                </span>
               </p>
             </div>
+          )}
+          {sizing && sizing.warnings.length > 0 && (
+            <ul className="mt-3 space-y-1 text-[11px] text-muted-foreground">
+              {sizing.warnings.map(w => <li key={w}>Sizing note: {w}</li>)}
+            </ul>
           )}
         </Panel>
       )}
@@ -257,4 +302,29 @@ export default function DesignPage() {
 /** Stage input when a robot has no spec yet: the stage only shows the placeholder. */
 const PLACEHOLDER_SPEC: RobotSpec = {
   spec_version: '0.1', id: 'placeholder', name: 'Placeholder', morphology: 'humanoid', requirements: {}, parts: [], joints: [], assets: { cad_module: '' },
+}
+
+type StatProps = { value: number; decimals?: number; prefix?: string; unit?: string; label: string; tone?: string }
+const STAT_COLS: Record<number, string> = { 1: 'md:grid-cols-1', 2: 'md:grid-cols-2', 3: 'md:grid-cols-3', 4: 'md:grid-cols-4', 5: 'md:grid-cols-5' }
+
+/** Up to five stat cards, only for values the spec (or its sizing report) actually has, in priority order. */
+function statsFor(spec: RobotSpec, ctx: { worst: number | null; target: number; rows: number; sizedMassKg: number | null }): StatProps[] {
+  const r = spec.requirements
+  const out: StatProps[] = []
+  if (r.height_mm !== undefined) out.push({ value: r.height_mm, unit: 'mm', label: 'Standing height' })
+  else if (r.reach_mm !== undefined) out.push({ value: r.reach_mm, unit: 'mm', label: 'Task reach' })
+  if (r.payload_kg !== undefined) out.push({ value: r.payload_kg, decimals: 2, unit: 'kg', label: 'Payload' })
+  const mass = spec.estimates?.total_mass_kg ?? ctx.sizedMassKg
+  if (mass !== null && mass !== undefined) {
+    out.push({ value: mass, decimals: mass < 10 ? 2 : 1, unit: 'kg', label: r.mass_budget_kg !== undefined ? `Estimated mass · budget ${r.mass_budget_kg} kg` : 'Estimated mass' })
+  } else if (r.mass_budget_kg !== undefined) out.push({ value: r.mass_budget_kg, unit: 'kg', label: 'Mass budget' })
+  const dof = spec.joints.filter(j => j.type !== 'fixed').length
+  const rev = spec.joints.filter(j => j.type === 'revolute').length
+  const pri = spec.joints.filter(j => j.type === 'prismatic').length
+  out.push({ value: dof, unit: 'DOF', label: pri ? `${rev} revolute · ${pri} prismatic` : `${rev} revolute joints` })
+  if (ctx.worst !== null) out.push({ value: ctx.worst, decimals: 2, unit: '×', label: `Lowest torque margin · target ${ctx.target}×`, tone: marginColor(ctx.worst) })
+  else if (ctx.rows) out.push({ value: ctx.rows, unit: 'joints', label: 'Actuated · torque not sized yet' })
+  out.push({ value: spec.parts.length, unit: 'parts', label: `${spec.parts.filter(p => p.printed).length} printed · ${spec.parts.filter(p => p.layer === 'actuators').length} actuators` })
+  if (r.budget_usd !== undefined) out.push({ value: r.budget_usd, prefix: '$', label: 'Budget' })
+  return out.slice(0, 5)
 }

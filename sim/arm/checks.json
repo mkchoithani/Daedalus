@@ -1,0 +1,143 @@
+{
+  "load": {
+    "ok": true,
+    "nbody": 8,
+    "njnt": 6,
+    "nu": 5,
+    "nq": 6,
+    "floating_base": false,
+    "contacts_at_home": 0
+  },
+  "sweep": {
+    "kinematic_ok": true,
+    "dynamic_ok": true,
+    "max_tracking_error": {
+      "base_yaw": 15.4,
+      "base_yaw_unit": "deg",
+      "shoulder_pitch": 18.62,
+      "shoulder_pitch_unit": "deg",
+      "elbow_pitch": 77.86,
+      "elbow_pitch_unit": "deg",
+      "wrist_pitch": 16.13,
+      "wrist_pitch_unit": "deg",
+      "finger_left_slide": 2.85,
+      "finger_left_slide_unit": "mm"
+    },
+    "warnings": {},
+    "reached": {
+      "base_yaw": {
+        "range": [
+          -170.0,
+          170.0
+        ],
+        "reached": [
+          -170.0,
+          170.0
+        ]
+      },
+      "shoulder_pitch": {
+        "range": [
+          -10.0,
+          120.0
+        ],
+        "reached": [
+          -10.0,
+          101.5
+        ]
+      },
+      "elbow_pitch": {
+        "range": [
+          -135.0,
+          135.0
+        ],
+        "reached": [
+          -135.0,
+          57.2
+        ]
+      },
+      "wrist_pitch": {
+        "range": [
+          -120.0,
+          120.0
+        ],
+        "reached": [
+          -120.0,
+          104.0
+        ]
+      },
+      "finger_left_slide": {
+        "range": [
+          0.0,
+          15.0
+        ],
+        "reached": [
+          0.0,
+          15.0
+        ]
+      }
+    },
+    "blocked": {
+      "shoulder_pitch": {
+        "range": [
+          -10.0,
+          120.0
+        ],
+        "reached": [
+          -10.0,
+          101.5
+        ]
+      },
+      "elbow_pitch": {
+        "range": [
+          -135.0,
+          135.0
+        ],
+        "reached": [
+          -135.0,
+          57.2
+        ]
+      },
+      "wrist_pitch": {
+        "range": [
+          -120.0,
+          120.0
+        ],
+        "reached": [
+          -120.0,
+          104.0
+        ]
+      }
+    },
+    "ok": true
+  },
+  "mass": {
+    "ok": true,
+    "model_total_kg": 0.528,
+    "actuator_kg": 0.183,
+    "spec_estimate_total_kg": null,
+    "spec_estimate_actuator_kg": null,
+    "vs_estimate": "no estimate in spec"
+  },
+  "hold": {
+    "ok": true,
+    "seconds": 5.0,
+    "max_drift_deg": 0.42,
+    "drift": {
+      "base_yaw": 0.0,
+      "shoulder_pitch": 0.42,
+      "elbow_pitch": 0.3,
+      "wrist_pitch": 0.05,
+      "finger_left_slide": 0.0,
+      "finger_right_slide": 0.0
+    },
+    "peak_force_fraction_of_limit": {
+      "base_yaw": 0.0,
+      "shoulder_pitch": 0.083,
+      "elbow_pitch": 0.06,
+      "wrist_pitch": 0.011,
+      "finger_left_slide": 0.0
+    },
+    "threshold_deg": 5.0
+  },
+  "ok": true
+}

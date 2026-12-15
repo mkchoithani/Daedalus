@@ -4,7 +4,7 @@ import { CameraControls, CameraControlsImpl, ContactShadows, Environment, Grid, 
 import { Bloom, EffectComposer, Vignette } from '@react-three/postprocessing'
 import * as THREE from 'three'
 import { marginColor } from '@/data/project'
-import { actuatorRows, parentJoint, rowMargin, type RobotSpec } from '@/data/robots'
+import { actuatorRows, drivenJoint, parentJoint, rowMargin, type RobotSpec } from '@/data/robots'
 import { palette } from '@/lib/palette'
 import type { LayerStates } from './layers'
 
@@ -83,13 +83,19 @@ function prepare(scene: THREE.Group, spec: RobotSpec): Prepared {
     const src = m.material as THREE.MeshStandardMaterial
     const label = labelOf(m)
     const metal = label ? layerOf.get(label) === 'actuators' || layerOf.get(label) === 'fasteners' : false
+    const color = src.color?.clone() ?? new THREE.Color('#8a979e')
+    // Near-white printed parts get a softer satin finish: a glossy clearcoat on them blows out under the bloom.
+    const hsl = color.getHSL({ h: 0, s: 0, l: 0 })
+    const light = !metal && hsl.l > 0.62
     const mat = new THREE.MeshPhysicalMaterial({
-      color: src.color?.clone() ?? new THREE.Color('#8a979e'),
-      roughness: metal ? 0.28 : 0.42, metalness: metal ? 0.35 : 0.08, clearcoat: 0.6, clearcoatRoughness: 0.35,
+      color,
+      roughness: metal ? 0.28 : light ? 0.58 : 0.42, metalness: metal ? 0.35 : light ? 0.02 : 0.08,
+      clearcoat: light ? 0.18 : 0.6, clearcoatRoughness: light ? 0.6 : 0.35,
     })
     m.material = mat
     m.userData.part = label
     m.userData.baseColor = mat.color.clone()
+    m.userData.light = light
     m.castShadow = true
     m.receiveShadow = true
   })
@@ -103,23 +109,39 @@ function prepare(scene: THREE.Group, spec: RobotSpec): Prepared {
   const centres = new Map([...nodes].map(([l, n]) => [l, centre(n)]))
   const inJoints = new Set(spec.joints.flatMap(j => [j.parent, j.child]))
   const dirOf = new Map<string, THREE.Vector3>()
-  const step = radius * 0.42
+  const absolute = new Set<string>() // parts with an explicit explode_mm: their travel is not added to their parent's
+  // Travel per level of the joint chain, from the typical part size rather than the whole robot's size:
+  // a tall robot (legs, humanoid) has a long chain, and radius-sized steps stack into a thin column.
+  const diag = [...nodes.values()].map(n => new THREE.Box3().setFromObject(n).getSize(new THREE.Vector3()).length()).sort((a, b) => a - b)
+  const medianDiag = diag.length ? diag[Math.floor(diag.length / 2)] : radius * 0.3
+  const step = THREE.MathUtils.clamp(medianDiag * 1.25, radius * 0.12, radius * 0.42)
+
+  // Sided robots (legs, two arms): left and right halves also spread apart sideways, so they separate clearly.
+  const sideCentre = (side: 'left' | 'right') => {
+    const cs = spec.parts.filter(p => p.side === side && centres.has(p.label)).map(p => centres.get(p.label)!)
+    return cs.length ? cs.reduce((a, b) => a.add(b), new THREE.Vector3()).divideScalar(cs.length) : null
+  }
+  const lc = sideCentre('left'), rc = sideCentre('right')
+  const lateral = lc && rc && lc.distanceTo(rc) > radius * 0.05 ? lc.clone().sub(rc).normalize() : null
+  const sideOf = new Map(spec.parts.map(p => [p.label, p.side ?? 'center']))
   for (const p of spec.parts) {
     const node = nodes.get(p.label)
     if (!node) continue
     const c = centres.get(p.label)!
     const tiny = (v: THREE.Vector3) => v.length() < radius * 0.02
     const pj = parentJoint(spec, p.label)
+    const driven = p.layer === 'actuators' ? drivenJoint(spec, p) ?? pj : pj
     let len = step
     let dir: THREE.Vector3
+    if (p.explode_mm !== undefined) absolute.add(p.label)
     if (p.explode_dir) {
       // 1. The spec's own direction, in the CAD frame (the frame of the part's parent node).
       const q = node.parent!.getWorldQuaternion(new THREE.Quaternion())
       dir = new THREE.Vector3(...p.explode_dir).applyQuaternion(q)
-    } else if (pj && p.layer === 'actuators' && new THREE.Vector3(...pj.axis).lengthSq() > 0) {
-      // 2a. An actuator slides out of its mount along its joint axis, away from the assembly centre.
+    } else if (driven && p.layer === 'actuators' && new THREE.Vector3(...driven.axis).lengthSq() > 0) {
+      // 2a. An actuator slides out along the axis of the joint it drives, away from the assembly centre.
       const q = node.parent!.getWorldQuaternion(new THREE.Quaternion())
-      dir = new THREE.Vector3(...pj.axis).normalize().applyQuaternion(q)
+      dir = new THREE.Vector3(...driven.axis).normalize().applyQuaternion(q)
       const away = c.clone().sub(sphere.center)
       if (dir.dot(away) < 0 || (Math.abs(dir.dot(away)) < 1e-6 && dir.x + dir.y + dir.z < 0)) dir.negate()
       len = step * 1.3
@@ -138,6 +160,13 @@ function prepare(scene: THREE.Group, spec: RobotSpec): Prepared {
     }
     if (dir.lengthSq() > 1e-9) dir.normalize().multiplyScalar(len)
     else if (pj || !inJoints.has(p.label)) dir.set(0, len, 0)
+    // Where a left or right half starts (its parent is on the centre line), push the whole half sideways.
+    const side = sideOf.get(p.label)
+    if (lateral && !p.explode_dir && (side === 'left' || side === 'right') && (!pj || sideOf.get(pj.parent) !== side)) {
+      dir.addScaledVector(lateral, (side === 'left' ? 1 : -1) * step * 0.7)
+    }
+    // Spec 0.2: explode_mm is the part's own travel at full explode, along explode_dir or the derived direction.
+    if (p.explode_mm !== undefined && dir.lengthSq() > 1e-9) dir.setLength(p.explode_mm)
     dirOf.set(p.label, dir)
   }
 
@@ -148,9 +177,29 @@ function prepare(scene: THREE.Group, spec: RobotSpec): Prepared {
     if (done) return done
     const own = dirOf.get(label)?.clone() ?? new THREE.Vector3()
     const pj = parentJoint(spec, label)
-    if (pj && !seen.has(pj.parent) && nodes.has(pj.parent)) own.add(resolve(pj.parent, new Set([...seen, label])))
+    if (!absolute.has(label) && pj && !seen.has(pj.parent) && nodes.has(pj.parent)) own.add(resolve(pj.parent, new Set([...seen, label])))
     worldOffset.set(label, own)
     return own
+  }
+
+  // Keep the exploded robot roughly as wide as it is tall: if derived travel stacks the parts into a column
+  // much taller than the robot is wide, squash the vertical part of that travel (explicit explode_mm is kept).
+  for (const label of nodes.keys()) resolve(label)
+  {
+    const size = box.getSize(new THREE.Vector3())
+    const width = Math.max(size.x, size.z)
+    let up = 0, down = 0, side = 0
+    for (const [label, o] of worldOffset) {
+      if (absolute.has(label)) continue
+      up = Math.max(up, o.y); down = Math.min(down, o.y); side = Math.max(side, Math.hypot(o.x, o.z))
+    }
+    const explodedH = size.y + up - down
+    const explodedW = width + 2 * side
+    const maxH = Math.max(size.y * 1.6, explodedW * 1.3)
+    if (explodedH > maxH && up - down > 1e-6) {
+      const k = Math.max(0, maxH - size.y) / (up - down)
+      for (const [label, o] of worldOffset) if (!absolute.has(label)) o.y *= k
+    }
   }
 
   const rigs: PartRig[] = []
@@ -165,6 +214,30 @@ function prepare(scene: THREE.Group, spec: RobotSpec): Prepared {
     })
   }
   return { root, rigs, byLabel: new Map(rigs.map(r => [r.label, r])), labelOf, radius, floorLift: -box.min.y }
+}
+
+/** Put every part at explode amount `x` (0 = exact CAD pose) and keep the model on the floor. */
+function applyExplode(prep: Prepared, x: number) {
+  let minY = Infinity
+  for (const r of prep.rigs) {
+    if (x === 0) r.node.position.copy(r.base)
+    else r.node.position.copy(r.base).addScaledVector(r.offsetLocal, x)
+    minY = Math.min(minY, r.baseMinY + r.offsetWorldY * x)
+  }
+  prep.root.position.y = Number.isFinite(minY) ? -minY : prep.floorLift
+  prep.root.updateMatrixWorld(true)
+}
+
+/** World-space box of the whole robot, or one part, as it will be once the explode reaches `x`. */
+function boxAt(prep: Prepared, x: number, part?: THREE.Object3D): THREE.Box3 {
+  const saved = prep.rigs.map(r => r.node.position.clone())
+  const savedY = prep.root.position.y
+  applyExplode(prep, x)
+  const box = new THREE.Box3().setFromObject(part ?? prep.root)
+  prep.rigs.forEach((r, i) => r.node.position.copy(saved[i]))
+  prep.root.position.y = savedY
+  prep.root.updateMatrixWorld(true)
+  return box
 }
 
 /* ------------------------------------------------------------------ the robot */
@@ -200,26 +273,25 @@ function RobotModel({ spec, url, layers, selected, onSelect, colorByMargin, expl
       const isAct = layerOfPart.get(part) === 'actuators'
       mat.color.copy(tint ?? m.userData.baseColor)
       mat.emissive.set(part === selected || part === hovered ? palette.teal : tint ?? (isAct ? palette.teal : '#000000'))
-      mat.emissiveIntensity = part === selected ? 1.1 : part === hovered ? 0.45 : tint ? 0.5 : isAct ? 0.12 : 0
+      // Light parts already sit near the bloom threshold, so they get a gentler highlight.
+      const light = m.userData.light as boolean
+      mat.emissiveIntensity = part === selected ? (light ? 0.1 : 1.1) : part === hovered ? (light ? 0.08 : 0.45) : tint ? 0.5 : isAct ? 0.12 : 0
     })
   }, [prep, spec, layers, selected, hovered, colorByMargin, layerOfPart])
 
   useFrame((_, dt) => {
-    // Explode: a critically damped spring toward the target, snapped exactly at the ends.
-    const d = Math.min(dt, 1 / 20)
-    const k = 90
-    let x = explodeRef.current
-    vel.current += (-k * (x - explode) - 2 * Math.sqrt(k) * vel.current) * d
-    x += vel.current * d
+    // Explode: a critically damped spring toward the target, solved exactly per frame so it takes the
+    // same real time at any frame rate (no overshoot, so parts never pass through each other).
+    const d = Math.min(dt, 0.25)
+    const w = 9.5 // natural frequency; ~0.6 s to settle
+    const e0 = explodeRef.current - explode
+    const v0 = vel.current
+    const decay = Math.exp(-w * d)
+    let x = explode + (e0 + (v0 + w * e0) * d) * decay
+    vel.current = (v0 - w * (v0 + w * e0) * d) * decay
     if (Math.abs(x - explode) < 1e-4 && Math.abs(vel.current) < 1e-3) { x = explode; vel.current = 0 }
     explodeRef.current = x
-    let minY = Infinity
-    for (const r of prep.rigs) {
-      if (x === 0) r.node.position.copy(r.base)
-      else r.node.position.copy(r.base).addScaledVector(r.offsetLocal, x)
-      minY = Math.min(minY, r.baseMinY + r.offsetWorldY * x)
-    }
-    prep.root.position.y = Number.isFinite(minY) ? -minY : prep.floorLift
+    applyExplode(prep, x)
 
     // Fade: isolate dims everything but the selected part.
     const a = 1 - Math.exp(-dt * 10)
@@ -250,6 +322,29 @@ function RobotModel({ spec, url, layers, selected, onSelect, colorByMargin, expl
 
 /* ------------------------------------------------------------------ camera */
 
+/**
+ * Frame a box from the current viewing angle (camera-controls' fitToBox would snap to an axis view,
+ * and a bounding sphere leaves long, thin robots tiny). `fill` is the share of the view the box may use.
+ */
+function fitBox(c: CameraControlsImpl, box: THREE.Box3, fill: number, smooth: boolean) {
+  const cam = c.camera as THREE.PerspectiveCamera
+  const centre = box.getCenter(new THREE.Vector3())
+  const dir = new THREE.Vector3().setFromSphericalCoords(1, c.polarAngle, c.azimuthAngle) // target → camera
+  const right = new THREE.Vector3().crossVectors(new THREE.Vector3(0, 1, 0), dir).normalize()
+  const up = new THREE.Vector3().crossVectors(dir, right).normalize()
+  const tanV = Math.tan(THREE.MathUtils.degToRad(cam.fov / 2)) * fill
+  const tanH = tanV * cam.aspect
+  let dist = 0
+  for (let i = 0; i < 8; i++) {
+    const p = new THREE.Vector3(i & 1 ? box.max.x : box.min.x, i & 2 ? box.max.y : box.min.y, i & 4 ? box.max.z : box.min.z).sub(centre)
+    const z = p.dot(dir) // toward the camera
+    dist = Math.max(dist, z + Math.abs(p.dot(right)) / tanH, z + Math.abs(p.dot(up)) / tanV)
+  }
+  dist = THREE.MathUtils.clamp(dist, c.minDistance, c.maxDistance)
+  const eye = centre.clone().addScaledVector(dir, dist)
+  c.setLookAt(eye.x, eye.y, eye.z, centre.x, centre.y, centre.z, smooth)
+}
+
 function CameraRig({ prep, selected, autoRotate, onInteract, command, explode }: {
   prep: Prepared | null; selected: string | null; autoRotate: boolean; onInteract: () => void; command: StageCommand; explode: number
 }) {
@@ -259,17 +354,19 @@ function CameraRig({ prep, selected, autoRotate, onInteract, command, explode }:
   const fitRobot = (smooth = true) => {
     const c = ref.current
     if (!c || !prep) return
-    const s = new THREE.Box3().setFromObject(prep.root).getBoundingSphere(new THREE.Sphere())
-    s.radius *= 1.05
-    c.fitToSphere(s, smooth)
+    // Framed for where the explode is heading, not where the spring is now, so slow frames can't crop it.
+    fitBox(c, boxAt(prep, explode), 0.78, smooth)
   }
   const fitPart = (label: string) => {
     const c = ref.current
     const rig = prep?.byLabel.get(label)
     if (!c || !rig) return
-    const s = new THREE.Box3().setFromObject(rig.node).getBoundingSphere(new THREE.Sphere())
-    s.radius = Math.max(s.radius * 2.2, prep!.radius * 0.38)
-    c.fitToSphere(s, true)
+    // Small parts get a minimum frame so their neighbours stay readable.
+    const box = boxAt(prep!, explode, rig.node)
+    const min = prep!.radius * 0.2
+    const size = box.getSize(new THREE.Vector3())
+    box.expandByVector(new THREE.Vector3(Math.max(0, min - size.x), Math.max(0, min - size.y), Math.max(0, min - size.z)).multiplyScalar(0.5))
+    fitBox(c, box, 0.45, true)
   }
 
   // First view: three-quarter angle, then fit.
@@ -305,7 +402,8 @@ function CameraRig({ prep, selected, autoRotate, onInteract, command, explode }:
   useEffect(() => {
     if (!prep || explode === lastExplode.current) return
     lastExplode.current = explode
-    const t = setTimeout(() => (selected ? fitPart(selected) : fitRobot()), 650)
+    // Short debounce so dragging the slider doesn't restart the camera move every frame.
+    const t = setTimeout(() => (selected ? fitPart(selected) : fitRobot()), 120)
     return () => clearTimeout(t)
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [explode, prep])
@@ -435,7 +533,7 @@ export default function RobotStage(props: StageProps & { status: 'checking' | 'r
       gl={{ antialias: true, toneMapping: THREE.ACESFilmicToneMapping, toneMappingExposure: 1.05 }}
       onPointerMissed={() => props.onSelect(null)}>
       <color attach="background" args={[palette.ink]} />
-      <fog attach="fog" args={[palette.ink, r * 6, r * 13]} />
+      <fog attach="fog" args={[palette.ink, r * 9, r * 20]} />
 
       {/* Studio: soft overhead panel, teal rim, cool fill. Procedural, so nothing downloads. */}
       <Environment resolution={256} frames={1}>
@@ -461,7 +559,7 @@ export default function RobotStage(props: StageProps & { status: 'checking' | 'r
       {isArm && status === 'ready' && layers.reach.visible && <ReachEnvelope opacity={layers.reach.opacity} />}
       {isArm && status === 'ready' && layers.waypoints.visible && <Waypoints opacity={layers.waypoints.opacity} />}
 
-      <Floor radius={Math.max(r * 7, 1400)} />
+      <Floor radius={Math.max(r * 14, 1400)} />
       {layers.grid.visible && (
         <Grid args={[1600, 1600]} cellSize={20} sectionSize={100} cellColor="#0f1a1f" sectionColor="#1d3a42"
           cellThickness={0.6} sectionThickness={1} fadeDistance={Math.max(r * 8, 1600)} fadeStrength={2} infiniteGrid position={[0, 0.3, 0]} />
@@ -471,7 +569,7 @@ export default function RobotStage(props: StageProps & { status: 'checking' | 'r
       <CameraRig prep={status === 'ready' ? prep : null} selected={props.selected} autoRotate={autoRotate} onInteract={onInteract} command={command} explode={props.explode} />
 
       <EffectComposer multisampling={4}>
-        <Bloom intensity={0.9} luminanceThreshold={0.85} luminanceSmoothing={0.2} mipmapBlur radius={0.7} />
+        <Bloom intensity={0.9} luminanceThreshold={1} luminanceSmoothing={0.12} mipmapBlur radius={0.7} />
         <Vignette offset={0.25} darkness={0.75} />
       </EffectComposer>
     </Canvas>

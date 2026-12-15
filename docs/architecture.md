@@ -9,6 +9,7 @@ This document is the contract every workstream builds against. It exists so that
 | `arm` | 4-joint tabletop arm + gripper | Built (`cad/arm.py`, portal demo) |
 | `bimanual` | Two mirrored arms on a torso mount | Wave 1 |
 | `biped` | Pelvis + two 6-joint legs | Wave 1 |
+| `biped_arms` | Biped legs with two arms on the pelvis, no torso or head: picking from the floor or a low table, the cheapest legged manipulator | Planned (after legs and arms are merged) |
 | `humanoid` | Biped + torso + two arms + head | Wave 2 (assembled from the above) |
 
 ## How the pieces connect
@@ -67,6 +68,8 @@ Each workstream works on its own branch and **only edits the paths it owns**. Sh
 | H · Humanoid assembly | `wave2/humanoid` | `cad/templates/humanoid.py`, `spec/examples/humanoid.robot.json`, `portal/public/models/humanoid.glb` | `cad/templates/biped.py`, `cad/templates/bimanual.py` (import, never edit) |
 
 Each Wave 2 workstream starts by merging the latest `origin/feat/portal-ui` into its branch.
+
+**Next:** BA · Legs with arms, branch `wave3/biped-arms`, owns `cad/templates/biped_arms.py`, `spec/examples/biped_arms.robot.json`, `portal/public/models/biped_arms.glb`; imports `biped.py` and `bimanual.py` without editing them. Arms mount forward of the pelvis or on a beam wider than the legs (hanging hands touch the legs at 44° hip swing out).
 
 Contract files owned by integration only: `docs/architecture.md`, `spec/*.schema.json`, `spec/validate.py`, `spec/examples/arm.robot.json`.
 
