@@ -3,7 +3,9 @@ import { defineConfig } from 'vite'
 import react from '@vitejs/plugin-react'
 import tailwindcss from '@tailwindcss/vite'
 
+// PORTAL_BASE=/Daedalus/ for GitHub Pages; default '/' keeps local dev unchanged.
 export default defineConfig({
+  base: process.env.PORTAL_BASE ?? '/',
   plugins: [react(), tailwindcss()],
   resolve: { alias: { '@': path.resolve(import.meta.dirname, './src') } },
   // Specs and the actuator catalog live outside portal/ and are imported at build time.

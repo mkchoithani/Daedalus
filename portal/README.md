@@ -47,3 +47,17 @@ cd ../cad
 cad run arm.py
 cad model export <id printed by the run> ../portal/public/models/arm.glb
 ```
+
+## Deploy to GitHub Pages
+
+The portal is fully static, so it is published at <https://mkchoithani.github.io/Daedalus/> by `.github/workflows/pages.yml` (on push to `feat/portal-ui` or `main`, or manually from the Actions tab).
+
+- The build uses `PORTAL_BASE=/Daedalus/` (see `vite.config.ts`); without it the base is `/`, so `npm run dev` is unchanged. The router `basename` and asset URLs derive from `import.meta.env.BASE_URL`.
+- `scripts/pages-postbuild.mjs` copies `dist/index.html` to `dist/404.html` (Pages has no rewrites, so deep links like `/design?robot=humanoid` still load the app) and writes `dist/.nojekyll`.
+- Local check: `PORTAL_BASE=/Daedalus/ npm run build && npx vite preview --base /Daedalus/`, then open <http://localhost:4173/Daedalus/design?robot=humanoid>.
+
+One-time setup in the GitHub repo:
+
+1. **Settings → Pages → Build and deployment → Source: GitHub Actions.**
+2. Because the deploy runs from `feat/portal-ui` before the PR is merged: **Settings → Environments → github-pages → Deployment branches and tags** → allow `feat/portal-ui` (add it as a selected branch). Once the PR is merged, deploys from `main` need no extra step.
+3. Run the workflow (push, or Actions → "Deploy portal to GitHub Pages" → Run workflow).

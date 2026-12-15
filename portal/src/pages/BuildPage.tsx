@@ -33,7 +33,7 @@ export default function BuildPage() {
 
       <div className={cn('grid gap-6 lg:grid-cols-[1.25fr_1fr]', locked && 'opacity-60')}>
         <Panel className="p-6">
-          <PanelTitle hint={<a href="/models/arm.glb" download className="inline-flex items-center gap-1.5 text-teal hover:underline"><Box className="size-3.5" />arm.glb</a>}>Print kit</PanelTitle>
+          <PanelTitle hint={<a href={`${import.meta.env.BASE_URL}models/arm.glb`} download className="inline-flex items-center gap-1.5 text-teal hover:underline"><Box className="size-3.5" />arm.glb</a>}>Print kit</PanelTitle>
           <Table>
             <TableHeader>
               <TableRow className="border-line hover:bg-transparent">
