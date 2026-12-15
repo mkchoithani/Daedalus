@@ -83,7 +83,7 @@ def load_catalog() -> dict[str, dict]:
     return {a["id"]: a for a in cat["actuators"]}
 
 
-def load_cad_parts(module_rel: str) -> dict:
+def load_cad_parts(module_rel: str, robot_id: str = "") -> dict:
     """Import the CAD module and get its parts in the built pose: `<stem>_parts()` (a list of labelled shapes),
     else `build()` (a list, or a tuple whose first item has `.parts`). Returns {label: build123d shape}."""
     path = REPO / module_rel
@@ -98,7 +98,8 @@ def load_cad_parts(module_rel: str) -> dict:
     fn = getattr(mod, f"{path.stem}_parts", None) or getattr(mod, "build", None)
     if fn is None:
         raise SystemExit(f"{module_rel} has neither {path.stem}_parts() nor build(); sim/build.py needs one")
-    got = fn()
+    # a module that builds several variants offers parts_for(robot_id) (e.g. humanoid vs humanoid_expressive)
+    got = mod.parts_for(robot_id) if hasattr(mod, "parts_for") else fn()
     if isinstance(got, tuple):
         got = got[0]
     shapes = getattr(got, "parts", got)
@@ -524,7 +525,7 @@ def build(robot_id: str, torque_mode: str = "peak") -> dict:
         old.unlink()
 
     print(f"[{robot_id}] CAD {spec['assets']['cad_module']}")
-    shapes = load_cad_parts(spec["assets"]["cad_module"])
+    shapes = load_cad_parts(spec["assets"]["cad_module"], robot_id)
     labels = [p["label"] for p in spec["parts"]]
     missing = [l for l in labels if l not in shapes]
     extra = [l for l in shapes if l not in labels]

@@ -100,8 +100,6 @@ export const ratedTorque = (a: CatalogActuator) => a.rated_torque_nm ?? a.peak_t
 export interface RobotEntry {
   /** Spec id, when it differs from the morphology (a variant of that morphology). */
   id?: string
-  /** Spec id, when it differs from the morphology (a variant of that morphology). */
-  id?: string
   morphology: Morphology
   label: string
   blurb: string
@@ -117,7 +115,6 @@ const ENTRIES: Omit<RobotEntry, 'spec'>[] = [
   { morphology: 'bimanual', label: 'Two arms', blurb: 'Mirrored arms on a torso mount', pending: 'being built' },
   { morphology: 'biped', label: 'Legs', blurb: 'Pelvis and two 6-joint legs', pending: 'being built' },
   { morphology: 'humanoid', label: 'Humanoid', blurb: 'Legs, torso, two arms and a head', pending: 'coming next' },
-  { morphology: 'humanoid', id: 'humanoid_expressive', label: 'Humanoid · expressive face', blurb: 'The humanoid with a lifelike face instead of a screen', pending: 'coming next' },
   { morphology: 'humanoid', id: 'humanoid_expressive', label: 'Humanoid · expressive face', blurb: 'The humanoid with a lifelike face instead of a screen', pending: 'coming next' },
   { morphology: 'head', label: 'Head', blurb: 'Expressive head module', pending: 'coming next' },
 ]
