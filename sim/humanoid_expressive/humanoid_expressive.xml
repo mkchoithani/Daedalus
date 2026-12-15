@@ -172,6 +172,18 @@
     <mesh name="torso_c9" file="torso_c9.stl"/>
     <mesh name="torso_c10" file="torso_c10.stl"/>
     <mesh name="torso_c11" file="torso_c11.stl"/>
+    <mesh name="torso_c12" file="torso_c12.stl"/>
+    <mesh name="torso_c13" file="torso_c13.stl"/>
+    <mesh name="torso_c14" file="torso_c14.stl"/>
+    <mesh name="torso_c15" file="torso_c15.stl"/>
+    <mesh name="torso_c16" file="torso_c16.stl"/>
+    <mesh name="torso_c17" file="torso_c17.stl"/>
+    <mesh name="torso_c18" file="torso_c18.stl"/>
+    <mesh name="torso_c19" file="torso_c19.stl"/>
+    <mesh name="torso_c20" file="torso_c20.stl"/>
+    <mesh name="torso_c21" file="torso_c21.stl"/>
+    <mesh name="torso_c22" file="torso_c22.stl"/>
+    <mesh name="torso_c23" file="torso_c23.stl"/>
     <mesh name="battery" file="battery.stl"/>
     <mesh name="battery_hull" file="battery_hull.stl"/>
     <mesh name="driver_board" file="driver_board.stl"/>
@@ -201,6 +213,7 @@
     <mesh name="link_upper_left_c2" file="link_upper_left_c2.stl"/>
     <mesh name="link_upper_left_c3" file="link_upper_left_c3.stl"/>
     <mesh name="link_upper_left_c4" file="link_upper_left_c4.stl"/>
+    <mesh name="link_upper_left_c5" file="link_upper_left_c5.stl"/>
     <mesh name="actuator_shoulder_yaw_left" file="actuator_shoulder_yaw_left.stl"/>
     <mesh name="actuator_shoulder_yaw_left_hull" file="actuator_shoulder_yaw_left_hull.stl"/>
     <mesh name="elbow_bracket_left" file="elbow_bracket_left.stl"/>
@@ -293,6 +306,8 @@
     <mesh name="link_upper_right_c2" file="link_upper_right_c2.stl"/>
     <mesh name="link_upper_right_c3" file="link_upper_right_c3.stl"/>
     <mesh name="link_upper_right_c4" file="link_upper_right_c4.stl"/>
+    <mesh name="link_upper_right_c5" file="link_upper_right_c5.stl"/>
+    <mesh name="link_upper_right_c6" file="link_upper_right_c6.stl"/>
     <mesh name="actuator_shoulder_yaw_right" file="actuator_shoulder_yaw_right.stl"/>
     <mesh name="actuator_shoulder_yaw_right_hull" file="actuator_shoulder_yaw_right_hull.stl"/>
     <mesh name="elbow_bracket_right" file="elbow_bracket_right.stl"/>
@@ -391,6 +406,8 @@
     <mesh name="neck_adapter_c2" file="neck_adapter_c2.stl"/>
     <mesh name="neck_adapter_c3" file="neck_adapter_c3.stl"/>
     <mesh name="neck_adapter_c4" file="neck_adapter_c4.stl"/>
+    <mesh name="neck_adapter_c5" file="neck_adapter_c5.stl"/>
+    <mesh name="neck_adapter_c6" file="neck_adapter_c6.stl"/>
     <mesh name="skull_base" file="skull_base.stl"/>
     <mesh name="skull_base_hull" file="skull_base_hull.stl"/>
     <mesh name="skull_face" file="skull_face.stl"/>
@@ -406,6 +423,26 @@
     <mesh name="skull_face_c9" file="skull_face_c9.stl"/>
     <mesh name="skull_face_c10" file="skull_face_c10.stl"/>
     <mesh name="skull_face_c11" file="skull_face_c11.stl"/>
+    <mesh name="skull_face_c12" file="skull_face_c12.stl"/>
+    <mesh name="skull_face_c13" file="skull_face_c13.stl"/>
+    <mesh name="skull_face_c14" file="skull_face_c14.stl"/>
+    <mesh name="skull_face_c15" file="skull_face_c15.stl"/>
+    <mesh name="skull_face_c16" file="skull_face_c16.stl"/>
+    <mesh name="skull_face_c17" file="skull_face_c17.stl"/>
+    <mesh name="skull_face_c18" file="skull_face_c18.stl"/>
+    <mesh name="skull_face_c19" file="skull_face_c19.stl"/>
+    <mesh name="skull_face_c20" file="skull_face_c20.stl"/>
+    <mesh name="skull_face_c21" file="skull_face_c21.stl"/>
+    <mesh name="skull_face_c22" file="skull_face_c22.stl"/>
+    <mesh name="skull_face_c23" file="skull_face_c23.stl"/>
+    <mesh name="skull_face_c24" file="skull_face_c24.stl"/>
+    <mesh name="skull_face_c25" file="skull_face_c25.stl"/>
+    <mesh name="skull_face_c26" file="skull_face_c26.stl"/>
+    <mesh name="skull_face_c27" file="skull_face_c27.stl"/>
+    <mesh name="skull_face_c28" file="skull_face_c28.stl"/>
+    <mesh name="skull_face_c29" file="skull_face_c29.stl"/>
+    <mesh name="skull_face_c30" file="skull_face_c30.stl"/>
+    <mesh name="skull_face_c31" file="skull_face_c31.stl"/>
     <mesh name="skull_back" file="skull_back.stl"/>
     <mesh name="skull_back_c0" file="skull_back_c0.stl"/>
     <mesh name="skull_back_c1" file="skull_back_c1.stl"/>
@@ -419,6 +456,26 @@
     <mesh name="skull_back_c9" file="skull_back_c9.stl"/>
     <mesh name="skull_back_c10" file="skull_back_c10.stl"/>
     <mesh name="skull_back_c11" file="skull_back_c11.stl"/>
+    <mesh name="skull_back_c12" file="skull_back_c12.stl"/>
+    <mesh name="skull_back_c13" file="skull_back_c13.stl"/>
+    <mesh name="skull_back_c14" file="skull_back_c14.stl"/>
+    <mesh name="skull_back_c15" file="skull_back_c15.stl"/>
+    <mesh name="skull_back_c16" file="skull_back_c16.stl"/>
+    <mesh name="skull_back_c17" file="skull_back_c17.stl"/>
+    <mesh name="skull_back_c18" file="skull_back_c18.stl"/>
+    <mesh name="skull_back_c19" file="skull_back_c19.stl"/>
+    <mesh name="skull_back_c20" file="skull_back_c20.stl"/>
+    <mesh name="skull_back_c21" file="skull_back_c21.stl"/>
+    <mesh name="skull_back_c22" file="skull_back_c22.stl"/>
+    <mesh name="skull_back_c23" file="skull_back_c23.stl"/>
+    <mesh name="skull_back_c24" file="skull_back_c24.stl"/>
+    <mesh name="skull_back_c25" file="skull_back_c25.stl"/>
+    <mesh name="skull_back_c26" file="skull_back_c26.stl"/>
+    <mesh name="skull_back_c27" file="skull_back_c27.stl"/>
+    <mesh name="skull_back_c28" file="skull_back_c28.stl"/>
+    <mesh name="skull_back_c29" file="skull_back_c29.stl"/>
+    <mesh name="skull_back_c30" file="skull_back_c30.stl"/>
+    <mesh name="skull_back_c31" file="skull_back_c31.stl"/>
     <mesh name="skull_crown" file="skull_crown.stl"/>
     <mesh name="skull_crown_c0" file="skull_crown_c0.stl"/>
     <mesh name="skull_crown_c1" file="skull_crown_c1.stl"/>
@@ -432,6 +489,26 @@
     <mesh name="skull_crown_c9" file="skull_crown_c9.stl"/>
     <mesh name="skull_crown_c10" file="skull_crown_c10.stl"/>
     <mesh name="skull_crown_c11" file="skull_crown_c11.stl"/>
+    <mesh name="skull_crown_c12" file="skull_crown_c12.stl"/>
+    <mesh name="skull_crown_c13" file="skull_crown_c13.stl"/>
+    <mesh name="skull_crown_c14" file="skull_crown_c14.stl"/>
+    <mesh name="skull_crown_c15" file="skull_crown_c15.stl"/>
+    <mesh name="skull_crown_c16" file="skull_crown_c16.stl"/>
+    <mesh name="skull_crown_c17" file="skull_crown_c17.stl"/>
+    <mesh name="skull_crown_c18" file="skull_crown_c18.stl"/>
+    <mesh name="skull_crown_c19" file="skull_crown_c19.stl"/>
+    <mesh name="skull_crown_c20" file="skull_crown_c20.stl"/>
+    <mesh name="skull_crown_c21" file="skull_crown_c21.stl"/>
+    <mesh name="skull_crown_c22" file="skull_crown_c22.stl"/>
+    <mesh name="skull_crown_c23" file="skull_crown_c23.stl"/>
+    <mesh name="skull_crown_c24" file="skull_crown_c24.stl"/>
+    <mesh name="skull_crown_c25" file="skull_crown_c25.stl"/>
+    <mesh name="skull_crown_c26" file="skull_crown_c26.stl"/>
+    <mesh name="skull_crown_c27" file="skull_crown_c27.stl"/>
+    <mesh name="skull_crown_c28" file="skull_crown_c28.stl"/>
+    <mesh name="skull_crown_c29" file="skull_crown_c29.stl"/>
+    <mesh name="skull_crown_c30" file="skull_crown_c30.stl"/>
+    <mesh name="skull_crown_c31" file="skull_crown_c31.stl"/>
     <mesh name="mask" file="mask.stl"/>
     <mesh name="mask_c0" file="mask_c0.stl"/>
     <mesh name="mask_c1" file="mask_c1.stl"/>
@@ -445,6 +522,26 @@
     <mesh name="mask_c9" file="mask_c9.stl"/>
     <mesh name="mask_c10" file="mask_c10.stl"/>
     <mesh name="mask_c11" file="mask_c11.stl"/>
+    <mesh name="mask_c12" file="mask_c12.stl"/>
+    <mesh name="mask_c13" file="mask_c13.stl"/>
+    <mesh name="mask_c14" file="mask_c14.stl"/>
+    <mesh name="mask_c15" file="mask_c15.stl"/>
+    <mesh name="mask_c16" file="mask_c16.stl"/>
+    <mesh name="mask_c17" file="mask_c17.stl"/>
+    <mesh name="mask_c18" file="mask_c18.stl"/>
+    <mesh name="mask_c19" file="mask_c19.stl"/>
+    <mesh name="mask_c20" file="mask_c20.stl"/>
+    <mesh name="mask_c21" file="mask_c21.stl"/>
+    <mesh name="mask_c22" file="mask_c22.stl"/>
+    <mesh name="mask_c23" file="mask_c23.stl"/>
+    <mesh name="mask_c24" file="mask_c24.stl"/>
+    <mesh name="mask_c25" file="mask_c25.stl"/>
+    <mesh name="mask_c26" file="mask_c26.stl"/>
+    <mesh name="mask_c27" file="mask_c27.stl"/>
+    <mesh name="mask_c28" file="mask_c28.stl"/>
+    <mesh name="mask_c29" file="mask_c29.stl"/>
+    <mesh name="mask_c30" file="mask_c30.stl"/>
+    <mesh name="mask_c31" file="mask_c31.stl"/>
     <mesh name="actuator_jaw_left" file="actuator_jaw_left.stl"/>
     <mesh name="actuator_jaw_left_hull" file="actuator_jaw_left_hull.stl"/>
     <mesh name="actuator_jaw_right" file="actuator_jaw_right.stl"/>
@@ -505,16 +602,21 @@
     <mesh name="bowden_cheek_left_c1" file="bowden_cheek_left_c1.stl"/>
     <mesh name="bowden_cheek_left_c2" file="bowden_cheek_left_c2.stl"/>
     <mesh name="bowden_cheek_left_c3" file="bowden_cheek_left_c3.stl"/>
+    <mesh name="bowden_cheek_left_c4" file="bowden_cheek_left_c4.stl"/>
+    <mesh name="bowden_cheek_left_c5" file="bowden_cheek_left_c5.stl"/>
     <mesh name="bowden_cheek_right" file="bowden_cheek_right.stl"/>
     <mesh name="bowden_cheek_right_c0" file="bowden_cheek_right_c0.stl"/>
     <mesh name="bowden_cheek_right_c1" file="bowden_cheek_right_c1.stl"/>
     <mesh name="bowden_cheek_right_c2" file="bowden_cheek_right_c2.stl"/>
     <mesh name="bowden_cheek_right_c3" file="bowden_cheek_right_c3.stl"/>
+    <mesh name="bowden_cheek_right_c4" file="bowden_cheek_right_c4.stl"/>
+    <mesh name="bowden_cheek_right_c5" file="bowden_cheek_right_c5.stl"/>
     <mesh name="bowden_lip_corner_up_left" file="bowden_lip_corner_up_left.stl"/>
     <mesh name="bowden_lip_corner_up_left_c0" file="bowden_lip_corner_up_left_c0.stl"/>
     <mesh name="bowden_lip_corner_up_left_c1" file="bowden_lip_corner_up_left_c1.stl"/>
     <mesh name="bowden_lip_corner_up_left_c2" file="bowden_lip_corner_up_left_c2.stl"/>
     <mesh name="bowden_lip_corner_up_left_c3" file="bowden_lip_corner_up_left_c3.stl"/>
+    <mesh name="bowden_lip_corner_up_left_c4" file="bowden_lip_corner_up_left_c4.stl"/>
     <mesh name="bowden_lip_corner_up_right" file="bowden_lip_corner_up_right.stl"/>
     <mesh name="bowden_lip_corner_up_right_c0" file="bowden_lip_corner_up_right_c0.stl"/>
     <mesh name="bowden_lip_corner_up_right_c1" file="bowden_lip_corner_up_right_c1.stl"/>
@@ -526,21 +628,33 @@
     <mesh name="bowden_lip_corner_down_left_c2" file="bowden_lip_corner_down_left_c2.stl"/>
     <mesh name="bowden_lip_corner_down_left_c3" file="bowden_lip_corner_down_left_c3.stl"/>
     <mesh name="bowden_lip_corner_down_left_c4" file="bowden_lip_corner_down_left_c4.stl"/>
+    <mesh name="bowden_lip_corner_down_left_c5" file="bowden_lip_corner_down_left_c5.stl"/>
+    <mesh name="bowden_lip_corner_down_left_c6" file="bowden_lip_corner_down_left_c6.stl"/>
+    <mesh name="bowden_lip_corner_down_left_c7" file="bowden_lip_corner_down_left_c7.stl"/>
+    <mesh name="bowden_lip_corner_down_left_c8" file="bowden_lip_corner_down_left_c8.stl"/>
     <mesh name="bowden_lip_corner_down_right" file="bowden_lip_corner_down_right.stl"/>
     <mesh name="bowden_lip_corner_down_right_c0" file="bowden_lip_corner_down_right_c0.stl"/>
     <mesh name="bowden_lip_corner_down_right_c1" file="bowden_lip_corner_down_right_c1.stl"/>
     <mesh name="bowden_lip_corner_down_right_c2" file="bowden_lip_corner_down_right_c2.stl"/>
     <mesh name="bowden_lip_corner_down_right_c3" file="bowden_lip_corner_down_right_c3.stl"/>
     <mesh name="bowden_lip_corner_down_right_c4" file="bowden_lip_corner_down_right_c4.stl"/>
+    <mesh name="bowden_lip_corner_down_right_c5" file="bowden_lip_corner_down_right_c5.stl"/>
+    <mesh name="bowden_lip_corner_down_right_c6" file="bowden_lip_corner_down_right_c6.stl"/>
+    <mesh name="bowden_lip_corner_down_right_c7" file="bowden_lip_corner_down_right_c7.stl"/>
+    <mesh name="bowden_lip_corner_down_right_c8" file="bowden_lip_corner_down_right_c8.stl"/>
     <mesh name="bowden_upper_lip" file="bowden_upper_lip.stl"/>
     <mesh name="bowden_upper_lip_c0" file="bowden_upper_lip_c0.stl"/>
     <mesh name="bowden_upper_lip_c1" file="bowden_upper_lip_c1.stl"/>
+    <mesh name="bowden_upper_lip_c2" file="bowden_upper_lip_c2.stl"/>
     <mesh name="bowden_lower_lip" file="bowden_lower_lip.stl"/>
     <mesh name="bowden_lower_lip_c0" file="bowden_lower_lip_c0.stl"/>
     <mesh name="bowden_lower_lip_c1" file="bowden_lower_lip_c1.stl"/>
     <mesh name="bowden_lower_lip_c2" file="bowden_lower_lip_c2.stl"/>
     <mesh name="bowden_lower_lip_c3" file="bowden_lower_lip_c3.stl"/>
     <mesh name="bowden_lower_lip_c4" file="bowden_lower_lip_c4.stl"/>
+    <mesh name="bowden_lower_lip_c5" file="bowden_lower_lip_c5.stl"/>
+    <mesh name="bowden_lower_lip_c6" file="bowden_lower_lip_c6.stl"/>
+    <mesh name="bowden_lower_lip_c7" file="bowden_lower_lip_c7.stl"/>
     <mesh name="pi" file="pi.stl"/>
     <mesh name="pi_hull" file="pi_hull.stl"/>
     <mesh name="servo_hat_1" file="servo_hat_1.stl"/>
@@ -615,6 +729,26 @@
     <mesh name="eyeball_left_c9" file="eyeball_left_c9.stl"/>
     <mesh name="eyeball_left_c10" file="eyeball_left_c10.stl"/>
     <mesh name="eyeball_left_c11" file="eyeball_left_c11.stl"/>
+    <mesh name="eyeball_left_c12" file="eyeball_left_c12.stl"/>
+    <mesh name="eyeball_left_c13" file="eyeball_left_c13.stl"/>
+    <mesh name="eyeball_left_c14" file="eyeball_left_c14.stl"/>
+    <mesh name="eyeball_left_c15" file="eyeball_left_c15.stl"/>
+    <mesh name="eyeball_left_c16" file="eyeball_left_c16.stl"/>
+    <mesh name="eyeball_left_c17" file="eyeball_left_c17.stl"/>
+    <mesh name="eyeball_left_c18" file="eyeball_left_c18.stl"/>
+    <mesh name="eyeball_left_c19" file="eyeball_left_c19.stl"/>
+    <mesh name="eyeball_left_c20" file="eyeball_left_c20.stl"/>
+    <mesh name="eyeball_left_c21" file="eyeball_left_c21.stl"/>
+    <mesh name="eyeball_left_c22" file="eyeball_left_c22.stl"/>
+    <mesh name="eyeball_left_c23" file="eyeball_left_c23.stl"/>
+    <mesh name="eyeball_left_c24" file="eyeball_left_c24.stl"/>
+    <mesh name="eyeball_left_c25" file="eyeball_left_c25.stl"/>
+    <mesh name="eyeball_left_c26" file="eyeball_left_c26.stl"/>
+    <mesh name="eyeball_left_c27" file="eyeball_left_c27.stl"/>
+    <mesh name="eyeball_left_c28" file="eyeball_left_c28.stl"/>
+    <mesh name="eyeball_left_c29" file="eyeball_left_c29.stl"/>
+    <mesh name="eyeball_left_c30" file="eyeball_left_c30.stl"/>
+    <mesh name="eyeball_left_c31" file="eyeball_left_c31.stl"/>
     <mesh name="camera_eye_left" file="camera_eye_left.stl"/>
     <mesh name="camera_eye_left_hull" file="camera_eye_left_hull.stl"/>
     <mesh name="eye_gimbal_right" file="eye_gimbal_right.stl"/>
@@ -636,6 +770,26 @@
     <mesh name="eyeball_right_c9" file="eyeball_right_c9.stl"/>
     <mesh name="eyeball_right_c10" file="eyeball_right_c10.stl"/>
     <mesh name="eyeball_right_c11" file="eyeball_right_c11.stl"/>
+    <mesh name="eyeball_right_c12" file="eyeball_right_c12.stl"/>
+    <mesh name="eyeball_right_c13" file="eyeball_right_c13.stl"/>
+    <mesh name="eyeball_right_c14" file="eyeball_right_c14.stl"/>
+    <mesh name="eyeball_right_c15" file="eyeball_right_c15.stl"/>
+    <mesh name="eyeball_right_c16" file="eyeball_right_c16.stl"/>
+    <mesh name="eyeball_right_c17" file="eyeball_right_c17.stl"/>
+    <mesh name="eyeball_right_c18" file="eyeball_right_c18.stl"/>
+    <mesh name="eyeball_right_c19" file="eyeball_right_c19.stl"/>
+    <mesh name="eyeball_right_c20" file="eyeball_right_c20.stl"/>
+    <mesh name="eyeball_right_c21" file="eyeball_right_c21.stl"/>
+    <mesh name="eyeball_right_c22" file="eyeball_right_c22.stl"/>
+    <mesh name="eyeball_right_c23" file="eyeball_right_c23.stl"/>
+    <mesh name="eyeball_right_c24" file="eyeball_right_c24.stl"/>
+    <mesh name="eyeball_right_c25" file="eyeball_right_c25.stl"/>
+    <mesh name="eyeball_right_c26" file="eyeball_right_c26.stl"/>
+    <mesh name="eyeball_right_c27" file="eyeball_right_c27.stl"/>
+    <mesh name="eyeball_right_c28" file="eyeball_right_c28.stl"/>
+    <mesh name="eyeball_right_c29" file="eyeball_right_c29.stl"/>
+    <mesh name="eyeball_right_c30" file="eyeball_right_c30.stl"/>
+    <mesh name="eyeball_right_c31" file="eyeball_right_c31.stl"/>
     <mesh name="camera_eye_right" file="camera_eye_right.stl"/>
     <mesh name="camera_eye_right_hull" file="camera_eye_right_hull.stl"/>
     <mesh name="eyelid_upper_left" file="eyelid_upper_left.stl"/>
@@ -924,6 +1078,18 @@
         <geom name="torso_c9" class="collision" mesh="torso_c9"/>
         <geom name="torso_c10" class="collision" mesh="torso_c10"/>
         <geom name="torso_c11" class="collision" mesh="torso_c11"/>
+        <geom name="torso_c12" class="collision" mesh="torso_c12"/>
+        <geom name="torso_c13" class="collision" mesh="torso_c13"/>
+        <geom name="torso_c14" class="collision" mesh="torso_c14"/>
+        <geom name="torso_c15" class="collision" mesh="torso_c15"/>
+        <geom name="torso_c16" class="collision" mesh="torso_c16"/>
+        <geom name="torso_c17" class="collision" mesh="torso_c17"/>
+        <geom name="torso_c18" class="collision" mesh="torso_c18"/>
+        <geom name="torso_c19" class="collision" mesh="torso_c19"/>
+        <geom name="torso_c20" class="collision" mesh="torso_c20"/>
+        <geom name="torso_c21" class="collision" mesh="torso_c21"/>
+        <geom name="torso_c22" class="collision" mesh="torso_c22"/>
+        <geom name="torso_c23" class="collision" mesh="torso_c23"/>
         <geom name="battery" class="collision" mesh="battery_hull"/>
         <geom name="driver_board" class="collision" mesh="driver_board_hull"/>
         <geom name="compute" class="collision" mesh="compute_hull"/>
@@ -953,6 +1119,7 @@
             <geom name="link_upper_left_c2" class="collision" mesh="link_upper_left_c2"/>
             <geom name="link_upper_left_c3" class="collision" mesh="link_upper_left_c3"/>
             <geom name="link_upper_left_c4" class="collision" mesh="link_upper_left_c4"/>
+            <geom name="link_upper_left_c5" class="collision" mesh="link_upper_left_c5"/>
             <geom name="actuator_shoulder_yaw_left" class="collision" mesh="actuator_shoulder_yaw_left_hull"/>
             <body name="elbow_bracket_left" pos="0 0 -0.1565">
               <joint name="shoulder_yaw_left" type="hinge" axis="0 0 1" range="-1.5708 1.5708" armature="0.00635105" damping="0.195588" actuatorfrcrange="-34 34"/>
@@ -1125,6 +1292,8 @@
             <geom name="link_upper_right_c2" class="collision" mesh="link_upper_right_c2"/>
             <geom name="link_upper_right_c3" class="collision" mesh="link_upper_right_c3"/>
             <geom name="link_upper_right_c4" class="collision" mesh="link_upper_right_c4"/>
+            <geom name="link_upper_right_c5" class="collision" mesh="link_upper_right_c5"/>
+            <geom name="link_upper_right_c6" class="collision" mesh="link_upper_right_c6"/>
             <geom name="actuator_shoulder_yaw_right" class="collision" mesh="actuator_shoulder_yaw_right_hull"/>
             <body name="elbow_bracket_right" pos="0 0 -0.1565">
               <joint name="shoulder_yaw_right" type="hinge" axis="0 0 1" range="-1.5708 1.5708" armature="0.00635105" damping="0.195588" actuatorfrcrange="-34 34"/>
@@ -1348,6 +1517,8 @@
             <geom name="neck_adapter_c2" class="collision" mesh="neck_adapter_c2"/>
             <geom name="neck_adapter_c3" class="collision" mesh="neck_adapter_c3"/>
             <geom name="neck_adapter_c4" class="collision" mesh="neck_adapter_c4"/>
+            <geom name="neck_adapter_c5" class="collision" mesh="neck_adapter_c5"/>
+            <geom name="neck_adapter_c6" class="collision" mesh="neck_adapter_c6"/>
             <geom name="skull_base" class="collision" mesh="skull_base_hull"/>
             <geom name="skull_face_c0" class="collision" mesh="skull_face_c0"/>
             <geom name="skull_face_c1" class="collision" mesh="skull_face_c1"/>
@@ -1361,6 +1532,26 @@
             <geom name="skull_face_c9" class="collision" mesh="skull_face_c9"/>
             <geom name="skull_face_c10" class="collision" mesh="skull_face_c10"/>
             <geom name="skull_face_c11" class="collision" mesh="skull_face_c11"/>
+            <geom name="skull_face_c12" class="collision" mesh="skull_face_c12"/>
+            <geom name="skull_face_c13" class="collision" mesh="skull_face_c13"/>
+            <geom name="skull_face_c14" class="collision" mesh="skull_face_c14"/>
+            <geom name="skull_face_c15" class="collision" mesh="skull_face_c15"/>
+            <geom name="skull_face_c16" class="collision" mesh="skull_face_c16"/>
+            <geom name="skull_face_c17" class="collision" mesh="skull_face_c17"/>
+            <geom name="skull_face_c18" class="collision" mesh="skull_face_c18"/>
+            <geom name="skull_face_c19" class="collision" mesh="skull_face_c19"/>
+            <geom name="skull_face_c20" class="collision" mesh="skull_face_c20"/>
+            <geom name="skull_face_c21" class="collision" mesh="skull_face_c21"/>
+            <geom name="skull_face_c22" class="collision" mesh="skull_face_c22"/>
+            <geom name="skull_face_c23" class="collision" mesh="skull_face_c23"/>
+            <geom name="skull_face_c24" class="collision" mesh="skull_face_c24"/>
+            <geom name="skull_face_c25" class="collision" mesh="skull_face_c25"/>
+            <geom name="skull_face_c26" class="collision" mesh="skull_face_c26"/>
+            <geom name="skull_face_c27" class="collision" mesh="skull_face_c27"/>
+            <geom name="skull_face_c28" class="collision" mesh="skull_face_c28"/>
+            <geom name="skull_face_c29" class="collision" mesh="skull_face_c29"/>
+            <geom name="skull_face_c30" class="collision" mesh="skull_face_c30"/>
+            <geom name="skull_face_c31" class="collision" mesh="skull_face_c31"/>
             <geom name="skull_back_c0" class="collision" mesh="skull_back_c0"/>
             <geom name="skull_back_c1" class="collision" mesh="skull_back_c1"/>
             <geom name="skull_back_c2" class="collision" mesh="skull_back_c2"/>
@@ -1373,6 +1564,26 @@
             <geom name="skull_back_c9" class="collision" mesh="skull_back_c9"/>
             <geom name="skull_back_c10" class="collision" mesh="skull_back_c10"/>
             <geom name="skull_back_c11" class="collision" mesh="skull_back_c11"/>
+            <geom name="skull_back_c12" class="collision" mesh="skull_back_c12"/>
+            <geom name="skull_back_c13" class="collision" mesh="skull_back_c13"/>
+            <geom name="skull_back_c14" class="collision" mesh="skull_back_c14"/>
+            <geom name="skull_back_c15" class="collision" mesh="skull_back_c15"/>
+            <geom name="skull_back_c16" class="collision" mesh="skull_back_c16"/>
+            <geom name="skull_back_c17" class="collision" mesh="skull_back_c17"/>
+            <geom name="skull_back_c18" class="collision" mesh="skull_back_c18"/>
+            <geom name="skull_back_c19" class="collision" mesh="skull_back_c19"/>
+            <geom name="skull_back_c20" class="collision" mesh="skull_back_c20"/>
+            <geom name="skull_back_c21" class="collision" mesh="skull_back_c21"/>
+            <geom name="skull_back_c22" class="collision" mesh="skull_back_c22"/>
+            <geom name="skull_back_c23" class="collision" mesh="skull_back_c23"/>
+            <geom name="skull_back_c24" class="collision" mesh="skull_back_c24"/>
+            <geom name="skull_back_c25" class="collision" mesh="skull_back_c25"/>
+            <geom name="skull_back_c26" class="collision" mesh="skull_back_c26"/>
+            <geom name="skull_back_c27" class="collision" mesh="skull_back_c27"/>
+            <geom name="skull_back_c28" class="collision" mesh="skull_back_c28"/>
+            <geom name="skull_back_c29" class="collision" mesh="skull_back_c29"/>
+            <geom name="skull_back_c30" class="collision" mesh="skull_back_c30"/>
+            <geom name="skull_back_c31" class="collision" mesh="skull_back_c31"/>
             <geom name="skull_crown_c0" class="collision" mesh="skull_crown_c0"/>
             <geom name="skull_crown_c1" class="collision" mesh="skull_crown_c1"/>
             <geom name="skull_crown_c2" class="collision" mesh="skull_crown_c2"/>
@@ -1385,6 +1596,26 @@
             <geom name="skull_crown_c9" class="collision" mesh="skull_crown_c9"/>
             <geom name="skull_crown_c10" class="collision" mesh="skull_crown_c10"/>
             <geom name="skull_crown_c11" class="collision" mesh="skull_crown_c11"/>
+            <geom name="skull_crown_c12" class="collision" mesh="skull_crown_c12"/>
+            <geom name="skull_crown_c13" class="collision" mesh="skull_crown_c13"/>
+            <geom name="skull_crown_c14" class="collision" mesh="skull_crown_c14"/>
+            <geom name="skull_crown_c15" class="collision" mesh="skull_crown_c15"/>
+            <geom name="skull_crown_c16" class="collision" mesh="skull_crown_c16"/>
+            <geom name="skull_crown_c17" class="collision" mesh="skull_crown_c17"/>
+            <geom name="skull_crown_c18" class="collision" mesh="skull_crown_c18"/>
+            <geom name="skull_crown_c19" class="collision" mesh="skull_crown_c19"/>
+            <geom name="skull_crown_c20" class="collision" mesh="skull_crown_c20"/>
+            <geom name="skull_crown_c21" class="collision" mesh="skull_crown_c21"/>
+            <geom name="skull_crown_c22" class="collision" mesh="skull_crown_c22"/>
+            <geom name="skull_crown_c23" class="collision" mesh="skull_crown_c23"/>
+            <geom name="skull_crown_c24" class="collision" mesh="skull_crown_c24"/>
+            <geom name="skull_crown_c25" class="collision" mesh="skull_crown_c25"/>
+            <geom name="skull_crown_c26" class="collision" mesh="skull_crown_c26"/>
+            <geom name="skull_crown_c27" class="collision" mesh="skull_crown_c27"/>
+            <geom name="skull_crown_c28" class="collision" mesh="skull_crown_c28"/>
+            <geom name="skull_crown_c29" class="collision" mesh="skull_crown_c29"/>
+            <geom name="skull_crown_c30" class="collision" mesh="skull_crown_c30"/>
+            <geom name="skull_crown_c31" class="collision" mesh="skull_crown_c31"/>
             <geom name="mask_c0" class="collision" mesh="mask_c0"/>
             <geom name="mask_c1" class="collision" mesh="mask_c1"/>
             <geom name="mask_c2" class="collision" mesh="mask_c2"/>
@@ -1397,6 +1628,26 @@
             <geom name="mask_c9" class="collision" mesh="mask_c9"/>
             <geom name="mask_c10" class="collision" mesh="mask_c10"/>
             <geom name="mask_c11" class="collision" mesh="mask_c11"/>
+            <geom name="mask_c12" class="collision" mesh="mask_c12"/>
+            <geom name="mask_c13" class="collision" mesh="mask_c13"/>
+            <geom name="mask_c14" class="collision" mesh="mask_c14"/>
+            <geom name="mask_c15" class="collision" mesh="mask_c15"/>
+            <geom name="mask_c16" class="collision" mesh="mask_c16"/>
+            <geom name="mask_c17" class="collision" mesh="mask_c17"/>
+            <geom name="mask_c18" class="collision" mesh="mask_c18"/>
+            <geom name="mask_c19" class="collision" mesh="mask_c19"/>
+            <geom name="mask_c20" class="collision" mesh="mask_c20"/>
+            <geom name="mask_c21" class="collision" mesh="mask_c21"/>
+            <geom name="mask_c22" class="collision" mesh="mask_c22"/>
+            <geom name="mask_c23" class="collision" mesh="mask_c23"/>
+            <geom name="mask_c24" class="collision" mesh="mask_c24"/>
+            <geom name="mask_c25" class="collision" mesh="mask_c25"/>
+            <geom name="mask_c26" class="collision" mesh="mask_c26"/>
+            <geom name="mask_c27" class="collision" mesh="mask_c27"/>
+            <geom name="mask_c28" class="collision" mesh="mask_c28"/>
+            <geom name="mask_c29" class="collision" mesh="mask_c29"/>
+            <geom name="mask_c30" class="collision" mesh="mask_c30"/>
+            <geom name="mask_c31" class="collision" mesh="mask_c31"/>
             <geom name="actuator_jaw_left" class="collision" mesh="actuator_jaw_left_hull"/>
             <geom name="actuator_jaw_right" class="collision" mesh="actuator_jaw_right_hull"/>
             <geom name="eye_frame_c0" class="collision" mesh="eye_frame_c0"/>
@@ -1431,14 +1682,19 @@
             <geom name="bowden_cheek_left_c1" class="collision" mesh="bowden_cheek_left_c1"/>
             <geom name="bowden_cheek_left_c2" class="collision" mesh="bowden_cheek_left_c2"/>
             <geom name="bowden_cheek_left_c3" class="collision" mesh="bowden_cheek_left_c3"/>
+            <geom name="bowden_cheek_left_c4" class="collision" mesh="bowden_cheek_left_c4"/>
+            <geom name="bowden_cheek_left_c5" class="collision" mesh="bowden_cheek_left_c5"/>
             <geom name="bowden_cheek_right_c0" class="collision" mesh="bowden_cheek_right_c0"/>
             <geom name="bowden_cheek_right_c1" class="collision" mesh="bowden_cheek_right_c1"/>
             <geom name="bowden_cheek_right_c2" class="collision" mesh="bowden_cheek_right_c2"/>
             <geom name="bowden_cheek_right_c3" class="collision" mesh="bowden_cheek_right_c3"/>
+            <geom name="bowden_cheek_right_c4" class="collision" mesh="bowden_cheek_right_c4"/>
+            <geom name="bowden_cheek_right_c5" class="collision" mesh="bowden_cheek_right_c5"/>
             <geom name="bowden_lip_corner_up_left_c0" class="collision" mesh="bowden_lip_corner_up_left_c0"/>
             <geom name="bowden_lip_corner_up_left_c1" class="collision" mesh="bowden_lip_corner_up_left_c1"/>
             <geom name="bowden_lip_corner_up_left_c2" class="collision" mesh="bowden_lip_corner_up_left_c2"/>
             <geom name="bowden_lip_corner_up_left_c3" class="collision" mesh="bowden_lip_corner_up_left_c3"/>
+            <geom name="bowden_lip_corner_up_left_c4" class="collision" mesh="bowden_lip_corner_up_left_c4"/>
             <geom name="bowden_lip_corner_up_right_c0" class="collision" mesh="bowden_lip_corner_up_right_c0"/>
             <geom name="bowden_lip_corner_up_right_c1" class="collision" mesh="bowden_lip_corner_up_right_c1"/>
             <geom name="bowden_lip_corner_up_right_c2" class="collision" mesh="bowden_lip_corner_up_right_c2"/>
@@ -1448,18 +1704,30 @@
             <geom name="bowden_lip_corner_down_left_c2" class="collision" mesh="bowden_lip_corner_down_left_c2"/>
             <geom name="bowden_lip_corner_down_left_c3" class="collision" mesh="bowden_lip_corner_down_left_c3"/>
             <geom name="bowden_lip_corner_down_left_c4" class="collision" mesh="bowden_lip_corner_down_left_c4"/>
+            <geom name="bowden_lip_corner_down_left_c5" class="collision" mesh="bowden_lip_corner_down_left_c5"/>
+            <geom name="bowden_lip_corner_down_left_c6" class="collision" mesh="bowden_lip_corner_down_left_c6"/>
+            <geom name="bowden_lip_corner_down_left_c7" class="collision" mesh="bowden_lip_corner_down_left_c7"/>
+            <geom name="bowden_lip_corner_down_left_c8" class="collision" mesh="bowden_lip_corner_down_left_c8"/>
             <geom name="bowden_lip_corner_down_right_c0" class="collision" mesh="bowden_lip_corner_down_right_c0"/>
             <geom name="bowden_lip_corner_down_right_c1" class="collision" mesh="bowden_lip_corner_down_right_c1"/>
             <geom name="bowden_lip_corner_down_right_c2" class="collision" mesh="bowden_lip_corner_down_right_c2"/>
             <geom name="bowden_lip_corner_down_right_c3" class="collision" mesh="bowden_lip_corner_down_right_c3"/>
             <geom name="bowden_lip_corner_down_right_c4" class="collision" mesh="bowden_lip_corner_down_right_c4"/>
+            <geom name="bowden_lip_corner_down_right_c5" class="collision" mesh="bowden_lip_corner_down_right_c5"/>
+            <geom name="bowden_lip_corner_down_right_c6" class="collision" mesh="bowden_lip_corner_down_right_c6"/>
+            <geom name="bowden_lip_corner_down_right_c7" class="collision" mesh="bowden_lip_corner_down_right_c7"/>
+            <geom name="bowden_lip_corner_down_right_c8" class="collision" mesh="bowden_lip_corner_down_right_c8"/>
             <geom name="bowden_upper_lip_c0" class="collision" mesh="bowden_upper_lip_c0"/>
             <geom name="bowden_upper_lip_c1" class="collision" mesh="bowden_upper_lip_c1"/>
+            <geom name="bowden_upper_lip_c2" class="collision" mesh="bowden_upper_lip_c2"/>
             <geom name="bowden_lower_lip_c0" class="collision" mesh="bowden_lower_lip_c0"/>
             <geom name="bowden_lower_lip_c1" class="collision" mesh="bowden_lower_lip_c1"/>
             <geom name="bowden_lower_lip_c2" class="collision" mesh="bowden_lower_lip_c2"/>
             <geom name="bowden_lower_lip_c3" class="collision" mesh="bowden_lower_lip_c3"/>
             <geom name="bowden_lower_lip_c4" class="collision" mesh="bowden_lower_lip_c4"/>
+            <geom name="bowden_lower_lip_c5" class="collision" mesh="bowden_lower_lip_c5"/>
+            <geom name="bowden_lower_lip_c6" class="collision" mesh="bowden_lower_lip_c6"/>
+            <geom name="bowden_lower_lip_c7" class="collision" mesh="bowden_lower_lip_c7"/>
             <geom name="pi" class="collision" mesh="pi_hull"/>
             <geom name="servo_hat_1" class="collision" mesh="servo_hat_1_hull"/>
             <geom name="servo_hat_2" class="collision" mesh="servo_hat_2_hull"/>
@@ -1549,6 +1817,26 @@
                 <geom name="eyeball_left_c9" class="collision" mesh="eyeball_left_c9"/>
                 <geom name="eyeball_left_c10" class="collision" mesh="eyeball_left_c10"/>
                 <geom name="eyeball_left_c11" class="collision" mesh="eyeball_left_c11"/>
+                <geom name="eyeball_left_c12" class="collision" mesh="eyeball_left_c12"/>
+                <geom name="eyeball_left_c13" class="collision" mesh="eyeball_left_c13"/>
+                <geom name="eyeball_left_c14" class="collision" mesh="eyeball_left_c14"/>
+                <geom name="eyeball_left_c15" class="collision" mesh="eyeball_left_c15"/>
+                <geom name="eyeball_left_c16" class="collision" mesh="eyeball_left_c16"/>
+                <geom name="eyeball_left_c17" class="collision" mesh="eyeball_left_c17"/>
+                <geom name="eyeball_left_c18" class="collision" mesh="eyeball_left_c18"/>
+                <geom name="eyeball_left_c19" class="collision" mesh="eyeball_left_c19"/>
+                <geom name="eyeball_left_c20" class="collision" mesh="eyeball_left_c20"/>
+                <geom name="eyeball_left_c21" class="collision" mesh="eyeball_left_c21"/>
+                <geom name="eyeball_left_c22" class="collision" mesh="eyeball_left_c22"/>
+                <geom name="eyeball_left_c23" class="collision" mesh="eyeball_left_c23"/>
+                <geom name="eyeball_left_c24" class="collision" mesh="eyeball_left_c24"/>
+                <geom name="eyeball_left_c25" class="collision" mesh="eyeball_left_c25"/>
+                <geom name="eyeball_left_c26" class="collision" mesh="eyeball_left_c26"/>
+                <geom name="eyeball_left_c27" class="collision" mesh="eyeball_left_c27"/>
+                <geom name="eyeball_left_c28" class="collision" mesh="eyeball_left_c28"/>
+                <geom name="eyeball_left_c29" class="collision" mesh="eyeball_left_c29"/>
+                <geom name="eyeball_left_c30" class="collision" mesh="eyeball_left_c30"/>
+                <geom name="eyeball_left_c31" class="collision" mesh="eyeball_left_c31"/>
                 <geom name="camera_eye_left" class="collision" mesh="camera_eye_left_hull"/>
               </body>
             </body>
@@ -1578,6 +1866,26 @@
                 <geom name="eyeball_right_c9" class="collision" mesh="eyeball_right_c9"/>
                 <geom name="eyeball_right_c10" class="collision" mesh="eyeball_right_c10"/>
                 <geom name="eyeball_right_c11" class="collision" mesh="eyeball_right_c11"/>
+                <geom name="eyeball_right_c12" class="collision" mesh="eyeball_right_c12"/>
+                <geom name="eyeball_right_c13" class="collision" mesh="eyeball_right_c13"/>
+                <geom name="eyeball_right_c14" class="collision" mesh="eyeball_right_c14"/>
+                <geom name="eyeball_right_c15" class="collision" mesh="eyeball_right_c15"/>
+                <geom name="eyeball_right_c16" class="collision" mesh="eyeball_right_c16"/>
+                <geom name="eyeball_right_c17" class="collision" mesh="eyeball_right_c17"/>
+                <geom name="eyeball_right_c18" class="collision" mesh="eyeball_right_c18"/>
+                <geom name="eyeball_right_c19" class="collision" mesh="eyeball_right_c19"/>
+                <geom name="eyeball_right_c20" class="collision" mesh="eyeball_right_c20"/>
+                <geom name="eyeball_right_c21" class="collision" mesh="eyeball_right_c21"/>
+                <geom name="eyeball_right_c22" class="collision" mesh="eyeball_right_c22"/>
+                <geom name="eyeball_right_c23" class="collision" mesh="eyeball_right_c23"/>
+                <geom name="eyeball_right_c24" class="collision" mesh="eyeball_right_c24"/>
+                <geom name="eyeball_right_c25" class="collision" mesh="eyeball_right_c25"/>
+                <geom name="eyeball_right_c26" class="collision" mesh="eyeball_right_c26"/>
+                <geom name="eyeball_right_c27" class="collision" mesh="eyeball_right_c27"/>
+                <geom name="eyeball_right_c28" class="collision" mesh="eyeball_right_c28"/>
+                <geom name="eyeball_right_c29" class="collision" mesh="eyeball_right_c29"/>
+                <geom name="eyeball_right_c30" class="collision" mesh="eyeball_right_c30"/>
+                <geom name="eyeball_right_c31" class="collision" mesh="eyeball_right_c31"/>
                 <geom name="camera_eye_right" class="collision" mesh="camera_eye_right_hull"/>
               </body>
             </body>
@@ -1700,6 +2008,9 @@
       </body>
     </body>
   </worldbody>
+  <contact>
+    <exclude body1="eyeball_right" body2="neck_adapter"/>
+  </contact>
   <equality>
     <joint joint1="finger_index_pip_left" joint2="finger_index_mcp_left" polycoef="0 1 0 0 0"/>
     <joint joint1="finger_index_dip_left" joint2="finger_index_mcp_left" polycoef="0 0.75 0 0 0"/>

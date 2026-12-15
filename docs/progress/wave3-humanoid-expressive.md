@@ -13,4 +13,6 @@ Goal: `humanoid_expressive`, the humanoid with `cad/modules/expressive_head.py` 
 
 ## Next
 - Legs: knee and ankle pitch margins are below 1.5 (see report in the PR/hand-over); decide on actuators.
-- Sim results: see below if filled in.
+- Sim: `sim/build.py humanoid_expressive` (uses `parts_for` in humanoid.py) and `sim/checks.py humanoid_expressive` PASS:
+  77 links, 76 joints, 26 actuators; stands (height 0.7136 -> 0.712 m, tilt 0.96 deg); sim mass 36.91 kg vs spec 40.6 kg.
+  Knee tracking error 21.6 deg in the sweep (same legs as the screen humanoid).
