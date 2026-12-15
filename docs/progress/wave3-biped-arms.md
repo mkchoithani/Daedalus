@@ -19,9 +19,11 @@ Never edit `biped.py` or `bimanual.py` (imported).
 - [x] `spec/examples/biped_arms.robot.json` (`--spec`), passes `uv run spec/validate.py`
 - [x] GLB export, node names = spec labels (checked: none missing)
 - [x] Sizing: `engine/sizing/poses/biped_arms.realistic.json`, run with the rev sole overrides: 22/22 pass
-- [ ] Re-run `cad model ranges` after the X4-36-L shoulder swap
+- [x] Re-run `cad model ranges` after the X4-36-L shoulder swap: limits unchanged and inside the stops (shoulder yaw ±90 vs clashes at -111/+190)
 - [x] Sim: `sim/build.py biped_arms` + `sim/checks.py` ran without code changes: PASS, but as a fixed base (see open questions)
-- [ ] Snapshots looked at; CoM over the feet; final report
+- [x] Snapshots looked at (standing, floor pick, table pick, hips out 45°); CoM over the feet; final report
+
+All items done. Next work is in sim/ and engine/sizing (see open questions), owned by other workstreams.
 
 ## Decisions
 
