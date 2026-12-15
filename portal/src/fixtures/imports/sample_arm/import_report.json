@@ -1,0 +1,94 @@
+{
+  "import_version": "0.1",
+  "id": "sample_arm",
+  "source_url": "https://github.com/example/open-bench-arm",
+  "commit": "v1.2.0 (3f9c2e1)",
+  "license": "MIT",
+  "license_compat": "compatible",
+  "imported_at": "2026-12-14T09:30:00Z",
+  "files": [
+    {
+      "path": "cad/arm_assembly.step",
+      "kind": "step",
+      "size_bytes": 2841733,
+      "sha256": "9b1f0c\u2026e41a",
+      "read": "read",
+      "note": "13 bodies, labels mapped to parts"
+    },
+    {
+      "path": "urdf/open_bench_arm.urdf",
+      "kind": "urdf",
+      "size_bytes": 9412,
+      "sha256": "4c22aa\u202609d3",
+      "read": "read",
+      "note": "6 moving joints, 4 fixed; limits and axes"
+    },
+    {
+      "path": "docs/BOM.csv",
+      "kind": "bom",
+      "size_bytes": 1287,
+      "sha256": "e07b91\u202677c2",
+      "read": "read",
+      "note": "11 lines; 3 servos listed"
+    },
+    {
+      "path": "README.md",
+      "kind": "doc",
+      "size_bytes": 6021,
+      "sha256": "1a6d3e\u2026b0f8",
+      "read": "read",
+      "note": "servo models and print settings"
+    },
+    {
+      "path": "media/demo.mp4",
+      "kind": "other",
+      "size_bytes": 18234112,
+      "sha256": "77d0e2\u2026c91b",
+      "read": "skipped",
+      "note": "video, not needed for the spec"
+    }
+  ],
+  "summary": {
+    "parts": 13,
+    "joints": 12,
+    "moving_joints": 6,
+    "actuators_matched": 4,
+    "actuators_imported": 0,
+    "mass_kg": 0.53
+  },
+  "steps": [
+    {
+      "name": "Fetch and pin",
+      "status": "done",
+      "detail": "tag v1.2.0, 5 files hashed"
+    },
+    {
+      "name": "Licence",
+      "status": "done",
+      "detail": "MIT: compatible, files may be committed"
+    },
+    {
+      "name": "Read CAD and URDF",
+      "status": "done",
+      "detail": "13 parts, 10 joints"
+    },
+    {
+      "name": "Match actuators",
+      "status": "done",
+      "detail": "4 of 4 servos matched to the catalog"
+    },
+    {
+      "name": "Check and correct",
+      "status": "done",
+      "detail": "7 findings: 2 errors, 3 warnings, 2 notes"
+    }
+  ],
+  "warnings": [
+    "Servo models are given only in the README; matched by torque class.",
+    "No masses in the URDF; part masses estimated from CAD volume."
+  ],
+  "outputs": {
+    "imported_spec": "imports/sample_arm/sample_arm.imported.robot.json",
+    "corrections": "imports/sample_arm/corrections.json"
+  }
+}

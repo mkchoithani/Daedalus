@@ -1,0 +1,150 @@
+{
+  "corrections_version": "0.1",
+  "source_spec": "imports/sample_arm/sample_arm.imported.robot.json",
+  "corrected_spec": "imports/sample_arm/sample_arm.robot.json",
+  "generated_at": "2026-12-14T09:42:00Z",
+  "corrections": [
+    {
+      "id": "shoulder-actuator-undersized",
+      "severity": "error",
+      "category": "actuator",
+      "target": {
+        "kind": "joint",
+        "ref": "shoulder_pitch"
+      },
+      "field": "/joints/4/actuator",
+      "before": "servo-30kgcm",
+      "after": "myactuator-x4-36-l",
+      "reason": "The shoulder servo cannot hold the arm with its payload: it gives 0.98 N\u00b7m rated where the worst realistic pose needs 1.22 N\u00b7m (0.81\u00d7, target 1.5\u00d7). The lightest catalog actuator that passes is the X4-36.",
+      "evidence": {
+        "check": "sizing",
+        "value": 0.81,
+        "limit": 1.5,
+        "unit": "\u00d7 margin",
+        "details": "worst pose: shoulder 77\u00b0, elbow -90\u00b0, wrist -80\u00b0"
+      },
+      "status": "proposed"
+    },
+    {
+      "id": "finger-travel-collides",
+      "severity": "error",
+      "category": "collision",
+      "target": {
+        "kind": "joint",
+        "ref": "finger_left_slide"
+      },
+      "field": "/joints/10/limits_mm",
+      "before": [
+        0,
+        18
+      ],
+      "after": [
+        0,
+        15
+      ],
+      "reason": "At full travel the left finger runs 3 mm into the palm housing. Limiting the slide to 15 mm keeps a 0.5 mm gap.",
+      "evidence": {
+        "check": "interference",
+        "value": 3.0,
+        "limit": 0.0,
+        "unit": "mm overlap",
+        "details": "finger_left vs gripper_palm at limit"
+      },
+      "status": "proposed"
+    },
+    {
+      "id": "elbow-range-self-collision",
+      "severity": "warning",
+      "category": "kinematics",
+      "target": {
+        "kind": "joint",
+        "ref": "elbow_pitch"
+      },
+      "field": "/joints/6/limits_deg",
+      "before": [
+        -150,
+        150
+      ],
+      "after": [
+        -135,
+        135
+      ],
+      "reason": "Past \u00b1135\u00b0 the forearm hits the upper link. The URDF allows \u00b1150\u00b0, so a controller could drive it into itself.",
+      "evidence": {
+        "check": "interference",
+        "value": 150,
+        "limit": 135,
+        "unit": "deg",
+        "details": "link_forearm vs link_upper"
+      },
+      "status": "proposed"
+    },
+    {
+      "id": "upper-link-mass",
+      "severity": "warning",
+      "category": "mass",
+      "target": {
+        "kind": "part",
+        "ref": "link_upper"
+      },
+      "field": "/parts/5/printed/grams",
+      "before": 41,
+      "after": 48,
+      "reason": "The parts list says 41 g, but the CAD volume at the repo's print settings (PLA, 3 walls, 20% infill) comes to 48 g. Sizing uses the heavier value.",
+      "evidence": {
+        "check": "bom_vs_cad",
+        "value": 48,
+        "limit": 41,
+        "unit": "g"
+      },
+      "status": "proposed"
+    },
+    {
+      "id": "palm-overhang",
+      "severity": "warning",
+      "category": "printability",
+      "target": {
+        "kind": "part",
+        "ref": "gripper_palm"
+      },
+      "reason": "The palm has a 62\u00b0 unsupported overhang on the finger rails (limit 50\u00b0 without supports). Print it rails-up, or add a 45\u00b0 chamfer; no automatic fix.",
+      "evidence": {
+        "check": "printability",
+        "value": 62,
+        "limit": 50,
+        "unit": "deg overhang"
+      },
+      "status": "proposed"
+    },
+    {
+      "id": "bom-missing-wrist-servo",
+      "severity": "info",
+      "category": "bom",
+      "target": {
+        "kind": "bom_item",
+        "ref": "docs/BOM.csv line 7"
+      },
+      "reason": "The CAD has four servos but the parts list only three: the wrist servo (6 kg\u00b7cm class) is missing. Added to the parts to buy.",
+      "evidence": {
+        "check": "bom_vs_cad",
+        "value": 3,
+        "limit": 4,
+        "unit": "servos"
+      },
+      "status": "proposed"
+    },
+    {
+      "id": "licence-attribution",
+      "severity": "info",
+      "category": "licence",
+      "target": {
+        "kind": "spec",
+        "ref": "/provenance"
+      },
+      "reason": "MIT: the files can be committed under imports/sample_arm/source/ as long as the copyright notice travels with them. Attribution is recorded in the provenance block.",
+      "status": "accepted",
+      "decided_by": "importer",
+      "decided_at": "2026-12-14T09:31:00Z"
+    }
+  ]
+}

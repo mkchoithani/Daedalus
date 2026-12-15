@@ -1,7 +1,7 @@
-import { Fragment, lazy, Suspense, useCallback, useEffect, useMemo, useState } from 'react'
+import { Fragment, lazy, Suspense, useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { useSearchParams } from 'react-router-dom'
 import { AnimatePresence, motion } from 'motion/react'
-import { AlertTriangle, Lightbulb, Smile, Expand, Focus, Gauge, Minus, Plus, RotateCw, Scan, Shrink, Sparkles, Undo2 } from 'lucide-react'
+import { AlertTriangle, ExternalLink, Ghost, Lightbulb, ShieldCheck, Smile, Expand, Focus, Gauge, Minus, Plus, RotateCw, Scan, Shrink, Sparkles, Undo2 } from 'lucide-react'
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@/components/ui/table'
 import { Slider } from '@/components/ui/slider'
 import { cn } from '@/lib/utils'
@@ -27,6 +27,8 @@ function StageLoading() {
   )
 }
 import { InspectorOverlay, LayersOverlay } from '@/components/viewer/Overlays'
+import { CorrectionsPanel } from '@/components/CorrectionsPanel'
+import { applyCorrections, correctionPart, importById, type CorrectionStatus, type ImportEntry } from '@/data/imports'
 import { ActionUnitSliders, EmotionPicker, glyphFor } from '@/components/viewer/EmotionPicker'
 import { actionUnits, auForEmotion, emotionNames, hasMechanicalFace, poseFromAus, type AuValues } from '@/data/expressions'
 import { faceHostFor, isEmotion, type Emotion } from '@/components/viewer/faceEmotions'
@@ -64,7 +66,7 @@ function IconButton({ label, onClick, disabled, children }: { label: string; onC
   )
 }
 
-function RobotPicker({ value, onChange }: { value: Morphology; onChange: (m: Morphology) => void }) {
+function RobotPicker({ value, onChange }: { value: Morphology | null; onChange: (m: Morphology) => void }) {
   return (
     <div role="radiogroup" aria-label="Robot" className="glass flex items-center gap-1 rounded-full p-1">
       {ROBOTS.map(r => {
@@ -78,6 +80,7 @@ function RobotPicker({ value, onChange }: { value: Morphology; onChange: (m: Mor
             {active && <motion.span layoutId="robot-pick" className="absolute inset-0 rounded-full bg-gradient-to-r from-teal-deep to-teal shadow-[0_0_18px_rgba(63,180,198,0.45)]" transition={{ type: 'spring', bounce: 0.18, duration: 0.5 }} />}
             <span className="relative">{r.label}</span>
             {!r.spec && <span className={cn('relative rounded-full px-1.5 text-[9px] uppercase tracking-wider', active ? 'bg-ink/20' : 'bg-white/[0.06] text-muted-foreground')}>{r.pending}</span>}
+            {r.fixture && <span className={cn('relative rounded-full px-1.5 text-[9px] uppercase tracking-wider', active ? 'bg-ink/20' : 'bg-white/[0.06] text-muted-foreground')}>sample</span>}
           </button>
         )
       })}
@@ -105,9 +108,28 @@ function MissingCard({ entry, reason }: { entry: RobotEntry; reason: 'spec' | 'g
 
 export default function DesignPage() {
   const [params, setParams] = useSearchParams()
-  const morph = (ROBOTS.find(r => r.morphology === params.get('robot'))?.morphology ?? 'arm') as Morphology
-  const entry = ROBOTS.find(r => r.morphology === morph)!
+  // Imported designs (?import=<id>): the page shows the corrected spec, recomputed as corrections are decided;
+  // the 3D geometry comes from the imported spec, which does not change, so the view doesn't reset.
+  const imp = importById(params.get('import'))
+  const [corrStatus, setCorrStatus] = useState<Record<string, CorrectionStatus>>({})
+  const [highlightedCorr, setHighlightedCorr] = useState<string | null>(null)
+  const [showGhost, setShowGhost] = useState(() => params.get('ghost') === '1')
+  useEffect(() => { setCorrStatus({}); setHighlightedCorr(null) }, [imp?.id])
+  const corrected = useMemo(() => (imp ? applyCorrections(imp.imported, imp.corrections?.corrections ?? [], corrStatus) : null), [imp, corrStatus])
+  const morph = imp ? null : ((ROBOTS.find(r => r.morphology === params.get('robot'))?.morphology ?? 'arm') as Morphology)
+  const entry: RobotEntry = imp
+    ? { morphology: imp.imported.morphology, label: 'Imported design', blurb: imp.imported.summary ?? 'An imported design', spec: corrected, pending: '', fixture: imp.fixture }
+    : ROBOTS.find(r => r.morphology === morph)!
   const spec = entry.spec
+  const stageSpec = imp ? imp.imported : spec
+  const sectionRef = useRef<HTMLElement>(null)
+  const ghostTint = useMemo(() => {
+    if (!imp?.corrections) return []
+    return imp.corrections.corrections
+      .filter(c => (corrStatus[c.id] ?? c.status) !== 'rejected')
+      .map(c => correctionPart(imp.imported, c))
+      .filter((p): p is string => !!p)
+  }, [imp, corrStatus])
   const url = spec ? glbUrl(spec) : null
   const glb = useGlbStatus(url)
   const [loadFailed, setLoadFailed] = useState<string | null>(null)
@@ -189,19 +211,22 @@ export default function DesignPage() {
         subtitle={spec?.summary ?? spec?.description ?? `${entry.blurb}. The 3D view appears here as soon as its spec and model land.`}
         right={<RobotPicker value={morph} onChange={pick} />} />
 
+      {imp && <ProvenanceBar entry={imp} />}
+
       {spec && (
         <Stagger key={spec.id} className={cn('grid grid-cols-2 gap-6', STAT_COLS[stats.length])} delay={0.15}>
           {stats.map(st => <Stat key={st.label} {...st} />)}
         </Stagger>
       )}
 
-      <motion.section initial={{ opacity: 0, scale: 0.985 }} animate={{ opacity: 1, scale: 1 }} transition={{ duration: 0.8, ease: [0.22, 1, 0.36, 1], delay: 0.1 }}
+      <motion.section ref={sectionRef} initial={{ opacity: 0, scale: 0.985 }} animate={{ opacity: 1, scale: 1 }} transition={{ duration: 0.8, ease: [0.22, 1, 0.36, 1], delay: 0.1 }}
         className="relative h-[min(74vh,760px)] min-h-[560px] overflow-hidden rounded-3xl border border-line bg-ink">
         <Suspense fallback={<StageLoading />}>
-        <RobotStage key={entry.morphology} spec={spec ?? PLACEHOLDER_SPEC} url={url ?? ''} status={status} onError={() => setLoadFailed(url)}
+        <RobotStage key={imp ? `import-${imp.id}` : entry.morphology} spec={stageSpec ?? PLACEHOLDER_SPEC} url={url ?? ''} status={status} onError={() => setLoadFailed(url)}
           layers={layers} selected={selected} onSelect={select} colorByMargin={colorByMargin} explode={explode}
           autoRotate={autoRotate && !selected} onInteract={() => setAutoRotate(false)} command={command}
-          face={faceHost && status === 'ready' ? { ...faceHost, emotion, gaze } : null} pose={pose} />
+          face={faceHost && status === 'ready' ? { ...faceHost, emotion, gaze } : null} pose={pose}
+          ghost={imp && showGhost && status === 'ready' ? { spec: imp.imported, url: glbUrl(imp.imported), tint: ghostTint } : null} />
         </Suspense>
 
         <div className="pointer-events-none absolute inset-4 flex items-start justify-between gap-4">
@@ -272,7 +297,7 @@ export default function DesignPage() {
           )}
         </AnimatePresence>
 
-        <div className="glass absolute bottom-4 left-1/2 flex -translate-x-1/2 items-center gap-1 rounded-full p-1">
+        <div className="glass absolute bottom-4 left-1/2 flex w-max max-w-[calc(100%-1rem)] -translate-x-1/2 items-center gap-1 overflow-x-auto whitespace-nowrap rounded-full p-1">
           <Toggle compact={!wide} on={autoRotate && !selected} onClick={() => setAutoRotate(v => !v)} icon={RotateCw}>Turntable</Toggle>
           {margins.length > 0 && <Toggle compact={!wide} on={colorByMargin} onClick={() => setColorByMargin(v => !v)} icon={Gauge}>Torque margin</Toggle>}
           <span className="mx-1 h-4 w-px bg-white/10" />
@@ -289,6 +314,12 @@ export default function DesignPage() {
           <IconButton label="Fit part" onClick={() => send('fitPart')} disabled={!selected}><Focus className="size-3.5" /></IconButton>
           <IconButton label="Zoom out" onClick={() => send('zoomOut')} disabled={status !== 'ready'}><Minus className="size-3.5" /></IconButton>
           <IconButton label="Zoom in" onClick={() => send('zoomIn')} disabled={status !== 'ready'}><Plus className="size-3.5" /></IconButton>
+          {imp && status === 'ready' && (
+            <>
+              <span className="mx-1 h-4 w-px bg-white/10" />
+              <Toggle compact={!wide} on={showGhost} onClick={() => setShowGhost(v => !v)} icon={Ghost}>Original</Toggle>
+            </>
+          )}
           {hasFace && status === 'ready' && (
             <>
               <span className="mx-1 h-4 w-px bg-white/10" />
@@ -297,6 +328,15 @@ export default function DesignPage() {
           )}
         </div>
       </motion.section>
+
+      {imp && (
+        <CorrectionsPanel entry={imp} status={corrStatus} onStatus={(id, st) => setCorrStatus(m => ({ ...m, [id]: st }))}
+          highlighted={highlightedCorr}
+          onHighlight={(c, part) => {
+            setHighlightedCorr(c.id)
+            if (part) { select(part); sectionRef.current?.scrollIntoView({ behavior: 'smooth', block: 'center' }) }
+          }} />
+      )}
 
       {spec && rows.length > 0 && (
         <Panel className="p-6">
@@ -364,7 +404,8 @@ export default function DesignPage() {
               <p>
                 <span className="font-medium text-warn">{failing.map(a => a.jointLabel).join(', ')} below target. </span>
                 <span className="text-muted-foreground">
-                  {failing.map(a => `${a.jointLabel}: ${rowMargin(a)!.toFixed(2)}×`).join(' · ')} vs {target}×. Each failing joint lists the sizing engine's recommendation above.
+                  {failing.map(a => `${a.jointLabel}: ${rowMargin(a)!.toFixed(2)}×`).join(' · ')} vs {target}×.{' '}
+                  {failing.some(a => a.suggestion || a.reason) ? "Each failing joint lists the sizing engine's recommendation above." : 'Run the sizing engine for a recommended actuator per joint.'}
                 </span>
               </p>
             </div>
@@ -410,4 +451,33 @@ function statsFor(spec: RobotSpec, ctx: { worst: number | null; target: number; 
   out.push({ value: spec.parts.length, unit: 'parts', label: `${spec.parts.filter(p => p.printed).length} printed · ${spec.parts.filter(p => p.layer === 'actuators').length} actuators` })
   if (r.budget_usd !== undefined) out.push({ value: r.budget_usd, prefix: '$', label: 'Budget' })
   return out.slice(0, 5)
+}
+
+const COMPAT: Record<string, { label: string; tone: string }> = {
+  compatible: { label: 'compatible: files may be committed', tone: 'text-done' },
+  copyleft_local_only: { label: 'copyleft: kept on your machine only', tone: 'text-warn' },
+  unknown: { label: 'unknown: needs your decision', tone: 'text-warn' },
+  incompatible: { label: 'incompatible: not imported', tone: 'text-bad' },
+}
+
+/** Where an imported design came from, under the page header. */
+function ProvenanceBar({ entry }: { entry: ImportEntry }) {
+  const r = entry.report
+  const compat = r?.licenseCompat ? COMPAT[r.licenseCompat] : null
+  return (
+    <motion.div initial={{ opacity: 0, y: 6 }} animate={{ opacity: 1, y: 0 }}
+      className="glass -mt-4 flex flex-wrap items-center gap-x-5 gap-y-2 rounded-2xl px-4 py-2.5 text-xs text-muted-foreground">
+      <span className="font-display text-[10px] font-semibold uppercase tracking-[0.18em] text-teal">Imported design{entry.fixture ? ' · sample' : ''}</span>
+      {r?.sourceUrl && (
+        <a href={r.sourceUrl} target="_blank" rel="noreferrer" className="flex items-center gap-1.5 text-foreground hover:text-teal">
+          {r.sourceUrl.replace(/^https?:\/\//, '')} <ExternalLink className="size-3" />
+        </a>
+      )}
+      {r?.commit && <span className="font-mono">{r.commit}</span>}
+      {r?.license && (
+        <span className="flex items-center gap-1.5"><ShieldCheck className={cn('size-3.5', compat?.tone)} /> {r.license}{compat && <span className={compat.tone}>· {compat.label}</span>}</span>
+      )}
+      {r && <span>{r.files.length} files read</span>}
+    </motion.div>
+  )
 }

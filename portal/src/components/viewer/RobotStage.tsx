@@ -29,6 +29,13 @@ export interface FaceState {
   gaze: boolean
 }
 
+export interface GhostState {
+  spec: RobotSpec
+  url: string
+  /** Parts with open corrections: drawn in amber in the ghost. */
+  tint: string[]
+}
+
 export type StageCommand = { n: number; kind: 'fitRobot' | 'fitPart' | 'zoomIn' | 'zoomOut' }
 
 export interface StageProps {
@@ -48,6 +55,8 @@ export interface StageProps {
   face?: FaceState | null
   /** Joint positions to move to (deg / mm), e.g. from an expression; the stage eases toward them. */
   pose?: Record<string, number> | null
+  /** Imported designs: the original, drawn as a wireframe ghost behind the corrected design. */
+  ghost?: GhostState | null
 }
 
 /* ------------------------------------------------------------------ model prep */
@@ -381,6 +390,38 @@ function RobotModel({ spec, url, layers, selected, onSelect, colorByMargin, expl
   )
 }
 
+/* ------------------------------------------------------------------ ghost of the original design */
+
+function GhostModel({ ghost, explodeRef }: { ghost: GhostState; explodeRef: React.MutableRefObject<number> }) {
+  const { scene } = useGLTF(ghost.url)
+  const prep = useMemo(() => {
+    const p = prepare(scene, ghost.spec)
+    p.root.traverse(o => {
+      const m = o as THREE.Mesh
+      if (!m.isMesh) return
+      m.raycast = () => {} // never picked: clicks go to the corrected design
+      m.castShadow = false
+      m.receiveShadow = false
+      m.renderOrder = 3
+    })
+    return p
+  }, [scene, ghost.spec])
+  useLayoutEffect(() => {
+    const tinted = new Set(ghost.tint)
+    prep.root.traverse(o => {
+      const m = o as THREE.Mesh
+      if (!m.isMesh) return
+      const hot = !!m.userData.part && tinted.has(m.userData.part as string)
+      m.material = new THREE.MeshBasicMaterial({
+        color: hot ? palette.warn : palette.tealPale, wireframe: true, transparent: true,
+        opacity: hot ? 0.5 : 0.14, depthTest: false, depthWrite: false, toneMapped: false,
+      })
+    })
+  }, [prep, ghost.tint])
+  useFrame(() => applyExplode(prep, explodeRef.current))
+  return <primitive object={prep.root} />
+}
+
 /* ------------------------------------------------------------------ camera */
 
 /**
@@ -615,6 +656,7 @@ export default function RobotStage(props: StageProps & { status: 'checking' | 'r
         <LoadBoundary key={url} onError={onError}>
           <Suspense fallback={null}>
             <RobotModel {...props} explodeRef={explodeRef} onReady={setPrep} />
+            {props.ghost && <GhostModel ghost={props.ghost} explodeRef={explodeRef} />}
           </Suspense>
         </LoadBoundary>
       )}

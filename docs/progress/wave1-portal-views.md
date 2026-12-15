@@ -88,3 +88,31 @@ Open http://localhost:4317/design, plus `?explode=1`, `?part=motor_shoulder`, `?
 - [x] Controls: "Face" toggle in the stage toolbar opens an emotion picker; the same picker appears in the inspector when the face part is selected; `?face=happy&gaze=0` for screenshots
 - [x] Checked with the merged humanoid (bbae0ab, no `display_face` yet): preview face on the head's front, below the depth camera; screenshots of every emotion in `wave2-portal-screens/face-*.png`
 - Note: the Design chunk is ~175 kB because specs and sizing reports are bundled; the legs report alone carries ~40 kB of pose lists the portal doesn't use (trim at build time if it matters)
+
+---
+
+# Wave 3 · D3 · Portal: faces, import flow, corrections panel
+
+**Branch:** `wave2/portal` (same session). Contract: `feat/portal-ui` b660b70 (merged), design in `docs/import-and-corrections.md`.
+
+## Done
+- [x] Spec types for Wave 3: `expressions` (action units, emotions, screen), `provenance`, part `source`, joint `mimic`, layer `skin`, morphology `head` (picker entry "Head")
+- [x] Screen faces read `expressions.screen.part` (+ `width_mm`/`height_mm`) first, then `display_face`, then the humanoid head preview
+- [x] Mechanical faces (`src/data/expressions.ts`): emotion → AU intensities → joint positions (additive, clamped to limits, `mimic` joints follow their leader). The stage now poses parts down the joint tree (revolute and prismatic, in the root frame) and eases toward the pose, combined with explode
+- [x] Face panel: the spec's emotions as chips plus one slider per action unit (an edited mix shows as "custom mix"); the same chips in the inspector when a face part is selected; `?face=<emotion>`; head robots open with a near-frontal camera; on wide screens the panel docks right
+- [x] Fixture `expressive_head` (generator `portal/scripts/make_head_fixture.py`, GLB under `portal/public/fixtures/`, spec under `portal/src/fixtures/robots/`): 29 parts, 11 AUs, 7 emotions, eye mimic; validated against the 0.2 schema; used only while no real `head` spec exists ("sample" chip in the picker)
+- [x] Describe: "Describe a new robot" / "Start from an existing design" switch (`?mode=import&source=<url>`). Repo URL or file upload (files listed with the kind detected and what would be read), the licence policy, and the import report: source and commit, licence compatibility, files read/skipped, pipeline steps, counts, warnings, and "Review in 3D with corrections"
+- [x] `src/data/imports.ts`: reads `imports/*/import_report.json`, `*.imported.robot.json`, `<id>.robot.json`, `corrections.json` at build time (real folders win; fixture `src/fixtures/imports/sample_arm/` otherwise; report read tolerantly). Applies accepted corrections through their JSON pointers to get the corrected spec
+- [x] Design `?import=<id>`: provenance bar; stats, actuator table and inspector use the corrected spec (recomputed on every decision), the 3D geometry uses the imported spec so the view doesn't reset; Corrections panel (sorted by severity, filters, before → after, reason, evidence, accept / reject / undo, click to isolate the part in 3D, Decisions JSON export in the corrections schema, Markdown report export); "Original" toggle shows the imported design as a wireframe ghost (amber where corrections apply) that explodes with the model (`?ghost=1`)
+- [x] Toolbar no longer wraps (`w-max`, scrolls if needed); category labels; failing-actuator note no longer promises recommendations when there is no sizing report
+- [x] Checked: build passes; headless screenshots of every face emotion (screen and mechanical), Describe import, imported design with ghost; live checks of correction highlight, accept → actuator table, and both exports (captured as blobs, not downloaded)
+
+## Next
+- [ ] When `wave3/expressive-head` lands: delete the head fixture, check its screen or mechanical face
+- [ ] When `wave3/importer` / `wave3/corrections` land: check `imports/<id>/` reading (the report format is read tolerantly; adjust `readReport()` only) and delete the sample import fixture
+- [ ] Ghost of the original only differs from the corrected design where the corrected spec points to a different GLB; corrections that move geometry need a corrected GLB (or a transform in the corrections schema)
+
+## Open questions (Wave 3)
+- `import_report.json` has no schema; the portal assumes `{source_url, commit, license, license_compat, imported_at, files[{path, kind, size_bytes, sha256, read, note}], summary{parts, joints, moving_joints, actuators_matched, …}, steps[{name, status, detail}], warnings[]}` and falls back to `provenance`.
+- Geometry corrections (a part moved or resized) have no field in the schema; for the 3D ghost to show them, either the corrected spec gets its own GLB or corrections carry a transform.
+- Accept/reject is local state (exported as JSON); writing decisions back needs a backend or a PR flow.
