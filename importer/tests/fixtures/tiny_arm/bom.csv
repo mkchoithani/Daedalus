@@ -1,0 +1,5 @@
+Item,Qty,Part Number,Unit Price,Link,Notes
+Shoulder actuator,1,RMD-X8-P20-120-E,$389.00,https://example.com/x8,
+Elbow servo,1,STS3250,24.5,https://example.com/sts3250,
+M3x8 screw,12,,0.05,,
+Base plate,,,,,printed

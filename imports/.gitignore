@@ -1,0 +1,3 @@
+# Fetched third-party sources and outputs derived from copyleft or unconfirmed sources stay local.
+*/_local/
+__pycache__/

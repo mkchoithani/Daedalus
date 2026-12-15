@@ -1,0 +1,40 @@
+<mujoco model="tiny_biped">
+  <compiler angle="radian"/>
+  <default><joint damping="0.1"/><default class="leg"><joint range="-1 1"/></default></default>
+  <worldbody>
+    <body name="pelvis" pos="0 0 0.5">
+      <freejoint/>
+      <geom type="box" size="0.1 0.12 0.05" mass="3"/>
+      <body name="left_thigh" pos="0 0.08 -0.05" childclass="leg">
+        <joint name="left_hip_roll" axis="1 0 0"/>
+        <joint name="left_hip_pitch" axis="0 1 0" range="-2 0.5"/>
+        <geom type="capsule" fromto="0 0 0 0 0 -0.2" size="0.03" mass="1"/>
+        <body name="left_shin" pos="0 0 -0.2">
+          <joint name="left_knee" axis="0 1 0" range="0 2.5"/>
+          <geom type="capsule" fromto="0 0 0 0 0 -0.2" size="0.025" mass="0.8"/>
+          <body name="left_foot" pos="0 0 -0.2">
+            <joint name="left_ankle_pitch" axis="0 1 0"/>
+            <geom type="box" size="0.08 0.04 0.01" pos="0.02 0 -0.02" mass="0.3"/>
+          </body>
+        </body>
+      </body>
+      <body name="right_thigh" pos="0 -0.08 -0.05" childclass="leg">
+        <joint name="right_hip_roll" axis="1 0 0"/>
+        <joint name="right_hip_pitch" axis="0 1 0" range="-2 0.5"/>
+        <geom type="capsule" fromto="0 0 0 0 0 -0.2" size="0.03" mass="1"/>
+        <body name="right_shin" pos="0 0 -0.2">
+          <joint name="right_knee" axis="0 1 0" range="0 2.5"/>
+          <geom type="capsule" fromto="0 0 0 0 0 -0.2" size="0.025" mass="0.8"/>
+          <body name="right_foot" pos="0 0 -0.2">
+            <joint name="right_ankle_pitch" axis="0 1 0"/>
+            <geom type="box" size="0.08 0.04 0.01" pos="0.02 0 -0.02" mass="0.3"/>
+          </body>
+        </body>
+      </body>
+    </body>
+  </worldbody>
+  <actuator>
+    <motor name="left_knee_motor" joint="left_knee" ctrlrange="-120 120" ctrllimited="true"/>
+    <position name="left_hip_pitch_pos" joint="left_hip_pitch" kp="100" forcerange="-60 60" forcelimited="true"/>
+  </actuator>
+</mujoco>
