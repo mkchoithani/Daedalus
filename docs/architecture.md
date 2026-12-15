@@ -10,6 +10,7 @@ This document is the contract every workstream builds against. It exists so that
 | `bimanual` | Two mirrored arms on a torso mount | Wave 1 |
 | `biped` | Pelvis + two 6-joint legs | Wave 1 |
 | `biped_arms` | Biped legs with two arms on the pelvis, no torso or head: picking from the floor or a low table, the cheapest legged manipulator | Planned (after legs and arms are merged) |
+| `head` | A stand-alone head module (screen face or expressive mechanical face) that mounts on a humanoid neck | Wave 3 |
 | `humanoid` | Biped + torso + two arms + head | Wave 2 (assembled from the above) |
 
 ## How the pieces connect
@@ -70,6 +71,18 @@ Each workstream works on its own branch and **only edits the paths it owns**. Sh
 Each Wave 2 workstream starts by merging the latest `origin/feat/portal-ui` into its branch.
 
 **Next:** BA · Legs with arms, branch `wave3/biped-arms`, owns `cad/templates/biped_arms.py`, `spec/examples/biped_arms.robot.json`, `portal/public/models/biped_arms.glb`; imports `biped.py` and `bimanual.py` without editing them. Arms mount forward of the pelvis or on a beam wider than the legs (hanging hands touch the legs at 44° hip swing out).
+
+### Wave 3
+
+New contract pieces (additive, spec 0.2): `provenance` (imported designs), per-part `source`, joint `mimic` (coupled joints such as tendon-driven fingers), `expressions` (FACS action units mapped to joints, emotions as AU mixes, or a `screen` part for screen faces), layer `skin`, morphology `head`, and [`spec/corrections.schema.json`](../spec/corrections.schema.json). Import design: [docs/import-and-corrections.md](import-and-corrections.md).
+
+| Workstream | Branch | Owns | Reads |
+|---|---|---|---|
+| BA · Legs with arms | `wave3/biped-arms` | see above | `biped.py`, `bimanual.py` |
+| HD · Expressive head module | `wave3/expressive-head` | `cad/modules/expressive_head.py`, `spec/examples/expressive_head.robot.json`, `portal/public/models/expressive_head.glb` | Eva paper, catalog |
+| IM · Importer | `wave3/importer` | `importer/`, `imports/` (except `corrections.json`) | schemas |
+| CR · Checks and corrections | `wave3/corrections` | `corrections/`, `imports/*/corrections.json` | `engine/sizing/`, `sim/`, validator |
+| D3 · Portal: faces, import flow, corrections panel | `wave2/portal` (same session) | `portal/` (except GLBs) | everything above |
 
 Contract files owned by integration only: `docs/architecture.md`, `spec/*.schema.json`, `spec/validate.py`, `spec/examples/arm.robot.json`.
 
