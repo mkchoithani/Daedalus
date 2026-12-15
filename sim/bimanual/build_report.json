@@ -9,8 +9,8 @@
     "meshes": "sim/bimanual/meshes"
   },
   "mass": {
-    "total_kg": 1.243,
-    "actuator_kg": 0.402,
+    "total_kg": 1.27,
+    "actuator_kg": 0.441,
     "spec_estimate_total_kg": null,
     "spec_estimate_actuator_kg": null,
     "spec_mass_budget_kg": null
@@ -33,7 +33,7 @@
         "shoulder_bracket_left",
         "actuator_shoulder_pitch_left"
       ],
-      "mass_kg": 0.079,
+      "mass_kg": 0.0965,
       "parent": "torso_base",
       "joint": "shoulder_yaw_left"
     },
@@ -42,7 +42,7 @@
         "link_upper_left",
         "actuator_elbow_pitch_left"
       ],
-      "mass_kg": 0.103,
+      "mass_kg": 0.097,
       "parent": "shoulder_bracket_left",
       "joint": "shoulder_pitch_left"
     },
@@ -51,7 +51,7 @@
         "link_forearm_left",
         "actuator_wrist_pitch_left"
       ],
-      "mass_kg": 0.048,
+      "mass_kg": 0.049,
       "parent": "link_upper_left",
       "joint": "elbow_pitch_left"
     },
@@ -60,7 +60,7 @@
         "link_wrist_left",
         "actuator_wrist_roll_left"
       ],
-      "mass_kg": 0.023,
+      "mass_kg": 0.024,
       "parent": "link_forearm_left",
       "joint": "wrist_pitch_left"
     },
@@ -93,7 +93,7 @@
         "shoulder_bracket_right",
         "actuator_shoulder_pitch_right"
       ],
-      "mass_kg": 0.079,
+      "mass_kg": 0.0965,
       "parent": "torso_base",
       "joint": "shoulder_yaw_right"
     },
@@ -102,7 +102,7 @@
         "link_upper_right",
         "actuator_elbow_pitch_right"
       ],
-      "mass_kg": 0.103,
+      "mass_kg": 0.097,
       "parent": "shoulder_bracket_right",
       "joint": "shoulder_pitch_right"
     },
@@ -111,7 +111,7 @@
         "link_forearm_right",
         "actuator_wrist_pitch_right"
       ],
-      "mass_kg": 0.048,
+      "mass_kg": 0.049,
       "parent": "link_upper_right",
       "joint": "elbow_pitch_right"
     },
@@ -120,7 +120,7 @@
         "link_wrist_right",
         "actuator_wrist_roll_right"
       ],
-      "mass_kg": 0.023,
+      "mass_kg": 0.024,
       "parent": "link_forearm_right",
       "joint": "wrist_pitch_right"
     },
@@ -167,23 +167,23 @@
       "source": "catalog servo-30kgcm"
     },
     "shoulder_bracket_left": {
-      "mass_kg": 0.024,
+      "mass_kg": 0.022,
       "source": "spec printed.grams"
     },
     "actuator_shoulder_pitch_left": {
-      "mass_kg": 0.055,
-      "source": "catalog servo-30kgcm"
+      "mass_kg": 0.0745,
+      "source": "catalog feetech-sts3250"
     },
     "link_upper_left": {
-      "mass_kg": 0.048,
+      "mass_kg": 0.042,
       "source": "spec printed.grams"
     },
     "actuator_elbow_pitch_left": {
       "mass_kg": 0.055,
-      "source": "catalog servo-20kgcm"
+      "source": "catalog servo-30kgcm"
     },
     "link_forearm_left": {
-      "mass_kg": 0.03,
+      "mass_kg": 0.031,
       "source": "spec printed.grams"
     },
     "actuator_wrist_pitch_left": {
@@ -191,7 +191,7 @@
       "source": "catalog servo-6kgcm"
     },
     "link_wrist_left": {
-      "mass_kg": 0.005,
+      "mass_kg": 0.006,
       "source": "spec printed.grams"
     },
     "actuator_wrist_roll_left": {
@@ -215,23 +215,23 @@
       "source": "catalog servo-30kgcm"
     },
     "shoulder_bracket_right": {
-      "mass_kg": 0.024,
+      "mass_kg": 0.022,
       "source": "spec printed.grams"
     },
     "actuator_shoulder_pitch_right": {
-      "mass_kg": 0.055,
-      "source": "catalog servo-30kgcm"
+      "mass_kg": 0.0745,
+      "source": "catalog feetech-sts3250"
     },
     "link_upper_right": {
-      "mass_kg": 0.048,
+      "mass_kg": 0.042,
       "source": "spec printed.grams"
     },
     "actuator_elbow_pitch_right": {
       "mass_kg": 0.055,
-      "source": "catalog servo-20kgcm"
+      "source": "catalog servo-30kgcm"
     },
     "link_forearm_right": {
-      "mass_kg": 0.03,
+      "mass_kg": 0.031,
       "source": "spec printed.grams"
     },
     "actuator_wrist_pitch_right": {
@@ -239,7 +239,7 @@
       "source": "catalog servo-6kgcm"
     },
     "link_wrist_right": {
-      "mass_kg": 0.005,
+      "mass_kg": 0.006,
       "source": "spec printed.grams"
     },
     "actuator_wrist_roll_right": {
@@ -275,9 +275,32 @@
         -1.5708,
         1.5708
       ],
-      "mimic_of": null
+      "mimic_of": null,
+      "mimic_ratio": null,
+      "mimic_offset": null,
+      "mimic_source": null
     },
     "shoulder_pitch_left": {
+      "type": "revolute",
+      "actuator": "feetech-sts3250",
+      "force_limit": 4.9,
+      "rated": 1.57,
+      "peak": 4.9,
+      "kp": 49.0,
+      "kv": "dampratio 1",
+      "armature": 0.025668,
+      "damping": 0.03119,
+      "velocity": 7.854,
+      "range": [
+        -0.87266,
+        2.0944
+      ],
+      "mimic_of": null,
+      "mimic_ratio": null,
+      "mimic_offset": null,
+      "mimic_source": null
+    },
+    "elbow_pitch_left": {
       "type": "revolute",
       "actuator": "servo-30kgcm",
       "force_limit": 2.94,
@@ -289,27 +312,13 @@
       "damping": 0.03119,
       "velocity": 4.7124,
       "range": [
-        -0.87266,
-        2.0944
-      ],
-      "mimic_of": null
-    },
-    "elbow_pitch_left": {
-      "type": "revolute",
-      "actuator": "servo-20kgcm",
-      "force_limit": 1.91,
-      "rated": 0.64,
-      "peak": 1.91,
-      "kp": 19.1,
-      "kv": "dampratio 1",
-      "armature": 0.018949,
-      "damping": 0.02171,
-      "velocity": 4.3982,
-      "range": [
         -2.35619,
         2.35619
       ],
-      "mimic_of": null
+      "mimic_of": null,
+      "mimic_ratio": null,
+      "mimic_offset": null,
+      "mimic_source": null
     },
     "wrist_pitch_left": {
       "type": "revolute",
@@ -326,7 +335,10 @@
         -2.0944,
         2.0944
       ],
-      "mimic_of": null
+      "mimic_of": null,
+      "mimic_ratio": null,
+      "mimic_offset": null,
+      "mimic_source": null
     },
     "wrist_roll_left": {
       "type": "revolute",
@@ -343,7 +355,10 @@
         -3.14159,
         3.14159
       ],
-      "mimic_of": null
+      "mimic_of": null,
+      "mimic_ratio": null,
+      "mimic_offset": null,
+      "mimic_source": null
     },
     "finger_left_slide_left": {
       "type": "prismatic",
@@ -360,7 +375,10 @@
         0.0,
         0.015
       ],
-      "mimic_of": null
+      "mimic_of": null,
+      "mimic_ratio": null,
+      "mimic_offset": null,
+      "mimic_source": null
     },
     "finger_right_slide_left": {
       "type": "prismatic",
@@ -377,7 +395,10 @@
         0.0,
         0.015
       ],
-      "mimic_of": "finger_left_slide_left"
+      "mimic_of": "finger_left_slide_left",
+      "mimic_ratio": 1.0,
+      "mimic_offset": 0.0,
+      "mimic_source": "inferred"
     },
     "shoulder_yaw_right": {
       "type": "revolute",
@@ -394,9 +415,32 @@
         -1.5708,
         1.5708
       ],
-      "mimic_of": null
+      "mimic_of": null,
+      "mimic_ratio": null,
+      "mimic_offset": null,
+      "mimic_source": null
     },
     "shoulder_pitch_right": {
+      "type": "revolute",
+      "actuator": "feetech-sts3250",
+      "force_limit": 4.9,
+      "rated": 1.57,
+      "peak": 4.9,
+      "kp": 49.0,
+      "kv": "dampratio 1",
+      "armature": 0.025668,
+      "damping": 0.03119,
+      "velocity": 7.854,
+      "range": [
+        -0.87266,
+        2.0944
+      ],
+      "mimic_of": null,
+      "mimic_ratio": null,
+      "mimic_offset": null,
+      "mimic_source": null
+    },
+    "elbow_pitch_right": {
       "type": "revolute",
       "actuator": "servo-30kgcm",
       "force_limit": 2.94,
@@ -408,27 +452,13 @@
       "damping": 0.03119,
       "velocity": 4.7124,
       "range": [
-        -0.87266,
-        2.0944
-      ],
-      "mimic_of": null
-    },
-    "elbow_pitch_right": {
-      "type": "revolute",
-      "actuator": "servo-20kgcm",
-      "force_limit": 1.91,
-      "rated": 0.64,
-      "peak": 1.91,
-      "kp": 19.1,
-      "kv": "dampratio 1",
-      "armature": 0.018949,
-      "damping": 0.02171,
-      "velocity": 4.3982,
-      "range": [
         -2.35619,
         2.35619
       ],
-      "mimic_of": null
+      "mimic_of": null,
+      "mimic_ratio": null,
+      "mimic_offset": null,
+      "mimic_source": null
     },
     "wrist_pitch_right": {
       "type": "revolute",
@@ -445,7 +475,10 @@
         -2.0944,
         2.0944
       ],
-      "mimic_of": null
+      "mimic_of": null,
+      "mimic_ratio": null,
+      "mimic_offset": null,
+      "mimic_source": null
     },
     "wrist_roll_right": {
       "type": "revolute",
@@ -462,7 +495,10 @@
         -3.14159,
         3.14159
       ],
-      "mimic_of": null
+      "mimic_of": null,
+      "mimic_ratio": null,
+      "mimic_offset": null,
+      "mimic_source": null
     },
     "finger_left_slide_right": {
       "type": "prismatic",
@@ -479,7 +515,10 @@
         0.0,
         0.015
       ],
-      "mimic_of": null
+      "mimic_of": null,
+      "mimic_ratio": null,
+      "mimic_offset": null,
+      "mimic_source": null
     },
     "finger_right_slide_right": {
       "type": "prismatic",
@@ -496,7 +535,10 @@
         0.0,
         0.015
       ],
-      "mimic_of": "finger_left_slide_right"
+      "mimic_of": "finger_left_slide_right",
+      "mimic_ratio": 1.0,
+      "mimic_offset": 0.0,
+      "mimic_source": "inferred"
     }
   },
   "collision_meshes": {
@@ -528,15 +570,7 @@
     "finger_left_right": 1,
     "finger_right_right": 1
   },
-  "contact_excludes": [
-    [
-      "shoulder_bracket_left",
-      "torso_base"
-    ],
-    [
-      "shoulder_bracket_right",
-      "torso_base"
-    ]
-  ],
+  "coacd_refined": {},
+  "contact_excludes": [],
   "warnings": []
 }

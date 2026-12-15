@@ -41,3 +41,27 @@ def test_holds_or_stands(robot):
     else:
         r = checks.check_hold(robot)
         assert r["ok"], r["drift"]
+
+
+def test_matches_spec(robot):
+    """The generated model is the spec on this branch: every moving joint at its spec origin and axis in the
+    built pose, every spec part present. Catches a sim/ left stale after a spec change."""
+    import json
+
+    import mujoco
+    import numpy as np
+
+    s = json.loads((checks.REPO / "spec" / "examples" / f"{robot}.robot.json").read_text())
+    m = checks.load(robot, scene=False)
+    d = mujoco.MjData(m)
+    mujoco.mj_resetDataKeyframe(m, d, 0)
+    mujoco.mj_forward(m, d)
+    for j in s["joints"]:
+        if j["type"] == "fixed":
+            continue
+        jid = m.joint(j["name"]).id
+        assert np.allclose(d.xanchor[jid] * 1000, j["origin_mm"], atol=0.01), j["name"]
+        a = np.array(j["axis"], float)
+        assert np.allclose(d.xaxis[jid], a / np.linalg.norm(a), atol=1e-6), j["name"]
+    geoms = {m.geom(g).name for g in range(m.ngeom)}
+    assert {f"{p['label']}_visual" for p in s["parts"]} <= geoms

@@ -28,9 +28,10 @@ Model (all from the spec, spec 0.2 conventions):
     FALLBACK_DENSITY x CAD volume. Inertia: the part's exact CAD solid (OpenCascade), uniform density
     scaled to that mass, summed per link with the parallel-axis theorem.
   * Actuators: one MuJoCo position actuator per joint with a catalog `actuator`; force limited to the
-    catalog peak torque (or rated, `--torque rated`). A prismatic joint with no actuator of its own and a
-    driven prismatic sibling on the same parent link (the second gripper finger) follows it 1:1
-    (MJCF joint equality, URDF mimic).
+    catalog peak torque (or rated, `--torque rated`).
+  * Coupled joints: a joint with `mimic` {joint, ratio, offset} (spec units: deg / mm) follows its leader
+    (MJCF joint equality, URDF mimic) and gets no actuator. Without `mimic`, a prismatic joint with no
+    actuator and a driven prismatic sibling on the same parent part (a gripper's second finger) follows it 1:1.
 """
 from __future__ import annotations
 
@@ -47,8 +48,8 @@ import numpy as np
 
 REPO = Path(__file__).resolve().parents[1]
 SIM = REPO / "sim"
-ROBOTS = ("arm", "bimanual", "biped")
-FLOATING = {"biped", "humanoid"}          # morphologies that are not bolted to the world
+ROBOTS = ("arm", "bimanual", "biped", "humanoid")
+FLOATING = {"biped", "biped_arms", "humanoid"}          # morphologies that are not bolted to the world
 
 # ---- Modelling constants (documented in sim/README.md) ---------------------------------------
 FALLBACK_DENSITY = 1240.0 * 0.5           # kg/m^3: PLA at ~50 % solid, for parts with no mass at all
@@ -56,6 +57,9 @@ VIS_TOL_MM, VIS_ANG = 0.2, 0.3            # visual tessellation (linear mm, angu
 COL_TOL_MM, COL_ANG = 1.0, 0.6            # coarser tessellation before taking the hull
 CONCAVE_RATIO = 1.5                       # hull volume / part volume above which a part is decomposed
 COACD = dict(threshold=0.05, max_convex_hull=12, seed=1)   # CoACD settings (seeded: same output each run)
+# Finer passes, tried in turn on decomposed parts of bodies that touch in the built pose, before excluding
+# the pair: a coarse piece can bulge past the real surface (exact CAD clear, pieces overlapping).
+COACD_REFINE = (dict(threshold=0.03, max_convex_hull=24, seed=1), dict(threshold=0.02, max_convex_hull=32, seed=1))
 KP_SATURATION_RAD = 0.1                   # position gain: kp = torque limit / this error (rad)
 KP_SATURATION_M = 0.005                   # prismatic: kp = force limit / this error (m)
 PINION_RADIUS_M = 0.010                   # gripper rack-and-pinion radius (assumed): force = torque / r
@@ -80,7 +84,8 @@ def load_catalog() -> dict[str, dict]:
 
 
 def load_cad_parts(module_rel: str) -> dict:
-    """Import the CAD module and call its `<stem>_parts()`; returns {label: build123d shape} in the built pose."""
+    """Import the CAD module and get its parts in the built pose: `<stem>_parts()` (a list of labelled shapes),
+    else `build()` (a list, or a tuple whose first item has `.parts`). Returns {label: build123d shape}."""
     path = REPO / module_rel
     for p in (str(path.parent), str(REPO / "cad"), str(REPO)):
         if p not in sys.path:
@@ -90,11 +95,15 @@ def load_cad_parts(module_rel: str) -> dict:
     mod = importlib.util.module_from_spec(spec)
     sys.modules[name] = mod
     spec.loader.exec_module(mod)
-    fn = getattr(mod, f"{path.stem}_parts", None)
+    fn = getattr(mod, f"{path.stem}_parts", None) or getattr(mod, "build", None)
     if fn is None:
-        raise SystemExit(f"{module_rel} has no {path.stem}_parts() function; sim/build.py needs one")
+        raise SystemExit(f"{module_rel} has neither {path.stem}_parts() nor build(); sim/build.py needs one")
+    got = fn()
+    if isinstance(got, tuple):
+        got = got[0]
+    shapes = getattr(got, "parts", got)
     parts = {}
-    for shape in fn():
+    for shape in shapes:
         if not shape.label:
             raise SystemExit(f"{module_rel}: a part has no label")
         parts[shape.label] = shape
@@ -127,7 +136,7 @@ def tessellate(shape, tol, ang):
     return mesh
 
 
-def collision_pieces(mesh) -> list:
+def collision_pieces(mesh, coacd_args=None) -> list:
     """Convex collision meshes for a part: its hull, or a CoACD decomposition when it is concave."""
     import coacd
     import trimesh
@@ -136,7 +145,7 @@ def collision_pieces(mesh) -> list:
     if hull.volume <= CONCAVE_RATIO * mesh.volume:
         return [hull]
     coacd.set_log_level("error")
-    out = coacd.run_coacd(coacd.Mesh(mesh.vertices, mesh.faces), **COACD)
+    out = coacd.run_coacd(coacd.Mesh(mesh.vertices, mesh.faces), **(coacd_args or COACD))
     return [trimesh.Trimesh(v, f).convex_hull for v, f in out]
 
 
@@ -253,6 +262,9 @@ class Drive:
     lower: float                           # rad or m
     upper: float
     mimic_of: str | None = None
+    mimic_ratio: float = 1.0               # SI: follower = ratio * leader + offset (rad or m)
+    mimic_offset: float = 0.0
+    mimic_source: str = ""                 # "spec" (joint.mimic) or "inferred" (gripper finger pair)
 
 
 def armature_of(a: dict) -> float:
@@ -290,14 +302,35 @@ def make_drives(spec, catalog, torque_mode):
                                       kp=force / KP_SATURATION_M, armature=armature_of(a) / r2,
                                       damping=DAMPING_FRACTION * peak / omega / r2,
                                       velocity=omega * PINION_RADIUS_M, lower=lo, upper=hi)
-    # Undriven prismatic joints follow a driven prismatic sibling on the same parent part.
+    # Coupled joints, from the contract: joint.mimic = {joint, ratio, offset}, in the spec's units
+    # (deg for revolute, mm for prismatic): follower = ratio * leader + offset. A follower gets no actuator.
+    unit = {"revolute": math.pi / 180, "prismatic": 0.001}
+    types = {j["name"]: j["type"] for j in moving}
+    for j in moving:
+        mim = j.get("mimic")
+        if not mim:
+            continue
+        if mim["joint"] not in drives:
+            raise SystemExit(f"joint {j['name']}: mimic leader {mim['joint']!r} is not a moving joint")
+        d = drives[j["name"]]
+        if d.actuator:
+            print(f"warning: {j['name']} mimics {mim['joint']} and names an actuator; the actuator is dropped")
+            d.actuator = None
+        d.mimic_of, d.mimic_source = mim["joint"], "spec"
+        d.mimic_ratio = mim["ratio"] * unit[j["type"]] / unit[types[mim["joint"]]]
+        d.mimic_offset = mim.get("offset", 0.0) * unit[j["type"]]
+        lead = drives[mim["joint"]]
+        if lead.type == d.type:
+            d.armature, d.damping = lead.armature, lead.damping
+    # Fallback for specs without joint.mimic: an undriven prismatic joint follows a driven prismatic
+    # sibling on the same parent part 1:1 (the second finger of a one-servo gripper).
     for j in moving:
         d = drives[j["name"]]
-        if d.actuator is None and j["type"] == "prismatic":
+        if d.actuator is None and d.mimic_of is None and j["type"] == "prismatic":
             sib = [k for k in moving if k is not j and k["type"] == "prismatic" and k["parent"] == j["parent"]
                    and drives[k["name"]].actuator]
             if sib:
-                d.mimic_of = sib[0]["name"]
+                d.mimic_of, d.mimic_source = sib[0]["name"], "inferred"
                 lead = drives[d.mimic_of]
                 d.armature, d.damping = lead.armature, lead.damping
     return drives
@@ -348,7 +381,7 @@ def write_urdf(robot_id, links, order, drives, col, out: Path):
               f'    <limit lower="{f(d.lower)}" upper="{f(d.upper)}" effort="{f(effort)}" velocity="{f(vel)}"/>',
               f'    <dynamics damping="{f(d.damping)}"/>']
         if d.mimic_of:
-            L.append(f'    <mimic joint="{d.mimic_of}" multiplier="1" offset="0"/>')
+            L.append(f'    <mimic joint="{d.mimic_of}" multiplier="{f(d.mimic_ratio)}" offset="{f(d.mimic_offset)}"/>')
         L.append("  </joint>")
     L.append("</robot>")
     out.write_text("\n".join(L) + "\n")
@@ -417,7 +450,8 @@ def write_mjcf(robot_id, links, order, root, drives, floating, excludes, col, ou
     if mimics:
         L.append(f"{ind}<equality>")
         for d in mimics:
-            L.append(f'{ind*2}<joint joint1="{d.joint}" joint2="{d.mimic_of}" polycoef="0 1 0 0 0"/>')
+            L.append(f'{ind*2}<joint joint1="{d.joint}" joint2="{d.mimic_of}" '
+                     f'polycoef="{f(d.mimic_offset)} {f(d.mimic_ratio)} 0 0 0"/>')
         L.append(f"{ind}</equality>")
     L.append(f"{ind}<actuator>")
     for name in order:
@@ -514,6 +548,23 @@ def build(robot_id: str, torque_mode: str = "peak") -> dict:
     # Parts: mass, inertia, meshes.
     parts: dict[str, Part] = {}
     col: dict[str, list[str]] = {}             # part label -> collision mesh stems
+    coacd_used: dict[str, dict] = {}           # decomposed part label -> CoACD settings used
+
+    def export_collision(label, coacd_args=None):
+        for old in col.get(label, []):
+            (mesh_dir / f"{old}.stl").unlink(missing_ok=True)
+        origin = links[part_link[label]].origin * 1000.0
+        pieces = collision_pieces(tessellate(shapes[label], COL_TOL_MM, COL_ANG), coacd_args)
+        col[label] = []
+        for k, piece in enumerate(pieces):
+            piece.apply_translation(-origin)
+            piece.apply_scale(0.001)
+            stem = f"{label}_hull" if len(pieces) == 1 else f"{label}_c{k}"
+            piece.export(mesh_dir / f"{stem}.stl")
+            col[label].append(stem)
+        if len(pieces) > 1:
+            coacd_used[label] = coacd_args or COACD
+
     for p in spec["parts"]:
         shape = shapes[p["label"]]
         vol, com_mm, tensor = solid_props(shape)
@@ -525,15 +576,7 @@ def build(robot_id: str, torque_mode: str = "peak") -> dict:
         vis.apply_translation(-origin_mm)
         vis.apply_scale(0.001)
         vis.export(mesh_dir / f"{p['label']}.stl")
-        coarse = tessellate(shape, COL_TOL_MM, COL_ANG)
-        pieces = collision_pieces(coarse)
-        col[p["label"]] = []
-        for k, piece in enumerate(pieces):
-            piece.apply_translation(-origin_mm)
-            piece.apply_scale(0.001)
-            stem = f"{p['label']}_hull" if len(pieces) == 1 else f"{p['label']}_c{k}"
-            piece.export(mesh_dir / f"{stem}.stl")
-            col[p["label"]].append(stem)
+        export_collision(p["label"])
 
     # Link inertials.
     for name, k in links.items():
@@ -549,12 +592,21 @@ def build(robot_id: str, torque_mode: str = "peak") -> dict:
     urdf = out_dir / f"{robot_id}.urdf"
     mjcf = out_dir / f"{robot_id}.xml"
     scene = out_dir / "scene.xml"
-    write_urdf(robot_id, links, order, drives, col, urdf)
     write_scene(robot_id, scene)
     write_mjcf(robot_id, links, order, root, drives, floating, [], col, mjcf)
-    # Bodies already touching in the built pose (beyond parent/child, which MuJoCo skips) would fight
-    # from the first step: exclude those pairs.
+    # Bodies touching in the built pose (beyond parent/child, which MuJoCo skips) would fight from the first
+    # step. First refine the decomposition of their concave parts; exclude the pairs still touching.
     excludes = contacts_in_built_pose(scene)
+    for args in COACD_REFINE:
+        refine = sorted({l for pair in excludes for b in pair for l in links[b].parts if l in coacd_used})
+        if not refine:
+            break
+        print(f"[{robot_id}] bodies touching in the built pose: {excludes}; refining {refine}")
+        for l in refine:
+            export_collision(l, args)
+        write_mjcf(robot_id, links, order, root, drives, floating, [], col, mjcf)
+        excludes = contacts_in_built_pose(scene)
+    write_urdf(robot_id, links, order, drives, col, urdf)
     if excludes:
         write_mjcf(robot_id, links, order, root, drives, floating, excludes, col, mjcf)
         left = contacts_in_built_pose(scene)
@@ -585,8 +637,11 @@ def build(robot_id: str, torque_mode: str = "peak") -> dict:
                        "rated": d.rated, "peak": d.peak, "kp": round(d.kp, 4), "kv": "dampratio 1",
                        "armature": round(d.armature, 6), "damping": round(d.damping, 5),
                        "velocity": round(d.velocity, 4), "range": [round(d.lower, 5), round(d.upper, 5)],
-                       "mimic_of": d.mimic_of} for n, d in drives.items()},
+                       "mimic_of": d.mimic_of, "mimic_ratio": d.mimic_ratio if d.mimic_of else None,
+                       "mimic_offset": d.mimic_offset if d.mimic_of else None,
+                       "mimic_source": d.mimic_source or None} for n, d in drives.items()},
         "collision_meshes": {l: len(c) for l, c in col.items()},
+        "coacd_refined": {l: a["threshold"] for l, a in coacd_used.items() if a is not COACD},
         "contact_excludes": excludes,
         "warnings": warnings,
     }

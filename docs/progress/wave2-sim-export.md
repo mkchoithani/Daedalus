@@ -16,28 +16,28 @@ plus checks (load, sweep, hold pose, stand) as scripts and pytest.
 - [x] Biped export + 5 s standing check with floating base (report gains)
 - [x] Mass report vs spec `estimates`; README in `sim/`; final report
 - [x] Rerun the biped against `wave2/biped-rev` (1938548): regenerated from its `biped.py` and spec
-- [ ] Integration: if biped-rev changes again before merging, rerun `uv run sim/build.py biped && uv run sim/checks.py biped`
+- [x] Merge `feat/portal-ui` @ b660b70 (biped-rev, humanoid, Wave 3 contract): every robot now rebuilt from the
+      specs on this branch, so `sim/` and `spec/examples/` agree
+- [x] Humanoid: `sim/humanoid/` generated and checked (the generator falls back to the module's `build()`)
+- [x] Contract `joint.mimic` {joint, ratio, offset}: MJCF equality + URDF mimic, follower gets no actuator;
+      `sim/tests/test_mimic.py`
+- [ ] When hands with coupled fingers land (spec `mimic`), rebuild that robot and rerun checks
+- [ ] If a spec or CAD module changes: `uv run sim/build.py <id> && uv run sim/checks.py <id>`
 
 ## Done
 
-- Arm: `sim/arm/{arm.urdf,arm.xml,scene.xml,meshes/}`; `cad urdf validate` OK, `cad mujoco check` OK,
-  checks PASS (hold drift 0.42 deg / 5 s). Sweep: shoulder stops at +101.5 of 120, elbow at +57 of 135,
-  wrist at +104 of 120 (self-collision in the built geometry: upper link meets the base plate, gripper
-  meets the turntable/bracket).
-- Bimanual: `sim/bimanual/...`; validators OK, checks PASS (hold drift 0.6 deg / 5 s). Sweep:
-  shoulder_pitch stops at -23.4 of -50 (upper link meets the shoulder-yaw servo body under the bracket),
-  shoulder_yaw inward stops at 52.6 of 90 (the two arms meet: wrist servo vs other elbow servo).
-- Biped (regenerated from `wave2/biped-rev` @ 1938548: spherical hip, X10-200 hip pitch/knee, X6-60 ankle
-  roll). The generator reads the repo's files, so this branch's `sim/biped/` matches biped-rev, not the
-  older biped still on this branch's `cad/` and `spec/`; integration should merge biped-rev before or with
-  this branch. Validators OK, checks PASS. Stands 5 s on a free base at the generated gains (base height
-  0.690 -> 0.689 m, tilt 0.37 deg); still stands at 0.1 x those gains (tilt 4.9 deg): kp hip/knee pitch 200,
-  hip yaw/roll and ankle pitch 105, ankle roll 60 N*m/rad. Fails at 0.05 x. Mass 21.375 kg vs spec
-  estimate 23.5 kg (-9.0 %; the estimate adds fasteners/wiring). Sweep: hip_roll inward stops at 15.7 of
-  25 deg (the legs meet); every other joint reaches its limits.
-- Collision: concave parts (hull > 1.5 x volume) now use a seeded CoACD decomposition instead of one hull.
-  With single hulls the revised hip stopped outward roll at +13 deg and the knee at 121 deg; the exact CAD
-  solids are clear to +45 deg, so those stops were hull artefacts. Arm and bimanual results unchanged.
+State after merging `feat/portal-ui` @ b660b70; every robot rebuilt from the specs on this branch. A test
+(`test_matches_spec`) checks every joint origin and axis against the spec (all within 0.0001 mm).
+
+| Robot | Checks | Pose test | Mass (spec estimate) | Joints stopping short (self-collision) |
+|---|---|---|---|---|
+| arm | PASS | holds, drift 0.42 deg / 5 s | 0.528 kg (none) | shoulder +101.5/120, elbow +57/135, wrist +104/120 |
+| bimanual | PASS | holds, drift 0.33 deg / 5 s | 1.270 kg (none) | shoulder_pitch -25.5/-50 (upper arm vs yaw servo), shoulder_yaw inward 66/90 (arms meet) |
+| biped | PASS | stands 5 s free base, 0.684 -> 0.683 m, tilt 0.43 deg; down to 0.1 x gains | 22.31 kg (24.5, -8.9 %) | hip_roll inward 17.9/25 (legs meet), knee 118/135 (ankle servo vs X10-200 hip-roll servo) |
+| humanoid | PASS | stands 5 s free base, 0.684 -> 0.683 m, tilt 0.83 deg; down to 0.2 x gains | 32.85 kg (36.1, -9.0 %) | same as biped (legs) |
+
+All four: `cad urdf validate` OK, `cad mujoco check` OK, pytest 23 passed. The estimates add ~10 % for
+fasteners and wiring, which the parts list does not carry. Humanoid: 27 actuators + 2 gripper followers.
 
 ## Decisions
 
@@ -50,7 +50,12 @@ plus checks (load, sweep, hold pose, stand) as scripts and pytest.
   kp = limit / 0.1 rad, dampratio 1. Armature = 0.5 x (10 % mass) x (0.3 d)^2 x gear^2 (servo gear 250 if
   not stated). Damping = 0.05 x peak / no-load speed.
 - Gripper slide: servo torque through an assumed 10 mm pinion; second finger mimics the first.
-- Bodies touching in the built pose get a `<contact><exclude>`.
+- Bodies touching in the built pose: first the decomposed (CoACD) parts of those bodies are redone at a finer
+  threshold (0.03, then 0.02), since a coarse piece can bulge past the real surface; only pairs still touching
+  get a `<contact><exclude>`. (Humanoid: one coarse torso piece overlapped the right upper arm by 7 mm while
+  the exact solids are 1.75 mm apart; refined, no exclude needed.)
+- `joint.mimic` offset is read in the spec's units (deg / mm), ratio as follower units per leader unit; the
+  schema does not say, so this is an assumption (open question).
 - Collision of a concave part = CoACD pieces (`<part>_c<k>.stl`, seed 1, so rebuilds are byte-identical).
 
 ## Open questions
@@ -62,6 +67,8 @@ plus checks (load, sweep, hold pose, stand) as scripts and pytest.
   meet at about 15.7 deg (wave2/biped-rev).
 - Should the biped's 10 % fastener/wiring allowance appear in the sim (e.g. a point mass on the pelvis)?
   Left out for now so sim mass = sum of spec parts.
+- `joint.mimic`: are `offset` and `ratio` in spec units (deg, mm), as the generator assumes? The schema
+  does not state units.
 - Integration: fill `assets.urdf` / `assets.mjcf` with `sim/<id>/<id>.urdf` and `sim/<id>/<id>.xml`.
 
 ## How to verify
