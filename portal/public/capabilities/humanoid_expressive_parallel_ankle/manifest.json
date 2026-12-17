@@ -2,7 +2,7 @@
  "robot": "humanoid_expressive_parallel_ankle",
  "generated_by": "sim/capabilities.py",
  "specs": {
-  "height_m": 1.43,
+  "height_m": 1.416,
   "mass_kg": 40.8,
   "motors": 26,
   "moving_joints": 76,

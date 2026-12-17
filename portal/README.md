@@ -53,7 +53,7 @@ cad model export <id printed by the run> ../portal/public/models/arm.glb
 The portal is fully static, so it is published at <https://mkchoithani.github.io/Daedalus/> by `.github/workflows/pages.yml` (on push to `feat/portal-ui` or `main`, or manually from the Actions tab).
 
 - The build uses `PORTAL_BASE=/Daedalus/` (see `vite.config.ts`); without it the base is `/`, so `npm run dev` is unchanged. The router `basename` and asset URLs derive from `import.meta.env.BASE_URL`.
-- `scripts/pages-postbuild.mjs` copies `dist/index.html` to `dist/404.html` (Pages has no rewrites, so deep links like `/design?robot=humanoid` still load the app) and writes `dist/.nojekyll`.
+- `scripts/pages-postbuild.mjs` copies `dist/index.html` to one `<route>.html` per page (Pages serves `design.html` for `/design`, so deep links like `/design?robot=humanoid` load with a 200) and to `dist/404.html` as the fallback for anything else, and writes `dist/.nojekyll`. Add new routes to its `ROUTES` list.
 - Local check: `PORTAL_BASE=/Daedalus/ npm run build && npx vite preview --base /Daedalus/`, then open <http://localhost:4173/Daedalus/design?robot=humanoid>.
 
 One-time setup in the GitHub repo:

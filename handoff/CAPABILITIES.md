@@ -46,8 +46,10 @@ and wait for their go. Don't push the site live or open a PR without their revie
      rest re-solve), a 0.25 rad trust region and a backtracking line search. `last_residual` now covers only the
      hard goals (feet, CoM, pelvis orientation), not the soft pelvis height.
   2. **Foot creep**: the default pyramidal friction cone let standing feet slide ~30 mm in 13 s. The video/test
-     model now uses an elliptic cone, impratio 10 and noslip_iterations 3 (set in `Robot._styled`). **`sim/build.py`
-     should get these too** (not done: that file belongs to the sim workstream).
+     model now uses an elliptic cone, impratio 10 and noslip_iterations 3 (set in `Robot._styled`). `sim/build.py` now
+     writes the same settings into the legged robots' `scene.xml` (not `<robot>.xml`: training/locomotion loads
+     that one into MJX, which has no noslip). Checks rerun for biped, humanoid, humanoid_expressive and this robot:
+     all pass; 33 sim tests pass.
   3. **Joint sag** (the real cause of the balance falls): position actuators only push once off target, so a
      stance hip carrying the body sagged a few degrees and the CoM drifted to the edge of the foot. `Balance` adds
      gravity feedforward: for the planned pose, the joint torques that hold it still (weight split between the feet
@@ -95,7 +97,9 @@ and wait for their go. Don't push the site live or open a PR without their revie
 1. (Done: the solver and balance fixes; all 13 pass.)
 2. When a fixed capability passes, render it with `--only <id>`. It moves from "In progress" into the grid by
    itself.
-3. (Done: the Capabilities panel.) Still open: a key-specs strip from `manifest.specs`.
+3. (Done: the Capabilities panel and its key-specs strip. Live at https://mkchoithani.github.io/Daedalus/design?robot=humanoid_expressive_parallel_ankle;
+   publishing = merge into `feat/portal-ui` and push, the Pages workflow deploys.) Deep links now get a 200:
+   `portal/scripts/pages-postbuild.mjs` writes one `<route>.html` per page.
 4. "Replay in 3D": load `<id>.motion.json` and drive `RobotStage` frame by frame (play/pause, speed, scrub),
    with the viewer changes listed above.
 5. Verify with `cd portal && npm run dev` in the browser at desktop and mobile widths, and take screenshots.
