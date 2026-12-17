@@ -6,6 +6,9 @@ Snapshot 2026-12-14 late evening EST. Everything from Waves 0–3 is merged: arm
 ## Workstreams
 All Wave 1–3 branches are merged; no unmerged work as of this snapshot. Sessions on the original account stopped at the account's monthly spend limit.
 
+## Runpod (2026-12-16)
+Nothing is billing: no pods, no endpoints, no volumes. The run-1 volume (`3urr8yky5o`) was copied to the user's Mac (`~/Documents/Daedalus-training-results/`, incl. all 21 checkpoints) and deleted. Run 2 will need a new volume.
+
 ## Follow-ups
 - **FIRST (user-approved 2026-12-15): upgrade the expressive humanoid's knee and ankle pitch to `myactuator-rh-25`.** Sizing on `humanoid_expressive` gives knee 1.20× and ankle pitch 1.42× (target 1.5×). Use the leg actuator overrides in `cad/templates/biped.py` (`biped_parts(actuators=...)`) from `humanoid.py` for the expressive variant (check whether the screen humanoid should get the knee upgrade too: its knee is 1.28×), regenerate `spec/examples/humanoid_expressive.robot.json` (`--head expressive`, ~7 min), re-export the GLB, re-run interference, sizing and `uv run sim/build.py humanoid_expressive && uv run sim/checks.py humanoid_expressive`. Then compare shoulder/elbow margins against the screen humanoid (engine flags shoulder pitch 0.97×).
 - **GitHub Pages:** workflow `.github/workflows/pages.yml` deploys `feat/portal-ui` to https://mkchoithani.github.io/Daedalus/ once Settings → Pages → Source = GitHub Actions and Environments → github-pages allows `feat/portal-ui`.
