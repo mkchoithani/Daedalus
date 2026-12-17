@@ -61,6 +61,8 @@ export function CapabilitiesPanel({ robotId }: { robotId: string | undefined }) 
         What it can do
       </PanelTitle>
 
+      <SpecStrip specs={manifest.specs} count={manifest.capabilities.length} />
+
       <div role="tablist" aria-label="Capability type" className="-mx-1 mb-5 flex gap-1 overflow-x-auto px-1 pb-1">
         {categories.map(c => {
           const n = c === 'All' ? manifest.capabilities.length : manifest.capabilities.filter(x => x.category === c).length
@@ -89,6 +91,30 @@ export function CapabilitiesPanel({ robotId }: { robotId: string | undefined }) 
 
       <AnimatePresence>{open && <Player cap={open} base={base} onClose={() => setOpen(null)} />}</AnimatePresence>
     </Panel>
+  )
+}
+
+/** The simulated robot at a glance: the model the clips were run on (sim/<robot>/), not the spec's estimates. */
+function SpecStrip({ specs, count }: { specs: Manifest['specs']; count: number }) {
+  if (!specs) return null
+  const items: [string, string][] = []
+  if (specs.height_m) items.push([`${specs.height_m.toFixed(2)} m`, 'tall'])
+  if (specs.mass_kg) items.push([`${specs.mass_kg.toFixed(1)} kg`, 'simulated mass'])
+  if (specs.motors) items.push([String(specs.motors), 'motors'])
+  if (specs.moving_joints) items.push([String(specs.moving_joints), 'moving joints'])
+  if (specs.face_action_units) items.push([String(specs.face_action_units), 'face action units'])
+  if (specs.emotions?.length) items.push([String(specs.emotions.length), 'emotions'])
+  items.push([String(count), 'clips checked'])
+  return (
+    <dl className="mb-5 grid grid-cols-2 gap-x-6 gap-y-3 rounded-xl border border-line bg-white/[0.02] px-4 py-3 sm:grid-cols-4 lg:grid-cols-7">
+      {items.map(([v, l]) => (
+        <div key={l} className="min-w-0">
+          <dt className="sr-only">{l}</dt>
+          <dd className="font-display text-lg font-semibold tabular-nums leading-tight text-foreground">{v}</dd>
+          <dd className="truncate text-[11px] text-muted-foreground" title={l}>{l}</dd>
+        </div>
+      ))}
+    </dl>
   )
 }
 
