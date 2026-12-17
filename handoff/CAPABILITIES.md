@@ -31,6 +31,10 @@ and wait for their go. Don't push the site live or open a PR without their revie
     `manifest.json` (titles, categories, descriptions, specs, checks).
   - The video scene is restyled to the portal palette (dark studio, parts coloured by layer).
   - Run: `python3 sim/capabilities.py humanoid_expressive_parallel_ankle [--only wave squat] [--no-video] [--out DIR]`
+- `sim/play_capabilities.py` (new): watch them live in the MuJoCo window, one after another in real physics
+  (same plans; driven from `mujoco.set_mjcb_control` inside the managed viewer, so plain `python3` works on
+  macOS). `python3 sim/play_capabilities.py [--only wave squat] [--no-loop] [--list]`. Planning is shared
+  through `make_plan` / `plan_targets` / `apply_targets` in `capabilities.py`.
 - Physics results (2026-12-17, `--no-video`, ~30 s for all on the Mac):
   - **Pass (8):** arm_range, squat, bow, wave, point, nod_shake, look_around, reach_forward. No falls, tilt < 6°,
     peak torque ≤ 39 %, IK residual ~1e-5.
