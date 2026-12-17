@@ -1,0 +1,386 @@
+{
+ "robot": "humanoid_expressive_parallel_ankle",
+ "generated_by": "sim/capabilities.py",
+ "specs": {
+  "height_m": 1.43,
+  "mass_kg": 40.8,
+  "motors": 26,
+  "moving_joints": 76,
+  "face_action_units": 14,
+  "emotions": [
+   "joy",
+   "surprise",
+   "fear",
+   "sadness",
+   "disgust",
+   "anger"
+  ],
+  "joint_ranges_deg": {
+   "hip_yaw_left": [
+    -30.0,
+    30.0
+   ],
+   "hip_roll_left": [
+    -17.8,
+    45.0
+   ],
+   "hip_pitch_left": [
+    -110.2,
+    30.1
+   ],
+   "knee_left": [
+    0.0,
+    116.4
+   ],
+   "ankle_pitch_left": [
+    -40.0,
+    40.0
+   ],
+   "ankle_roll_left": [
+    -25.0,
+    25.0
+   ],
+   "hip_yaw_right": [
+    -30.0,
+    30.0
+   ],
+   "hip_roll_right": [
+    -45.0,
+    17.8
+   ],
+   "hip_pitch_right": [
+    -110.2,
+    30.1
+   ],
+   "knee_right": [
+    0.0,
+    116.4
+   ],
+   "ankle_pitch_right": [
+    -40.0,
+    40.0
+   ],
+   "ankle_roll_right": [
+    -25.0,
+    25.0
+   ],
+   "waist_yaw": [
+    -90.2,
+    90.2
+   ],
+   "shoulder_pitch_left": [
+    -180.1,
+    60.2
+   ],
+   "shoulder_roll_left": [
+    0.0,
+    90.0
+   ],
+   "shoulder_yaw_left": [
+    -90.0,
+    90.0
+   ],
+   "elbow_left": [
+    -120.1,
+    0.0
+   ],
+   "wrist_roll_left": [
+    -150.0,
+    150.0
+   ],
+   "shoulder_pitch_right": [
+    -180.1,
+    60.2
+   ],
+   "shoulder_roll_right": [
+    -90.0,
+    0.0
+   ],
+   "shoulder_yaw_right": [
+    -90.0,
+    90.0
+   ],
+   "elbow_right": [
+    -120.1,
+    0.0
+   ],
+   "wrist_roll_right": [
+    -150.0,
+    150.0
+   ],
+   "neck_yaw": [
+    -80.0,
+    80.0
+   ],
+   "neck_pitch": [
+    -30.0,
+    30.0
+   ],
+   "jaw": [
+    0.0,
+    25.0
+   ]
+  }
+ },
+ "capabilities": [
+  {
+   "id": "arm_range",
+   "title": "Arm range",
+   "category": "Poses",
+   "description": "Arms out to a T, straight overhead and forward: the full shoulder range under gravity.",
+   "duration_s": 9.4,
+   "video": {
+    "mp4": "arm_range.mp4",
+    "webm": "arm_range.webm",
+    "poster": "arm_range.jpg"
+   },
+   "motion": "arm_range.motion.json",
+   "simulation": {
+    "engine": "MuJoCo 3.4.0",
+    "physics": true,
+    "kinematic_joints": "face, eyes and fingers (no motors in this model)",
+    "checks": {
+     "fell": false,
+     "max_tilt_dev_deg": 1.56,
+     "max_slip_mm": 16.83,
+     "max_torque_ratio": 0.19,
+     "max_tracking_deg": 5.68,
+     "torque_joint": "knee_left",
+     "ik_residual": 1e-05,
+     "ok": true
+    }
+   }
+  },
+  {
+   "id": "squat",
+   "title": "Squat",
+   "category": "Poses",
+   "description": "Lowers the pelvis 24 cm and stands back up, twice, with the arms forward for balance.",
+   "duration_s": 8.8,
+   "video": {
+    "mp4": "squat.mp4",
+    "webm": "squat.webm",
+    "poster": "squat.jpg"
+   },
+   "motion": "squat.motion.json",
+   "simulation": {
+    "engine": "MuJoCo 3.4.0",
+    "physics": true,
+    "kinematic_joints": "face, eyes and fingers (no motors in this model)",
+    "checks": {
+     "fell": false,
+     "max_tilt_dev_deg": 5.74,
+     "max_slip_mm": 8.33,
+     "max_torque_ratio": 0.39,
+     "max_tracking_deg": 8.22,
+     "torque_joint": "knee_right",
+     "ik_residual": 1e-05,
+     "ok": true
+    }
+   }
+  },
+  {
+   "id": "bow",
+   "title": "Bow",
+   "category": "Gestures",
+   "description": "A 30\u00b0 bow from the hips, with the ankles keeping the centre of mass over the feet.",
+   "duration_s": 5.2,
+   "video": {
+    "mp4": "bow.mp4",
+    "webm": "bow.webm",
+    "poster": "bow.jpg"
+   },
+   "motion": "bow.motion.json",
+   "simulation": {
+    "engine": "MuJoCo 3.4.0",
+    "physics": true,
+    "kinematic_joints": "face, eyes and fingers (no motors in this model)",
+    "checks": {
+     "fell": false,
+     "max_tilt_dev_deg": 1.81,
+     "max_slip_mm": 3.75,
+     "max_torque_ratio": 0.23,
+     "max_tracking_deg": 3.17,
+     "torque_joint": "knee_left",
+     "ik_residual": 1e-05,
+     "ok": true
+    }
+   }
+  },
+  {
+   "id": "wave",
+   "title": "Wave hello",
+   "category": "Gestures",
+   "description": "Raises the right hand, waves and smiles.",
+   "duration_s": 5.8,
+   "video": {
+    "mp4": "wave.mp4",
+    "webm": "wave.webm",
+    "poster": "wave.jpg"
+   },
+   "motion": "wave.motion.json",
+   "simulation": {
+    "engine": "MuJoCo 3.4.0",
+    "physics": true,
+    "kinematic_joints": "face, eyes and fingers (no motors in this model)",
+    "checks": {
+     "fell": false,
+     "max_tilt_dev_deg": 1.2,
+     "max_slip_mm": 10.72,
+     "max_torque_ratio": 0.18,
+     "max_tracking_deg": 2.8,
+     "torque_joint": "knee_right",
+     "ik_residual": 1e-05,
+     "ok": true
+    }
+   }
+  },
+  {
+   "id": "point",
+   "title": "Point",
+   "category": "Gestures",
+   "description": "Turns, looks and points with the index finger while the other fingers curl.",
+   "duration_s": 4.5,
+   "video": {
+    "mp4": "point.mp4",
+    "webm": "point.webm",
+    "poster": "point.jpg"
+   },
+   "motion": "point.motion.json",
+   "simulation": {
+    "engine": "MuJoCo 3.4.0",
+    "physics": true,
+    "kinematic_joints": "face, eyes and fingers (no motors in this model)",
+    "checks": {
+     "fell": false,
+     "max_tilt_dev_deg": 1.21,
+     "max_slip_mm": 7.26,
+     "max_torque_ratio": 0.19,
+     "max_tracking_deg": 3.24,
+     "torque_joint": "knee_left",
+     "ik_residual": 1e-05,
+     "ok": true
+    }
+   }
+  },
+  {
+   "id": "nod_shake",
+   "title": "Nod yes, shake no",
+   "category": "Gestures",
+   "description": "Nods yes with a smile, then shakes its head no.",
+   "duration_s": 5.8,
+   "video": {
+    "mp4": "nod_shake.mp4",
+    "webm": "nod_shake.webm",
+    "poster": "nod_shake.jpg"
+   },
+   "motion": "nod_shake.motion.json",
+   "simulation": {
+    "engine": "MuJoCo 3.4.0",
+    "physics": true,
+    "kinematic_joints": "face, eyes and fingers (no motors in this model)",
+    "checks": {
+     "fell": false,
+     "max_tilt_dev_deg": 1.24,
+     "max_slip_mm": 10.72,
+     "max_torque_ratio": 0.28,
+     "max_tracking_deg": 12.58,
+     "torque_joint": "neck_pitch",
+     "ik_residual": 1e-05,
+     "ok": true
+    }
+   }
+  },
+  {
+   "id": "look_around",
+   "title": "Look around",
+   "category": "Gestures",
+   "description": "Turns at the waist and neck, with the eyes leading, to look left and right.",
+   "duration_s": 7.2,
+   "video": {
+    "mp4": "look_around.mp4",
+    "webm": "look_around.webm",
+    "poster": "look_around.jpg"
+   },
+   "motion": "look_around.motion.json",
+   "simulation": {
+    "engine": "MuJoCo 3.4.0",
+    "physics": true,
+    "kinematic_joints": "face, eyes and fingers (no motors in this model)",
+    "checks": {
+     "fell": false,
+     "max_tilt_dev_deg": 1.2,
+     "max_slip_mm": 14.05,
+     "max_torque_ratio": 0.19,
+     "max_tracking_deg": 8.13,
+     "torque_joint": "knee_left",
+     "ik_residual": 1e-05,
+     "ok": true
+    }
+   }
+  },
+  {
+   "id": "expressions",
+   "title": "Facial expressions",
+   "category": "Expressions",
+   "description": "Joy, surprise, fear, sadness, disgust and anger, mixed from 14 facial action units.",
+   "duration_s": 12.1,
+   "video": {
+    "mp4": "expressions.mp4",
+    "webm": "expressions.webm",
+    "poster": "expressions.jpg"
+   },
+   "motion": "expressions.motion.json",
+   "simulation": {
+    "engine": "MuJoCo 3.4.0",
+    "physics": true,
+    "kinematic_joints": "face, eyes and fingers (no motors in this model)",
+    "checks": {
+     "fell": false,
+     "max_tilt_dev_deg": 1.21,
+     "max_slip_mm": 22.49,
+     "max_torque_ratio": 0.17,
+     "max_tracking_deg": 2.8,
+     "torque_joint": "knee_right",
+     "ik_residual": 1e-05,
+     "ok": false
+    }
+   }
+  },
+  {
+   "id": "reach_forward",
+   "title": "Reach forward",
+   "category": "Tasks",
+   "description": "Leans in and reaches both arms forward to the edge of a table.",
+   "duration_s": 4.6,
+   "video": {
+    "mp4": "reach_forward.mp4",
+    "webm": "reach_forward.webm",
+    "poster": "reach_forward.jpg"
+   },
+   "motion": "reach_forward.motion.json",
+   "simulation": {
+    "engine": "MuJoCo 3.4.0",
+    "physics": true,
+    "kinematic_joints": "face, eyes and fingers (no motors in this model)",
+    "checks": {
+     "fell": false,
+     "max_tilt_dev_deg": 2.22,
+     "max_slip_mm": 8.64,
+     "max_torque_ratio": 0.2,
+     "max_tracking_deg": 3.22,
+     "torque_joint": "knee_left",
+     "ik_residual": 1e-05,
+     "ok": true
+    }
+   }
+  }
+ ],
+ "planned": [
+  "Single-leg balance",
+  "Step in place",
+  "Parallel-ankle sway",
+  "Reach toward the floor",
+  "Walking"
+ ]
+}

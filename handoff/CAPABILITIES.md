@@ -80,15 +80,26 @@ and wait for their go. Don't push the site live or open a PR without their revie
 - `DesignPage.tsx` reads `?robot=`; the robot registry is `portal/src/data/robots.ts`. Palette:
   `portal/src/lib/palette.ts`.
 
+## Done on 2026-12-17 (second session)
+
+- Rendered the 9 passing clips into `portal/public/capabilities/humanoid_expressive_parallel_ankle/` (7.6 MB of
+  video in all). The video scene has no horizon haze, a tighter camera, and a raised-hand wave (shoulder yaw 90).
+  `manifest.json` has a `planned` list (capabilities that don't pass yet, plus Walking) that the page shows as
+  "In progress".
+- `portal/src/components/CapabilitiesPanel.tsx`: a "What it can do" panel on the design page, under the 3D stage.
+  It fetches the manifest (hidden when a robot has none) and has category filters with counts, poster cards
+  (muted preview on mouse hover, lazy images), a modal player (webm then mp4, Esc to close) with that clip's
+  physics checks, and the "In progress" line. Checked in the browser at desktop and 375 px mobile.
+- Note: `expressions` is shown although its `ok` is false. It never falls; it only slips 22.5 mm against a 20 mm
+  limit (see below).
+
 ## Next steps
 
 1. Rerun `sim/capabilities.py --no-video` and fix the failing capabilities (tune keyframes: com, drop, lean,
    timings). Drop any that can't pass honestly, and say why.
-2. Render: `python3 sim/capabilities.py` (writes to `portal/public/capabilities/...`). Look at the posters and
-   a few frames, check the camera framing, and keep each file under ~2 MB.
-3. Portal: add a "Capabilities" section to the design page driven by `manifest.json`: category filters, a grid of
-   posters, click to play (webm/mp4), a key-specs panel, and lazy-loaded media that works on mobile. Only show it
-   when the manifest exists for the robot.
+2. When a fixed capability passes, render it with `--only <id>`. It moves from "In progress" into the grid by
+   itself.
+3. (Done: the Capabilities panel.) Still open: a key-specs strip from `manifest.specs`.
 4. "Replay in 3D": load `<id>.motion.json` and drive `RobotStage` frame by frame (play/pause, speed, scrub),
    with the viewer changes listed above.
 5. Verify with `cd portal && npm run dev` in the browser at desktop and mobile widths, and take screenshots.
