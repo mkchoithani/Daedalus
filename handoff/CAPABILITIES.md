@@ -35,12 +35,22 @@ and wait for their go. Don't push the site live or open a PR without their revie
   - **Pass (8):** arm_range, squat, bow, wave, point, nod_shake, look_around, reach_forward. No falls, tilt < 6°,
     peak torque ≤ 39 %, IK residual ~1e-5.
   - **Fail (5):**
-    - one_leg, step_in_place, ankle_sway and reach_low **fall**. Their IK residual is 0.8–1.1, so the stance
-      solver can't reach the targets. Likely causes: a CoM shift of 0.11 m to put the CoM over one foot needs
-      more hip/ankle roll than the limits allow (inward hip roll only reaches ~18°), and reach_low's drop 0.26 +
-      lean 40 is past the knee/ankle range. Fix ideas: smaller CoM shifts (0.08–0.09) and a feet-wider stance
-      check; give hip_roll/ankle_roll the work; drop + lean that stays inside the limits; and stop the clip if
-      the residual is > 1e-3 at plan time (fail fast before physics).
+    - one_leg, step_in_place, ankle_sway and reach_low **fall**. Their IK residual is 0.8–1.1.
+      **Diagnosis (revised): most likely a solver bug, not the robot.** A target that is slightly out of reach
+      would leave a residual of a few cm and plateau; ~1 m means `Robot.solve` diverges. ankle_sway only asks for
+      a 4–7 cm CoM shift, which a 40 kg humanoid with ±40° ankle pitch should do easily, and it still diverged.
+      A one-leg CoM shift of 0.11 m needs ~10° of hip roll, which is within the ~18° reached inward.
+      **Fix, in this order (all in `sim/capabilities.py`):**
+      1. Solver: cap the step size per iteration (clip ‖dx‖, or a line search on the weighted residual); check
+         convergence on a lateral CoM sweep (0 → 0.11 m) in isolation; look at the rotation-error frame from
+         `mju_subQuat` (it's in the target's local frame, rotated with `d.xmat`; check it's the right frame and
+         sign) and the CoM Jacobian (`mj_jacSubtreeCom` on the pelvis). At plan time, stop the clip if the
+         residual is > 1e-3, before physics runs.
+      2. Then tune the motions: CoM shift 0.08–0.09 m instead of 0.11, slower weight transfer before a foot
+         lifts, and a shallower reach_low (it really does press the knee/ankle limits at drop 0.26 + lean 40°).
+      **Robot change only if one_leg still fails after the solver fix:** then the cause is inward hip roll
+      stopping at ~17.8° instead of the rated 25° (the sweep shows it blocked, probably a collision). Worth
+      checking in the CAD anyway, since walking needs that range for weight shift.
     - expressions only fails on foot slip, 22.5 mm (threshold 20). The feet drift slowly while standing still for
       13 s. Look at friction/PD, or measure slip per ~3 s window.
 
