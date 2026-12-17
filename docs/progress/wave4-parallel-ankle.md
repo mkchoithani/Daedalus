@@ -10,10 +10,15 @@ Goal: try the ankle of Cervettini, Mauceri et al., "A Framework for Optimal Ankl
 - `cad/templates/biped.py`: `ankle="parallel"` for `geometry()`, `biped_parts()`, `biped_assembly()`. The foot hangs on
   a cross (`ankle_pitch` then `ankle_roll` through one point U0, 52 mm above the ground). Two X8-120 in the shank
   (axes along Y, 205 and 101 mm above U0) turn 70 mm cranks; rods run down to ball studs 70 mm ahead of U0 and
-  54.75 mm either side (motor a outboard, motor b inboard). Knee kept at 383 mm (the serial humanoid's), so the shank is
-  331 mm and nothing above the knee moves. Feet widen to 121.5 mm so the studs stay on the sole. Crank and rod joints
+  56.5 mm either side (motor a outboard, motor b inboard). Knee kept at 383 mm (the serial humanoid's), so the shank is
+  331 mm and nothing above the knee moves. Feet widen to 125 mm so the studs stay on the sole. The cranks run just
+  outside the knee actuator's faces; the shank's knee yoke plates are flange-size discs (r 38 mm, `KNEE_FLANGE_R`)
+  with struts behind the knee axis, so motor a's crank swings past them. Crank and rod joints
   are set from the IK in every named pose (`linkage_angles`). The default (serial) legs, `biped_arms.py` and every
   existing spec are unchanged. Check model: `biped_parallel_ankle` (+ poses `ankle_toe_up/down`, `ankle_corner*`).
+- Knee fix: the stacked ankle motors need a ~320 mm shank (fork + two 96 mm motors + knee), so equal 265/265 thigh and
+  shank segments do not fit, and staggering the motors only shortens it to ~293 mm (~1.23x on the X10-200, estimated).
+  The parallel humanoid's knee is therefore an X12-320 (`HUMANOID_ACTUATORS_PARALLEL`).
 - `cad/templates/humanoid.py`: `build(head, ankle)`, `@model humanoid_expressive_parallel_ankle`, CLI
   `--ankle parallel`. Spec `spec/examples/humanoid_expressive_parallel_ankle.robot.json` (178 parts, 177 joints, 55 DoF),
   GLB `portal/public/models/humanoid_expressive_parallel_ankle.glb`.
@@ -29,23 +34,29 @@ Same 21 realistic poses (`engine/sizing/poses/humanoid.realistic.json`), rated t
 
 | | serial (`humanoid_expressive`) | parallel (`..._parallel_ankle`) |
 |---|---|---|
-| mass (spec estimate) | 40.6 kg | 39.6 kg |
+| mass (spec estimate) | 40.6 kg | 41.1 kg |
 | ankle motors | X10-200 (pitch) + X8-120 (roll), 3.04 kg/leg | 2 x X8-120, 2.80 kg/leg, their centre 205 mm above the ground instead of 128 mm |
-| worst ankle margin | pitch 37.1 N m -> **1.62x** | motor b 23.0 N m -> **1.87x**, motor a 20.9 N m -> 2.05x |
-| knee | 48.2 N m -> 1.24x (fail) | 55.2 N m -> **1.09x** (fail) |
+| worst ankle margin | pitch 37.1 N m -> **1.62x** | motor b 23.7 N m -> **1.82x**, motor a 21.7 N m -> 1.99x |
+| knee | X10-200: 48.2 N m -> 1.24x (fail) | X12-320: 55.9 N m -> **1.52x** (pass; catalog entry unverified) |
+| first version (deployed 2026-12-16) | | X10-200 knee: 55.2 N m -> 1.09x (fail), 39.6 kg |
+
+All leg joints pass; the arm joints (shoulder pitch/roll, elbow) fail in both robots.
 
 Sim (`uv run sim/build.py humanoid_expressive_parallel_ankle`, `sim/checks.py`): PASS. 77 links, 76 joints, 26
-actuators; stands (0.7136 -> 0.713 m, tilt 1.06 deg); ankle tracking 0.5 deg pitch, 0.23 deg roll; knee blocked by
-self-collision at 116.7 deg (serial: 114.1) and hip roll as in the serial robot. The build took ~38 min, almost all of
+actuators; with the X12-320 knees it stands (0.7136 -> 0.7132 m, tilt 0.94 deg); ankle tracking 0.5 deg pitch,
+0.24 deg roll; knee tracking 18.6 deg (X10-200 version 19.4); knee blocked by self-collision at 118.7 deg (serial:
+114.1) and hip roll as in the serial robot. The build took ~38 min, almost all of
 it CoACD collision decomposition (no cache, one core).
 
-Workspace (+-25 roll x +-40 pitch): the loop closes everywhere (max |k/rho| 0.93), crank-rod angle 34..152 deg,
-manipulability ratio <= 1.83; the pair holds >= 61 N m roll and >= 67 N m pitch anywhere (serial: 43 / 60).
+Workspace (+-25 roll x +-40 pitch): the loop closes everywhere (max |k/rho| 0.94), crank-rod angle 31..154 deg,
+manipulability ratio <= 1.85; the pair holds >= 66 N m roll and >= 65 N m pitch anywhere (serial: 43 / 60).
 No part interference at the built pose, squat, swing, splay or any of the four pitch x roll corners.
 
 ## Caveats
-- The knee gets worse: the ankle is 131 mm lower, so the same knee angle (the pose set fixes joint angles) puts the
-  knee further forward. Compare at equal pelvis height before reading too much into it; the knee already failed.
+- The knee load rises with the 331 mm shank (the pose set fixes joint angles, so the same knee angle puts the knee
+  further forward; a gait at equal pelvis height would flex it less). The X12-320 covers it at 1.52x, but its catalog
+  entry is unverified; verify it (or use a verified 85+ N m actuator) before buying. `squat_pick` (knee 90) leaves the
+  CoP outside the soles on these legs and is not counted.
 - CAD rods swing in their crank's plane only: exact for pitch, a few mm off at the foot end under roll. Collision
   checks at roll poses are therefore approximate for the rods.
 - Geometry is hand-chosen (the paper's "engineered RSU"), not optimised. The paper's NSGA-II search over
