@@ -139,13 +139,14 @@
     "engine": "MuJoCo 3.4.0",
     "physics": true,
     "kinematic_joints": "face, eyes and fingers (no motors in this model)",
+    "contact": "elliptic friction cone, impratio 10, noslip 3",
     "checks": {
      "fell": false,
-     "max_tilt_dev_deg": 1.56,
-     "max_slip_mm": 16.83,
-     "max_torque_ratio": 0.19,
-     "max_tracking_deg": 5.68,
-     "torque_joint": "knee_left",
+     "max_tilt_dev_deg": 0.69,
+     "max_slip_mm": 0.24,
+     "max_torque_ratio": 0.16,
+     "max_tracking_deg": 5.67,
+     "torque_joint": "knee_right",
      "ik_residual": 1e-05,
      "ok": true
     }
@@ -167,12 +168,13 @@
     "engine": "MuJoCo 3.4.0",
     "physics": true,
     "kinematic_joints": "face, eyes and fingers (no motors in this model)",
+    "contact": "elliptic friction cone, impratio 10, noslip 3",
     "checks": {
      "fell": false,
-     "max_tilt_dev_deg": 5.74,
-     "max_slip_mm": 8.33,
-     "max_torque_ratio": 0.39,
-     "max_tracking_deg": 8.22,
+     "max_tilt_dev_deg": 4.55,
+     "max_slip_mm": 3.85,
+     "max_torque_ratio": 0.4,
+     "max_tracking_deg": 7.87,
      "torque_joint": "knee_right",
      "ik_residual": 1e-05,
      "ok": true
@@ -195,13 +197,101 @@
     "engine": "MuJoCo 3.4.0",
     "physics": true,
     "kinematic_joints": "face, eyes and fingers (no motors in this model)",
+    "contact": "elliptic friction cone, impratio 10, noslip 3",
     "checks": {
      "fell": false,
-     "max_tilt_dev_deg": 1.81,
-     "max_slip_mm": 3.75,
-     "max_torque_ratio": 0.23,
-     "max_tracking_deg": 3.17,
-     "torque_joint": "knee_left",
+     "max_tilt_dev_deg": 1.24,
+     "max_slip_mm": 0.98,
+     "max_torque_ratio": 0.17,
+     "max_tracking_deg": 2.84,
+     "torque_joint": "knee_right",
+     "ik_residual": 1e-05,
+     "ok": true
+    }
+   }
+  },
+  {
+   "id": "one_leg",
+   "title": "Single-leg balance",
+   "category": "Balance",
+   "description": "Shifts its weight onto the left foot, lifts the right foot 10 cm and holds it.",
+   "duration_s": 11.3,
+   "video": {
+    "mp4": "one_leg.mp4",
+    "webm": "one_leg.webm",
+    "poster": "one_leg.jpg"
+   },
+   "motion": "one_leg.motion.json",
+   "simulation": {
+    "engine": "MuJoCo 3.4.0",
+    "physics": true,
+    "kinematic_joints": "face, eyes and fingers (no motors in this model)",
+    "contact": "elliptic friction cone, impratio 10, noslip 3",
+    "checks": {
+     "fell": false,
+     "max_tilt_dev_deg": 4.91,
+     "max_slip_mm": 18.39,
+     "max_torque_ratio": 0.53,
+     "max_tracking_deg": 5.0,
+     "torque_joint": "hip_roll_left",
+     "ik_residual": 0.00103,
+     "ok": true
+    }
+   }
+  },
+  {
+   "id": "step_in_place",
+   "title": "Step in place",
+   "category": "Balance",
+   "description": "Moves its weight from foot to foot and lifts each foot 6 cm in turn: the start of walking.",
+   "duration_s": 20.0,
+   "video": {
+    "mp4": "step_in_place.mp4",
+    "webm": "step_in_place.webm",
+    "poster": "step_in_place.jpg"
+   },
+   "motion": "step_in_place.motion.json",
+   "simulation": {
+    "engine": "MuJoCo 3.4.0",
+    "physics": true,
+    "kinematic_joints": "face, eyes and fingers (no motors in this model)",
+    "contact": "elliptic friction cone, impratio 10, noslip 3",
+    "checks": {
+     "fell": false,
+     "max_tilt_dev_deg": 4.48,
+     "max_slip_mm": 0.0,
+     "max_torque_ratio": 0.5,
+     "max_tracking_deg": 5.92,
+     "torque_joint": "hip_roll_left",
+     "ik_residual": 0.00091,
+     "ok": true
+    }
+   }
+  },
+  {
+   "id": "ankle_sway",
+   "title": "Parallel-ankle sway",
+   "category": "Balance",
+   "description": "Sways forward, back and side to side on its ankles: the two motors in each shank carry the whole body.",
+   "duration_s": 10.0,
+   "video": {
+    "mp4": "ankle_sway.mp4",
+    "webm": "ankle_sway.webm",
+    "poster": "ankle_sway.jpg"
+   },
+   "motion": "ankle_sway.motion.json",
+   "simulation": {
+    "engine": "MuJoCo 3.4.0",
+    "physics": true,
+    "kinematic_joints": "face, eyes and fingers (no motors in this model)",
+    "contact": "elliptic friction cone, impratio 10, noslip 3",
+    "checks": {
+     "fell": false,
+     "max_tilt_dev_deg": 1.91,
+     "max_slip_mm": 13.11,
+     "max_torque_ratio": 0.31,
+     "max_tracking_deg": 2.45,
+     "torque_joint": "hip_roll_right",
      "ik_residual": 1e-05,
      "ok": true
     }
@@ -223,13 +313,14 @@
     "engine": "MuJoCo 3.4.0",
     "physics": true,
     "kinematic_joints": "face, eyes and fingers (no motors in this model)",
+    "contact": "elliptic friction cone, impratio 10, noslip 3",
     "checks": {
      "fell": false,
-     "max_tilt_dev_deg": 1.2,
-     "max_slip_mm": 10.72,
-     "max_torque_ratio": 0.18,
+     "max_tilt_dev_deg": 0.22,
+     "max_slip_mm": 0.44,
+     "max_torque_ratio": 0.16,
      "max_tracking_deg": 2.8,
-     "torque_joint": "knee_right",
+     "torque_joint": "hip_roll_left",
      "ik_residual": 1e-05,
      "ok": true
     }
@@ -251,13 +342,14 @@
     "engine": "MuJoCo 3.4.0",
     "physics": true,
     "kinematic_joints": "face, eyes and fingers (no motors in this model)",
+    "contact": "elliptic friction cone, impratio 10, noslip 3",
     "checks": {
      "fell": false,
-     "max_tilt_dev_deg": 1.21,
-     "max_slip_mm": 7.26,
-     "max_torque_ratio": 0.19,
-     "max_tracking_deg": 3.24,
-     "torque_joint": "knee_left",
+     "max_tilt_dev_deg": 0.22,
+     "max_slip_mm": 0.32,
+     "max_torque_ratio": 0.15,
+     "max_tracking_deg": 3.25,
+     "torque_joint": "hip_roll_right",
      "ik_residual": 1e-05,
      "ok": true
     }
@@ -279,11 +371,12 @@
     "engine": "MuJoCo 3.4.0",
     "physics": true,
     "kinematic_joints": "face, eyes and fingers (no motors in this model)",
+    "contact": "elliptic friction cone, impratio 10, noslip 3",
     "checks": {
      "fell": false,
-     "max_tilt_dev_deg": 1.24,
-     "max_slip_mm": 10.72,
-     "max_torque_ratio": 0.28,
+     "max_tilt_dev_deg": 0.21,
+     "max_slip_mm": 0.12,
+     "max_torque_ratio": 0.23,
      "max_tracking_deg": 12.58,
      "torque_joint": "neck_pitch",
      "ik_residual": 1e-05,
@@ -307,13 +400,14 @@
     "engine": "MuJoCo 3.4.0",
     "physics": true,
     "kinematic_joints": "face, eyes and fingers (no motors in this model)",
+    "contact": "elliptic friction cone, impratio 10, noslip 3",
     "checks": {
      "fell": false,
-     "max_tilt_dev_deg": 1.2,
-     "max_slip_mm": 14.05,
-     "max_torque_ratio": 0.19,
-     "max_tracking_deg": 8.13,
-     "torque_joint": "knee_left",
+     "max_tilt_dev_deg": 0.29,
+     "max_slip_mm": 0.53,
+     "max_torque_ratio": 0.89,
+     "max_tracking_deg": 8.58,
+     "torque_joint": "wrist_roll_right",
      "ik_residual": 1e-05,
      "ok": true
     }
@@ -335,15 +429,45 @@
     "engine": "MuJoCo 3.4.0",
     "physics": true,
     "kinematic_joints": "face, eyes and fingers (no motors in this model)",
+    "contact": "elliptic friction cone, impratio 10, noslip 3",
     "checks": {
      "fell": false,
-     "max_tilt_dev_deg": 1.21,
-     "max_slip_mm": 22.49,
-     "max_torque_ratio": 0.17,
-     "max_tracking_deg": 2.8,
-     "torque_joint": "knee_right",
+     "max_tilt_dev_deg": 0.18,
+     "max_slip_mm": 0.12,
+     "max_torque_ratio": 0.15,
+     "max_tracking_deg": 2.76,
+     "torque_joint": "hip_roll_right",
      "ik_residual": 1e-05,
-     "ok": false
+     "ok": true
+    }
+   }
+  },
+  {
+   "id": "reach_low",
+   "title": "Reach toward the floor",
+   "category": "Tasks",
+   "description": "Crouches and leans to bring both hands down low, as it would to pick something up.",
+   "duration_s": 6.0,
+   "video": {
+    "mp4": "reach_low.mp4",
+    "webm": "reach_low.webm",
+    "poster": "reach_low.jpg"
+   },
+   "motion": "reach_low.motion.json",
+   "simulation": {
+    "engine": "MuJoCo 3.4.0",
+    "physics": true,
+    "kinematic_joints": "face, eyes and fingers (no motors in this model)",
+    "contact": "elliptic friction cone, impratio 10, noslip 3",
+    "checks": {
+     "fell": false,
+     "max_tilt_dev_deg": 3.68,
+     "max_slip_mm": 2.7,
+     "max_torque_ratio": 0.35,
+     "max_tracking_deg": 6.42,
+     "torque_joint": "knee_right",
+     "ik_residual": 0.00881,
+     "ok": true
     }
    }
   },
@@ -363,13 +487,14 @@
     "engine": "MuJoCo 3.4.0",
     "physics": true,
     "kinematic_joints": "face, eyes and fingers (no motors in this model)",
+    "contact": "elliptic friction cone, impratio 10, noslip 3",
     "checks": {
      "fell": false,
-     "max_tilt_dev_deg": 2.22,
-     "max_slip_mm": 8.64,
-     "max_torque_ratio": 0.2,
+     "max_tilt_dev_deg": 0.73,
+     "max_slip_mm": 1.18,
+     "max_torque_ratio": 0.16,
      "max_tracking_deg": 3.22,
-     "torque_joint": "knee_left",
+     "torque_joint": "knee_right",
      "ik_residual": 1e-05,
      "ok": true
     }
@@ -377,10 +502,6 @@
   }
  ],
  "planned": [
-  "Single-leg balance",
-  "Step in place",
-  "Parallel-ankle sway",
-  "Reach toward the floor",
   "Walking"
  ]
 }
