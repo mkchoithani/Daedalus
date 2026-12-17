@@ -53,7 +53,7 @@
     <collision name="actuator_hip_pitch_left_hull"><geometry><mesh filename="meshes/actuator_hip_pitch_left_hull.stl"/></geometry></collision>
   </link>
   <link name="link_thigh_left">
-    <inertial><origin xyz="0.00124271 0 -0.183341" rpy="0 0 0"/><mass value="2.738"/><inertia ixx="0.0103647" ixy="-2.24426e-19" ixz="-0.000103187" iyy="0.011261" iyz="2.65518e-18" izz="0.00436389"/></inertial>
+    <inertial><origin xyz="0.00093361 0 -0.183611" rpy="0 0 0"/><mass value="2.796"/><inertia ixx="0.0101241" ixy="8.07968e-20" ixz="-6.58996e-05" iyy="0.0103242" iyz="-8.56734e-19" izz="0.00406306"/></inertial>
     <visual name="link_thigh_left"><geometry><mesh filename="meshes/link_thigh_left.stl"/></geometry></visual>
     <visual name="actuator_knee_left"><geometry><mesh filename="meshes/actuator_knee_left.stl"/></geometry></visual>
     <collision name="link_thigh_left_c0"><geometry><mesh filename="meshes/link_thigh_left_c0.stl"/></geometry></collision>
@@ -63,10 +63,12 @@
     <collision name="link_thigh_left_c4"><geometry><mesh filename="meshes/link_thigh_left_c4.stl"/></geometry></collision>
     <collision name="link_thigh_left_c5"><geometry><mesh filename="meshes/link_thigh_left_c5.stl"/></geometry></collision>
     <collision name="link_thigh_left_c6"><geometry><mesh filename="meshes/link_thigh_left_c6.stl"/></geometry></collision>
+    <collision name="link_thigh_left_c7"><geometry><mesh filename="meshes/link_thigh_left_c7.stl"/></geometry></collision>
+    <collision name="link_thigh_left_c8"><geometry><mesh filename="meshes/link_thigh_left_c8.stl"/></geometry></collision>
     <collision name="actuator_knee_left_hull"><geometry><mesh filename="meshes/actuator_knee_left_hull.stl"/></geometry></collision>
   </link>
   <link name="link_shank_left">
-    <inertial><origin xyz="0.00271626 5.45894e-05 -0.175726" rpy="0 0 0"/><mass value="3.105"/><inertia ixx="0.0140415" ixy="-1.14046e-05" ixz="-4.16407e-05" iyy="0.0144943" iyz="-5.72906e-05" izz="0.00373346"/></inertial>
+    <inertial><origin xyz="0.00273936 5.64361e-05 -0.169593" rpy="0 0 0"/><mass value="3.123"/><inertia ixx="0.0142218" ixy="-1.27359e-05" ixz="-4.60846e-05" iyy="0.0146653" iyz="-6.37386e-05" izz="0.00377527"/></inertial>
     <visual name="link_shank_left"><geometry><mesh filename="meshes/link_shank_left.stl"/></geometry></visual>
     <visual name="ankle_crank_a_left"><geometry><mesh filename="meshes/ankle_crank_a_left.stl"/></geometry></visual>
     <visual name="ankle_crank_b_left"><geometry><mesh filename="meshes/ankle_crank_b_left.stl"/></geometry></visual>
@@ -124,7 +126,7 @@
     <collision name="ankle_cross_left_c4"><geometry><mesh filename="meshes/ankle_cross_left_c4.stl"/></geometry></collision>
   </link>
   <link name="foot_left">
-    <inertial><origin xyz="-0.0212187 4.16334e-17 -0.0435049" rpy="0 0 0"/><mass value="0.205"/><inertia ixx="0.000275264" ixy="-6.86112e-20" ixz="-1.91042e-05" iyy="0.00081208" iyz="3.43056e-20" izz="0.00104814"/></inertial>
+    <inertial><origin xyz="-0.0212263 5.55112e-17 -0.0435855" rpy="0 0 0"/><mass value="0.212"/><inertia ixx="0.000303928" ixy="-2.05991e-19" ixz="-1.97127e-05" iyy="0.000845069" iyz="2.74655e-19" izz="0.00110952"/></inertial>
     <visual name="foot_left"><geometry><mesh filename="meshes/foot_left.stl"/></geometry></visual>
     <collision name="foot_left_c0"><geometry><mesh filename="meshes/foot_left_c0.stl"/></geometry></collision>
     <collision name="foot_left_c1"><geometry><mesh filename="meshes/foot_left_c1.stl"/></geometry></collision>
@@ -174,7 +176,7 @@
     <collision name="actuator_hip_pitch_right_hull"><geometry><mesh filename="meshes/actuator_hip_pitch_right_hull.stl"/></geometry></collision>
   </link>
   <link name="link_thigh_right">
-    <inertial><origin xyz="0.00124271 1.38778e-17 -0.183341" rpy="0 0 0"/><mass value="2.738"/><inertia ixx="0.0103647" ixy="2.07785e-19" ixz="-0.000103187" iyy="0.011261" iyz="1.63239e-18" izz="0.00436389"/></inertial>
+    <inertial><origin xyz="0.00093361 1.38778e-17 -0.183611" rpy="0 0 0"/><mass value="2.796"/><inertia ixx="0.0101241" ixy="-4.50668e-19" ixz="-6.58996e-05" iyy="0.0103242" iyz="-3.08013e-18" izz="0.00406306"/></inertial>
     <visual name="link_thigh_right"><geometry><mesh filename="meshes/link_thigh_right.stl"/></geometry></visual>
     <visual name="actuator_knee_right"><geometry><mesh filename="meshes/actuator_knee_right.stl"/></geometry></visual>
     <collision name="link_thigh_right_c0"><geometry><mesh filename="meshes/link_thigh_right_c0.stl"/></geometry></collision>
@@ -183,14 +185,10 @@
     <collision name="link_thigh_right_c3"><geometry><mesh filename="meshes/link_thigh_right_c3.stl"/></geometry></collision>
     <collision name="link_thigh_right_c4"><geometry><mesh filename="meshes/link_thigh_right_c4.stl"/></geometry></collision>
     <collision name="link_thigh_right_c5"><geometry><mesh filename="meshes/link_thigh_right_c5.stl"/></geometry></collision>
-    <collision name="link_thigh_right_c6"><geometry><mesh filename="meshes/link_thigh_right_c6.stl"/></geometry></collision>
-    <collision name="link_thigh_right_c7"><geometry><mesh filename="meshes/link_thigh_right_c7.stl"/></geometry></collision>
-    <collision name="link_thigh_right_c8"><geometry><mesh filename="meshes/link_thigh_right_c8.stl"/></geometry></collision>
-    <collision name="link_thigh_right_c9"><geometry><mesh filename="meshes/link_thigh_right_c9.stl"/></geometry></collision>
     <collision name="actuator_knee_right_hull"><geometry><mesh filename="meshes/actuator_knee_right_hull.stl"/></geometry></collision>
   </link>
   <link name="link_shank_right">
-    <inertial><origin xyz="0.00271626 -5.45894e-05 -0.175726" rpy="0 0 0"/><mass value="3.105"/><inertia ixx="0.0140415" ixy="1.14046e-05" ixz="-4.16407e-05" iyy="0.0144943" iyz="5.72906e-05" izz="0.00373346"/></inertial>
+    <inertial><origin xyz="0.00273936 -5.64361e-05 -0.169593" rpy="0 0 0"/><mass value="3.123"/><inertia ixx="0.0142218" ixy="1.27359e-05" ixz="-4.60846e-05" iyy="0.0146653" iyz="6.37386e-05" izz="0.00377527"/></inertial>
     <visual name="link_shank_right"><geometry><mesh filename="meshes/link_shank_right.stl"/></geometry></visual>
     <visual name="ankle_crank_a_right"><geometry><mesh filename="meshes/ankle_crank_a_right.stl"/></geometry></visual>
     <visual name="ankle_crank_b_right"><geometry><mesh filename="meshes/ankle_crank_b_right.stl"/></geometry></visual>
@@ -248,7 +246,7 @@
     <collision name="ankle_cross_right_c4"><geometry><mesh filename="meshes/ankle_cross_right_c4.stl"/></geometry></collision>
   </link>
   <link name="foot_right">
-    <inertial><origin xyz="-0.0212187 -8.32667e-17 -0.0435049" rpy="0 0 0"/><mass value="0.205"/><inertia ixx="0.000275264" ixy="-1.37222e-19" ixz="-1.91042e-05" iyy="0.00081208" iyz="3.43056e-20" izz="0.00104814"/></inertial>
+    <inertial><origin xyz="-0.0212263 -6.93889e-17 -0.0435855" rpy="0 0 0"/><mass value="0.212"/><inertia ixx="0.000303928" ixy="2.74655e-19" ixz="-1.97127e-05" iyy="0.000845069" iyz="3.43319e-20" izz="0.00110952"/></inertial>
     <visual name="foot_right"><geometry><mesh filename="meshes/foot_right.stl"/></geometry></visual>
     <collision name="foot_right_c0"><geometry><mesh filename="meshes/foot_right_c0.stl"/></geometry></collision>
     <collision name="foot_right_c1"><geometry><mesh filename="meshes/foot_right_c1.stl"/></geometry></collision>
@@ -269,7 +267,7 @@
     <collision name="foot_right_c16"><geometry><mesh filename="meshes/foot_right_c16.stl"/></geometry></collision>
   </link>
   <link name="torso">
-    <inertial><origin xyz="2.5e-05 5.80405e-18 0.15149" rpy="0 0 0"/><mass value="4.7825"/><inertia ixx="0.170797" ixy="7.29613e-19" ixz="-2.75107e-17" iyy="0.0579765" iyz="-6.88616e-18" izz="0.124935"/></inertial>
+    <inertial><origin xyz="2.5e-05 3.86009e-22 0.172625" rpy="0 0 0"/><mass value="5.9835"/><inertia ixx="0.259718" ixy="3.74778e-18" ixz="6.29762e-18" iyy="0.0703321" iyz="1.38774e-17" izz="0.20339"/></inertial>
     <visual name="torso"><geometry><mesh filename="meshes/torso.stl"/></geometry></visual>
     <visual name="battery"><geometry><mesh filename="meshes/battery.stl"/></geometry></visual>
     <visual name="driver_board"><geometry><mesh filename="meshes/driver_board.stl"/></geometry></visual>
@@ -290,18 +288,6 @@
     <collision name="torso_c9"><geometry><mesh filename="meshes/torso_c9.stl"/></geometry></collision>
     <collision name="torso_c10"><geometry><mesh filename="meshes/torso_c10.stl"/></geometry></collision>
     <collision name="torso_c11"><geometry><mesh filename="meshes/torso_c11.stl"/></geometry></collision>
-    <collision name="torso_c12"><geometry><mesh filename="meshes/torso_c12.stl"/></geometry></collision>
-    <collision name="torso_c13"><geometry><mesh filename="meshes/torso_c13.stl"/></geometry></collision>
-    <collision name="torso_c14"><geometry><mesh filename="meshes/torso_c14.stl"/></geometry></collision>
-    <collision name="torso_c15"><geometry><mesh filename="meshes/torso_c15.stl"/></geometry></collision>
-    <collision name="torso_c16"><geometry><mesh filename="meshes/torso_c16.stl"/></geometry></collision>
-    <collision name="torso_c17"><geometry><mesh filename="meshes/torso_c17.stl"/></geometry></collision>
-    <collision name="torso_c18"><geometry><mesh filename="meshes/torso_c18.stl"/></geometry></collision>
-    <collision name="torso_c19"><geometry><mesh filename="meshes/torso_c19.stl"/></geometry></collision>
-    <collision name="torso_c20"><geometry><mesh filename="meshes/torso_c20.stl"/></geometry></collision>
-    <collision name="torso_c21"><geometry><mesh filename="meshes/torso_c21.stl"/></geometry></collision>
-    <collision name="torso_c22"><geometry><mesh filename="meshes/torso_c22.stl"/></geometry></collision>
-    <collision name="torso_c23"><geometry><mesh filename="meshes/torso_c23.stl"/></geometry></collision>
     <collision name="battery_hull"><geometry><mesh filename="meshes/battery_hull.stl"/></geometry></collision>
     <collision name="driver_board_hull"><geometry><mesh filename="meshes/driver_board_hull.stl"/></geometry></collision>
     <collision name="compute_hull"><geometry><mesh filename="meshes/compute_hull.stl"/></geometry></collision>
@@ -311,7 +297,7 @@
     <collision name="actuator_neck_yaw_hull"><geometry><mesh filename="meshes/actuator_neck_yaw_hull.stl"/></geometry></collision>
   </link>
   <link name="shoulder_bracket_left">
-    <inertial><origin xyz="2.5e-05 0.0018668 -0.0844101" rpy="0 0 0"/><mass value="0.892"/><inertia ixx="0.00100995" ixy="-3.47992e-20" ixz="-2.89323e-19" iyy="0.000950065" iyz="-0.000107183" izz="0.000741929"/></inertial>
+    <inertial><origin xyz="2.5e-05 0.00172182 -0.100737" rpy="0 0 0"/><mass value="1.489"/><inertia ixx="0.00226403" ixy="-1.77894e-18" ixz="-7.48636e-19" iyy="0.00206838" iyz="-0.000199439" izz="0.00164293"/></inertial>
     <visual name="shoulder_bracket_left"><geometry><mesh filename="meshes/shoulder_bracket_left.stl"/></geometry></visual>
     <visual name="actuator_shoulder_roll_left"><geometry><mesh filename="meshes/actuator_shoulder_roll_left.stl"/></geometry></visual>
     <collision name="shoulder_bracket_left_c0"><geometry><mesh filename="meshes/shoulder_bracket_left_c0.stl"/></geometry></collision>
@@ -323,7 +309,7 @@
     <collision name="actuator_shoulder_roll_left_hull"><geometry><mesh filename="meshes/actuator_shoulder_roll_left_hull.stl"/></geometry></collision>
   </link>
   <link name="link_upper_left">
-    <inertial><origin xyz="2.5e-05 -4.4298e-05 -0.0984107" rpy="0 0 0"/><mass value="0.569"/><inertia ixx="0.00126001" ixy="-1.44804e-19" ixz="-2.48161e-18" iyy="0.00136536" iyz="1.6995e-17" izz="0.000387524"/></inertial>
+    <inertial><origin xyz="2.5e-05 2.88671e-05 -0.0780204" rpy="0 0 0"/><mass value="0.488"/><inertia ixx="0.00093086" ixy="4.0831e-19" ixz="1.01289e-17" iyy="0.00104585" iyz="1.21613e-17" izz="0.000387134"/></inertial>
     <visual name="link_upper_left"><geometry><mesh filename="meshes/link_upper_left.stl"/></geometry></visual>
     <visual name="actuator_shoulder_yaw_left"><geometry><mesh filename="meshes/actuator_shoulder_yaw_left.stl"/></geometry></visual>
     <collision name="link_upper_left_c0"><geometry><mesh filename="meshes/link_upper_left_c0.stl"/></geometry></collision>
@@ -331,11 +317,10 @@
     <collision name="link_upper_left_c2"><geometry><mesh filename="meshes/link_upper_left_c2.stl"/></geometry></collision>
     <collision name="link_upper_left_c3"><geometry><mesh filename="meshes/link_upper_left_c3.stl"/></geometry></collision>
     <collision name="link_upper_left_c4"><geometry><mesh filename="meshes/link_upper_left_c4.stl"/></geometry></collision>
-    <collision name="link_upper_left_c5"><geometry><mesh filename="meshes/link_upper_left_c5.stl"/></geometry></collision>
     <collision name="actuator_shoulder_yaw_left_hull"><geometry><mesh filename="meshes/actuator_shoulder_yaw_left_hull.stl"/></geometry></collision>
   </link>
   <link name="elbow_bracket_left">
-    <inertial><origin xyz="2.5e-05 -4.4298e-05 -0.0414107" rpy="0 0 0"/><mass value="0.404"/><inertia ixx="0.000227675" ixy="-1.19899e-19" ixz="-1.4566e-19" iyy="0.000189636" iyz="-2.25211e-18" izz="0.000208545"/></inertial>
+    <inertial><origin xyz="2.5e-05 2.88671e-05 -0.0540066" rpy="0 0 0"/><mass value="0.892"/><inertia ixx="0.000766597" ixy="1.26843e-19" ixz="-1.77084e-19" iyy="0.0008196" iyz="-2.16315e-18" izz="0.000723478"/></inertial>
     <visual name="elbow_bracket_left"><geometry><mesh filename="meshes/elbow_bracket_left.stl"/></geometry></visual>
     <visual name="actuator_elbow_left"><geometry><mesh filename="meshes/actuator_elbow_left.stl"/></geometry></visual>
     <collision name="elbow_bracket_left_c0"><geometry><mesh filename="meshes/elbow_bracket_left_c0.stl"/></geometry></collision>
@@ -350,7 +335,7 @@
     <collision name="actuator_elbow_left_hull"><geometry><mesh filename="meshes/actuator_elbow_left_hull.stl"/></geometry></collision>
   </link>
   <link name="link_forearm_left">
-    <inertial><origin xyz="2.5e-05 -4.4298e-05 -0.102986" rpy="0 0 0"/><mass value="0.2675"/><inertia ixx="0.000858539" ixy="-2.62642e-20" ixz="5.64642e-20" iyy="0.000760147" iyz="-1.30697e-17" izz="0.000167385"/></inertial>
+    <inertial><origin xyz="2.5e-05 2.88671e-05 -0.0945456" rpy="0 0 0"/><mass value="0.3025"/><inertia ixx="0.00119607" ixy="-1.00768e-20" ixz="-2.50865e-19" iyy="0.00105454" iyz="-3.24891e-23" izz="0.00025248"/></inertial>
     <visual name="link_forearm_left"><geometry><mesh filename="meshes/link_forearm_left.stl"/></geometry></visual>
     <visual name="actuator_wrist_roll_left"><geometry><mesh filename="meshes/actuator_wrist_roll_left.stl"/></geometry></visual>
     <collision name="link_forearm_left_c0"><geometry><mesh filename="meshes/link_forearm_left_c0.stl"/></geometry></collision>
@@ -361,7 +346,7 @@
     <collision name="actuator_wrist_roll_left_hull"><geometry><mesh filename="meshes/actuator_wrist_roll_left_hull.stl"/></geometry></collision>
   </link>
   <link name="palm_left">
-    <inertial><origin xyz="0.00428445 -4.4298e-05 -0.05721" rpy="0 0 0"/><mass value="0.1164"/><inertia ixx="6.69231e-05" ixy="5.31357e-21" ixz="-6.96548e-06" iyy="0.000114564" iyz="6.53219e-18" izz="6.56464e-05"/></inertial>
+    <inertial><origin xyz="0.00428445 2.88671e-05 -0.05721" rpy="0 0 0"/><mass value="0.1164"/><inertia ixx="6.69231e-05" ixy="3.92446e-20" ixz="-6.96548e-06" iyy="0.000114564" iyz="-3.18703e-18" izz="6.56464e-05"/></inertial>
     <visual name="palm_left"><geometry><mesh filename="meshes/palm_left.stl"/></geometry></visual>
     <visual name="actuator_finger_index_mcp_left"><geometry><mesh filename="meshes/actuator_finger_index_mcp_left.stl"/></geometry></visual>
     <visual name="actuator_finger_middle_mcp_left"><geometry><mesh filename="meshes/actuator_finger_middle_mcp_left.stl"/></geometry></visual>
@@ -389,82 +374,82 @@
     <collision name="actuator_thumb_mcp_left_hull"><geometry><mesh filename="meshes/actuator_thumb_mcp_left_hull.stl"/></geometry></collision>
   </link>
   <link name="finger_index_proximal_left">
-    <inertial><origin xyz="-2.5e-05 -0.00471955 -0.0100622" rpy="0 0 0"/><mass value="0.005"/><inertia ixx="6.13608e-07" ixy="8.36721e-21" ixz="8.36721e-21" iyy="5.45213e-07" iyz="-1.57004e-07" izz="2.81729e-07"/></inertial>
+    <inertial><origin xyz="-2.5e-05 -0.00464638 -0.0100622" rpy="0 0 0"/><mass value="0.005"/><inertia ixx="6.13608e-07" ixy="8.36721e-21" ixz="-8.36721e-21" iyy="5.45213e-07" iyz="-1.57004e-07" izz="2.81729e-07"/></inertial>
     <visual name="finger_index_proximal_left"><geometry><mesh filename="meshes/finger_index_proximal_left.stl"/></geometry></visual>
     <collision name="finger_index_proximal_left_hull"><geometry><mesh filename="meshes/finger_index_proximal_left_hull.stl"/></geometry></collision>
   </link>
   <link name="finger_index_middle_left">
-    <inertial><origin xyz="-2.5e-05 -0.00289362 -0.00199925" rpy="0 0 0"/><mass value="0.003"/><inertia ixx="1.61194e-07" ixy="2.20671e-21" ixz="0" iyy="1.37182e-07" iyz="-2.0371e-08" izz="1.52011e-07"/></inertial>
+    <inertial><origin xyz="-2.5e-05 -0.00292045 -0.00199925" rpy="0 0 0"/><mass value="0.003"/><inertia ixx="1.61194e-07" ixy="-4.41342e-21" ixz="0" iyy="1.37182e-07" iyz="-2.0371e-08" izz="1.52011e-07"/></inertial>
     <visual name="finger_index_middle_left"><geometry><mesh filename="meshes/finger_index_middle_left.stl"/></geometry></visual>
     <collision name="finger_index_middle_left_hull"><geometry><mesh filename="meshes/finger_index_middle_left_hull.stl"/></geometry></collision>
   </link>
   <link name="finger_index_distal_left">
-    <inertial><origin xyz="-2.5e-05 -0.00873762 -0.0022974" rpy="0 0 0"/><mass value="0.004"/><inertia ixx="4.00178e-07" ixy="3.80861e-21" ixz="-7.61722e-21" iyy="1.78446e-07" iyz="-6.17632e-08" izz="3.92399e-07"/></inertial>
+    <inertial><origin xyz="-2.5e-05 -0.00866446 -0.0022974" rpy="0 0 0"/><mass value="0.004"/><inertia ixx="4.00178e-07" ixy="-3.80861e-21" ixz="-7.61722e-21" iyy="1.78446e-07" iyz="-6.17632e-08" izz="3.92399e-07"/></inertial>
     <visual name="finger_index_distal_left"><geometry><mesh filename="meshes/finger_index_distal_left.stl"/></geometry></visual>
     <collision name="finger_index_distal_left_hull"><geometry><mesh filename="meshes/finger_index_distal_left_hull.stl"/></geometry></collision>
   </link>
   <link name="finger_middle_proximal_left">
-    <inertial><origin xyz="-2.5e-05 -0.00535501 -0.0114249" rpy="0 0 0"/><mass value="0.006"/><inertia ixx="8.4567e-07" ixy="2.31086e-21" ixz="0" iyy="7.43772e-07" iyz="-2.29933e-07" izz="3.57898e-07"/></inertial>
+    <inertial><origin xyz="-2.5e-05 -0.00528185 -0.0114249" rpy="0 0 0"/><mass value="0.006"/><inertia ixx="8.4567e-07" ixy="2.31086e-21" ixz="0" iyy="7.43772e-07" iyz="-2.29933e-07" izz="3.57898e-07"/></inertial>
     <visual name="finger_middle_proximal_left"><geometry><mesh filename="meshes/finger_middle_proximal_left.stl"/></geometry></visual>
     <collision name="finger_middle_proximal_left_hull"><geometry><mesh filename="meshes/finger_middle_proximal_left_hull.stl"/></geometry></collision>
   </link>
   <link name="finger_middle_middle_left">
-    <inertial><origin xyz="-2.5e-05 -0.00409889 -0.00288463" rpy="0 0 0"/><mass value="0.003"/><inertia ixx="1.93836e-07" ixy="9.58069e-22" ixz="1.91614e-21" iyy="1.4815e-07" iyz="-3.50791e-08" izz="1.73686e-07"/></inertial>
+    <inertial><origin xyz="-2.5e-05 -0.00412573 -0.00288463" rpy="0 0 0"/><mass value="0.003"/><inertia ixx="1.93836e-07" ixy="0" ixz="1.91614e-21" iyy="1.4815e-07" iyz="-3.50791e-08" izz="1.73686e-07"/></inertial>
     <visual name="finger_middle_middle_left"><geometry><mesh filename="meshes/finger_middle_middle_left.stl"/></geometry></visual>
     <collision name="finger_middle_middle_left_hull"><geometry><mesh filename="meshes/finger_middle_middle_left_hull.stl"/></geometry></collision>
   </link>
   <link name="finger_middle_distal_left">
-    <inertial><origin xyz="-2.5e-05 -0.0091459 -0.00246647" rpy="0 0 0"/><mass value="0.005"/><inertia ixx="5.26482e-07" ixy="0" ixz="0" iyy="2.25117e-07" iyz="-8.3595e-08" izz="5.14698e-07"/></inertial>
+    <inertial><origin xyz="-2.5e-05 -0.00917273 -0.00246647" rpy="0 0 0"/><mass value="0.005"/><inertia ixx="5.26482e-07" ixy="-1.15249e-21" ixz="0" iyy="2.25117e-07" iyz="-8.3595e-08" izz="5.14698e-07"/></inertial>
     <visual name="finger_middle_distal_left"><geometry><mesh filename="meshes/finger_middle_distal_left.stl"/></geometry></visual>
     <collision name="finger_middle_distal_left_hull"><geometry><mesh filename="meshes/finger_middle_distal_left_hull.stl"/></geometry></collision>
   </link>
   <link name="finger_ring_proximal_left">
-    <inertial><origin xyz="-2.5e-05 -0.00471955 -0.0100622" rpy="0 0 0"/><mass value="0.005"/><inertia ixx="6.13608e-07" ixy="-4.18361e-21" ixz="-4.18361e-21" iyy="5.45213e-07" iyz="-1.57004e-07" izz="2.81729e-07"/></inertial>
+    <inertial><origin xyz="-2.5e-05 -0.00464638 -0.0100622" rpy="0 0 0"/><mass value="0.005"/><inertia ixx="6.13608e-07" ixy="0" ixz="4.18361e-21" iyy="5.45213e-07" iyz="-1.57004e-07" izz="2.81729e-07"/></inertial>
     <visual name="finger_ring_proximal_left"><geometry><mesh filename="meshes/finger_ring_proximal_left.stl"/></geometry></visual>
     <collision name="finger_ring_proximal_left_hull"><geometry><mesh filename="meshes/finger_ring_proximal_left_hull.stl"/></geometry></collision>
   </link>
   <link name="finger_ring_middle_left">
-    <inertial><origin xyz="-2.5e-05 -0.00330637 -0.00228826" rpy="0 0 0"/><mass value="0.003"/><inertia ixx="1.71597e-07" ixy="0" ixz="-4.20106e-21" iyy="1.40689e-07" iyz="-2.50295e-08" izz="1.58909e-07"/></inertial>
+    <inertial><origin xyz="-2.5e-05 -0.00333321 -0.00228826" rpy="0 0 0"/><mass value="0.003"/><inertia ixx="1.71597e-07" ixy="1.05027e-21" ixz="2.10053e-21" iyy="1.40689e-07" iyz="-2.50295e-08" izz="1.58909e-07"/></inertial>
     <visual name="finger_ring_middle_left"><geometry><mesh filename="meshes/finger_ring_middle_left.stl"/></geometry></visual>
     <collision name="finger_ring_middle_left_hull"><geometry><mesh filename="meshes/finger_ring_middle_left_hull.stl"/></geometry></collision>
   </link>
   <link name="finger_ring_distal_left">
-    <inertial><origin xyz="-2.5e-05 -0.00865677 -0.00237098" rpy="0 0 0"/><mass value="0.004"/><inertia ixx="4.00178e-07" ixy="3.80861e-21" ixz="9.52152e-21" iyy="1.78446e-07" iyz="-6.17632e-08" izz="3.92399e-07"/></inertial>
+    <inertial><origin xyz="-2.5e-05 -0.00868361 -0.00237098" rpy="0 0 0"/><mass value="0.004"/><inertia ixx="4.00178e-07" ixy="0" ixz="1.9043e-21" iyy="1.78446e-07" iyz="-6.17632e-08" izz="3.92399e-07"/></inertial>
     <visual name="finger_ring_distal_left"><geometry><mesh filename="meshes/finger_ring_distal_left.stl"/></geometry></visual>
     <collision name="finger_ring_distal_left_hull"><geometry><mesh filename="meshes/finger_ring_distal_left_hull.stl"/></geometry></collision>
   </link>
   <link name="finger_little_proximal_left">
-    <inertial><origin xyz="-2.5e-05 -0.00340661 -0.00724657" rpy="0 0 0"/><mass value="0.003"/><inertia ixx="2.32218e-07" ixy="-1.26721e-20" ixz="-1.68961e-20" iyy="2.0985e-07" iyz="-5.33195e-08" izz="1.20369e-07"/></inertial>
+    <inertial><origin xyz="-2.5e-05 -0.00333344 -0.00724657" rpy="0 0 0"/><mass value="0.003"/><inertia ixx="2.32218e-07" ixy="-8.44806e-21" ixz="-1.68961e-20" iyy="2.0985e-07" iyz="-5.33195e-08" izz="1.20369e-07"/></inertial>
     <visual name="finger_little_proximal_left"><geometry><mesh filename="meshes/finger_little_proximal_left.stl"/></geometry></visual>
     <collision name="finger_little_proximal_left_hull"><geometry><mesh filename="meshes/finger_little_proximal_left_hull.stl"/></geometry></collision>
   </link>
   <link name="finger_little_middle_left">
-    <inertial><origin xyz="-2.5e-05 -0.00200914 -0.00141613" rpy="0 0 0"/><mass value="0.002"/><inertia ixx="7.47614e-08" ixy="-2.37615e-21" ixz="0" iyy="6.74752e-08" iyz="-7.06702e-09" izz="7.26195e-08"/></inertial>
+    <inertial><origin xyz="-2.5e-05 -0.00203597 -0.00141613" rpy="0 0 0"/><mass value="0.002"/><inertia ixx="7.47614e-08" ixy="-2.37615e-21" ixz="0" iyy="6.74752e-08" iyz="-7.06702e-09" izz="7.26195e-08"/></inertial>
     <visual name="finger_little_middle_left"><geometry><mesh filename="meshes/finger_little_middle_left.stl"/></geometry></visual>
     <collision name="finger_little_middle_left_hull"><geometry><mesh filename="meshes/finger_little_middle_left_hull.stl"/></geometry></collision>
   </link>
   <link name="finger_little_distal_left">
-    <inertial><origin xyz="-2.5e-05 -0.00771414 -0.00209382" rpy="0 0 0"/><mass value="0.003"/><inertia ixx="2.33198e-07" ixy="6.33657e-21" ixz="8.44876e-21" iyy="1.02735e-07" iyz="-3.62944e-08" izz="2.28463e-07"/></inertial>
+    <inertial><origin xyz="-2.5e-05 -0.00774098 -0.00209382" rpy="0 0 0"/><mass value="0.003"/><inertia ixx="2.33198e-07" ixy="0" ixz="-8.44876e-21" iyy="1.02735e-07" iyz="-3.62944e-08" izz="2.28463e-07"/></inertial>
     <visual name="finger_little_distal_left"><geometry><mesh filename="meshes/finger_little_distal_left.stl"/></geometry></visual>
     <collision name="finger_little_distal_left_hull"><geometry><mesh filename="meshes/finger_little_distal_left_hull.stl"/></geometry></collision>
   </link>
   <link name="finger_thumb_metacarpal_left">
-    <inertial><origin xyz="0.00349918 -0.00295949 -3.6078e-05" rpy="0 0 0"/><mass value="0.003"/><inertia ixx="1.49707e-07" ixy="3.13697e-08" ixz="0" iyy="1.6077e-07" iyz="-1.28263e-19" izz="1.82477e-07"/></inertial>
+    <inertial><origin xyz="0.00349918 -0.00288632 -3.6078e-05" rpy="0 0 0"/><mass value="0.003"/><inertia ixx="1.49707e-07" ixy="3.13697e-08" ixz="-1.60328e-20" iyy="1.6077e-07" iyz="-6.41313e-20" izz="1.82477e-07"/></inertial>
     <visual name="finger_thumb_metacarpal_left"><geometry><mesh filename="meshes/finger_thumb_metacarpal_left.stl"/></geometry></visual>
     <collision name="finger_thumb_metacarpal_left_hull"><geometry><mesh filename="meshes/finger_thumb_metacarpal_left_hull.stl"/></geometry></collision>
   </link>
   <link name="finger_thumb_proximal_left">
-    <inertial><origin xyz="-0.00201495 -0.00238685 -0.00854652" rpy="0 0 0"/><mass value="0.005"/><inertia ixx="4.91352e-07" ixy="-1.46699e-08" ixz="-6.22272e-08" iyy="4.86178e-07" iyz="-7.41594e-08" izz="2.43126e-07"/></inertial>
+    <inertial><origin xyz="-0.00201495 -0.00241368 -0.00854652" rpy="0 0 0"/><mass value="0.005"/><inertia ixx="4.91352e-07" ixy="-1.46699e-08" ixz="-6.22272e-08" iyy="4.86178e-07" iyz="-7.41594e-08" izz="2.43126e-07"/></inertial>
     <visual name="finger_thumb_proximal_left"><geometry><mesh filename="meshes/finger_thumb_proximal_left.stl"/></geometry></visual>
     <collision name="finger_thumb_proximal_left_hull"><geometry><mesh filename="meshes/finger_thumb_proximal_left_hull.stl"/></geometry></collision>
   </link>
   <link name="finger_thumb_distal_left">
-    <inertial><origin xyz="-0.00497595 -0.00595378 -0.0110442" rpy="0 0 0"/><mass value="0.006"/><inertia ixx="8.30359e-07" ixy="-1.057e-07" ixz="-2.06388e-07" iyy="7.93084e-07" iyz="-2.45964e-07" izz="4.70662e-07"/></inertial>
+    <inertial><origin xyz="-0.00497595 -0.00598061 -0.0110442" rpy="0 0 0"/><mass value="0.006"/><inertia ixx="8.30359e-07" ixy="-1.057e-07" ixz="-2.06388e-07" iyy="7.93084e-07" iyz="-2.45964e-07" izz="4.70662e-07"/></inertial>
     <visual name="finger_thumb_distal_left"><geometry><mesh filename="meshes/finger_thumb_distal_left.stl"/></geometry></visual>
     <collision name="finger_thumb_distal_left_hull"><geometry><mesh filename="meshes/finger_thumb_distal_left_hull.stl"/></geometry></collision>
   </link>
   <link name="shoulder_bracket_right">
-    <inertial><origin xyz="2.5e-05 -0.0018668 -0.0844101" rpy="0 0 0"/><mass value="0.892"/><inertia ixx="0.00100995" ixy="6.55622e-20" ixz="-2.96212e-19" iyy="0.000950065" iyz="0.000107183" izz="0.000741929"/></inertial>
+    <inertial><origin xyz="2.5e-05 -0.00172182 -0.100737" rpy="0 0 0"/><mass value="1.489"/><inertia ixx="0.00226403" ixy="-1.56773e-20" ixz="-4.77713e-19" iyy="0.00206838" iyz="0.000199439" izz="0.00164293"/></inertial>
     <visual name="shoulder_bracket_right"><geometry><mesh filename="meshes/shoulder_bracket_right.stl"/></geometry></visual>
     <visual name="actuator_shoulder_roll_right"><geometry><mesh filename="meshes/actuator_shoulder_roll_right.stl"/></geometry></visual>
     <collision name="shoulder_bracket_right_c0"><geometry><mesh filename="meshes/shoulder_bracket_right_c0.stl"/></geometry></collision>
@@ -476,7 +461,7 @@
     <collision name="actuator_shoulder_roll_right_hull"><geometry><mesh filename="meshes/actuator_shoulder_roll_right_hull.stl"/></geometry></collision>
   </link>
   <link name="link_upper_right">
-    <inertial><origin xyz="2.5e-05 4.4298e-05 -0.0984107" rpy="0 0 0"/><mass value="0.569"/><inertia ixx="0.00126001" ixy="4.81865e-20" ixz="-1.53487e-18" iyy="0.00136536" iyz="5.52215e-19" izz="0.000387524"/></inertial>
+    <inertial><origin xyz="2.5e-05 -2.88671e-05 -0.0780204" rpy="0 0 0"/><mass value="0.488"/><inertia ixx="0.00093086" ixy="-2.2835e-19" ixz="1.02106e-17" iyy="0.00104585" iyz="-7.78469e-18" izz="0.000387134"/></inertial>
     <visual name="link_upper_right"><geometry><mesh filename="meshes/link_upper_right.stl"/></geometry></visual>
     <visual name="actuator_shoulder_yaw_right"><geometry><mesh filename="meshes/actuator_shoulder_yaw_right.stl"/></geometry></visual>
     <collision name="link_upper_right_c0"><geometry><mesh filename="meshes/link_upper_right_c0.stl"/></geometry></collision>
@@ -484,12 +469,10 @@
     <collision name="link_upper_right_c2"><geometry><mesh filename="meshes/link_upper_right_c2.stl"/></geometry></collision>
     <collision name="link_upper_right_c3"><geometry><mesh filename="meshes/link_upper_right_c3.stl"/></geometry></collision>
     <collision name="link_upper_right_c4"><geometry><mesh filename="meshes/link_upper_right_c4.stl"/></geometry></collision>
-    <collision name="link_upper_right_c5"><geometry><mesh filename="meshes/link_upper_right_c5.stl"/></geometry></collision>
-    <collision name="link_upper_right_c6"><geometry><mesh filename="meshes/link_upper_right_c6.stl"/></geometry></collision>
     <collision name="actuator_shoulder_yaw_right_hull"><geometry><mesh filename="meshes/actuator_shoulder_yaw_right_hull.stl"/></geometry></collision>
   </link>
   <link name="elbow_bracket_right">
-    <inertial><origin xyz="2.5e-05 4.4298e-05 -0.0414107" rpy="0 0 0"/><mass value="0.404"/><inertia ixx="0.000227675" ixy="9.13137e-20" ixz="-9.49357e-20" iyy="0.000189636" iyz="-2.06519e-18" izz="0.000208545"/></inertial>
+    <inertial><origin xyz="2.5e-05 -2.88671e-05 -0.0540066" rpy="0 0 0"/><mass value="0.892"/><inertia ixx="0.000766597" ixy="-1.75571e-19" ixz="2.50832e-19" iyy="0.0008196" iyz="3.36265e-19" izz="0.000723478"/></inertial>
     <visual name="elbow_bracket_right"><geometry><mesh filename="meshes/elbow_bracket_right.stl"/></geometry></visual>
     <visual name="actuator_elbow_right"><geometry><mesh filename="meshes/actuator_elbow_right.stl"/></geometry></visual>
     <collision name="elbow_bracket_right_c0"><geometry><mesh filename="meshes/elbow_bracket_right_c0.stl"/></geometry></collision>
@@ -501,11 +484,10 @@
     <collision name="elbow_bracket_right_c6"><geometry><mesh filename="meshes/elbow_bracket_right_c6.stl"/></geometry></collision>
     <collision name="elbow_bracket_right_c7"><geometry><mesh filename="meshes/elbow_bracket_right_c7.stl"/></geometry></collision>
     <collision name="elbow_bracket_right_c8"><geometry><mesh filename="meshes/elbow_bracket_right_c8.stl"/></geometry></collision>
-    <collision name="elbow_bracket_right_c9"><geometry><mesh filename="meshes/elbow_bracket_right_c9.stl"/></geometry></collision>
     <collision name="actuator_elbow_right_hull"><geometry><mesh filename="meshes/actuator_elbow_right_hull.stl"/></geometry></collision>
   </link>
   <link name="link_forearm_right">
-    <inertial><origin xyz="2.5e-05 4.4298e-05 -0.102986" rpy="0 0 0"/><mass value="0.2675"/><inertia ixx="0.000858539" ixy="4.17528e-20" ixz="2.46569e-20" iyy="0.000760147" iyz="-8.79537e-18" izz="0.000167385"/></inertial>
+    <inertial><origin xyz="2.5e-05 -2.88671e-05 -0.0945456" rpy="0 0 0"/><mass value="0.3025"/><inertia ixx="0.00119607" ixy="7.36691e-21" ixz="-1.11297e-19" iyy="0.00105454" iyz="-3.44216e-17" izz="0.00025248"/></inertial>
     <visual name="link_forearm_right"><geometry><mesh filename="meshes/link_forearm_right.stl"/></geometry></visual>
     <visual name="actuator_wrist_roll_right"><geometry><mesh filename="meshes/actuator_wrist_roll_right.stl"/></geometry></visual>
     <collision name="link_forearm_right_c0"><geometry><mesh filename="meshes/link_forearm_right_c0.stl"/></geometry></collision>
@@ -516,7 +498,7 @@
     <collision name="actuator_wrist_roll_right_hull"><geometry><mesh filename="meshes/actuator_wrist_roll_right_hull.stl"/></geometry></collision>
   </link>
   <link name="palm_right">
-    <inertial><origin xyz="0.00428445 4.4298e-05 -0.05721" rpy="0 0 0"/><mass value="0.1164"/><inertia ixx="6.69231e-05" ixy="-7.51159e-20" ixz="-6.96548e-06" iyy="0.000114564" iyz="-5.88138e-18" izz="6.56464e-05"/></inertial>
+    <inertial><origin xyz="0.00428445 -2.88671e-05 -0.05721" rpy="0 0 0"/><mass value="0.1164"/><inertia ixx="6.69231e-05" ixy="-8.10709e-20" ixz="-6.96548e-06" iyy="0.000114564" iyz="-2.11658e-18" izz="6.56464e-05"/></inertial>
     <visual name="palm_right"><geometry><mesh filename="meshes/palm_right.stl"/></geometry></visual>
     <visual name="actuator_finger_index_mcp_right"><geometry><mesh filename="meshes/actuator_finger_index_mcp_right.stl"/></geometry></visual>
     <visual name="actuator_finger_middle_mcp_right"><geometry><mesh filename="meshes/actuator_finger_middle_mcp_right.stl"/></geometry></visual>
@@ -544,77 +526,77 @@
     <collision name="actuator_thumb_mcp_right_hull"><geometry><mesh filename="meshes/actuator_thumb_mcp_right_hull.stl"/></geometry></collision>
   </link>
   <link name="finger_index_proximal_right">
-    <inertial><origin xyz="-2.5e-05 0.00471955 -0.0100622" rpy="0 0 0"/><mass value="0.005"/><inertia ixx="6.13608e-07" ixy="-1.25508e-20" ixz="1.67344e-20" iyy="5.45213e-07" iyz="1.57004e-07" izz="2.81729e-07"/></inertial>
+    <inertial><origin xyz="-2.5e-05 0.00464638 -0.0100622" rpy="0 0 0"/><mass value="0.005"/><inertia ixx="6.13608e-07" ixy="-4.18361e-21" ixz="0" iyy="5.45213e-07" iyz="1.57004e-07" izz="2.81729e-07"/></inertial>
     <visual name="finger_index_proximal_right"><geometry><mesh filename="meshes/finger_index_proximal_right.stl"/></geometry></visual>
     <collision name="finger_index_proximal_right_hull"><geometry><mesh filename="meshes/finger_index_proximal_right_hull.stl"/></geometry></collision>
   </link>
   <link name="finger_index_middle_right">
-    <inertial><origin xyz="-2.5e-05 0.00289362 -0.00199925" rpy="0 0 0"/><mass value="0.003"/><inertia ixx="1.61194e-07" ixy="0" ixz="-4.41342e-21" iyy="1.37182e-07" iyz="2.0371e-08" izz="1.52011e-07"/></inertial>
+    <inertial><origin xyz="-2.5e-05 0.00292045 -0.00199925" rpy="0 0 0"/><mass value="0.003"/><inertia ixx="1.61194e-07" ixy="2.20671e-21" ixz="0" iyy="1.37182e-07" iyz="2.0371e-08" izz="1.52011e-07"/></inertial>
     <visual name="finger_index_middle_right"><geometry><mesh filename="meshes/finger_index_middle_right.stl"/></geometry></visual>
     <collision name="finger_index_middle_right_hull"><geometry><mesh filename="meshes/finger_index_middle_right_hull.stl"/></geometry></collision>
   </link>
   <link name="finger_index_distal_right">
-    <inertial><origin xyz="-2.5e-05 0.00873762 -0.0022974" rpy="0 0 0"/><mass value="0.004"/><inertia ixx="4.00178e-07" ixy="3.80861e-21" ixz="0" iyy="1.78446e-07" iyz="6.17632e-08" izz="3.92399e-07"/></inertial>
+    <inertial><origin xyz="-2.5e-05 0.00866446 -0.0022974" rpy="0 0 0"/><mass value="0.004"/><inertia ixx="4.00178e-07" ixy="0" ixz="-1.52344e-20" iyy="1.78446e-07" iyz="6.17632e-08" izz="3.92399e-07"/></inertial>
     <visual name="finger_index_distal_right"><geometry><mesh filename="meshes/finger_index_distal_right.stl"/></geometry></visual>
     <collision name="finger_index_distal_right_hull"><geometry><mesh filename="meshes/finger_index_distal_right_hull.stl"/></geometry></collision>
   </link>
   <link name="finger_middle_proximal_right">
-    <inertial><origin xyz="-2.5e-05 0.00535501 -0.0114249" rpy="0 0 0"/><mass value="0.006"/><inertia ixx="8.4567e-07" ixy="4.62171e-21" ixz="-4.62171e-21" iyy="7.43772e-07" iyz="2.29933e-07" izz="3.57898e-07"/></inertial>
+    <inertial><origin xyz="-2.5e-05 0.00528185 -0.0114249" rpy="0 0 0"/><mass value="0.006"/><inertia ixx="8.4567e-07" ixy="2.31086e-21" ixz="0" iyy="7.43772e-07" iyz="2.29933e-07" izz="3.57898e-07"/></inertial>
     <visual name="finger_middle_proximal_right"><geometry><mesh filename="meshes/finger_middle_proximal_right.stl"/></geometry></visual>
     <collision name="finger_middle_proximal_right_hull"><geometry><mesh filename="meshes/finger_middle_proximal_right_hull.stl"/></geometry></collision>
   </link>
   <link name="finger_middle_middle_right">
-    <inertial><origin xyz="-2.5e-05 0.00409889 -0.00288463" rpy="0 0 0"/><mass value="0.003"/><inertia ixx="1.93836e-07" ixy="-1.91614e-21" ixz="3.83228e-21" iyy="1.4815e-07" iyz="3.50791e-08" izz="1.73686e-07"/></inertial>
+    <inertial><origin xyz="-2.5e-05 0.00412573 -0.00288463" rpy="0 0 0"/><mass value="0.003"/><inertia ixx="1.93836e-07" ixy="9.58069e-22" ixz="0" iyy="1.4815e-07" iyz="3.50791e-08" izz="1.73686e-07"/></inertial>
     <visual name="finger_middle_middle_right"><geometry><mesh filename="meshes/finger_middle_middle_right.stl"/></geometry></visual>
     <collision name="finger_middle_middle_right_hull"><geometry><mesh filename="meshes/finger_middle_middle_right_hull.stl"/></geometry></collision>
   </link>
   <link name="finger_middle_distal_right">
-    <inertial><origin xyz="-2.5e-05 0.0091459 -0.00246647" rpy="0 0 0"/><mass value="0.005"/><inertia ixx="5.26482e-07" ixy="-1.15249e-21" ixz="0" iyy="2.25117e-07" iyz="8.3595e-08" izz="5.14698e-07"/></inertial>
+    <inertial><origin xyz="-2.5e-05 0.00917273 -0.00246647" rpy="0 0 0"/><mass value="0.005"/><inertia ixx="5.26482e-07" ixy="-4.60994e-21" ixz="4.60994e-21" iyy="2.25117e-07" iyz="8.3595e-08" izz="5.14698e-07"/></inertial>
     <visual name="finger_middle_distal_right"><geometry><mesh filename="meshes/finger_middle_distal_right.stl"/></geometry></visual>
     <collision name="finger_middle_distal_right_hull"><geometry><mesh filename="meshes/finger_middle_distal_right_hull.stl"/></geometry></collision>
   </link>
   <link name="finger_ring_proximal_right">
-    <inertial><origin xyz="-2.5e-05 0.00471955 -0.0100622" rpy="0 0 0"/><mass value="0.005"/><inertia ixx="6.13608e-07" ixy="0" ixz="0" iyy="5.45213e-07" iyz="1.57004e-07" izz="2.81729e-07"/></inertial>
+    <inertial><origin xyz="-2.5e-05 0.00464638 -0.0100622" rpy="0 0 0"/><mass value="0.005"/><inertia ixx="6.13608e-07" ixy="-2.0918e-21" ixz="4.18361e-21" iyy="5.45213e-07" iyz="1.57004e-07" izz="2.81729e-07"/></inertial>
     <visual name="finger_ring_proximal_right"><geometry><mesh filename="meshes/finger_ring_proximal_right.stl"/></geometry></visual>
     <collision name="finger_ring_proximal_right_hull"><geometry><mesh filename="meshes/finger_ring_proximal_right_hull.stl"/></geometry></collision>
   </link>
   <link name="finger_ring_middle_right">
-    <inertial><origin xyz="-2.5e-05 0.00330637 -0.00228826" rpy="0 0 0"/><mass value="0.003"/><inertia ixx="1.71597e-07" ixy="1.05027e-21" ixz="4.20106e-21" iyy="1.40689e-07" iyz="2.50295e-08" izz="1.58909e-07"/></inertial>
+    <inertial><origin xyz="-2.5e-05 0.00333321 -0.00228826" rpy="0 0 0"/><mass value="0.003"/><inertia ixx="1.71597e-07" ixy="1.05027e-21" ixz="4.20106e-21" iyy="1.40689e-07" iyz="2.50295e-08" izz="1.58909e-07"/></inertial>
     <visual name="finger_ring_middle_right"><geometry><mesh filename="meshes/finger_ring_middle_right.stl"/></geometry></visual>
     <collision name="finger_ring_middle_right_hull"><geometry><mesh filename="meshes/finger_ring_middle_right_hull.stl"/></geometry></collision>
   </link>
   <link name="finger_ring_distal_right">
-    <inertial><origin xyz="-2.5e-05 0.00865677 -0.00237098" rpy="0 0 0"/><mass value="0.004"/><inertia ixx="4.00178e-07" ixy="0" ixz="0" iyy="1.78446e-07" iyz="6.17632e-08" izz="3.92399e-07"/></inertial>
+    <inertial><origin xyz="-2.5e-05 0.00868361 -0.00237098" rpy="0 0 0"/><mass value="0.004"/><inertia ixx="4.00178e-07" ixy="0" ixz="0" iyy="1.78446e-07" iyz="6.17632e-08" izz="3.92399e-07"/></inertial>
     <visual name="finger_ring_distal_right"><geometry><mesh filename="meshes/finger_ring_distal_right.stl"/></geometry></visual>
     <collision name="finger_ring_distal_right_hull"><geometry><mesh filename="meshes/finger_ring_distal_right_hull.stl"/></geometry></collision>
   </link>
   <link name="finger_little_proximal_right">
-    <inertial><origin xyz="-2.5e-05 0.00340661 -0.00724657" rpy="0 0 0"/><mass value="0.003"/><inertia ixx="2.32218e-07" ixy="-4.22403e-21" ixz="1.68961e-20" iyy="2.0985e-07" iyz="5.33195e-08" izz="1.20369e-07"/></inertial>
+    <inertial><origin xyz="-2.5e-05 0.00333344 -0.00724657" rpy="0 0 0"/><mass value="0.003"/><inertia ixx="2.32218e-07" ixy="-8.44806e-21" ixz="1.68961e-20" iyy="2.0985e-07" iyz="5.33195e-08" izz="1.20369e-07"/></inertial>
     <visual name="finger_little_proximal_right"><geometry><mesh filename="meshes/finger_little_proximal_right.stl"/></geometry></visual>
     <collision name="finger_little_proximal_right_hull"><geometry><mesh filename="meshes/finger_little_proximal_right_hull.stl"/></geometry></collision>
   </link>
   <link name="finger_little_middle_right">
-    <inertial><origin xyz="-2.5e-05 0.00200914 -0.00141613" rpy="0 0 0"/><mass value="0.002"/><inertia ixx="7.47614e-08" ixy="0" ixz="-9.50461e-21" iyy="6.74752e-08" iyz="7.06702e-09" izz="7.26195e-08"/></inertial>
+    <inertial><origin xyz="-2.5e-05 0.00203597 -0.00141613" rpy="0 0 0"/><mass value="0.002"/><inertia ixx="7.47614e-08" ixy="-4.7523e-21" ixz="9.50461e-21" iyy="6.74752e-08" iyz="7.06702e-09" izz="7.26195e-08"/></inertial>
     <visual name="finger_little_middle_right"><geometry><mesh filename="meshes/finger_little_middle_right.stl"/></geometry></visual>
     <collision name="finger_little_middle_right_hull"><geometry><mesh filename="meshes/finger_little_middle_right_hull.stl"/></geometry></collision>
   </link>
   <link name="finger_little_distal_right">
-    <inertial><origin xyz="-2.5e-05 0.00771414 -0.00209382" rpy="0 0 0"/><mass value="0.003"/><inertia ixx="2.33198e-07" ixy="-2.11219e-21" ixz="8.44876e-21" iyy="1.02735e-07" iyz="3.62944e-08" izz="2.28463e-07"/></inertial>
+    <inertial><origin xyz="-2.5e-05 0.00774098 -0.00209382" rpy="0 0 0"/><mass value="0.003"/><inertia ixx="2.33198e-07" ixy="4.22438e-21" ixz="-8.44876e-21" iyy="1.02735e-07" iyz="3.62944e-08" izz="2.28463e-07"/></inertial>
     <visual name="finger_little_distal_right"><geometry><mesh filename="meshes/finger_little_distal_right.stl"/></geometry></visual>
     <collision name="finger_little_distal_right_hull"><geometry><mesh filename="meshes/finger_little_distal_right_hull.stl"/></geometry></collision>
   </link>
   <link name="finger_thumb_metacarpal_right">
-    <inertial><origin xyz="0.00349918 0.00295949 -3.6078e-05" rpy="0 0 0"/><mass value="0.003"/><inertia ixx="1.49707e-07" ixy="-3.13697e-08" ixz="0" iyy="1.6077e-07" iyz="0" izz="1.82477e-07"/></inertial>
+    <inertial><origin xyz="0.00349918 0.00288632 -3.6078e-05" rpy="0 0 0"/><mass value="0.003"/><inertia ixx="1.49707e-07" ixy="-3.13697e-08" ixz="0" iyy="1.6077e-07" iyz="-6.41313e-20" izz="1.82477e-07"/></inertial>
     <visual name="finger_thumb_metacarpal_right"><geometry><mesh filename="meshes/finger_thumb_metacarpal_right.stl"/></geometry></visual>
     <collision name="finger_thumb_metacarpal_right_hull"><geometry><mesh filename="meshes/finger_thumb_metacarpal_right_hull.stl"/></geometry></collision>
   </link>
   <link name="finger_thumb_proximal_right">
-    <inertial><origin xyz="-0.00201495 0.00238685 -0.00854652" rpy="0 0 0"/><mass value="0.005"/><inertia ixx="4.91352e-07" ixy="1.46699e-08" ixz="-6.22272e-08" iyy="4.86178e-07" iyz="7.41594e-08" izz="2.43126e-07"/></inertial>
+    <inertial><origin xyz="-0.00201495 0.00241368 -0.00854652" rpy="0 0 0"/><mass value="0.005"/><inertia ixx="4.91352e-07" ixy="1.46699e-08" ixz="-6.22272e-08" iyy="4.86178e-07" iyz="7.41594e-08" izz="2.43126e-07"/></inertial>
     <visual name="finger_thumb_proximal_right"><geometry><mesh filename="meshes/finger_thumb_proximal_right.stl"/></geometry></visual>
     <collision name="finger_thumb_proximal_right_hull"><geometry><mesh filename="meshes/finger_thumb_proximal_right_hull.stl"/></geometry></collision>
   </link>
   <link name="finger_thumb_distal_right">
-    <inertial><origin xyz="-0.00497595 0.00595378 -0.0110442" rpy="0 0 0"/><mass value="0.006"/><inertia ixx="8.30359e-07" ixy="1.057e-07" ixz="-2.06388e-07" iyy="7.93084e-07" iyz="2.45964e-07" izz="4.70662e-07"/></inertial>
+    <inertial><origin xyz="-0.00497595 0.00598061 -0.0110442" rpy="0 0 0"/><mass value="0.006"/><inertia ixx="8.30359e-07" ixy="1.057e-07" ixz="-2.06388e-07" iyy="7.93084e-07" iyz="2.45964e-07" izz="4.70662e-07"/></inertial>
     <visual name="finger_thumb_distal_right"><geometry><mesh filename="meshes/finger_thumb_distal_right.stl"/></geometry></visual>
     <collision name="finger_thumb_distal_right_hull"><geometry><mesh filename="meshes/finger_thumb_distal_right_hull.stl"/></geometry></collision>
   </link>
@@ -1176,20 +1158,20 @@
   <joint name="knee_left" type="revolute">
     <parent link="link_thigh_left"/><child link="link_shank_left"/>
     <origin xyz="0 0 -0.2" rpy="0 0 0"/><axis xyz="0 1 0"/>
-    <limit lower="0" upper="2.35619" effort="320" velocity="10.472"/>
-    <dynamics damping="1.52789"/>
+    <limit lower="0" upper="2.35619" effort="142" velocity="2.61799"/>
+    <dynamics damping="2.712"/>
   </joint>
   <joint name="ankle_pitch_left" type="revolute">
     <parent link="link_shank_left"/><child link="ankle_cross_left"/>
     <origin xyz="0 0 -0.331" rpy="0 0 0"/><axis xyz="0 1 0"/>
-    <limit lower="-0.698132" upper="0.698132" effort="159.411" velocity="8.29574"/>
-    <dynamics damping="0.9608"/>
+    <limit lower="-0.698132" upper="0.698132" effort="161.037" velocity="8.67692"/>
+    <dynamics damping="0.927964"/>
   </joint>
   <joint name="ankle_roll_left" type="revolute">
     <parent link="ankle_cross_left"/><child link="foot_left"/>
     <origin xyz="0 0 0" rpy="0 0 0"/><axis xyz="1 0 0"/>
-    <limit lower="-0.436332" upper="0.436332" effort="162.256" velocity="8.94695"/>
-    <dynamics damping="0.906769"/>
+    <limit lower="-0.436332" upper="0.436332" effort="157.919" velocity="9.67033"/>
+    <dynamics damping="0.816513"/>
   </joint>
   <joint name="hip_yaw_right" type="revolute">
     <parent link="pelvis"/><child link="hip_yaw_bracket_right"/>
@@ -1212,20 +1194,20 @@
   <joint name="knee_right" type="revolute">
     <parent link="link_thigh_right"/><child link="link_shank_right"/>
     <origin xyz="0 0 -0.2" rpy="0 0 0"/><axis xyz="0 1 0"/>
-    <limit lower="0" upper="2.35619" effort="320" velocity="10.472"/>
-    <dynamics damping="1.52789"/>
+    <limit lower="0" upper="2.35619" effort="142" velocity="2.61799"/>
+    <dynamics damping="2.712"/>
   </joint>
   <joint name="ankle_pitch_right" type="revolute">
     <parent link="link_shank_right"/><child link="ankle_cross_right"/>
     <origin xyz="0 0 -0.331" rpy="0 0 0"/><axis xyz="0 1 0"/>
-    <limit lower="-0.698132" upper="0.698132" effort="159.411" velocity="8.29574"/>
-    <dynamics damping="0.9608"/>
+    <limit lower="-0.698132" upper="0.698132" effort="161.037" velocity="8.67692"/>
+    <dynamics damping="0.927964"/>
   </joint>
   <joint name="ankle_roll_right" type="revolute">
     <parent link="ankle_cross_right"/><child link="foot_right"/>
     <origin xyz="0 0 0" rpy="0 0 0"/><axis xyz="1 0 0"/>
-    <limit lower="-0.436332" upper="0.436332" effort="162.256" velocity="8.94695"/>
-    <dynamics damping="0.906769"/>
+    <limit lower="-0.436332" upper="0.436332" effort="157.919" velocity="9.67033"/>
+    <dynamics damping="0.816513"/>
   </joint>
   <joint name="waist_yaw" type="revolute">
     <parent link="pelvis"/><child link="torso"/>
@@ -1235,27 +1217,27 @@
   </joint>
   <joint name="shoulder_pitch_left" type="revolute">
     <parent link="torso"/><child link="shoulder_bracket_left"/>
-    <origin xyz="0 0.2415 0.256" rpy="0 0 0"/><axis xyz="0 1 0"/>
-    <limit lower="-3.14159" upper="1.0472" effort="60" velocity="16.0221"/>
-    <dynamics damping="0.187241"/>
+    <origin xyz="0 0.247 0.256" rpy="0 0 0"/><axis xyz="0 1 0"/>
+    <limit lower="-3.14159" upper="1.0472" effort="105" velocity="13.2994"/>
+    <dynamics damping="0.394754"/>
   </joint>
   <joint name="shoulder_roll_left" type="revolute">
     <parent link="shoulder_bracket_left"/><child link="link_upper_left"/>
-    <origin xyz="0 0 -0.089" rpy="0 0 0"/><axis xyz="1 0 0"/>
-    <limit lower="0" upper="1.5708" effort="60" velocity="16.0221"/>
-    <dynamics damping="0.187241"/>
+    <origin xyz="0 0 -0.105" rpy="0 0 0"/><axis xyz="1 0 0"/>
+    <limit lower="0" upper="1.5708" effort="105" velocity="13.2994"/>
+    <dynamics damping="0.394754"/>
   </joint>
   <joint name="shoulder_yaw_left" type="revolute">
     <parent link="link_upper_left"/><child link="elbow_bracket_left"/>
-    <origin xyz="0 0 -0.1565" rpy="0 0 0"/><axis xyz="0 0 1"/>
+    <origin xyz="0 0 -0.128" rpy="0 0 0"/><axis xyz="0 0 1"/>
     <limit lower="-1.5708" upper="1.5708" effort="34" velocity="8.69174"/>
     <dynamics damping="0.195588"/>
   </joint>
   <joint name="elbow_left" type="revolute">
     <parent link="elbow_bracket_left"/><child link="link_forearm_left"/>
-    <origin xyz="0 0 -0.0445" rpy="0 0 0"/><axis xyz="0 1 0"/>
-    <limit lower="-2.0944" upper="0" effort="34" velocity="8.69174"/>
-    <dynamics damping="0.195588"/>
+    <origin xyz="0 0 -0.057" rpy="0 0 0"/><axis xyz="0 1 0"/>
+    <limit lower="-2.0944" upper="0" effort="60" velocity="16.0221"/>
+    <dynamics damping="0.187241"/>
   </joint>
   <joint name="wrist_roll_left" type="revolute">
     <parent link="link_forearm_left"/><child link="palm_left"/>
@@ -1271,14 +1253,14 @@
   </joint>
   <joint name="finger_index_pip_left" type="revolute">
     <parent link="finger_index_proximal_left"/><child link="finger_index_middle_left"/>
-    <origin xyz="0 -0.0161 -0.0345" rpy="0 0 0"/><axis xyz="-1 0 0"/>
+    <origin xyz="0 -0.016 -0.0345" rpy="0 0 0"/><axis xyz="-1 0 0"/>
     <limit lower="-0.523599" upper="1.0472" effort="0" velocity="0"/>
     <dynamics damping="0.01"/>
     <mimic joint="finger_index_mcp_left" multiplier="1" offset="0"/>
   </joint>
   <joint name="finger_index_dip_left" type="revolute">
     <parent link="finger_index_middle_left"/><child link="finger_index_distal_left"/>
-    <origin xyz="0 -0.0188 -0.0132" rpy="0 0 0"/><axis xyz="-1 0 0"/>
+    <origin xyz="0 -0.0189 -0.0132" rpy="0 0 0"/><axis xyz="-1 0 0"/>
     <limit lower="-0.349066" upper="1.0472" effort="0" velocity="0"/>
     <dynamics damping="0.01"/>
     <mimic joint="finger_index_mcp_left" multiplier="0.75" offset="0"/>
@@ -1291,7 +1273,7 @@
   </joint>
   <joint name="finger_middle_pip_left" type="revolute">
     <parent link="finger_middle_proximal_left"/><child link="finger_middle_middle_left"/>
-    <origin xyz="0 -0.0174 -0.0372" rpy="0 0 0"/><axis xyz="-1 0 0"/>
+    <origin xyz="0 -0.0173 -0.0372" rpy="0 0 0"/><axis xyz="-1 0 0"/>
     <limit lower="-0.523599" upper="1.0472" effort="0" velocity="0"/>
     <dynamics damping="0.01"/>
     <mimic joint="finger_middle_mcp_left" multiplier="1" offset="0"/>
@@ -1311,7 +1293,7 @@
   </joint>
   <joint name="finger_ring_pip_left" type="revolute">
     <parent link="finger_ring_proximal_left"/><child link="finger_ring_middle_left"/>
-    <origin xyz="0 -0.0161 -0.0345" rpy="0 0 0"/><axis xyz="-1 0 0"/>
+    <origin xyz="0 -0.016 -0.0345" rpy="0 0 0"/><axis xyz="-1 0 0"/>
     <limit lower="-0.523599" upper="1.0472" effort="0" velocity="0"/>
     <dynamics damping="0.01"/>
     <mimic joint="finger_ring_mcp_left" multiplier="1" offset="0"/>
@@ -1331,7 +1313,7 @@
   </joint>
   <joint name="finger_little_pip_left" type="revolute">
     <parent link="finger_little_proximal_left"/><child link="finger_little_middle_left"/>
-    <origin xyz="0 -0.0127 -0.0272" rpy="0 0 0"/><axis xyz="-1 0 0"/>
+    <origin xyz="0 -0.0126 -0.0272" rpy="0 0 0"/><axis xyz="-1 0 0"/>
     <limit lower="-0.523599" upper="1.0472" effort="0" velocity="0"/>
     <dynamics damping="0.01"/>
     <mimic joint="finger_little_mcp_left" multiplier="1" offset="0"/>
@@ -1351,7 +1333,7 @@
   </joint>
   <joint name="thumb_mcp_left" type="revolute">
     <parent link="finger_thumb_metacarpal_left"/><child link="finger_thumb_proximal_left"/>
-    <origin xyz="0.0192 -0.0161 0" rpy="0 0 0"/><axis xyz="-0.766 0.6428 0"/>
+    <origin xyz="0.0192 -0.016 0" rpy="0 0 0"/><axis xyz="-0.766 0.6428 0"/>
     <limit lower="-0.349066" upper="0.872665" effort="0" velocity="0"/>
     <dynamics damping="0.01"/>
   </joint>
@@ -1364,27 +1346,27 @@
   </joint>
   <joint name="shoulder_pitch_right" type="revolute">
     <parent link="torso"/><child link="shoulder_bracket_right"/>
-    <origin xyz="0 -0.2415 0.256" rpy="0 0 0"/><axis xyz="0 1 0"/>
-    <limit lower="-3.14159" upper="1.0472" effort="60" velocity="16.0221"/>
-    <dynamics damping="0.187241"/>
+    <origin xyz="0 -0.247 0.256" rpy="0 0 0"/><axis xyz="0 1 0"/>
+    <limit lower="-3.14159" upper="1.0472" effort="105" velocity="13.2994"/>
+    <dynamics damping="0.394754"/>
   </joint>
   <joint name="shoulder_roll_right" type="revolute">
     <parent link="shoulder_bracket_right"/><child link="link_upper_right"/>
-    <origin xyz="0 0 -0.089" rpy="0 0 0"/><axis xyz="1 0 0"/>
-    <limit lower="-1.5708" upper="0" effort="60" velocity="16.0221"/>
-    <dynamics damping="0.187241"/>
+    <origin xyz="0 0 -0.105" rpy="0 0 0"/><axis xyz="1 0 0"/>
+    <limit lower="-1.5708" upper="0" effort="105" velocity="13.2994"/>
+    <dynamics damping="0.394754"/>
   </joint>
   <joint name="shoulder_yaw_right" type="revolute">
     <parent link="link_upper_right"/><child link="elbow_bracket_right"/>
-    <origin xyz="0 0 -0.1565" rpy="0 0 0"/><axis xyz="0 0 1"/>
+    <origin xyz="0 0 -0.128" rpy="0 0 0"/><axis xyz="0 0 1"/>
     <limit lower="-1.5708" upper="1.5708" effort="34" velocity="8.69174"/>
     <dynamics damping="0.195588"/>
   </joint>
   <joint name="elbow_right" type="revolute">
     <parent link="elbow_bracket_right"/><child link="link_forearm_right"/>
-    <origin xyz="0 0 -0.0445" rpy="0 0 0"/><axis xyz="0 1 0"/>
-    <limit lower="-2.0944" upper="0" effort="34" velocity="8.69174"/>
-    <dynamics damping="0.195588"/>
+    <origin xyz="0 0 -0.057" rpy="0 0 0"/><axis xyz="0 1 0"/>
+    <limit lower="-2.0944" upper="0" effort="60" velocity="16.0221"/>
+    <dynamics damping="0.187241"/>
   </joint>
   <joint name="wrist_roll_right" type="revolute">
     <parent link="link_forearm_right"/><child link="palm_right"/>
@@ -1400,14 +1382,14 @@
   </joint>
   <joint name="finger_index_pip_right" type="revolute">
     <parent link="finger_index_proximal_right"/><child link="finger_index_middle_right"/>
-    <origin xyz="0 0.0161 -0.0345" rpy="0 0 0"/><axis xyz="1 0 0"/>
+    <origin xyz="0 0.016 -0.0345" rpy="0 0 0"/><axis xyz="1 0 0"/>
     <limit lower="-0.523599" upper="1.0472" effort="0" velocity="0"/>
     <dynamics damping="0.01"/>
     <mimic joint="finger_index_mcp_right" multiplier="1" offset="0"/>
   </joint>
   <joint name="finger_index_dip_right" type="revolute">
     <parent link="finger_index_middle_right"/><child link="finger_index_distal_right"/>
-    <origin xyz="0 0.0188 -0.0132" rpy="0 0 0"/><axis xyz="1 0 0"/>
+    <origin xyz="0 0.0189 -0.0132" rpy="0 0 0"/><axis xyz="1 0 0"/>
     <limit lower="-0.349066" upper="1.0472" effort="0" velocity="0"/>
     <dynamics damping="0.01"/>
     <mimic joint="finger_index_mcp_right" multiplier="0.75" offset="0"/>
@@ -1420,7 +1402,7 @@
   </joint>
   <joint name="finger_middle_pip_right" type="revolute">
     <parent link="finger_middle_proximal_right"/><child link="finger_middle_middle_right"/>
-    <origin xyz="0 0.0174 -0.0372" rpy="0 0 0"/><axis xyz="1 0 0"/>
+    <origin xyz="0 0.0173 -0.0372" rpy="0 0 0"/><axis xyz="1 0 0"/>
     <limit lower="-0.523599" upper="1.0472" effort="0" velocity="0"/>
     <dynamics damping="0.01"/>
     <mimic joint="finger_middle_mcp_right" multiplier="1" offset="0"/>
@@ -1440,7 +1422,7 @@
   </joint>
   <joint name="finger_ring_pip_right" type="revolute">
     <parent link="finger_ring_proximal_right"/><child link="finger_ring_middle_right"/>
-    <origin xyz="0 0.0161 -0.0345" rpy="0 0 0"/><axis xyz="1 0 0"/>
+    <origin xyz="0 0.016 -0.0345" rpy="0 0 0"/><axis xyz="1 0 0"/>
     <limit lower="-0.523599" upper="1.0472" effort="0" velocity="0"/>
     <dynamics damping="0.01"/>
     <mimic joint="finger_ring_mcp_right" multiplier="1" offset="0"/>
@@ -1460,7 +1442,7 @@
   </joint>
   <joint name="finger_little_pip_right" type="revolute">
     <parent link="finger_little_proximal_right"/><child link="finger_little_middle_right"/>
-    <origin xyz="0 0.0127 -0.0272" rpy="0 0 0"/><axis xyz="1 0 0"/>
+    <origin xyz="0 0.0126 -0.0272" rpy="0 0 0"/><axis xyz="1 0 0"/>
     <limit lower="-0.523599" upper="1.0472" effort="0" velocity="0"/>
     <dynamics damping="0.01"/>
     <mimic joint="finger_little_mcp_right" multiplier="1" offset="0"/>
@@ -1480,7 +1462,7 @@
   </joint>
   <joint name="thumb_mcp_right" type="revolute">
     <parent link="finger_thumb_metacarpal_right"/><child link="finger_thumb_proximal_right"/>
-    <origin xyz="0.0192 0.0161 0" rpy="0 0 0"/><axis xyz="0.766 0.6428 0"/>
+    <origin xyz="0.0192 0.016 0" rpy="0 0 0"/><axis xyz="0.766 0.6428 0"/>
     <limit lower="-0.349066" upper="0.872665" effort="0" velocity="0"/>
     <dynamics damping="0.01"/>
   </joint>
