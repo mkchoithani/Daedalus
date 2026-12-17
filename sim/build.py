@@ -48,7 +48,7 @@ import numpy as np
 
 REPO = Path(__file__).resolve().parents[1]
 SIM = REPO / "sim"
-ROBOTS = ("arm", "bimanual", "biped", "humanoid", "humanoid_expressive")
+ROBOTS = ("arm", "bimanual", "biped", "humanoid", "humanoid_expressive", "humanoid_expressive_parallel_ankle")
 FLOATING = {"biped", "biped_arms", "humanoid"}          # morphologies that are not bolted to the world
 
 # ---- Modelling constants (documented in sim/README.md) ---------------------------------------
@@ -274,6 +274,51 @@ def armature_of(a: dict) -> float:
     return 0.5 * ROTOR_MASS_FRACTION * a["mass_kg"] * r * r * gear * gear
 
 
+def transmission_drives(t, spec, catalog, torque_mode):
+    """Equivalent joint drives for an rsu_ankle transmission (engine/ankle/rsu.py).
+
+    force limit: the smallest pure roll / pitch torque the two motors hold anywhere in the joint limits (conservative:
+    the real limit varies with pose and couples the axes); velocity: the joint speed at which the busier motor
+    reaches its rated speed, worst case; armature: rotor inertias reflected through the Jacobian at neutral.
+    """
+    sys.path.insert(0, str(REPO / "engine" / "ankle"))
+    import rsu
+    if t.get("type") != "rsu_ankle":
+        raise SystemExit(f"transmission {t.get('name')}: type {t.get('type')} is not supported")
+    ank = rsu.from_transmission(t)
+    acts = [catalog[l["actuator"]] for l in t["legs"]]
+    lim_m = [(a.get("rated_torque_nm") if torque_mode == "rated" and a.get("rated_torque_nm") else a["peak_torque_nm"])
+             for a in acts]
+    peak_m = [a["peak_torque_nm"] for a in acts]
+    rated_m = [a.get("rated_torque_nm") or a["peak_torque_nm"] for a in acts]
+    omega_m = [a.get("rated_speed_rpm", 60) * 2 * math.pi / 60 for a in acts]
+    arm_m = [armature_of(a) for a in acts]
+    joints = {j["name"]: j for j in spec["joints"]}
+    names = [t["joints"]["roll"], t["joints"]["pitch"]]
+    lims = [joints[n].get("limits_deg", (-30, 30)) for n in names]
+    cap, cap_peak, cap_rated, vel = [math.inf] * 2, [math.inf] * 2, [math.inf] * 2, [math.inf] * 2
+    for r, p in ank.grid(lims[0], lims[1], 5.0):
+        for k, motor_nm in ((0, lim_m), (1, peak_m), (2, rated_m)):
+            c = ank.axis_capacity(r, p, motor_nm)
+            tgt = (cap, cap_peak, cap_rated)[k]
+            for i in range(2):
+                tgt[i] = min(tgt[i], c[i])
+        J = ank.jacobian(r, p)
+        for i in range(2):
+            vel[i] = min(vel[i], min(omega_m[m] / abs(J[m][i]) for m in range(2) if abs(J[m][i]) > 1e-9))
+    J0 = ank.jacobian(0.0, 0.0)
+    out = {}
+    label = f"{t['name']}: " + " + ".join(l["actuator"] for l in t["legs"])
+    for i, n in enumerate(names):
+        j = joints[n]
+        lo, hi = (math.radians(v) for v in j.get("limits_deg", (-180, 180)))
+        armature = sum(arm_m[m] * J0[m][i] ** 2 for m in range(2))
+        out[n] = Drive(n, "revolute", label, cap[i], cap_rated[i], cap_peak[i], kp=cap[i] / KP_SATURATION_RAD,
+                       armature=armature, damping=DAMPING_FRACTION * cap_peak[i] / vel[i], velocity=vel[i],
+                       lower=lo, upper=hi)
+    return out
+
+
 def make_drives(spec, catalog, torque_mode):
     drives: dict[str, Drive] = {}
     moving = [j for j in spec["joints"] if j["type"] != "fixed"]
@@ -323,6 +368,11 @@ def make_drives(spec, catalog, torque_mode):
         lead = drives[mim["joint"]]
         if lead.type == d.type:
             d.armature, d.damping = lead.armature, lead.damping
+    # Joints driven through a linkage (spec `transmissions`, Wave 4): the tree keeps the joints; each gets a drive
+    # whose limits are what the motors deliver through the linkage, everywhere in the joint limits.
+    for t in spec.get("transmissions", []) or []:
+        for name, d in transmission_drives(t, spec, catalog, torque_mode).items():
+            drives[name] = d
     # Fallback for specs without joint.mimic: an undriven prismatic joint follows a driven prismatic
     # sibling on the same parent part 1:1 (the second finger of a one-servo gripper).
     for j in moving:
