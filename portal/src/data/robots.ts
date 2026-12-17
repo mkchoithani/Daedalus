@@ -116,6 +116,7 @@ const ENTRIES: Omit<RobotEntry, 'spec'>[] = [
   { morphology: 'biped', label: 'Legs', blurb: 'Pelvis and two 6-joint legs', pending: 'being built' },
   { morphology: 'humanoid', label: 'Humanoid', blurb: 'Legs, torso, two arms and a head', pending: 'coming next' },
   { morphology: 'humanoid', id: 'humanoid_expressive', label: 'Humanoid · expressive face', blurb: 'The humanoid with a lifelike face instead of a screen', pending: 'coming next' },
+  { morphology: 'humanoid', id: 'humanoid_expressive_parallel_ankle', label: 'Humanoid · expressive, parallel ankle', blurb: 'Wave 4 prototype: RSU parallel ankles, two motors per foot in the shank', pending: 'prototype' },
   { morphology: 'head', label: 'Head', blurb: 'Expressive head module', pending: 'coming next' },
 ]
 
