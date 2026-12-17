@@ -28,6 +28,7 @@ function StageLoading() {
 }
 import { InspectorOverlay, LayersOverlay } from '@/components/viewer/Overlays'
 import { CorrectionsPanel } from '@/components/CorrectionsPanel'
+import { CapabilitiesPanel } from '@/components/CapabilitiesPanel'
 import { applyCorrections, correctionPart, importById, type CorrectionStatus, type ImportEntry } from '@/data/imports'
 import { ActionUnitSliders, EmotionPicker, glyphFor } from '@/components/viewer/EmotionPicker'
 import { actionUnits, auForEmotion, emotionNames, hasMechanicalFace, poseFromAus, type AuValues } from '@/data/expressions'
@@ -337,6 +338,8 @@ export default function DesignPage() {
             if (part) { select(part); sectionRef.current?.scrollIntoView({ behavior: 'smooth', block: 'center' }) }
           }} />
       )}
+
+      {!imp && <CapabilitiesPanel robotId={spec?.id} />}
 
       {spec && rows.length > 0 && (
         <Panel className="p-6">
