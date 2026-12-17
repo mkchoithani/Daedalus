@@ -53,7 +53,7 @@
     <collision name="actuator_hip_pitch_left_hull"><geometry><mesh filename="meshes/actuator_hip_pitch_left_hull.stl"/></geometry></collision>
   </link>
   <link name="link_thigh_left">
-    <inertial><origin xyz="0.00128276 0 -0.177593" rpy="0 0 0"/><mass value="1.986"/><inertia ixx="0.00846465" ixy="-3.52277e-19" ixz="-6.26149e-05" iyy="0.00952019" iyz="2.72492e-18" izz="0.00270944"/></inertial>
+    <inertial><origin xyz="0.00124271 0 -0.183341" rpy="0 0 0"/><mass value="2.738"/><inertia ixx="0.0103647" ixy="-2.24426e-19" ixz="-0.000103187" iyy="0.011261" iyz="2.65518e-18" izz="0.00436389"/></inertial>
     <visual name="link_thigh_left"><geometry><mesh filename="meshes/link_thigh_left.stl"/></geometry></visual>
     <visual name="actuator_knee_left"><geometry><mesh filename="meshes/actuator_knee_left.stl"/></geometry></visual>
     <collision name="link_thigh_left_c0"><geometry><mesh filename="meshes/link_thigh_left_c0.stl"/></geometry></collision>
@@ -63,13 +63,10 @@
     <collision name="link_thigh_left_c4"><geometry><mesh filename="meshes/link_thigh_left_c4.stl"/></geometry></collision>
     <collision name="link_thigh_left_c5"><geometry><mesh filename="meshes/link_thigh_left_c5.stl"/></geometry></collision>
     <collision name="link_thigh_left_c6"><geometry><mesh filename="meshes/link_thigh_left_c6.stl"/></geometry></collision>
-    <collision name="link_thigh_left_c7"><geometry><mesh filename="meshes/link_thigh_left_c7.stl"/></geometry></collision>
-    <collision name="link_thigh_left_c8"><geometry><mesh filename="meshes/link_thigh_left_c8.stl"/></geometry></collision>
-    <collision name="link_thigh_left_c9"><geometry><mesh filename="meshes/link_thigh_left_c9.stl"/></geometry></collision>
     <collision name="actuator_knee_left_hull"><geometry><mesh filename="meshes/actuator_knee_left_hull.stl"/></geometry></collision>
   </link>
   <link name="link_shank_left">
-    <inertial><origin xyz="0.00268818 5.16834e-05 -0.171414" rpy="0 0 0"/><mass value="3.178"/><inertia ixx="0.0166111" ixy="-1.1056e-05" ixz="-1.95593e-05" iyy="0.0171364" iyz="-5.03687e-05" izz="0.00389958"/></inertial>
+    <inertial><origin xyz="0.00271626 5.45894e-05 -0.175726" rpy="0 0 0"/><mass value="3.105"/><inertia ixx="0.0140415" ixy="-1.14046e-05" ixz="-4.16407e-05" iyy="0.0144943" iyz="-5.72906e-05" izz="0.00373346"/></inertial>
     <visual name="link_shank_left"><geometry><mesh filename="meshes/link_shank_left.stl"/></geometry></visual>
     <visual name="ankle_crank_a_left"><geometry><mesh filename="meshes/ankle_crank_a_left.stl"/></geometry></visual>
     <visual name="ankle_crank_b_left"><geometry><mesh filename="meshes/ankle_crank_b_left.stl"/></geometry></visual>
@@ -100,8 +97,6 @@
     <collision name="link_shank_left_c20"><geometry><mesh filename="meshes/link_shank_left_c20.stl"/></geometry></collision>
     <collision name="link_shank_left_c21"><geometry><mesh filename="meshes/link_shank_left_c21.stl"/></geometry></collision>
     <collision name="link_shank_left_c22"><geometry><mesh filename="meshes/link_shank_left_c22.stl"/></geometry></collision>
-    <collision name="link_shank_left_c23"><geometry><mesh filename="meshes/link_shank_left_c23.stl"/></geometry></collision>
-    <collision name="link_shank_left_c24"><geometry><mesh filename="meshes/link_shank_left_c24.stl"/></geometry></collision>
     <collision name="ankle_crank_a_left_c0"><geometry><mesh filename="meshes/ankle_crank_a_left_c0.stl"/></geometry></collision>
     <collision name="ankle_crank_a_left_c1"><geometry><mesh filename="meshes/ankle_crank_a_left_c1.stl"/></geometry></collision>
     <collision name="ankle_crank_a_left_c2"><geometry><mesh filename="meshes/ankle_crank_a_left_c2.stl"/></geometry></collision>
@@ -129,7 +124,7 @@
     <collision name="ankle_cross_left_c4"><geometry><mesh filename="meshes/ankle_cross_left_c4.stl"/></geometry></collision>
   </link>
   <link name="foot_left">
-    <inertial><origin xyz="-0.021118 2.77556e-17 -0.0434385" rpy="0 0 0"/><mass value="0.199"/><inertia ixx="0.00025363" ixy="-6.83769e-20" ixz="-1.89877e-05" iyy="0.000787755" iyz="-3.41884e-20" izz="0.00100251"/></inertial>
+    <inertial><origin xyz="-0.0212187 4.16334e-17 -0.0435049" rpy="0 0 0"/><mass value="0.205"/><inertia ixx="0.000275264" ixy="-6.86112e-20" ixz="-1.91042e-05" iyy="0.00081208" iyz="3.43056e-20" izz="0.00104814"/></inertial>
     <visual name="foot_left"><geometry><mesh filename="meshes/foot_left.stl"/></geometry></visual>
     <collision name="foot_left_c0"><geometry><mesh filename="meshes/foot_left_c0.stl"/></geometry></collision>
     <collision name="foot_left_c1"><geometry><mesh filename="meshes/foot_left_c1.stl"/></geometry></collision>
@@ -179,7 +174,7 @@
     <collision name="actuator_hip_pitch_right_hull"><geometry><mesh filename="meshes/actuator_hip_pitch_right_hull.stl"/></geometry></collision>
   </link>
   <link name="link_thigh_right">
-    <inertial><origin xyz="0.00128276 1.38778e-17 -0.177593" rpy="0 0 0"/><mass value="1.986"/><inertia ixx="0.00846465" ixy="-3.31469e-19" ixz="-6.26149e-05" iyy="0.00952019" iyz="-1.05231e-17" izz="0.00270944"/></inertial>
+    <inertial><origin xyz="0.00124271 1.38778e-17 -0.183341" rpy="0 0 0"/><mass value="2.738"/><inertia ixx="0.0103647" ixy="2.07785e-19" ixz="-0.000103187" iyy="0.011261" iyz="1.63239e-18" izz="0.00436389"/></inertial>
     <visual name="link_thigh_right"><geometry><mesh filename="meshes/link_thigh_right.stl"/></geometry></visual>
     <visual name="actuator_knee_right"><geometry><mesh filename="meshes/actuator_knee_right.stl"/></geometry></visual>
     <collision name="link_thigh_right_c0"><geometry><mesh filename="meshes/link_thigh_right_c0.stl"/></geometry></collision>
@@ -195,7 +190,7 @@
     <collision name="actuator_knee_right_hull"><geometry><mesh filename="meshes/actuator_knee_right_hull.stl"/></geometry></collision>
   </link>
   <link name="link_shank_right">
-    <inertial><origin xyz="0.00268818 -5.16834e-05 -0.171414" rpy="0 0 0"/><mass value="3.178"/><inertia ixx="0.0166111" ixy="1.1056e-05" ixz="-1.95593e-05" iyy="0.0171364" iyz="5.03687e-05" izz="0.00389958"/></inertial>
+    <inertial><origin xyz="0.00271626 -5.45894e-05 -0.175726" rpy="0 0 0"/><mass value="3.105"/><inertia ixx="0.0140415" ixy="1.14046e-05" ixz="-4.16407e-05" iyy="0.0144943" iyz="5.72906e-05" izz="0.00373346"/></inertial>
     <visual name="link_shank_right"><geometry><mesh filename="meshes/link_shank_right.stl"/></geometry></visual>
     <visual name="ankle_crank_a_right"><geometry><mesh filename="meshes/ankle_crank_a_right.stl"/></geometry></visual>
     <visual name="ankle_crank_b_right"><geometry><mesh filename="meshes/ankle_crank_b_right.stl"/></geometry></visual>
@@ -226,8 +221,6 @@
     <collision name="link_shank_right_c20"><geometry><mesh filename="meshes/link_shank_right_c20.stl"/></geometry></collision>
     <collision name="link_shank_right_c21"><geometry><mesh filename="meshes/link_shank_right_c21.stl"/></geometry></collision>
     <collision name="link_shank_right_c22"><geometry><mesh filename="meshes/link_shank_right_c22.stl"/></geometry></collision>
-    <collision name="link_shank_right_c23"><geometry><mesh filename="meshes/link_shank_right_c23.stl"/></geometry></collision>
-    <collision name="link_shank_right_c24"><geometry><mesh filename="meshes/link_shank_right_c24.stl"/></geometry></collision>
     <collision name="ankle_crank_a_right_c0"><geometry><mesh filename="meshes/ankle_crank_a_right_c0.stl"/></geometry></collision>
     <collision name="ankle_crank_a_right_c1"><geometry><mesh filename="meshes/ankle_crank_a_right_c1.stl"/></geometry></collision>
     <collision name="ankle_crank_a_right_c2"><geometry><mesh filename="meshes/ankle_crank_a_right_c2.stl"/></geometry></collision>
@@ -255,7 +248,7 @@
     <collision name="ankle_cross_right_c4"><geometry><mesh filename="meshes/ankle_cross_right_c4.stl"/></geometry></collision>
   </link>
   <link name="foot_right">
-    <inertial><origin xyz="-0.021118 -2.77556e-17 -0.0434385" rpy="0 0 0"/><mass value="0.199"/><inertia ixx="0.00025363" ixy="-2.05131e-19" ixz="-1.89877e-05" iyy="0.000787755" iyz="0" izz="0.00100251"/></inertial>
+    <inertial><origin xyz="-0.0212187 -8.32667e-17 -0.0435049" rpy="0 0 0"/><mass value="0.205"/><inertia ixx="0.000275264" ixy="-1.37222e-19" ixz="-1.91042e-05" iyy="0.00081208" iyz="3.43056e-20" izz="0.00104814"/></inertial>
     <visual name="foot_right"><geometry><mesh filename="meshes/foot_right.stl"/></geometry></visual>
     <collision name="foot_right_c0"><geometry><mesh filename="meshes/foot_right_c0.stl"/></geometry></collision>
     <collision name="foot_right_c1"><geometry><mesh filename="meshes/foot_right_c1.stl"/></geometry></collision>
@@ -1183,20 +1176,20 @@
   <joint name="knee_left" type="revolute">
     <parent link="link_thigh_left"/><child link="link_shank_left"/>
     <origin xyz="0 0 -0.2" rpy="0 0 0"/><axis xyz="0 1 0"/>
-    <limit lower="0" upper="2.35619" effort="200" velocity="7.74926"/>
-    <dynamics damping="1.29045"/>
+    <limit lower="0" upper="2.35619" effort="320" velocity="10.472"/>
+    <dynamics damping="1.52789"/>
   </joint>
   <joint name="ankle_pitch_left" type="revolute">
     <parent link="link_shank_left"/><child link="ankle_cross_left"/>
     <origin xyz="0 0 -0.331" rpy="0 0 0"/><axis xyz="0 1 0"/>
-    <limit lower="-0.698132" upper="0.698132" effort="160.699" velocity="8.52437"/>
-    <dynamics damping="0.942584"/>
+    <limit lower="-0.698132" upper="0.698132" effort="159.411" velocity="8.29574"/>
+    <dynamics damping="0.9608"/>
   </joint>
   <joint name="ankle_roll_left" type="revolute">
     <parent link="ankle_cross_left"/><child link="foot_left"/>
     <origin xyz="0 0 0" rpy="0 0 0"/><axis xyz="1 0 0"/>
-    <limit lower="-0.436332" upper="0.436332" effort="157.041" velocity="9.53098"/>
-    <dynamics damping="0.823843"/>
+    <limit lower="-0.436332" upper="0.436332" effort="162.256" velocity="8.94695"/>
+    <dynamics damping="0.906769"/>
   </joint>
   <joint name="hip_yaw_right" type="revolute">
     <parent link="pelvis"/><child link="hip_yaw_bracket_right"/>
@@ -1219,20 +1212,20 @@
   <joint name="knee_right" type="revolute">
     <parent link="link_thigh_right"/><child link="link_shank_right"/>
     <origin xyz="0 0 -0.2" rpy="0 0 0"/><axis xyz="0 1 0"/>
-    <limit lower="0" upper="2.35619" effort="200" velocity="7.74926"/>
-    <dynamics damping="1.29045"/>
+    <limit lower="0" upper="2.35619" effort="320" velocity="10.472"/>
+    <dynamics damping="1.52789"/>
   </joint>
   <joint name="ankle_pitch_right" type="revolute">
     <parent link="link_shank_right"/><child link="ankle_cross_right"/>
     <origin xyz="0 0 -0.331" rpy="0 0 0"/><axis xyz="0 1 0"/>
-    <limit lower="-0.698132" upper="0.698132" effort="160.699" velocity="8.52437"/>
-    <dynamics damping="0.942584"/>
+    <limit lower="-0.698132" upper="0.698132" effort="159.411" velocity="8.29574"/>
+    <dynamics damping="0.9608"/>
   </joint>
   <joint name="ankle_roll_right" type="revolute">
     <parent link="ankle_cross_right"/><child link="foot_right"/>
     <origin xyz="0 0 0" rpy="0 0 0"/><axis xyz="1 0 0"/>
-    <limit lower="-0.436332" upper="0.436332" effort="157.041" velocity="9.53098"/>
-    <dynamics damping="0.823843"/>
+    <limit lower="-0.436332" upper="0.436332" effort="162.256" velocity="8.94695"/>
+    <dynamics damping="0.906769"/>
   </joint>
   <joint name="waist_yaw" type="revolute">
     <parent link="pelvis"/><child link="torso"/>

@@ -9,10 +9,10 @@
     "meshes": "sim/humanoid_expressive_parallel_ankle/meshes"
   },
   "mass": {
-    "total_kg": 35.9619,
-    "actuator_kg": 26.154,
-    "spec_estimate_total_kg": 39.6,
-    "spec_estimate_actuator_kg": 26.54,
+    "total_kg": 37.3319,
+    "actuator_kg": 27.614,
+    "spec_estimate_total_kg": 41.1,
+    "spec_estimate_actuator_kg": 28.0,
     "spec_mass_budget_kg": 45
   },
   "links": {
@@ -50,7 +50,7 @@
         "link_thigh_left",
         "actuator_knee_left"
       ],
-      "mass_kg": 1.986,
+      "mass_kg": 2.738,
       "parent": "hip_roll_bracket_left",
       "joint": "hip_pitch_left"
     },
@@ -64,7 +64,7 @@
         "actuator_ankle_a_left",
         "actuator_ankle_b_left"
       ],
-      "mass_kg": 3.178,
+      "mass_kg": 3.105,
       "parent": "link_thigh_left",
       "joint": "knee_left"
     },
@@ -80,7 +80,7 @@
       "parts": [
         "foot_left"
       ],
-      "mass_kg": 0.199,
+      "mass_kg": 0.205,
       "parent": "ankle_cross_left",
       "joint": "ankle_roll_left"
     },
@@ -107,7 +107,7 @@
         "link_thigh_right",
         "actuator_knee_right"
       ],
-      "mass_kg": 1.986,
+      "mass_kg": 2.738,
       "parent": "hip_roll_bracket_right",
       "joint": "hip_pitch_right"
     },
@@ -121,7 +121,7 @@
         "actuator_ankle_a_right",
         "actuator_ankle_b_right"
       ],
-      "mass_kg": 3.178,
+      "mass_kg": 3.105,
       "parent": "link_thigh_right",
       "joint": "knee_right"
     },
@@ -137,7 +137,7 @@
       "parts": [
         "foot_right"
       ],
-      "mass_kg": 0.199,
+      "mass_kg": 0.205,
       "parent": "ankle_cross_right",
       "joint": "ankle_roll_right"
     },
@@ -748,11 +748,11 @@
       "source": "spec printed.grams"
     },
     "link_thigh_left": {
-      "mass_kg": 0.346,
+      "mass_kg": 0.368,
       "source": "spec printed.grams"
     },
     "link_shank_left": {
-      "mass_kg": 0.347,
+      "mass_kg": 0.272,
       "source": "spec printed.grams"
     },
     "ankle_cross_left": {
@@ -760,15 +760,15 @@
       "source": "spec printed.grams"
     },
     "foot_left": {
-      "mass_kg": 0.199,
+      "mass_kg": 0.205,
       "source": "spec printed.grams"
     },
     "ankle_crank_a_left": {
-      "mass_kg": 0.011,
+      "mass_kg": 0.012,
       "source": "spec printed.grams"
     },
     "ankle_crank_b_left": {
-      "mass_kg": 0.011,
+      "mass_kg": 0.012,
       "source": "spec printed.grams"
     },
     "ankle_rod_a_left": {
@@ -792,8 +792,8 @@
       "source": "catalog myactuator-x10-200"
     },
     "actuator_knee_left": {
-      "mass_kg": 1.64,
-      "source": "catalog myactuator-x10-200"
+      "mass_kg": 2.37,
+      "source": "catalog myactuator-x12-320"
     },
     "actuator_ankle_a_left": {
       "mass_kg": 1.4,
@@ -812,11 +812,11 @@
       "source": "spec printed.grams"
     },
     "link_thigh_right": {
-      "mass_kg": 0.346,
+      "mass_kg": 0.368,
       "source": "spec printed.grams"
     },
     "link_shank_right": {
-      "mass_kg": 0.347,
+      "mass_kg": 0.272,
       "source": "spec printed.grams"
     },
     "ankle_cross_right": {
@@ -824,15 +824,15 @@
       "source": "spec printed.grams"
     },
     "foot_right": {
-      "mass_kg": 0.199,
+      "mass_kg": 0.205,
       "source": "spec printed.grams"
     },
     "ankle_crank_a_right": {
-      "mass_kg": 0.011,
+      "mass_kg": 0.012,
       "source": "spec printed.grams"
     },
     "ankle_crank_b_right": {
-      "mass_kg": 0.011,
+      "mass_kg": 0.012,
       "source": "spec printed.grams"
     },
     "ankle_rod_a_right": {
@@ -856,8 +856,8 @@
       "source": "catalog myactuator-x10-200"
     },
     "actuator_knee_right": {
-      "mass_kg": 1.64,
-      "source": "catalog myactuator-x10-200"
+      "mass_kg": 2.37,
+      "source": "catalog myactuator-x12-320"
     },
     "actuator_ankle_a_right": {
       "mass_kg": 1.4,
@@ -1531,15 +1531,15 @@
     },
     "knee_left": {
       "type": "revolute",
-      "actuator": "myactuator-x10-200",
-      "force_limit": 200,
-      "rated": 60,
-      "peak": 200,
-      "kp": 2000.0,
+      "actuator": "myactuator-x12-320",
+      "force_limit": 320,
+      "rated": 85,
+      "peak": 320,
+      "kp": 3200.0,
       "kv": "dampratio 1",
-      "armature": 0.04539,
-      "damping": 1.29045,
-      "velocity": 7.7493,
+      "armature": 0.065594,
+      "damping": 1.52789,
+      "velocity": 10.472,
       "range": [
         0.0,
         2.35619
@@ -1552,14 +1552,14 @@
     "ankle_pitch_left": {
       "type": "revolute",
       "actuator": "ankle_left: myactuator-x8-120 + myactuator-x8-120",
-      "force_limit": 160.6988,
-      "rated": 65.80997635489777,
-      "peak": 160.698779471262,
-      "kp": 1606.9878,
+      "force_limit": 159.4109,
+      "rated": 65.28257358289032,
+      "peak": 159.4109354931043,
+      "kp": 1594.1094,
       "kv": "dampratio 1",
       "armature": 0.044655,
-      "damping": 0.94258,
-      "velocity": 8.5244,
+      "damping": 0.9608,
+      "velocity": 8.2957,
       "range": [
         -0.69813,
         0.69813
@@ -1572,14 +1572,14 @@
     "ankle_roll_left": {
       "type": "revolute",
       "actuator": "ankle_left: myactuator-x8-120 + myactuator-x8-120",
-      "force_limit": 157.0407,
-      "rated": 64.31190628078696,
-      "peak": 157.040701383317,
-      "kp": 1570.407,
+      "force_limit": 162.2563,
+      "rated": 66.44781681306188,
+      "peak": 162.25629686910457,
+      "kp": 1622.563,
       "kv": "dampratio 1",
-      "armature": 0.027317,
-      "damping": 0.82384,
-      "velocity": 9.531,
+      "armature": 0.029092,
+      "damping": 0.90677,
+      "velocity": 8.9469,
       "range": [
         -0.43633,
         0.43633
@@ -1631,15 +1631,15 @@
     },
     "knee_right": {
       "type": "revolute",
-      "actuator": "myactuator-x10-200",
-      "force_limit": 200,
-      "rated": 60,
-      "peak": 200,
-      "kp": 2000.0,
+      "actuator": "myactuator-x12-320",
+      "force_limit": 320,
+      "rated": 85,
+      "peak": 320,
+      "kp": 3200.0,
       "kv": "dampratio 1",
-      "armature": 0.04539,
-      "damping": 1.29045,
-      "velocity": 7.7493,
+      "armature": 0.065594,
+      "damping": 1.52789,
+      "velocity": 10.472,
       "range": [
         0.0,
         2.35619
@@ -1652,14 +1652,14 @@
     "ankle_pitch_right": {
       "type": "revolute",
       "actuator": "ankle_right: myactuator-x8-120 + myactuator-x8-120",
-      "force_limit": 160.6988,
-      "rated": 65.80997635489777,
-      "peak": 160.698779471262,
-      "kp": 1606.9878,
+      "force_limit": 159.4109,
+      "rated": 65.28257358289032,
+      "peak": 159.4109354931043,
+      "kp": 1594.1094,
       "kv": "dampratio 1",
       "armature": 0.044655,
-      "damping": 0.94258,
-      "velocity": 8.5244,
+      "damping": 0.9608,
+      "velocity": 8.2957,
       "range": [
         -0.69813,
         0.69813
@@ -1672,14 +1672,14 @@
     "ankle_roll_right": {
       "type": "revolute",
       "actuator": "ankle_right: myactuator-x8-120 + myactuator-x8-120",
-      "force_limit": 157.0407,
-      "rated": 64.31190628078696,
-      "peak": 157.040701383317,
-      "kp": 1570.407,
+      "force_limit": 162.2563,
+      "rated": 66.44781681306188,
+      "peak": 162.25629686910457,
+      "kp": 1622.563,
       "kv": "dampratio 1",
-      "armature": 0.027317,
-      "damping": 0.82384,
-      "velocity": 9.531,
+      "armature": 0.029092,
+      "damping": 0.90677,
+      "velocity": 8.9469,
       "range": [
         -0.43633,
         0.43633
@@ -2974,8 +2974,8 @@
     "pelvis": 12,
     "hip_yaw_bracket_left": 7,
     "hip_roll_bracket_left": 10,
-    "link_thigh_left": 10,
-    "link_shank_left": 25,
+    "link_thigh_left": 7,
+    "link_shank_left": 23,
     "ankle_cross_left": 5,
     "foot_left": 17,
     "ankle_crank_a_left": 6,
@@ -2991,7 +2991,7 @@
     "hip_yaw_bracket_right": 7,
     "hip_roll_bracket_right": 10,
     "link_thigh_right": 10,
-    "link_shank_right": 25,
+    "link_shank_right": 23,
     "ankle_cross_right": 5,
     "foot_right": 17,
     "ankle_crank_a_right": 6,
