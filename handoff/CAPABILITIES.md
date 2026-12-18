@@ -97,6 +97,15 @@ and wait for their go. Don't push the site live or open a PR without their revie
   physics checks, and the "In progress" line. Checked in the browser at desktop and 375 px mobile.
 - (Earlier, `expressions` was shown with `ok` false because of 22.5 mm slip. After the contact fix it passes with 0.1 mm.)
 
+## Walking (2026-12-18)
+
+The robot walks: run 2 on one RTX 4090 (22 min training, ~$0.40), results in
+`training/locomotion/results/2026-12-18-humanoid-parallel-ankle-rtx4090/`. The walk is the 14th capability
+(`walk`, category Locomotion): `training/locomotion/export_rollout.py <run>` replays the policy on CPU into an
+.npz, then `python3 sim/capabilities.py --walk <npz>` renders it (camera and lights follow the robot) and writes
+`walk.motion.json`. Nothing is "in progress" any more. Runpod: no pods; volume `piap2jylub` (20 GB, EU-RO-1,
+~$1.80/month) holds the checkpoints and can be deleted once nobody needs them.
+
 ## Next steps
 
 1. (Done: the solver and balance fixes; all 13 pass.)

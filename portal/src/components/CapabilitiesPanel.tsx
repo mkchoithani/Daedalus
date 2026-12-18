@@ -6,7 +6,7 @@ import { cn } from '@/lib/utils'
 import { Panel, PanelTitle } from '@/components/kit'
 
 // Written by sim/capabilities.py into portal/public/capabilities/<robot>/manifest.json.
-interface Checks { ok: boolean; fell: boolean; max_tilt_dev_deg: number; max_slip_mm: number; max_torque_ratio: number; torque_joint: string | null }
+interface Checks { ok: boolean; fell: boolean; max_tilt_dev_deg?: number; max_slip_mm?: number; max_torque_ratio?: number; torque_joint?: string | null }
 export interface CapabilityEntry {
   id: string
   title: string
@@ -15,7 +15,8 @@ export interface CapabilityEntry {
   duration_s: number
   video: { mp4: string; webm: string; poster: string }
   motion: string
-  simulation: { engine: string; physics: boolean; kinematic_joints?: string; checks: Checks }
+  /** `facts`: the clip's own one-line results (e.g. a trained walk), shown instead of the generic checks. */
+  simulation: { engine: string; physics: boolean; kinematic_joints?: string; facts?: string[]; checks: Checks }
 }
 export interface Manifest {
   robot: string
@@ -24,7 +25,7 @@ export interface Manifest {
   planned?: string[]
 }
 
-const CATEGORY_ORDER = ['Poses', 'Gestures', 'Expressions', 'Balance', 'Tasks']
+const CATEGORY_ORDER = ['Locomotion', 'Poses', 'Gestures', 'Expressions', 'Balance', 'Tasks']
 
 /** The robot's capabilities manifest, or null when it has none. */
 export function useCapabilities(robotId: string | undefined) {
@@ -56,7 +57,7 @@ export function CapabilitiesPanel({ robotId, manifest, onReplay }: { robotId: st
   }, [manifest])
   if (!manifest) return null
   const shown = manifest.capabilities.filter(c => filter === 'All' || c.category === filter)
-  const engine = manifest.capabilities[0]?.simulation.engine
+  const engine = manifest.capabilities.find(c => !c.simulation.facts)?.simulation.engine ?? manifest.capabilities[0]?.simulation.engine
 
   return (
     <Panel className="p-6">
@@ -168,12 +169,12 @@ function Player({ cap, base, onClose, onReplay }: { cap: CapabilityEntry; base: 
     return () => window.removeEventListener('keydown', onKey)
   }, [onClose])
   const ch = cap.simulation.checks
-  const facts = [
+  const facts = cap.simulation.facts ?? [
     ch.fell ? 'fell' : 'stayed up',
-    `body within ${ch.max_tilt_dev_deg.toFixed(1)}° of plan`,
-    `peak motor load ${Math.round(ch.max_torque_ratio * 100)}%${ch.torque_joint ? ` (${ch.torque_joint.replace(/_/g, ' ')})` : ''}`,
-    `feet moved ≤ ${Math.round(ch.max_slip_mm)} mm`,
-  ]
+    ch.max_tilt_dev_deg !== undefined && `body within ${ch.max_tilt_dev_deg.toFixed(1)}° of plan`,
+    ch.max_torque_ratio !== undefined && `peak motor load ${Math.round(ch.max_torque_ratio * 100)}%${ch.torque_joint ? ` (${ch.torque_joint.replace(/_/g, ' ')})` : ''}`,
+    ch.max_slip_mm !== undefined && `feet moved ≤ ${Math.round(ch.max_slip_mm)} mm`,
+  ].filter((f): f is string => !!f)
   return (
     <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} onClick={onClose}
       className="fixed inset-0 z-50 grid place-items-center bg-ink/80 p-3 backdrop-blur-sm sm:p-6" role="dialog" aria-modal="true" aria-label={cap.title}>
