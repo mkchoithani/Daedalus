@@ -201,6 +201,230 @@
           "type": "number",
           "minimum": 0,
           "description": "Linear actuators: travel"
+        },
+        "no_load_speed_rpm": {
+          "type": "number",
+          "minimum": 0,
+          "description": "Output speed with no load at voltage_v (wave 5, optional)"
+        },
+        "voltage_range_v": {
+          "type": "array",
+          "items": {
+            "type": "number"
+          },
+          "minItems": 2,
+          "maxItems": 2,
+          "description": "Operating input voltage range [min, max] (V)"
+        },
+        "max_input_voltage_v": {
+          "type": "number",
+          "minimum": 0,
+          "description": "Absolute maximum input voltage (V); size the battery and regen limit below it"
+        },
+        "torque_speed": {
+          "type": "object",
+          "additionalProperties": false,
+          "description": "Output torque-speed limit. model 'points': straight lines between points_rpm_nm at measured_at_v; scale speed with voltage for other voltages",
+          "required": [
+            "model",
+            "measured_at_v",
+            "points_rpm_nm"
+          ],
+          "properties": {
+            "model": {
+              "enum": [
+                "points"
+              ]
+            },
+            "measured_at_v": {
+              "type": "number"
+            },
+            "points_rpm_nm": {
+              "type": "array",
+              "items": {
+                "type": "array",
+                "items": {
+                  "type": "number"
+                },
+                "minItems": 2,
+                "maxItems": 2
+              }
+            },
+            "published_curve": {
+              "type": "boolean",
+              "description": "True if the vendor publishes this curve; false if derived from datasheet points"
+            },
+            "speed_cap_rpm": {
+              "type": "number",
+              "description": "Vendor speed limit that applies above some voltage"
+            },
+            "source": {
+              "type": "string",
+              "description": "URL or document the value came from"
+            },
+            "note": {
+              "type": "string"
+            }
+          }
+        },
+        "rotor_inertia_kgm2": {
+          "type": "number",
+          "minimum": 0,
+          "description": "Rotor moment of inertia on the motor side (kg m^2); reflected = this x gear_ratio^2"
+        },
+        "electrical": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "torque_constant_nm_per_a": {
+              "type": "number",
+              "description": "Output-side (module) torque constant, N m per A rms phase"
+            },
+            "back_emf_v_per_krpm": {
+              "type": "number"
+            },
+            "rated_phase_current_a": {
+              "type": "number"
+            },
+            "peak_phase_current_a": {
+              "type": "number"
+            },
+            "line_resistance_ohm": {
+              "type": "number"
+            },
+            "line_inductance_mh": {
+              "type": "number"
+            },
+            "pole_pairs": {
+              "type": "integer"
+            },
+            "efficiency_pct": {
+              "type": "number"
+            },
+            "rated_output_power_w": {
+              "type": "number"
+            },
+            "no_load_current_a": {
+              "type": "number"
+            },
+            "insulation_class": {
+              "type": "string"
+            }
+          }
+        },
+        "backlash_arcmin": {
+          "type": "number",
+          "minimum": 0,
+          "description": "Gearbox backlash (arcmin)"
+        },
+        "backdrive_torque_nm": {
+          "type": "number",
+          "minimum": 0,
+          "description": "Torque to back-drive the output (N m)"
+        },
+        "peak_duration_s": {
+          "type": "number",
+          "minimum": 0,
+          "description": "How long peak_torque_nm may be held (s)"
+        },
+        "gearbox_momentary_nm": {
+          "type": "number",
+          "minimum": 0,
+          "description": "Gearbox momentary (impact) torque limit at the output (N m)"
+        },
+        "bearing": {
+          "type": "object",
+          "additionalProperties": false,
+          "description": "Output bearing ratings",
+          "properties": {
+            "type": {
+              "type": "string"
+            },
+            "axial_tension_kn": {
+              "type": "number"
+            },
+            "axial_compression_kn": {
+              "type": "number"
+            },
+            "radial_kn": {
+              "type": "number"
+            },
+            "moment_nm": {
+              "type": "number"
+            },
+            "source": {
+              "type": "string",
+              "description": "URL or document the value came from"
+            }
+          }
+        },
+        "case_temp_limit_c": {
+          "type": "number",
+          "description": "Allowed motor case / winding temperature (deg C)"
+        },
+        "encoder_detail": {
+          "type": "string",
+          "description": "Encoder type and resolution, e.g. 'absolute 17 bit motor side + 17 bit output side'"
+        },
+        "order_code": {
+          "type": "string",
+          "description": "Vendor part number to order this exact variant (bus, brake)"
+        },
+        "control_modes": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "Control modes over the bus, e.g. 'torque', 'position', 'mit_motion' (one-frame position + velocity + kp + kd + torque)"
+        },
+        "can": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "baud_kbps": {
+              "type": "number"
+            },
+            "protocol": {
+              "type": "string",
+              "description": "Protocol document name and version"
+            },
+            "motion_mode_frame": {
+              "type": "string",
+              "description": "Layout of the one-frame motion (MIT-style) command, if any"
+            },
+            "source": {
+              "type": "string",
+              "description": "URL or document the value came from"
+            }
+          }
+        },
+        "datasheet": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "source"
+          ],
+          "description": "Official datasheet the wave-5 fields came from",
+          "properties": {
+            "source": {
+              "type": "string",
+              "description": "URL or document the value came from"
+            },
+            "read": {
+              "type": "string",
+              "format": "date"
+            },
+            "title": {
+              "type": "string"
+            }
+          }
+        },
+        "unpublished": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "Fields the vendor does not publish (to ask for or measure)"
         }
       }
     }

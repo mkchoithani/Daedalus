@@ -277,14 +277,84 @@
       ],
       "encoders": "dual",
       "cad": {
-        "license_note": "No entry on myactuator.com downloads; download only with user approval"
+        "license_note": "Official page links '2D/3D' to the RMD-X downloads page, which has no X12 entry (2026-12-18); download only with user approval"
       },
       "sources": [
+        "https://www.myactuator.com/x12-320details (Technical Parameters image X12-320-V4-261202-02.jpg: https://static.wixstatic.com/media/cab28a_a1a73be6ef744bcda0b16cf22c49a91b~mv2.jpg, read 2026-12-18)",
         "Seller listing screenshot shared by the user, 2026-12-13",
         "https://openelab.io/products/myactuator-rmd-x12-p20-actuator (reseller: 85 N·m rated, 320 peak, 100 rpm, 48 V, 2.37-2.4 kg)"
       ],
       "verified": false,
-      "notes": "Not listed on myactuator.com (X product page and X downloads) as of 2026-12-13, so it could not be checked against an official source. Size from the listing."
+      "notes": "Official sheet found 2026-12-18 (product page exists but is not linked from the RMD-X list). It confirms 20:1, 48 V, 125 rpm no-load, 100 rpm rated, 85 N·m rated, 2.37 kg, Ø124 x 85 mm, dual encoder, EtherCAT & CAN. It has no peak-torque row: peak_torque_nm stays 320 (model designation; Kt x peak current = 3.3 x 100 = 330 N·m). Drawing: 12 x M5 on PCD 116.5 and 16 x M4 on PCD 72, 3 x Ø4 dowels; which pattern is the output is not labelled (on the X10-200 the output is the PCD 72 ring), so `mount` is left empty. Sheet note: above the rated voltage the speed must not exceed rated speed. `verified` is left false in this branch until the regression guard shows flipping it does not change existing robots' sizing recommendations.",
+      "datasheet": {
+        "source": "https://www.myactuator.com/x12-320details (Technical Parameters image X12-320-V4-261202-02.jpg: https://static.wixstatic.com/media/cab28a_a1a73be6ef744bcda0b16cf22c49a91b~mv2.jpg, read 2026-12-18)",
+        "read": "2026-12-18",
+        "title": "RMD-X12-P20-320-E, without brake (N), EtherCAT & CAN BUS"
+      },
+      "no_load_speed_rpm": 125,
+      "voltage_range_v": [
+        20,
+        70
+      ],
+      "max_input_voltage_v": 70,
+      "torque_speed": {
+        "model": "points",
+        "measured_at_v": 48,
+        "points_rpm_nm": [
+          [
+            0,
+            320
+          ],
+          [
+            100,
+            85
+          ],
+          [
+            125,
+            0
+          ]
+        ],
+        "published_curve": false,
+        "speed_cap_rpm": 100,
+        "source": "https://www.myactuator.com/x12-320details (Technical Parameters image X12-320-V4-261202-02.jpg: https://static.wixstatic.com/media/cab28a_a1a73be6ef744bcda0b16cf22c49a91b~mv2.jpg, read 2026-12-18)",
+        "note": "No curve published. Straight lines through peak (designation), the rated point and no-load from the sheet; conservative for simulation per plan section 8. speed_cap_rpm: sheet note 2, above the rated 48 V the speed must not exceed rated speed."
+      },
+      "rotor_inertia_kgm2": 0.00129,
+      "electrical": {
+        "torque_constant_nm_per_a": 3.3,
+        "back_emf_v_per_krpm": 17.9,
+        "rated_phase_current_a": 30,
+        "peak_phase_current_a": 100,
+        "line_resistance_ohm": 0.12,
+        "line_inductance_mh": 0.05,
+        "pole_pairs": 20,
+        "efficiency_pct": 75,
+        "rated_output_power_w": 900,
+        "no_load_current_a": 2.7,
+        "insulation_class": "F"
+      },
+      "backlash_arcmin": 15,
+      "backdrive_torque_nm": 3.8,
+      "bearing": {
+        "type": "crossed roller",
+        "axial_tension_kn": 4.5,
+        "axial_compression_kn": 4.5,
+        "radial_kn": 5,
+        "source": "https://www.myactuator.com/x12-320details (Technical Parameters image X12-320-V4-261202-02.jpg: https://static.wixstatic.com/media/cab28a_a1a73be6ef744bcda0b16cf22c49a91b~mv2.jpg, read 2026-12-18)"
+      },
+      "encoder_detail": "dual absolute encoder, 17 bit input (motor) side, 17 bit output side; control accuracy < 0.01 deg",
+      "order_code": "RMD-X12-P20-320-E (N = without brake); the -E variant carries both EtherCAT and CAN, no separate CAN-only code published",
+      "unpublished": [
+        "torque-speed curve (any voltage); only the rated and no-load points",
+        "peak torque row and how long peak may be held (peak_duration_s)",
+        "gearbox momentary / impact torque limit",
+        "output bearing tilting-moment rating",
+        "whether 'Moment of Inertia 12.9 kg·cm²' is rotor side (taken here) or output side",
+        "winding and case temperature limits (only insulation class F)",
+        "CAN baud and the V4 one-frame motion (MIT-style) command layout for this model (protocol PDF is inside the X-V4 zip, not opened)",
+        "which bolt pattern is the output flange",
+        "price (no official store or price)"
+      ]
     },
     {
       "id": "myactuator-rh-25",
