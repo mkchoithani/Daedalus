@@ -16,9 +16,9 @@
       "base_yaw_unit": "deg",
       "shoulder_pitch": 18.62,
       "shoulder_pitch_unit": "deg",
-      "elbow_pitch": 77.86,
+      "elbow_pitch": 77.88,
       "elbow_pitch_unit": "deg",
-      "wrist_pitch": 16.13,
+      "wrist_pitch": 16.11,
       "wrist_pitch_unit": "deg",
       "finger_left_slide": 2.85,
       "finger_left_slide_unit": "mm"
@@ -42,8 +42,20 @@
         ],
         "reached": [
           -10.0,
-          101.5
-        ]
+          101.4
+        ],
+        "blocked_end": 120.0,
+        "first_contact_at": 102.5,
+        "parts_touching": [
+          "actuator_base_yaw",
+          "link_upper"
+        ],
+        "cause": "parts on the same side",
+        "best_with_parent": {
+          "joint": "base_yaw",
+          "at": 170.0,
+          "reached": 102.5
+        }
       },
       "elbow_pitch": {
         "range": [
@@ -53,7 +65,20 @@
         "reached": [
           -135.0,
           57.2
-        ]
+        ],
+        "blocked_end": 135.0,
+        "first_contact_at": 56.0,
+        "parts_touching": [
+          "finger_left",
+          "finger_right",
+          "turntable"
+        ],
+        "cause": "parts on the same side",
+        "best_with_parent": {
+          "joint": "shoulder_pitch",
+          "at": -10.0,
+          "reached": 58.5
+        }
       },
       "wrist_pitch": {
         "range": [
@@ -62,8 +87,21 @@
         ],
         "reached": [
           -120.0,
-          104.0
-        ]
+          104.1
+        ],
+        "blocked_end": 120.0,
+        "first_contact_at": 104.5,
+        "parts_touching": [
+          "finger_left",
+          "finger_right",
+          "link_forearm"
+        ],
+        "cause": "parts on the same side",
+        "best_with_parent": {
+          "joint": "elbow_pitch",
+          "at": 135.0,
+          "reached": 104.5
+        }
       },
       "finger_left_slide": {
         "range": [
@@ -84,8 +122,20 @@
         ],
         "reached": [
           -10.0,
-          101.5
-        ]
+          101.4
+        ],
+        "blocked_end": 120.0,
+        "first_contact_at": 102.5,
+        "parts_touching": [
+          "actuator_base_yaw",
+          "link_upper"
+        ],
+        "cause": "parts on the same side",
+        "best_with_parent": {
+          "joint": "base_yaw",
+          "at": 170.0,
+          "reached": 102.5
+        }
       },
       "elbow_pitch": {
         "range": [
@@ -95,7 +145,20 @@
         "reached": [
           -135.0,
           57.2
-        ]
+        ],
+        "blocked_end": 135.0,
+        "first_contact_at": 56.0,
+        "parts_touching": [
+          "finger_left",
+          "finger_right",
+          "turntable"
+        ],
+        "cause": "parts on the same side",
+        "best_with_parent": {
+          "joint": "shoulder_pitch",
+          "at": -10.0,
+          "reached": 58.5
+        }
       },
       "wrist_pitch": {
         "range": [
@@ -104,8 +167,21 @@
         ],
         "reached": [
           -120.0,
-          104.0
-        ]
+          104.1
+        ],
+        "blocked_end": 120.0,
+        "first_contact_at": 104.5,
+        "parts_touching": [
+          "finger_left",
+          "finger_right",
+          "link_forearm"
+        ],
+        "cause": "parts on the same side",
+        "best_with_parent": {
+          "joint": "elbow_pitch",
+          "at": 135.0,
+          "reached": 104.5
+        }
       }
     },
     "ok": true
@@ -123,7 +199,7 @@
     "seconds": 5.0,
     "max_drift_deg": 0.42,
     "drift": {
-      "base_yaw": 0.0,
+      "base_yaw": -0.0,
       "shoulder_pitch": 0.42,
       "elbow_pitch": 0.3,
       "wrist_pitch": 0.05,

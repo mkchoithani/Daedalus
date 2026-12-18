@@ -68,6 +68,11 @@ and wait for their go. Don't push the site live or open a PR without their revie
 - Conventions: +x forward, z up. shoulder_pitch negative = arm forward/up; left shoulder_roll positive = out
   (right side is mirrored, handled by `arm()`); elbow negative = bend; hip_pitch negative = thigh forward; knee
   positive = bend; ankle_pitch positive = toes down; finger mcp positive = curl.
+- Joint range (checked 2026-12-17, now explained by `sim/checks.py`): the knee stops at ~117° only with the
+  thigh hanging straight (its ankle motor meets the hip-roll bracket); with hip pitch ≥ 30° forward it reaches
+  the full 135°. Inward hip roll stops at ~18° because the foot meets the other foot (feet 2.2 cm apart); the
+  leg alone reaches 25°. Walking uses knee ~60–70° and hip roll ~±10°, so **no CAD change is needed**; moving
+  the ankle motors down the shank would add shank inertia, which is worse for walking.
 - No grasping: the fingers have no motors in the sim, so there are no pick-and-place clips (`reach_low` shows the
   motion only).
 
@@ -91,6 +96,15 @@ and wait for their go. Don't push the site live or open a PR without their revie
   (muted preview on mouse hover, lazy images), a modal player (webm then mp4, Esc to close) with that clip's
   physics checks, and the "In progress" line. Checked in the browser at desktop and 375 px mobile.
 - (Earlier, `expressions` was shown with `ok` false because of 22.5 mm slip. After the contact fix it passes with 0.1 mm.)
+
+## Walking (2026-12-18)
+
+The robot walks: run 2 on one RTX 4090 (22 min training, ~$0.40), results in
+`training/locomotion/results/2026-12-18-humanoid-parallel-ankle-rtx4090/`. The walk is the 14th capability
+(`walk`, category Locomotion): `training/locomotion/export_rollout.py <run>` replays the policy on CPU into an
+.npz, then `python3 sim/capabilities.py --walk <npz>` renders it (camera and lights follow the robot) and writes
+`walk.motion.json`. Nothing is "in progress" any more. Runpod: no pods; volume `piap2jylub` (20 GB, EU-RO-1,
+~$1.80/month) holds the checkpoints and can be deleted once nobody needs them.
 
 ## Next steps
 
