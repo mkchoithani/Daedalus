@@ -109,9 +109,10 @@ The robot walks: run 2 on one RTX 4090 (22 min training, ~$0.40), results in
 and `ckpt/` went with the volume, so this run can't be resumed (a new run, or fine-tuning from
 `policy_latest.params`, doesn't need them).
 
-**Sim-to-sim (2026-12-18):** the walk holds in the full model only with leg-to-leg collisions off; with them on it
-trips at 3.9 s because the gait crosses the feet (spacing down to 3.4 cm). The site's walking clip shows that gait.
-Fix and run 3 plan: `training/locomotion/results/2026-12-18-humanoid-parallel-ankle-rtx4090/README.md`.
+**Sim-to-sim (2026-12-18):** run 2's walk tripped in the full model (its feet crossed). Run 3 (feet-spacing penalty +
+leg-to-leg collision boxes in training) passes 9 of 9 full-model variants, feet never closer than 16.2 cm; the
+site's walking clip is now run 3's. Details: `training/locomotion/results/2026-12-18-humanoid-parallel-ankle-rtx4090-run3/`.
+Runpod: nothing left (pods and volumes deleted).
 
 ## Next steps
 
