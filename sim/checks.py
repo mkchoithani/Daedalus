@@ -11,7 +11,10 @@ Per robot, writes sim/<id>/checks.json and prints a summary:
   load      the scene compiles in MuJoCo and the home key is the built pose
   sweep     every joint swept through its range, kinematically (mj_forward at 25 points) and dynamically
             (its position actuator ramped end to end with gravity off): no NaN, no MuJoCo warnings;
-            reports the worst tracking error
+            reports the worst tracking error. A joint that stops short of a limit is explained: which parts
+            touch first and whether they are on the same side or the other side (e.g. the other leg), and,
+            for a same-side block, whether moving the joint above it clears it (e.g. a knee that only
+            reaches full bend once the hip pitches forward)
   hold      fixed base: PD at the built pose under gravity for 5 s; worst joint drift and torque used
   stand     floating base: PD at the built pose on flat ground for 5 s; base height and tilt; and the
             smallest gain scale (x the generated kp) that still stands
@@ -21,6 +24,7 @@ from __future__ import annotations
 
 import json
 import math
+import re
 import sys
 from pathlib import Path
 
@@ -138,8 +142,103 @@ def check_sweep(robot_id: str) -> dict:
     # Joints that stop short of a limit (under 90 % of it) in the ramp: usually a self-collision.
     res["blocked"] = {n: v for n, v in res.get("reached", {}).items()
                       if any(abs(r) > 1e-6 and abs(q) < 0.9 * abs(r) for r, q in zip(v["range"], v["reached"]))}
+    for n, v in res["blocked"].items():
+        v.update(_explain_block(robot_id, m, n, v))
     res["ok"] = res["kinematic_ok"] and res["dynamic_ok"] and not res["warnings"]
     return res
+
+
+def _part_of(geom_name: str) -> str:
+    """Collision geoms are named after their part, with `_c<k>` for a piece of a convex decomposition."""
+    return re.sub(r"_c\d+$", "", geom_name or "")
+
+
+def _side_of(name: str, sides: dict) -> str:
+    if name in sides:
+        return sides[name]
+    return "left" if name.endswith("_left") else "right" if name.endswith("_right") else "center"
+
+
+def _explain_block(robot_id: str, m, joint: str, v: dict) -> dict:
+    """Why a joint stops short: the first parts to touch, on which side, and whether moving its parent joint clears it.
+
+    Kinematic (mj_forward, others at home, gravity off): step the joint from 0 toward the blocked limit and stop at
+    the first new penetration (pairs already touching at home are ignored).
+    """
+    spec_path = REPO / "spec" / "examples" / f"{robot_id}.robot.json"
+    sides = {p["label"]: p.get("side", "center") for p in json.loads(spec_path.read_text())["parts"]} if spec_path.exists() else {}
+    j = mujoco.mj_name2id(m, mujoco.mjtObj.mjOBJ_JOINT, joint)
+    hinge = int(m.jnt_type[j]) == HINGE
+    to_q = (lambda x: math.radians(x)) if hinge else (lambda x: x / 1000)
+    from_q = (lambda q: math.degrees(q)) if hinge else (lambda q: q * 1000)
+    (lo, hi), (rlo, rhi) = v["range"], v["reached"]
+    end = lo if abs(rlo) < 0.9 * abs(lo) and abs(lo) > 1e-6 else hi
+    own_side = _side_of(joint, {})
+    d = mujoco.MjData(m)
+
+    def touching(q: dict, skip_other_side=False):
+        mujoco.mj_resetDataKeyframe(m, d, 0)
+        for name, val in q.items():
+            d.qpos[m.jnt_qposadr[mujoco.mj_name2id(m, mujoco.mjtObj.mjOBJ_JOINT, name)]] = to_q(val)
+        mujoco.mj_forward(m, d)
+        out = set()
+        for c in d.contact[: d.ncon]:
+            if c.dist >= -1e-3:
+                continue
+            pair = tuple(sorted((_part_of(_name(m, mujoco.mjtObj.mjOBJ_GEOM, c.geom1)),
+                                 _part_of(_name(m, mujoco.mjtObj.mjOBJ_GEOM, c.geom2)))))
+            if skip_other_side and any(_side_of(p, sides) not in (own_side, "center") for p in pair):
+                continue
+            out.add(pair)
+        return out
+
+    home = touching({})
+    step = 0.5 if hinge else 0.5  # deg or mm
+
+    def reach(extra: dict, skip_other_side=False):
+        """How far the joint gets toward `end` before a new contact, and the parts touching there."""
+        base = home | touching(extra, skip_other_side)
+        n = int(abs(end) / step)
+        for k in range(1, n + 1):
+            q = math.copysign(k * step, end)
+            new = touching({**extra, joint: q}, skip_other_side) - base
+            if new:
+                return round(q - math.copysign(step, end), 1), sorted(new)
+        return end, []
+
+    at, pairs = reach({})
+    info = {"blocked_end": end, "first_contact_at": at}
+    if not pairs:
+        info["cause"] = "no kinematic contact: the actuator ran out of torque or speed in the ramp"
+        return info
+    hit = sorted({p for pair in pairs for p in pair})
+    info["parts_touching"] = hit
+    other = [p for p in hit if _side_of(p, sides) not in (own_side, "center")]
+    if other and own_side != "center":
+        info["cause"] = f"the other side ({', '.join(other)}), not this {own_side} limb itself"
+        alone, _ = reach({}, skip_other_side=True)
+        info["reach_ignoring_other_side"] = alone
+        return info
+    info["cause"] = "parts on the same side"
+    # The joint above it (the joint of the parent body): does some angle of it let this joint reach its limit?
+    pb = m.body_parentid[m.jnt_bodyid[j]]
+    pj = next((k for k in range(m.njnt) if m.jnt_bodyid[k] == pb and int(m.jnt_type[k]) in (HINGE, SLIDE)), None)
+    if pj is not None:
+        pname = _name(m, mujoco.mjtObj.mjOBJ_JOINT, pj)
+        plo, phi = (from_q(x) for x in m.jnt_range[pj])
+        tries = []
+        for pq in np.linspace(plo, phi, 15):
+            r, _ = reach({pname: float(pq)})
+            tries.append((abs(r), round(float(pq), 1), r))
+        full = [t for t in tries if abs(t[2] - end) < 1e-6]
+        if full:
+            pq = min(full, key=lambda t: abs(t[1]))[1]  # the smallest move of the parent joint that clears it
+            info["full_range_with"] = {"joint": pname, "at": pq,
+                                       "note": f"{joint} reaches {end} once {pname} is at {pq} (closer to 0 stays blocked)"}
+        else:
+            best = max(tries)
+            info["best_with_parent"] = {"joint": pname, "at": best[1], "reached": best[2]}
+    return info
 
 
 def _run_home(m, seconds, gain_scale=1.0):
@@ -250,7 +349,8 @@ def summary(robot_id: str, r: dict) -> str:
          f"  sweep  {r['sweep']['ok']}  worst tracking "
          + ", ".join(f"{k} {v}{r['sweep']['max_tracking_error'][k + '_unit']}"
                      for k, v in r['sweep']['max_tracking_error'].items() if not k.endswith('_unit')),
-         f"  blocked by self-collision: {', '.join(f'{k} {v["reached"]}' for k, v in r['sweep']['blocked'].items()) or 'none'}",
+         f"  blocked by self-collision: {'none' if not r['sweep']['blocked'] else ''}",
+         *[f"    {_block_line(k, v)}" for k, v in r['sweep']['blocked'].items()],
          f"  mass   {r['mass']['model_total_kg']} kg (spec estimate {r['mass']['spec_estimate_total_kg']}, "
          f"{r['mass']['vs_estimate']})"]
     if "hold" in r:
@@ -260,6 +360,25 @@ def summary(robot_id: str, r: dict) -> str:
         s.append(f"  stand  {r['stand']['ok']}  height {a['height_start_m']} -> {a['height_end_m']} m, tilt "
                  f"{a['tilt_deg']} deg; min gain scale that stands {r['stand']['min_gain_scale_that_stands']}")
     return "\n".join(s)
+
+
+def _block_line(joint: str, v: dict) -> str:
+    s = f"{joint} reached {v['reached']} of {v['range']}"
+    if "parts_touching" in v:
+        s += f": {v['cause']}"
+        if v["cause"] == "parts on the same side":
+            s += f" ({', '.join(v['parts_touching'])})"
+    elif "cause" in v:
+        s += f": {v['cause']}"
+    if "full_range_with" in v:
+        f = v["full_range_with"]
+        s += f"; full range once {f['joint']} is at {f['at']}"
+    elif "best_with_parent" in v:
+        b = v["best_with_parent"]
+        s += f"; best {b['reached']} with {b['joint']} at {b['at']}"
+    if "reach_ignoring_other_side" in v:
+        s += f"; alone it would reach {v['reach_ignoring_other_side']}"
+    return s
 
 
 def main():

@@ -57,7 +57,15 @@
         "reached": [
           -17.9,
           45.0
-        ]
+        ],
+        "blocked_end": -25.0,
+        "first_contact_at": -13.0,
+        "parts_touching": [
+          "foot_left",
+          "foot_right"
+        ],
+        "cause": "the other side (foot_right), not this left limb itself",
+        "reach_ignoring_other_side": -25.0
       },
       "hip_pitch_left": {
         "range": [
@@ -77,7 +85,19 @@
         "reached": [
           0.0,
           118.2
-        ]
+        ],
+        "blocked_end": 135.0,
+        "first_contact_at": 114.5,
+        "parts_touching": [
+          "hip_roll_bracket_left",
+          "link_shank_left"
+        ],
+        "cause": "parts on the same side",
+        "full_range_with": {
+          "joint": "hip_pitch_left",
+          "at": -40.0,
+          "note": "knee_left reaches 135.0 once hip_pitch_left is at -40.0 (closer to 0 stays blocked)"
+        }
       },
       "ankle_pitch_left": {
         "range": [
@@ -117,7 +137,15 @@
         "reached": [
           -45.0,
           17.9
-        ]
+        ],
+        "blocked_end": 25.0,
+        "first_contact_at": 13.0,
+        "parts_touching": [
+          "foot_left",
+          "foot_right"
+        ],
+        "cause": "the other side (foot_left), not this right limb itself",
+        "reach_ignoring_other_side": 25.0
       },
       "hip_pitch_right": {
         "range": [
@@ -137,7 +165,19 @@
         "reached": [
           0.0,
           118.8
-        ]
+        ],
+        "blocked_end": 135.0,
+        "first_contact_at": 114.5,
+        "parts_touching": [
+          "hip_roll_bracket_right",
+          "link_shank_right"
+        ],
+        "cause": "parts on the same side",
+        "full_range_with": {
+          "joint": "hip_pitch_right",
+          "at": -40.0,
+          "note": "knee_right reaches 135.0 once hip_pitch_right is at -40.0 (closer to 0 stays blocked)"
+        }
       },
       "ankle_pitch_right": {
         "range": [
@@ -169,7 +209,15 @@
         "reached": [
           -17.9,
           45.0
-        ]
+        ],
+        "blocked_end": -25.0,
+        "first_contact_at": -13.0,
+        "parts_touching": [
+          "foot_left",
+          "foot_right"
+        ],
+        "cause": "the other side (foot_right), not this left limb itself",
+        "reach_ignoring_other_side": -25.0
       },
       "knee_left": {
         "range": [
@@ -179,7 +227,19 @@
         "reached": [
           0.0,
           118.2
-        ]
+        ],
+        "blocked_end": 135.0,
+        "first_contact_at": 114.5,
+        "parts_touching": [
+          "hip_roll_bracket_left",
+          "link_shank_left"
+        ],
+        "cause": "parts on the same side",
+        "full_range_with": {
+          "joint": "hip_pitch_left",
+          "at": -40.0,
+          "note": "knee_left reaches 135.0 once hip_pitch_left is at -40.0 (closer to 0 stays blocked)"
+        }
       },
       "hip_roll_right": {
         "range": [
@@ -189,7 +249,15 @@
         "reached": [
           -45.0,
           17.9
-        ]
+        ],
+        "blocked_end": 25.0,
+        "first_contact_at": 13.0,
+        "parts_touching": [
+          "foot_left",
+          "foot_right"
+        ],
+        "cause": "the other side (foot_left), not this right limb itself",
+        "reach_ignoring_other_side": 25.0
       },
       "knee_right": {
         "range": [
@@ -199,7 +267,19 @@
         "reached": [
           0.0,
           118.8
-        ]
+        ],
+        "blocked_end": 135.0,
+        "first_contact_at": 114.5,
+        "parts_touching": [
+          "hip_roll_bracket_right",
+          "link_shank_right"
+        ],
+        "cause": "parts on the same side",
+        "full_range_with": {
+          "joint": "hip_pitch_right",
+          "at": -40.0,
+          "note": "knee_right reaches 135.0 once hip_pitch_right is at -40.0 (closer to 0 stays blocked)"
+        }
       }
     },
     "ok": true

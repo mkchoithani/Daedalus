@@ -59,6 +59,10 @@ cad run mujoco-studio --model sim/biped/scene.xml   # look at it
 
 `sim/checks.py` runs, per robot: compile; every joint swept kinematically through its range and
 dynamically by ramping its actuator end to end (no NaN, no MuJoCo warnings; joints that stop short of a
-limit are listed as `blocked`, almost always a self-collision); fixed base: hold the built pose under
+limit are listed as `blocked`, almost always a self-collision, and explained: the first parts to touch,
+whether they are on the other side (e.g. the other leg, so the limb alone would reach its limit:
+`reach_ignoring_other_side`) or the same side, and for a same-side block whether moving the joint above it
+clears it (`full_range_with`, e.g. a knee that only bends fully once the hip pitches forward); the sweep
+moves one joint with the rest at home, so a block is not necessarily a limit in real poses); fixed base: hold the built pose under
 gravity for 5 s; floating base: stand on flat ground for 5 s, and the smallest gain scale that still
 stands; total mass against the spec's `estimates`.

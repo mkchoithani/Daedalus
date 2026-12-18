@@ -12,25 +12,25 @@
     "kinematic_ok": true,
     "dynamic_ok": true,
     "max_tracking_error": {
-      "shoulder_yaw_left": 24.17,
+      "shoulder_yaw_left": 24.16,
       "shoulder_yaw_left_unit": "deg",
       "shoulder_pitch_left": 24.59,
       "shoulder_pitch_left_unit": "deg",
-      "elbow_pitch_left": 14.1,
+      "elbow_pitch_left": 14.24,
       "elbow_pitch_left_unit": "deg",
-      "wrist_pitch_left": 9.38,
+      "wrist_pitch_left": 9.39,
       "wrist_pitch_left_unit": "deg",
       "wrist_roll_left": 13.84,
       "wrist_roll_left_unit": "deg",
       "finger_left_slide_left": 2.85,
       "finger_left_slide_left_unit": "mm",
-      "shoulder_yaw_right": 24.17,
+      "shoulder_yaw_right": 24.16,
       "shoulder_yaw_right_unit": "deg",
       "shoulder_pitch_right": 24.59,
       "shoulder_pitch_right_unit": "deg",
-      "elbow_pitch_right": 14.1,
+      "elbow_pitch_right": 14.24,
       "elbow_pitch_right_unit": "deg",
-      "wrist_pitch_right": 9.38,
+      "wrist_pitch_right": 9.39,
       "wrist_pitch_right_unit": "deg",
       "wrist_roll_right": 13.84,
       "wrist_roll_right_unit": "deg",
@@ -45,9 +45,16 @@
           90.0
         ],
         "reached": [
-          -66.1,
+          -66.0,
           90.0
-        ]
+        ],
+        "blocked_end": -90.0,
+        "first_contact_at": -64.5,
+        "parts_touching": [
+          "link_forearm_left",
+          "shoulder_beam"
+        ],
+        "cause": "parts on the same side"
       },
       "shoulder_pitch_left": {
         "range": [
@@ -57,7 +64,19 @@
         "reached": [
           -25.5,
           120.0
-        ]
+        ],
+        "blocked_end": -50.0,
+        "first_contact_at": -26.0,
+        "parts_touching": [
+          "actuator_shoulder_yaw_left",
+          "link_upper_left"
+        ],
+        "cause": "parts on the same side",
+        "best_with_parent": {
+          "joint": "shoulder_yaw_left",
+          "at": 90.0,
+          "reached": -26.0
+        }
       },
       "elbow_pitch_left": {
         "range": [
@@ -75,7 +94,7 @@
           120.0
         ],
         "reached": [
-          -111.1,
+          -111.4,
           120.0
         ]
       },
@@ -106,8 +125,15 @@
         ],
         "reached": [
           -90.0,
-          66.1
-        ]
+          66.0
+        ],
+        "blocked_end": 90.0,
+        "first_contact_at": 64.5,
+        "parts_touching": [
+          "link_forearm_right",
+          "shoulder_beam"
+        ],
+        "cause": "parts on the same side"
       },
       "shoulder_pitch_right": {
         "range": [
@@ -117,7 +143,19 @@
         "reached": [
           -25.5,
           120.0
-        ]
+        ],
+        "blocked_end": -50.0,
+        "first_contact_at": -26.0,
+        "parts_touching": [
+          "actuator_shoulder_yaw_right",
+          "link_upper_right"
+        ],
+        "cause": "parts on the same side",
+        "best_with_parent": {
+          "joint": "shoulder_yaw_right",
+          "at": 12.9,
+          "reached": -26.0
+        }
       },
       "elbow_pitch_right": {
         "range": [
@@ -135,7 +173,7 @@
           120.0
         ],
         "reached": [
-          -111.1,
+          -111.4,
           120.0
         ]
       },
@@ -167,9 +205,16 @@
           90.0
         ],
         "reached": [
-          -66.1,
+          -66.0,
           90.0
-        ]
+        ],
+        "blocked_end": -90.0,
+        "first_contact_at": -64.5,
+        "parts_touching": [
+          "link_forearm_left",
+          "shoulder_beam"
+        ],
+        "cause": "parts on the same side"
       },
       "shoulder_pitch_left": {
         "range": [
@@ -179,7 +224,19 @@
         "reached": [
           -25.5,
           120.0
-        ]
+        ],
+        "blocked_end": -50.0,
+        "first_contact_at": -26.0,
+        "parts_touching": [
+          "actuator_shoulder_yaw_left",
+          "link_upper_left"
+        ],
+        "cause": "parts on the same side",
+        "best_with_parent": {
+          "joint": "shoulder_yaw_left",
+          "at": 90.0,
+          "reached": -26.0
+        }
       },
       "shoulder_yaw_right": {
         "range": [
@@ -188,8 +245,15 @@
         ],
         "reached": [
           -90.0,
-          66.1
-        ]
+          66.0
+        ],
+        "blocked_end": 90.0,
+        "first_contact_at": 64.5,
+        "parts_touching": [
+          "link_forearm_right",
+          "shoulder_beam"
+        ],
+        "cause": "parts on the same side"
       },
       "shoulder_pitch_right": {
         "range": [
@@ -199,7 +263,19 @@
         "reached": [
           -25.5,
           120.0
-        ]
+        ],
+        "blocked_end": -50.0,
+        "first_contact_at": -26.0,
+        "parts_touching": [
+          "actuator_shoulder_yaw_right",
+          "link_upper_right"
+        ],
+        "cause": "parts on the same side",
+        "best_with_parent": {
+          "joint": "shoulder_yaw_right",
+          "at": 12.9,
+          "reached": -26.0
+        }
       }
     },
     "ok": true
@@ -217,20 +293,20 @@
     "seconds": 5.0,
     "max_drift_deg": 0.33,
     "drift": {
-      "shoulder_yaw_left": 0.0,
+      "shoulder_yaw_left": -0.0,
       "shoulder_pitch_left": -0.33,
       "elbow_pitch_left": -0.21,
       "wrist_pitch_left": -0.12,
       "wrist_roll_left": -0.0,
-      "finger_left_slide_left": -0.0,
-      "finger_right_slide_left": 0.0,
+      "finger_left_slide_left": 0.0,
+      "finger_right_slide_left": -0.0,
       "shoulder_yaw_right": 0.0,
       "shoulder_pitch_right": -0.33,
       "elbow_pitch_right": -0.21,
       "wrist_pitch_right": -0.12,
       "wrist_roll_right": 0.0,
-      "finger_left_slide_right": 0.0,
-      "finger_right_slide_right": -0.0
+      "finger_left_slide_right": -0.0,
+      "finger_right_slide_right": 0.0
     },
     "peak_force_fraction_of_limit": {
       "shoulder_yaw_left": 0.0,
