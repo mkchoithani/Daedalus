@@ -38,6 +38,22 @@ export interface GhostState {
 
 export type StageCommand = { n: number; kind: 'fitRobot' | 'fitPart' | 'zoomIn' | 'zoomOut' }
 
+/** A recorded motion (sim/capabilities.py `<id>.motion.json`): joint tracks in spec units, pelvis orientation. */
+export interface MotionData {
+  fps: number
+  frames: number
+  /** Joints that don't move in this clip, at their value. */
+  static: Record<string, number>
+  tracks: Record<string, number[]>
+  /** Pelvis orientation per frame, (w, x, y, z) in the robot root frame, relative to the built pose. */
+  root_quat: number[][]
+}
+export interface ReplayClock { t: number; playing: boolean; speed: number }
+/** Replay: the stage plays `motion` itself, at the clock's time; the clock is shared with the controls. */
+export interface ReplayState { motion: MotionData; clock: React.MutableRefObject<ReplayClock> }
+
+export const motionDuration = (m: MotionData) => (m.frames - 1) / m.fps
+
 export interface StageProps {
   spec: RobotSpec
   url: string
@@ -55,6 +71,8 @@ export interface StageProps {
   face?: FaceState | null
   /** Joint positions to move to (deg / mm), e.g. from an expression; the stage eases toward them. */
   pose?: Record<string, number> | null
+  /** A recorded motion to play exactly, frame by frame (overrides `pose` while set). */
+  replay?: ReplayState | null
   /** Imported designs: the original, drawn as a wireframe ghost behind the corrected design. */
   ghost?: GhostState | null
 }
@@ -81,6 +99,13 @@ interface Prepared {
   labelOf: (o: THREE.Object3D) => string | null
   radius: number
   floorLift: number
+  model: THREE.Object3D
+  /** Whole-body turn about the pelvis (replay: bows, leans), in the parts' parent (CAD) frame; null = none. */
+  rootTurn: THREE.Matrix4 | null
+  /** Centre of the chain's root part (the pelvis), in the CAD frame: the pivot for `rootTurn`. */
+  rootPivot: THREE.Vector3
+  /** Keep the posed robot on the floor from its actual box (replay: squats, lifted feet), not the built pose. */
+  floorFromPose: boolean
 }
 
 function prepare(scene: THREE.Group, spec: RobotSpec): Prepared {
@@ -245,20 +270,27 @@ function prepare(scene: THREE.Group, spec: RobotSpec): Prepared {
   // Parents before children, so posing can compose transforms down the joint tree in one pass.
   const depth = (l: string, seen = 0): number => { const j = parentJoint(spec, l); return j && seen < 64 ? 1 + depth(j.parent, seen + 1) : 0 }
   rigs.sort((a, b) => depth(a.label) - depth(b.label))
-  return { q: {}, root, rigs, byLabel: new Map(rigs.map(r => [r.label, r])), labelOf, radius, floorLift: -box.min.y }
+  // The chain's root (a joint parent that is never a child): its centre in its parent frame is the replay pivot.
+  const children = new Set(spec.joints.map(j => j.child))
+  const rootLabel = spec.joints.map(j => j.parent).find(l => !children.has(l) && nodes.has(l))
+  const rootNode = rootLabel ? nodes.get(rootLabel)! : null
+  const rootPivot = rootNode ? rootNode.parent!.worldToLocal(centre(rootNode)) : new THREE.Vector3()
+  return { q: {}, root, rigs, byLabel: new Map(rigs.map(r => [r.label, r])), labelOf, radius, floorLift: -box.min.y,
+    model, rootTurn: null, rootPivot, floorFromPose: false }
 }
 
 /** Put every part at explode amount `x` (0 = exact CAD pose) and keep the model on the floor. */
 function applyExplode(prep: Prepared, x: number) {
   let minY = Infinity
-  const posed = Object.values(prep.q).some(v => Math.abs(v) > 1e-6)
+  const posed = !!prep.rootTurn || Object.values(prep.q).some(v => Math.abs(v) > 1e-6)
   const chain = new Map<string, THREE.Matrix4>() // part label -> its joint-tree transform in the CAD frame
   const m = new THREE.Matrix4()
   for (const r of prep.rigs) {
     if (posed) {
       // Joint origins and axes are in the robot root frame (spec 0.2) = the parts' parent frame.
       const j = r.joint
-      const t = j ? (chain.get(j.parent)?.clone() ?? new THREE.Matrix4()) : new THREE.Matrix4()
+      const base = () => prep.rootTurn?.clone() ?? new THREE.Matrix4()
+      const t = j ? (chain.get(j.parent)?.clone() ?? base()) : base()
       const v = j ? prep.q[j.name] ?? 0 : 0
       if (j && v) {
         const axis = new THREE.Vector3(...j.axis).normalize()
@@ -283,6 +315,37 @@ function applyExplode(prep: Prepared, x: number) {
   }
   prep.root.position.y = Number.isFinite(minY) ? -minY : prep.floorLift
   prep.root.updateMatrixWorld(true)
+  if (prep.floorFromPose) {
+    // Lowest point of the robot as posed (a squat lowers it, a lifted foot doesn't): stand on that.
+    const low = new THREE.Box3().setFromObject(prep.model).min.y
+    prep.root.position.y -= low
+    prep.root.updateMatrixWorld(true)
+  }
+}
+
+const _qa = new THREE.Quaternion()
+const _qb = new THREE.Quaternion()
+const _m = new THREE.Matrix4()
+
+/** Set the robot to the replay clock's frame: joints interpolated between frames, pelvis turn slerped. */
+function applyReplay(prep: Prepared, replay: ReplayState, dt: number) {
+  const c = replay.clock.current
+  const mo = replay.motion
+  const dur = motionDuration(mo)
+  if (c.playing && dur > 0) c.t = (c.t + Math.min(dt, 0.1) * c.speed) % dur
+  const f = Math.min(Math.max(c.t, 0) * mo.fps, mo.frames - 1)
+  const i = Math.floor(f), u = f - i, k = Math.min(i + 1, mo.frames - 1)
+  const q: Record<string, number> = { ...mo.static }
+  for (const n in mo.tracks) { const v = mo.tracks[n]; q[n] = v[i] + (v[k] - v[i]) * u }
+  prep.q = q
+  const a = mo.root_quat[i], b = mo.root_quat[k]
+  if (a && b) {
+    _qa.set(a[1], a[2], a[3], a[0]).slerp(_qb.set(b[1], b[2], b[3], b[0]), u)
+    const p = prep.rootPivot
+    prep.rootTurn = new THREE.Matrix4().makeTranslation(p.x, p.y, p.z)
+      .multiply(_m.makeRotationFromQuaternion(_qa)).multiply(new THREE.Matrix4().makeTranslation(-p.x, -p.y, -p.z))
+  }
+  prep.floorFromPose = true
 }
 
 /** World-space box of the whole robot, or one part, as it will be once the explode reaches `x`. */
@@ -305,7 +368,7 @@ interface ModelProps extends Omit<StageProps, 'url' | 'autoRotate' | 'onInteract
   onReady: (p: Prepared) => void
 }
 
-function RobotModel({ spec, url, layers, selected, onSelect, colorByMargin, explode, explodeRef, onReady, face, pose }: ModelProps) {
+function RobotModel({ spec, url, layers, selected, onSelect, colorByMargin, explode, explodeRef, onReady, face, pose, replay }: ModelProps) {
   const { scene } = useGLTF(url)
   const prep = useMemo(() => prepare(scene, spec), [scene, spec])
   const [hovered, setHovered] = useState<string | null>(null)
@@ -348,6 +411,11 @@ function RobotModel({ spec, url, layers, selected, onSelect, colorByMargin, expl
     vel.current = (v0 - w * (v0 + w * e0) * d) * decay
     if (Math.abs(x - explode) < 1e-4 && Math.abs(vel.current) < 1e-3) { x = explode; vel.current = 0 }
     explodeRef.current = x
+    if (replay) applyReplay(prep, replay, dt)
+    else {
+    // Leaving a replay: the body turn and posed floor go; joints ease back to the requested pose below.
+    prep.rootTurn = null
+    prep.floorFromPose = false
     // Ease joints toward the requested pose (expressions); exact at rest.
     const kq = 1 - Math.exp(-Math.min(dt, 0.1) * 7)
     for (const name of new Set([...Object.keys(prep.q), ...Object.keys(pose ?? {})])) {
@@ -356,6 +424,7 @@ function RobotModel({ spec, url, layers, selected, onSelect, colorByMargin, expl
       const next = Math.abs(target - cur) < 1e-3 ? target : cur + (target - cur) * kq
       if (next === 0 && !pose?.[name]) delete prep.q[name]
       else prep.q[name] = next
+    }
     }
     applyExplode(prep, x)
 

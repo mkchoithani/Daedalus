@@ -100,8 +100,11 @@ and wait for their go. Don't push the site live or open a PR without their revie
 3. (Done: the Capabilities panel and its key-specs strip. Live at https://mkchoithani.github.io/Daedalus/design?robot=humanoid_expressive_parallel_ankle;
    publishing = merge into `feat/portal-ui` and push, the Pages workflow deploys.) Deep links now get a 200:
    `portal/scripts/pages-postbuild.mjs` writes one `<route>.html` per page.
-4. "Replay in 3D": load `<id>.motion.json` and drive `RobotStage` frame by frame (play/pause, speed, scrub),
-   with the viewer changes listed above.
+4. (Done: "Replay in 3D".) `RobotStage` takes a `replay` prop ({motion, clock}): it plays `<id>.motion.json` frame
+   by frame (joints interpolated, no easing), turns the whole body about the pelvis from `root_quat` (bows, leans)
+   and keeps the posed robot on the floor from its actual box (squats, lifted feet). The controls
+   (`ReplayBar` in `CapabilitiesPanel.tsx`) pick the motion, play/pause, scrub and change speed (1x/0.5x/0.25x).
+   Entry points: the "Motion" toggle in the stage toolbar and "Replay in 3D" in each clip's player.
 5. Verify with `cd portal && npm run dev` in the browser at desktop and mobile widths, and take screenshots.
 6. A README section on how to add a capability. Then commit, push and show the user. Phase D (walking on Runpod)
    comes only after the user approves the cost.
