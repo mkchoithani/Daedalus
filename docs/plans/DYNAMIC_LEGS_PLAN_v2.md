@@ -23,6 +23,7 @@ It is built on its own branch, and **nothing about the existing robots changes**
 | 7 | Hip roll: **X12-320** with exception **≥ 1.4×** rated with the thermal rule | §4, §5 |
 | 8 | Separate branch `wave5/dynamic-legs`, new robot id, existing work untouched | §3 |
 | 9 | **No hardware purchases until simulation and analysis are done**; the bench test moves to phase 8, before any build | §8 |
+| 10 | Shank: **staggered ankle-motor layout at 275 mm** (phase 1 result; knee flexion ~110°, ankle motors ~1.57× at 48 kg); the 230 mm goal is dropped (decided after phase 1) | §6.1, `docs/progress/wave5-dynamic-legs.md` |
 
 **Still open:** D2 battery cell count. Simulation uses a **provisional 12S pack** (lowest-risk choice for an unknown motor
 voltage limit); the bench test in phase 8 confirms or changes it.

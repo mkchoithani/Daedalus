@@ -218,7 +218,19 @@
         "Spec sheet image on that page: https://static.wixstatic.com/media/cab28a_8a8aa59c39eb4ca3bc17a7ae2be9b9e4~mv2.jpg"
       ],
       "verified": true,
-      "notes": "MyActuator's sheet gives no peak-torque row. peak_torque_nm = Kt x peak phase current from the official sheet (2.4 N·m/A x 43.8 A rms = 105 N·m); the model name and resellers say 120 N·m, the old catalog said 110. Size against rated_torque_nm for anything held continuously. 20-55 V, no-load 158 rpm, backlash <=15 arcmin. Output flange 12 x M4 on PCD 55; housing 10 x M3 on PCD 88."
+      "notes": "MyActuator's sheet gives no peak-torque row. peak_torque_nm = Kt x peak phase current from the official sheet (2.4 N·m/A x 43.8 A rms = 105 N·m); the model name and resellers say 120 N·m, the old catalog said 110. Size against rated_torque_nm for anything held continuously. 20-55 V, no-load 158 rpm, backlash <=15 arcmin. Output flange 12 x M4 on PCD 55; housing 10 x M3 on PCD 88.",
+      "control_modes": [
+        "torque (current)",
+        "speed",
+        "position (absolute / incremental, speed-limited)",
+        "mit_motion (0x400+ID: position + velocity + kp + kd + feed-forward torque in one frame)"
+      ],
+      "can": {
+        "baud_kbps": 1000,
+        "protocol": "CAN BUS Motor Motion Protocol V4.4 (260425)",
+        "motion_mode_frame": "Motion mode (MIT-style), standard frame, DLC 8, 1 Mbit/s. Command ID 0x400+ID, reply 0x500+ID. Command, big-endian bit-packed: p_des uint16 (-12.566..12.566 rad), v_des 12 bit (-45..45 rad/s), kp 12 bit (0..500), kd 12 bit (0..5), t_ff 12 bit (-max..+max motor torque, max set in the host software); bytes: D0-D1 p_des, D2 + D3[7:4] v_des, D3[3:0] + D4 kp, D5 + D6[7:4] kd, D6[3:0] + D7 t_ff. In the motor: Iq = [kp(p_des - p) + kd(v_des - v) + t_ff] / Kt. Reply: D0 CAN id, D1-D2 position, D3 + D4[7:4] velocity, D4[3:0] + D5 torque (same scalings). The English text says kp 0..1000; the Chinese text and the worked example use 0..500. Other commands: single motor 0x140+ID, broadcast 0x280, reply 0x240+ID.",
+        "source": "MyActuator 'CAN BUS Motor Motion Protocol V4.4 260425.pdf', in the official '(X-V4) Protocol and manual of V4 261029.zip' and '(X-V4.1) Protocol and manual of V4-261103.zip' (https://www.myactuator.com/downloads-xseries, read 2026-12-18)"
+      }
     },
     {
       "id": "myactuator-x10-200",
@@ -254,7 +266,19 @@
         "Spec sheet image on that page: https://static.wixstatic.com/media/cab28a_072b482dd3b04e75ad2693ed222c82f2~mv2.jpg"
       ],
       "verified": true,
-      "notes": "MyActuator's sheet gives no peak-torque row. peak_torque_nm = 200 N·m, the model designation (Kt x stall current, 5.1 x 56.6 A rms, would give 289 N·m, which saturation will not reach). Size against rated_torque_nm for anything held continuously. 20-55 V, no-load 80 rpm, backlash 15 arcmin, 12 mm hollow shaft. Output flange 12 x M5 on PCD 72; front mounting 16 x M4 on PCD 116.5."
+      "notes": "MyActuator's sheet gives no peak-torque row. peak_torque_nm = 200 N·m, the model designation (Kt x stall current, 5.1 x 56.6 A rms, would give 289 N·m, which saturation will not reach). Size against rated_torque_nm for anything held continuously. 20-55 V, no-load 80 rpm, backlash 15 arcmin, 12 mm hollow shaft. Output flange 12 x M5 on PCD 72; front mounting 16 x M4 on PCD 116.5.",
+      "control_modes": [
+        "torque (current)",
+        "speed",
+        "position (absolute / incremental, speed-limited)",
+        "mit_motion (0x400+ID: position + velocity + kp + kd + feed-forward torque in one frame)"
+      ],
+      "can": {
+        "baud_kbps": 1000,
+        "protocol": "CAN BUS Motor Motion Protocol V4.4 (260425)",
+        "motion_mode_frame": "Motion mode (MIT-style), standard frame, DLC 8, 1 Mbit/s. Command ID 0x400+ID, reply 0x500+ID. Command, big-endian bit-packed: p_des uint16 (-12.566..12.566 rad), v_des 12 bit (-45..45 rad/s), kp 12 bit (0..500), kd 12 bit (0..5), t_ff 12 bit (-max..+max motor torque, max set in the host software); bytes: D0-D1 p_des, D2 + D3[7:4] v_des, D3[3:0] + D4 kp, D5 + D6[7:4] kd, D6[3:0] + D7 t_ff. In the motor: Iq = [kp(p_des - p) + kd(v_des - v) + t_ff] / Kt. Reply: D0 CAN id, D1-D2 position, D3 + D4[7:4] velocity, D4[3:0] + D5 torque (same scalings). The English text says kp 0..1000; the Chinese text and the worked example use 0..500. Other commands: single motor 0x140+ID, broadcast 0x280, reply 0x240+ID.",
+        "source": "MyActuator 'CAN BUS Motor Motion Protocol V4.4 260425.pdf', in the official '(X-V4) Protocol and manual of V4 261029.zip' and '(X-V4.1) Protocol and manual of V4-261103.zip' (https://www.myactuator.com/downloads-xseries, read 2026-12-18)"
+      }
     },
     {
       "id": "myactuator-x12-320",
@@ -281,11 +305,12 @@
       },
       "sources": [
         "https://www.myactuator.com/x12-320details (Technical Parameters image X12-320-V4-261202-02.jpg: https://static.wixstatic.com/media/cab28a_a1a73be6ef744bcda0b16cf22c49a91b~mv2.jpg, read 2026-12-18)",
+        "MyActuator 'X Series-V4 product manual- 261029 .pdf' p. 27-28 (X12-320), in the official '(X-V4) Protocol and manual of V4 261029.zip' (https://www.myactuator.com/downloads-xseries, read 2026-12-18)",
         "Seller listing screenshot shared by the user, 2026-12-13",
         "https://openelab.io/products/myactuator-rmd-x12-p20-actuator (reseller: 85 N·m rated, 320 peak, 100 rpm, 48 V, 2.37-2.4 kg)"
       ],
       "verified": false,
-      "notes": "Official sheet found 2026-12-18 (product page exists but is not linked from the RMD-X list). It confirms 20:1, 48 V, 125 rpm no-load, 100 rpm rated, 85 N·m rated, 2.37 kg, Ø124 x 85 mm, dual encoder, EtherCAT & CAN. It has no peak-torque row: peak_torque_nm stays 320 (model designation; Kt x peak current = 3.3 x 100 = 330 N·m). Drawing: 12 x M5 on PCD 116.5 and 16 x M4 on PCD 72, 3 x Ø4 dowels; which pattern is the output is not labelled (on the X10-200 the output is the PCD 72 ring), so `mount` is left empty. Sheet note: above the rated voltage the speed must not exceed rated speed. `verified` is left false in this branch until the regression guard shows flipping it does not change existing robots' sizing recommendations.",
+      "notes": "Official sheet found 2026-12-18 (product page exists but is not linked from the RMD-X list). It confirms 20:1, 48 V, 125 rpm no-load, 100 rpm rated, 85 N·m rated, 2.37 kg, Ø124 x 85 mm, dual encoder, EtherCAT & CAN. The product manual's sheet adds Peak Torque 320 N·m and a stall table (stall_torque). Drawing: 12 x M5 on PCD 116.5 and 16 x M4 on PCD 72, 3 x Ø4 dowels; which pattern is the output is not labelled (on the X10-200 the output is the PCD 72 ring), so `mount` is left empty. Sheet note: above the rated voltage the speed must not exceed rated speed. `verified` is left false in this branch until the regression guard shows flipping it does not change existing robots' sizing recommendations.",
       "datasheet": {
         "source": "https://www.myactuator.com/x12-320details (Technical Parameters image X12-320-V4-261202-02.jpg: https://static.wixstatic.com/media/cab28a_a1a73be6ef744bcda0b16cf22c49a91b~mv2.jpg, read 2026-12-18)",
         "read": "2026-12-18",
@@ -317,7 +342,7 @@
         "published_curve": false,
         "speed_cap_rpm": 100,
         "source": "https://www.myactuator.com/x12-320details (Technical Parameters image X12-320-V4-261202-02.jpg: https://static.wixstatic.com/media/cab28a_a1a73be6ef744bcda0b16cf22c49a91b~mv2.jpg, read 2026-12-18)",
-        "note": "No curve published. Straight lines through peak (designation), the rated point and no-load from the sheet; conservative for simulation per plan section 8. speed_cap_rpm: sheet note 2, above the rated 48 V the speed must not exceed rated speed."
+        "note": "No curve published. Straight lines through peak (320 N·m, product manual), the rated point and no-load from the sheet; conservative for simulation per plan section 8. speed_cap_rpm: sheet note 2, above the rated 48 V the speed must not exceed rated speed."
       },
       "rotor_inertia_kgm2": 0.00129,
       "electrical": {
@@ -346,14 +371,52 @@
       "order_code": "RMD-X12-P20-320-E (N = without brake); the -E variant carries both EtherCAT and CAN, no separate CAN-only code published",
       "unpublished": [
         "torque-speed curve (any voltage); only the rated and no-load points",
-        "peak torque row and how long peak may be held (peak_duration_s)",
+        "how long peak torque may be held at speed (the stall table stops at 300 N·m for 3 s; its temperature-rise column is not monotonic: 13, 5, 7, 43 °C)",
         "gearbox momentary / impact torque limit",
         "output bearing tilting-moment rating",
         "whether 'Moment of Inertia 12.9 kg·cm²' is rotor side (taken here) or output side",
         "winding and case temperature limits (only insulation class F)",
-        "CAN baud and the V4 one-frame motion (MIT-style) command layout for this model (protocol PDF is inside the X-V4 zip, not opened)",
         "which bolt pattern is the output flange",
         "price (no official store or price)"
+      ],
+      "control_modes": [
+        "torque (current)",
+        "speed",
+        "position (absolute / incremental, speed-limited)",
+        "mit_motion (0x400+ID: position + velocity + kp + kd + feed-forward torque in one frame)"
+      ],
+      "can": {
+        "baud_kbps": 1000,
+        "protocol": "CAN BUS Motor Motion Protocol V4.4 (260425)",
+        "motion_mode_frame": "Motion mode (MIT-style), standard frame, DLC 8, 1 Mbit/s. Command ID 0x400+ID, reply 0x500+ID. Command, big-endian bit-packed: p_des uint16 (-12.566..12.566 rad), v_des 12 bit (-45..45 rad/s), kp 12 bit (0..500), kd 12 bit (0..5), t_ff 12 bit (-max..+max motor torque, max set in the host software); bytes: D0-D1 p_des, D2 + D3[7:4] v_des, D3[3:0] + D4 kp, D5 + D6[7:4] kd, D6[3:0] + D7 t_ff. In the motor: Iq = [kp(p_des - p) + kd(v_des - v) + t_ff] / Kt. Reply: D0 CAN id, D1-D2 position, D3 + D4[7:4] velocity, D4[3:0] + D5 torque (same scalings). The English text says kp 0..1000; the Chinese text and the worked example use 0..500. Other commands: single motor 0x140+ID, broadcast 0x280, reply 0x240+ID.",
+        "source": "MyActuator 'CAN BUS Motor Motion Protocol V4.4 260425.pdf', in the official '(X-V4) Protocol and manual of V4 261029.zip' and '(X-V4.1) Protocol and manual of V4-261103.zip' (https://www.myactuator.com/downloads-xseries, read 2026-12-18)"
+      },
+      "peak_duration_s": 3,
+      "stall_torque": [
+        {
+          "torque_nm": 150,
+          "time_s": 10,
+          "phase_current_a": 37.5,
+          "temp_rise_c": 13
+        },
+        {
+          "torque_nm": 200,
+          "time_s": 8,
+          "phase_current_a": 49.5,
+          "temp_rise_c": 5
+        },
+        {
+          "torque_nm": 250,
+          "time_s": 7,
+          "phase_current_a": 61.5,
+          "temp_rise_c": 7
+        },
+        {
+          "torque_nm": 300,
+          "time_s": 3,
+          "phase_current_a": 75.3,
+          "temp_rise_c": 43
+        }
       ]
     },
     {

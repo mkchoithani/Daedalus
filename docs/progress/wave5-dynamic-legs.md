@@ -45,6 +45,8 @@ the committed sizing report) no more than 4 % above today's ankle, which keeps t
 | 275 | 2 (beside the knee) | 1.31 | 1.19× ✗ | 76° | 0.8 ✗ |
 | 230 | 2 | 1.45 | 1.08× ✗ | 38° | 1.0 ✗ |
 
+- **Decision (user, 2026-12-18): staggered layout at 275 mm.** CAD v0 (phase 3) builds it and checks knee flexion,
+  crank and rod sweep, and the heel stud in the real model.
 - **≤ 275 mm is reachable** only with the staggered variant of layout 1 (both ball studs behind the ankle: heel at
   x −128 and x −30). Layout 1 at one height loses pitch capacity (the front motor cannot reach a stud far enough
   forward); layout 2 fails on motor load, rod buckling and knee flexion.
@@ -71,7 +73,8 @@ exists but is not linked from the RMD-X list). New optional fields in `spec/actu
 |---|---|
 | Rated / no-load speed | 100 / 125 rpm at 48 V |
 | Voltage | 48 V rated, **20–70 V range, 70 V max**; sheet note: above rated voltage, speed must not exceed rated speed (100 rpm = 10.5 rad/s) |
-| Torque | 85 N·m rated; peak not listed (320 by designation; Kt 3.3 N·m/A × 100 A = 330) |
+| Torque | 85 N·m rated, **320 N·m peak** (V4 product manual) |
+| Stall | 150 N·m 10 s, 200 N·m 8 s, 250 N·m 7 s, 300 N·m 3 s (75.3 A) |
 | Torque–speed | **curve not published**; linear model (0, 320) → (100, 85) → (125, 0) at 48 V |
 | Speed at 12S cut-off (~40 V) | no-load 10.9 rad/s; ~74 N·m at 9 rad/s (118 at 48 V, 89 at 42 V) |
 | Rotor inertia | 12.9 kg·cm² (taken as rotor side → 0.52 kg·m² reflected; side not stated) |
@@ -80,18 +83,25 @@ exists but is not linked from the RMD-X list). New optional fields in `spec/actu
 | Bearing | crossed roller, axial 4.5 kN (tension and compression), radial 5 kN; **moment rating not published** |
 | Encoder | dual absolute, 17 bit motor side and 17 bit output side |
 | Order code | RMD-X12-P20-320-E, N = no brake; -E carries EtherCAT and CAN |
-| CAN motion-mode frame, baud | **not verified**: V4 protocol PDF is inside the official "(X-V4) Protocol and manual" zip, not opened |
+| CAN | 1 Mbit/s, standard 8-byte frames. **One-frame motion mode (MIT-style)**: command 0x400+ID, reply 0x500+ID; p_des 16 bit ±12.566 rad, v_des 12 bit ±45 rad/s, kp 12 bit 0–500, kd 12 bit 0–5, t_ff 12 bit ±max torque; PD runs in the motor. Other commands 0x140+ID, reply 0x240+ID (protocol V4.4, series-wide, also recorded on the X8-120 and X10-200) |
 | Price | **not published** |
 
 `verified` stays `false` for now: flipping it could change other robots' sizing recommendations (sizing prefers verified
 entries), which needs a decision and a guard run.
 
-**G1 (simulation stage): partial.** Published: speed, voltage, rated torque, inertia, bearing load ratings, encoders.
-Conservative estimates needed for simulation: torque–speed curve, gearbox momentary limit, peak duration, bearing
-moment, temperature limits. Unverified: CAN frame.
+**G1 (simulation stage): partial.** Published: speed, voltage, rated and peak torque, stall times, inertia, bearing
+load ratings, encoders, CAN motion-mode frame. Conservative estimates needed for simulation: torque–speed curve, gearbox
+momentary limit, bearing moment, temperature limits. The in-motor PD the plan assumes (section 12) exists, so the
+host-side fallback is not needed.
 
-**Questions for MyActuator:** torque–speed curves at 48 V and ~40 V; peak torque and how long it may be held; gearbox
-momentary/impact limit; output bearing moment rating; whether 12.9 kg·cm² is rotor or output side; winding and case
-temperature limits; whether note 2 (speed ≤ rated above 48 V) also applies when the bus rises to 50.4 V on a full 12S
-pack and during regen; V4 CAN one-frame motion command layout and supported baud; which flange pattern is the output;
-price and lead time.
+Sources: the official sheet above, plus two PDFs from the official zips on <https://www.myactuator.com/downloads-xseries>:
+"X Series-V4 product manual- 261029" (in "(X-V4) Protocol and manual of V4 261029.zip") and "CAN BUS Motor Motion
+Protocol V4.4 260425" (in both the X-V4 and X-V4.1 zips; the English text says kp 0..1000, the Chinese text and the
+worked example 0..500).
+
+**Questions for MyActuator:** torque–speed curves at 48 V and ~40 V; how long peak torque may be held at speed (the
+stall table's temperature-rise column, 13/5/7/43 °C, looks garbled); gearbox momentary/impact limit; output bearing
+moment rating; whether 12.9 kg·cm² is rotor or output side; winding and case temperature limits; whether note 2
+(speed ≤ rated above 48 V) also applies when the bus rises to 50.4 V on a full 12S pack and during regen; whether the
+motion-mode kp range is 0..500 or 0..1000 and the default max torque t_ff maps to; which flange pattern is the
+output; price and lead time.

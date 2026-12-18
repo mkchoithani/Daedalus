@@ -425,6 +425,32 @@
             "type": "string"
           },
           "description": "Fields the vendor does not publish (to ask for or measure)"
+        },
+        "stall_torque": {
+          "type": "array",
+          "description": "Vendor stall table: how long the output may hold a torque at zero speed",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "torque_nm",
+              "time_s"
+            ],
+            "properties": {
+              "torque_nm": {
+                "type": "number"
+              },
+              "time_s": {
+                "type": "number"
+              },
+              "phase_current_a": {
+                "type": "number"
+              },
+              "temp_rise_c": {
+                "type": "number"
+              }
+            }
+          }
         }
       }
     }
