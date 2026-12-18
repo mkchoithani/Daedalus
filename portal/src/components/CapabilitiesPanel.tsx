@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useRef, useState } from 'react'
 import { AnimatePresence, motion } from 'motion/react'
-import { Activity, Clock, Play, X } from 'lucide-react'
+import { Activity, Box, Clock, Pause, Play, X } from 'lucide-react'
+import type { MotionData, ReplayClock } from '@/components/viewer/RobotStage'
 import { cn } from '@/lib/utils'
 import { Panel, PanelTitle } from '@/components/kit'
 
@@ -16,7 +17,7 @@ export interface CapabilityEntry {
   motion: string
   simulation: { engine: string; physics: boolean; kinematic_joints?: string; checks: Checks }
 }
-interface Manifest {
+export interface Manifest {
   robot: string
   specs?: { height_m?: number; mass_kg?: number; motors?: number; moving_joints?: number; face_action_units?: number; emotions?: string[] }
   capabilities: CapabilityEntry[]
@@ -25,7 +26,8 @@ interface Manifest {
 
 const CATEGORY_ORDER = ['Poses', 'Gestures', 'Expressions', 'Balance', 'Tasks']
 
-function useManifest(robotId: string | undefined) {
+/** The robot's capabilities manifest, or null when it has none. */
+export function useCapabilities(robotId: string | undefined) {
   const [state, setState] = useState<{ id?: string; manifest: Manifest | null }>({ manifest: null })
   useEffect(() => {
     if (!robotId) return
@@ -39,14 +41,15 @@ function useManifest(robotId: string | undefined) {
   return state.id === robotId ? state.manifest : null
 }
 
+export const capabilitiesBase = (robotId: string) => `${import.meta.env.BASE_URL}capabilities/${robotId}/`
+
 /** "What it can do": clips of the robot simulated in physics, from sim/capabilities.py. Hidden when a robot has none. */
-export function CapabilitiesPanel({ robotId }: { robotId: string | undefined }) {
-  const manifest = useManifest(robotId)
+export function CapabilitiesPanel({ robotId, manifest, onReplay }: { robotId: string | undefined; manifest: Manifest | null; onReplay?: (c: CapabilityEntry) => void }) {
   const [filter, setFilter] = useState<string>('All')
   const [open, setOpen] = useState<CapabilityEntry | null>(null)
   useEffect(() => { setFilter('All'); setOpen(null) }, [robotId])
 
-  const base = `${import.meta.env.BASE_URL}capabilities/${robotId}/`
+  const base = capabilitiesBase(robotId ?? '')
   const categories = useMemo(() => {
     const present = new Set(manifest?.capabilities.map(c => c.category))
     return ['All', ...CATEGORY_ORDER.filter(c => present.has(c)), ...[...present].filter(c => !CATEGORY_ORDER.includes(c))]
@@ -89,7 +92,7 @@ export function CapabilitiesPanel({ robotId }: { robotId: string | undefined }) 
         </p>
       )}
 
-      <AnimatePresence>{open && <Player cap={open} base={base} onClose={() => setOpen(null)} />}</AnimatePresence>
+      <AnimatePresence>{open && <Player cap={open} base={base} onClose={() => setOpen(null)} onReplay={onReplay && (() => { setOpen(null); onReplay(open) })} />}</AnimatePresence>
     </Panel>
   )
 }
@@ -158,7 +161,7 @@ function CapabilityCard({ cap, base, onOpen }: { cap: CapabilityEntry; base: str
   )
 }
 
-function Player({ cap, base, onClose }: { cap: CapabilityEntry; base: string; onClose: () => void }) {
+function Player({ cap, base, onClose, onReplay }: { cap: CapabilityEntry; base: string; onClose: () => void; onReplay?: () => void }) {
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => { if (e.key === 'Escape') onClose() }
     window.addEventListener('keydown', onKey)
@@ -190,6 +193,11 @@ function Player({ cap, base, onClose }: { cap: CapabilityEntry; base: string; on
             <p className="font-display text-[10px] font-semibold uppercase tracking-[0.18em] text-teal">{cap.category}</p>
             <p className="mt-1 font-display text-lg font-semibold">{cap.title}</p>
             <p className="mt-1 text-[13px] text-muted-foreground">{cap.description}</p>
+            {onReplay && (
+              <button onClick={onReplay} className="mt-3 inline-flex items-center gap-2 rounded-full bg-gradient-to-r from-teal-deep to-teal px-3.5 py-1.5 text-xs font-semibold text-ink shadow-[0_0_18px_rgba(63,180,198,0.35)] transition hover:brightness-110">
+                <Box className="size-3.5" /> Replay in 3D
+              </button>
+            )}
           </div>
           <div className="shrink-0 text-[11.5px] text-muted-foreground sm:max-w-[19rem] sm:text-right">
             <p className="font-medium text-foreground">{cap.simulation.engine} physics, free-standing</p>
@@ -198,6 +206,49 @@ function Player({ cap, base, onClose }: { cap: CapabilityEntry; base: string; on
           </div>
         </div>
       </motion.div>
+    </motion.div>
+  )
+}
+
+/** Controls for a capability replaying on the 3D stage: which motion, play/pause, scrub, speed, close. */
+export function ReplayBar({ caps, cap, motion: data, clock, onPick, onClose, compact }: {
+  caps: CapabilityEntry[]; cap: CapabilityEntry; motion: MotionData; clock: React.MutableRefObject<ReplayClock>
+  onPick: (c: CapabilityEntry) => void; onClose: () => void; compact?: boolean
+}) {
+  const dur = (data.frames - 1) / data.fps
+  const [, tick] = useState(0)
+  // The stage advances the clock; this only redraws the controls (about 15 times a second).
+  useEffect(() => {
+    let id = 0, last = 0
+    const loop = (now: number) => { if (now - last > 66) { last = now; tick(n => n + 1) } id = requestAnimationFrame(loop) }
+    id = requestAnimationFrame(loop)
+    return () => cancelAnimationFrame(id)
+  }, [])
+  const c = clock.current
+  const fmt = (t: number) => `${Math.floor(t / 60)}:${String(Math.floor(t % 60)).padStart(2, '0')}`
+  return (
+    <motion.div initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: 8 }}
+      className="glass pointer-events-auto flex w-[min(40rem,calc(100%-1rem))] flex-wrap items-center gap-x-2 gap-y-1.5 rounded-2xl px-2.5 py-2">
+      <span className="flex shrink-0 items-center gap-1.5 pl-1 font-display text-[10px] font-semibold uppercase tracking-[0.18em] text-teal"><Box className="size-3.5" />{compact ? '3D' : 'Replay in 3D'}</span>
+      <select aria-label="Motion" value={cap.id} onChange={e => { const n = caps.find(x => x.id === e.target.value); if (n) onPick(n) }}
+        className="min-w-0 flex-1 truncate rounded-full border border-line bg-ink/60 px-2.5 py-1 text-xs font-medium text-foreground outline-none focus-visible:ring-2 focus-visible:ring-teal">
+        {caps.map(x => <option key={x.id} value={x.id}>{x.title}</option>)}
+      </select>
+      <button aria-label="Close replay" title="Close replay" onClick={onClose}
+        className="grid size-7 shrink-0 place-items-center rounded-full text-muted-foreground transition hover:bg-white/10 hover:text-foreground"><X className="size-3.5" /></button>
+      <div className="flex w-full items-center gap-2">
+        <button aria-label={c.playing ? 'Pause' : 'Play'} title={c.playing ? 'Pause' : 'Play'} onClick={() => { c.playing = !c.playing; tick(n => n + 1) }}
+          className="grid size-8 shrink-0 place-items-center rounded-full bg-teal/15 text-teal ring-1 ring-teal/40 transition hover:bg-teal/25">
+          {c.playing ? <Pause className="size-3.5 fill-current" /> : <Play className="ml-0.5 size-3.5 fill-current" />}
+        </button>
+        <input type="range" aria-label="Position" min={0} max={dur} step={1 / data.fps} value={Math.min(c.t, dur)}
+          onChange={e => { c.t = Number(e.target.value); tick(n => n + 1) }}
+          onPointerDown={() => { c.playing = false; tick(n => n + 1) }}
+          className="h-1 min-w-0 flex-1 cursor-pointer accent-[var(--color-teal)]" />
+        <span className="w-[4.5rem] shrink-0 text-right font-mono text-[11px] tabular-nums text-muted-foreground">{fmt(c.t)} / {fmt(dur)}</span>
+        <button aria-label="Playback speed" title="Playback speed" onClick={() => { c.speed = c.speed === 1 ? 0.5 : c.speed === 0.5 ? 0.25 : 1; tick(n => n + 1) }}
+          className="w-11 shrink-0 rounded-full bg-white/[0.06] py-1 font-mono text-[11px] tabular-nums text-foreground transition hover:bg-white/[0.12]">{c.speed}×</button>
+      </div>
     </motion.div>
   )
 }

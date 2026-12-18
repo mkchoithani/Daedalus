@@ -1,7 +1,7 @@
 import { Fragment, lazy, Suspense, useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { useSearchParams } from 'react-router-dom'
 import { AnimatePresence, motion } from 'motion/react'
-import { AlertTriangle, ExternalLink, Ghost, Lightbulb, ShieldCheck, Smile, Expand, Focus, Gauge, Minus, Plus, RotateCw, Scan, Shrink, Sparkles, Undo2 } from 'lucide-react'
+import { Activity, AlertTriangle, ExternalLink, Ghost, Lightbulb, ShieldCheck, Smile, Expand, Focus, Gauge, Minus, Plus, RotateCw, Scan, Shrink, Sparkles, Undo2 } from 'lucide-react'
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@/components/ui/table'
 import { Slider } from '@/components/ui/slider'
 import { cn } from '@/lib/utils'
@@ -10,7 +10,7 @@ import { sizingFor, sizingMethodLine } from '@/data/sizing'
 import { actuatorRows, glbUrl, humanize, partName, ROBOTS, rowMargin, type Morphology, type RobotEntry, type RobotSpec } from '@/data/robots'
 import { Checkpoint, GlowPill, PageHeader, Panel, PanelTitle, Stat } from '@/components/kit'
 import { Page, Stagger } from '@/components/motion'
-import type { StageCommand } from '@/components/viewer/RobotStage'
+import type { MotionData, ReplayClock, StageCommand } from '@/components/viewer/RobotStage'
 import { useGlbStatus } from '@/components/viewer/useGlbStatus'
 
 // three.js, R3F, drei and postprocessing load in their own chunk, only when the 3D stage mounts.
@@ -28,7 +28,7 @@ function StageLoading() {
 }
 import { InspectorOverlay, LayersOverlay } from '@/components/viewer/Overlays'
 import { CorrectionsPanel } from '@/components/CorrectionsPanel'
-import { CapabilitiesPanel } from '@/components/CapabilitiesPanel'
+import { CapabilitiesPanel, capabilitiesBase, ReplayBar, useCapabilities, type CapabilityEntry } from '@/components/CapabilitiesPanel'
 import { applyCorrections, correctionPart, importById, type CorrectionStatus, type ImportEntry } from '@/data/imports'
 import { ActionUnitSliders, EmotionPicker, glyphFor } from '@/components/viewer/EmotionPicker'
 import { actionUnits, auForEmotion, emotionNames, hasMechanicalFace, poseFromAus, type AuValues } from '@/data/expressions'
@@ -172,6 +172,24 @@ export default function DesignPage() {
     return () => window.removeEventListener('keydown', onKey)
   }, [])
 
+  // Capabilities (sim/capabilities.py): clips below the stage, and "Replay in 3D" of their motion on the stage.
+  const capabilities = useCapabilities(imp ? undefined : spec?.id)
+  const [replay, setReplay] = useState<{ cap: CapabilityEntry; motion: MotionData } | null>(null)
+  const replayClock = useRef<ReplayClock>({ t: 0, playing: true, speed: 1 })
+  useEffect(() => { setReplay(null) }, [spec?.id])
+  const startReplay = useCallback(async (cap: CapabilityEntry, scroll = true) => {
+    if (!spec) return
+    const res = await fetch(capabilitiesBase(spec.id) + cap.motion)
+    if (!res.ok) return
+    const motion = (await res.json()) as MotionData
+    replayClock.current = { t: 0, playing: true, speed: replayClock.current.speed }
+    setReplay({ cap, motion })
+    setExplode(0)
+    setFacePanel(false)
+    setSelected(null)
+    if (scroll) sectionRef.current?.scrollIntoView({ behavior: 'smooth', block: 'center' })
+  }, [spec])
+
   const faceHost = useMemo(() => faceHostFor(spec), [spec])
   // Mechanical face (FACS): an emotion sets every action unit; the sliders then fine-tune them.
   const mech = hasMechanicalFace(spec)
@@ -227,6 +245,7 @@ export default function DesignPage() {
           layers={layers} selected={selected} onSelect={select} colorByMargin={colorByMargin} explode={explode}
           autoRotate={autoRotate && !selected} onInteract={() => setAutoRotate(false)} command={command}
           face={faceHost && status === 'ready' ? { ...faceHost, emotion, gaze } : null} pose={pose}
+          replay={replay && status === 'ready' ? { motion: replay.motion, clock: replayClock } : null}
           ghost={imp && showGhost && status === 'ready' ? { spec: imp.imported, url: glbUrl(imp.imported), tint: ghostTint } : null} />
         </Suspense>
 
@@ -298,6 +317,15 @@ export default function DesignPage() {
           )}
         </AnimatePresence>
 
+        <AnimatePresence>
+          {replay && capabilities && status === 'ready' && (
+            <div className="pointer-events-none absolute inset-x-0 bottom-16 flex justify-center">
+              <ReplayBar key="replay" caps={capabilities.capabilities} cap={replay.cap} motion={replay.motion} clock={replayClock}
+                onPick={c => startReplay(c, false)} onClose={() => setReplay(null)} compact={!wide} />
+            </div>
+          )}
+        </AnimatePresence>
+
         <div className="glass absolute bottom-4 left-1/2 flex w-max max-w-[calc(100%-1rem)] -translate-x-1/2 items-center gap-1 overflow-x-auto whitespace-nowrap rounded-full p-1">
           <Toggle compact={!wide} on={autoRotate && !selected} onClick={() => setAutoRotate(v => !v)} icon={RotateCw}>Turntable</Toggle>
           {margins.length > 0 && <Toggle compact={!wide} on={colorByMargin} onClick={() => setColorByMargin(v => !v)} icon={Gauge}>Torque margin</Toggle>}
@@ -324,7 +352,13 @@ export default function DesignPage() {
           {hasFace && status === 'ready' && (
             <>
               <span className="mx-1 h-4 w-px bg-white/10" />
-              <Toggle compact={!wide} on={facePanel} onClick={() => setFacePanel(v => !v)} icon={Smile}>Face</Toggle>
+              <Toggle compact={!wide} on={facePanel} onClick={() => { setFacePanel(v => !v); setReplay(null) }} icon={Smile}>Face</Toggle>
+            </>
+          )}
+          {capabilities && status === 'ready' && (
+            <>
+              <span className="mx-1 h-4 w-px bg-white/10" />
+              <Toggle compact={!wide} on={!!replay} onClick={() => (replay ? setReplay(null) : startReplay(capabilities.capabilities[0], false))} icon={Activity}>Motion</Toggle>
             </>
           )}
         </div>
@@ -339,7 +373,7 @@ export default function DesignPage() {
           }} />
       )}
 
-      {!imp && <CapabilitiesPanel robotId={spec?.id} />}
+      {!imp && <CapabilitiesPanel robotId={spec?.id} manifest={capabilities} onReplay={c => startReplay(c)} />}
 
       {spec && rows.length > 0 && (
         <Panel className="p-6">
